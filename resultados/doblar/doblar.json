@@ -1,5 +1,5 @@
 {
- "generado": "2026-11-28T19:14:30Z",
+ "generado": "2026-11-28T22:56:09Z",
  "version": 1,
  "pregunta": "¿Hay alguna regla que acierte lo bastante la dirección de los próximos 3 días para que doblar o perder con ×10, ×20 o ×40 salga a cuenta?",
  "aviso": "Investigación en papel con datos pasados; precios de cierre horario (las mechas no se ven: la liquidación real llega antes). No es una recomendación.",
@@ -44,7 +44,7 @@
  "kelly": {
   "parte_por_apuesta_pct": 4.0,
   "crecimiento_por_apuesta_pct": 0.013,
-  "dias_para_duplicar": 16610.0
+  "dias_para_duplicar": 16612.0
  },
  "examen_todas": {
   "reglas": 138,
@@ -2026,7 +2026,7 @@
     "dobla_pct": 15.9,
     "quiebra_pct": 22.3,
     "nada_pct": 61.8,
-    "media_por_apuesta_pct": -4.6,
+    "media_por_apuesta_pct": -4.59,
     "t": -1.0
    }
   },
@@ -2599,10 +2599,10 @@
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 19.4,
-    "quiebra_pct": 23.0,
-    "nada_pct": 57.6,
-    "media_por_apuesta_pct": 0.64,
-    "t": -0.28
+    "quiebra_pct": 23.1,
+    "nada_pct": 57.5,
+    "media_por_apuesta_pct": 0.53,
+    "t": -0.35
    }
   },
   {
@@ -2624,10 +2624,10 @@
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 36.3,
-    "quiebra_pct": 46.6,
-    "nada_pct": 17.1,
-    "media_por_apuesta_pct": -7.98,
-    "t": -1.5
+    "quiebra_pct": 46.8,
+    "nada_pct": 17.0,
+    "media_por_apuesta_pct": -8.06,
+    "t": -1.54
    }
   },
   {
@@ -2823,11 +2823,11 @@
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 17.1,
+    "dobla_pct": 17.2,
     "quiebra_pct": 25.4,
-    "nada_pct": 57.5,
-    "media_por_apuesta_pct": -10.15,
-    "t": -2.33
+    "nada_pct": 57.3,
+    "media_por_apuesta_pct": -10.03,
+    "t": -2.25
    }
   },
   {
@@ -2848,11 +2848,11 @@
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 32.1,
+    "dobla_pct": 32.3,
     "quiebra_pct": 51.8,
-    "nada_pct": 16.0,
-    "media_por_apuesta_pct": -18.63,
-    "t": -2.7
+    "nada_pct": 15.9,
+    "media_por_apuesta_pct": -18.54,
+    "t": -2.64
    }
   },
   {
@@ -2873,11 +2873,11 @@
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 32.7,
-    "quiebra_pct": 65.9,
+    "dobla_pct": 32.8,
+    "quiebra_pct": 65.8,
     "nada_pct": 1.4,
-    "media_por_apuesta_pct": -32.9,
-    "t": -5.13
+    "media_por_apuesta_pct": -32.63,
+    "t": -4.98
    }
   },
   {
