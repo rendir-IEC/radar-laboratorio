@@ -95,6 +95,9 @@ const h = W.czHistLimpia(real, 123);
 check(h && Object.keys(h.cazadores).length === 8 && h.leida === 123, 'lee la prueba real del laboratorio: 8 cazadores (' + (h && h.generado) + ')');
 check(h.cazadores.cz_cob_20.periodo === 'funding' && h.cazadores.cz_cob_20.horas >= 8000 && h.cazadores.cz_contra_venta.periodo === 'precio' && h.cazadores.cz_contra_venta.rentAnualPct < -90, 'por cazador, el periodo con más horas: cubiertos con el año de funding; contra la venta ' + h.cazadores.cz_contra_venta.rentAnualPct + ' % al año');
 check(!h.cazadores.cz_entre_20, 'los de entre exchanges (no instalados) no cuentan');
+const conFundingSolo = JSON.parse(JSON.stringify(real));
+conFundingSolo.periodos.funding.cazadores.push({ id: 'cz_contra_venta', modo: 'contra', horas: 8760, rent_anual_pct: 40, t: 3, caida_max_pct: 1 });
+check(W.czHistLimpia(conFundingSolo, 1).cazadores.cz_contra_venta.periodo === 'precio', 'un sin cubrir solo se juzga con precios, aunque haya un periodo de solo funding más largo');
 check(W.czHistLimpia({ ...real, version: 2 }, 1) === null && W.czHistLimpia(null, 1) === null && W.czHistLimpia({ version: 1, periodos: { p: { cazadores: [{ id: 'cz_cob_20', rent_anual_pct: 'x' }] } } }, 1) === null, 'rechaza un archivo raro');
 check(W.czDictamen({ st: { n: 46, log: Math.log(0.88), dd: 0.21 } }, h.cazadores.cz_contra_venta).retira, 'con la historia real, contra la venta de hoy (−12 % en 46 h) lo retiraría el comité');
 check(!W.czDictamen({ st: { n: 46, log: Math.log(1.023), dd: 0.035 } }, h.cazadores.cz_contra_compra).retira && !W.czDictamen({ st: { n: 46, log: Math.log(1.023), dd: 0.035 } }, h.cazadores.cz_contra_compra).suspende, 'contra la compra aprueba la historia (+' + h.cazadores.cz_contra_compra.rentAnualPct + ' % al año): sigue');
@@ -118,22 +121,33 @@ G = JSON.parse(db.prepare("SELECT json FROM ap_estado WHERE id = 'cazadores'").g
 check(G.historia && G.historia.leida === ahora && G.historiaIntento === ahora + 6 * 3600e3, '…conserva la que tenía y apunta el intento');
 responde = () => { throw new Error('red caída'); };
 check(await W.czHistActualizar(ENV, ahora + 13 * 3600e3) === false && pedidas === 3, 'una red caída no rompe nada');
+responde = () => new Response(JSON.stringify({ ...real, relleno: 'x'.repeat(70000) }), { status: 200 });
+check(await W.czHistActualizar(ENV, ahora + 20 * 3600e3) === false && pedidas === 4 && JSON.parse(db.prepare("SELECT json FROM ap_estado WHERE id = 'cazadores'").get().json).historia.leida === ahora, 'un archivo de más de 64 KB no se lee');
 
 // 5) vistas: cazadores, comite y puerta
 let v = await W.aprendizaje({ vista: 'cazadores' }, ENV);
 check(v.rows.length === 8 && v.activos === 6 && v.rows.slice(-2).every((x) => x.estado === 'retirado' && x.pesoEquipoPct === 0 && /dirección/.test(x.motivoRetiro) && /T/.test(x.retiradoFecha)), 'vista cazadores: los 2 retirados al final, sin peso y con su motivo');
 check(Math.abs(v.rows.reduce((a, x) => a + x.pesoEquipoPct, 0) - 100) < 1e-6 && v.rows.find((x) => x.id === 'cz_contra_venta').historiaAnualPct < -90, 'pesos del equipo al 100 % entre los activos; enseña la historia de cada uno');
 const vc = await W.aprendizaje({ vista: 'comite' }, ENV);
-check(vc.rows.length === 8 && vc.rows.filter((x) => x.estado === 'retirado').length === 2 && vc.rows.every((x) => typeof x.dictamen === 'string' && x.dictamen.length > 10), 'vista comite: dictamen de cada cazador (' + vc.rows.map((x) => x.estado).join(', ') + ')');
+check(vc.rows.length === 8 && vc.rows.every((x) => /^cz_/.test(x.id)) && vc.rows.filter((x) => x.estado === 'retirado').length === 2 && vc.rows.every((x) => typeof x.dictamen === 'string' && x.dictamen.length > 10), 'vista comite: dictamen de cada cazador (' + vc.rows.map((x) => x.estado).join(', ') + ')');
 check(vc.decisiones.length === 2 && vc.decisiones.every((x) => x.tipo === 'cazador' && x.regla === 'direccion') && vc.reglas.length >= 6 && vc.cuenta.cazadoresActivos === 6 && vc.historia && /T/.test(vc.historia.leida), 'vista comite: decisiones, reglas y prueba con la historia leída el ' + vc.historia.leida);
 db.prepare("INSERT INTO ap_estado (id, json, t) VALUES ('practicas', ?, ?)").run(JSON.stringify(W.prNuevo(T0)), T0);
 const vp = await W.aprendizaje({ vista: 'puerta' }, ENV);
 check(vp.rows.length === 6 && vp.rows.every((x) => x.puerta === 'cerrada' && /auditoría pendiente/.test(x.falta) && /días en papel/.test(x.falta)) && vp.abiertas === 0, 'vista puerta: 6 cazadores activos, todas cerradas (faltan días y auditoría): ' + vp.rows[0].falta);
 const cob = vp.rows.find((x) => /las 5 que más pagan/.test(x.candidato));
-check(cob && cob.examen === true && /supone que hay contado/.test(cob.examenTexto) && /T/.test(cob.diasMinimosHasta), 'el cubierto de 20 % aprueba el examen (' + cob.examenTexto + '); días mínimos el ' + cob.diasMinimosHasta);
+check(cob && cob.examen === false && /examen incompleto/.test(cob.falta) && /falta comprobarlo/.test(cob.examenTexto) && /T/.test(cob.diasMinimosHasta), 'el cubierto de 20 % gana en la historia pero su examen queda incompleto hasta comprobar el contado (' + cob.examenTexto + '); días mínimos el ' + cob.diasMinimosHasta);
+check(vp.rows.some((x) => /sin resultado todavía/.test(x.falta)) && !vp.rows.some((x) => x.rentPct === 0 && /pierde en papel/.test(x.falta)), 'quien aún no ha operado sale «sin resultado todavía», no «pierde»');
 const compra = vp.rows.find((x) => /compradores pagan/.test(x.candidato));
 check(compra && compra.examen === false && /suspende el examen/.test(compra.falta), 'contra la compra: +69 % al año pero con t 0,8: no aprueba el examen de la puerta');
 check(vp.condiciones.length === 4 && /v2\.2\.1/.test(vp.condiciones[3]), 'la puerta explica sus 4 condiciones');
+// a mitad de hora: la historia nueva ya dice que se retira, pero aún no ha pasado la hora en vivo
+const G2 = JSON.parse(db.prepare("SELECT json FROM ap_estado WHERE id = 'cazadores'").get().json);
+G2.cz.cz_contra_compra.st = { ...G2.cz.cz_contra_compra.st, n: 50, log: Math.log(0.85), dd: 0.15 };
+G2.historia.cazadores.cz_contra_compra = { ...G2.historia.cazadores.cz_contra_compra, rentAnualPct: -30 };
+db.prepare("UPDATE ap_estado SET json = ? WHERE id = 'cazadores'").run(JSON.stringify(G2));
+const vc2 = await W.aprendizaje({ vista: 'comite' }, ENV), fila = vc2.rows.find((x) => x.id === 'cz_contra_compra');
+check(fila.estado === 'vigilado' && /^Se retira en la próxima hora en vivo\. Motivo: suspende/.test(fila.dictamen), 'a mitad de hora: ' + fila.dictamen);
+check(vc.rows.find((x) => x.id === 'cz_contra_compra').dictamen.startsWith('No pierde en la prueba con la historia (+69 % al año, t 0,8)'), 'el comité dice lo mismo que la puerta sobre contra la compra: no pierde, pero con t 0,8');
 check(!JSON.stringify([v, vc, vp]).includes('NaN') && !JSON.stringify([v, vc, vp]).includes('undefined'), 'sin NaN');
 
 console.log(fallos ? fallos + ' FALLOS' : 'todo OK');
