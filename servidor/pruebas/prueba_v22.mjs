@@ -34,6 +34,7 @@ const LAB_JSON = {
   para_el_servidor: ['lab_cruce_24_168_c0.5_sec_amb_nf_h1', 'lab_impulso_168_s_ser_lar_ba_h24', 'lab_funding_contra_168_s_ser_amb_nf_h1', 'lab_malo_1', 'tend_24_168'],
 };
 let HUECO_ETH = () => false;
+const ntfyTitulos = [];
 let metaOriginal = null;
 globalThis.fetch = async (url, init = {}) => {
   llamadas++;
@@ -41,7 +42,8 @@ globalThis.fetch = async (url, init = {}) => {
   if (u.host === 'raw.githubusercontent.com' && u.pathname.endsWith('/senal.json')) { porTipo.ml = (porTipo.ml || 0) + 1; return new Response('no', { status: 404 }); }
   if (u.host === 'raw.githubusercontent.com' && u.pathname.endsWith('/traders/seleccion.json')) { porTipo.traders = (porTipo.traders || 0) + 1; return new Response('no', { status: 404 }); }
   if (u.host === 'raw.githubusercontent.com' && u.pathname.endsWith('/semana/ranking.json')) { porTipo.semana = (porTipo.semana || 0) + 1; return new Response('no', { status: 404 }); }
-  if (u.host === 'ntfy.sh') { porTipo.ntfy = (porTipo.ntfy || 0) + 1; return new Response('{}', { status: 200 }); }
+  if (u.host === 'ntfy.sh') { porTipo.ntfy = (porTipo.ntfy || 0) + 1; ntfyTitulos.push(JSON.parse(init.body).title); return new Response('{}', { status: 200 }); }
+  if (u.host === 'raw.githubusercontent.com' && u.pathname.endsWith('/resultados/cazadores/cazadores.json')) { porTipo.czHist = (porTipo.czHist || 0) + 1; return new Response('no', { status: 404 }); }
   if (u.host === 'raw.githubusercontent.com' && u.pathname.endsWith('/resultados/examen.json')) { porTipo.examen = (porTipo.examen || 0) + 1; return new Response('no', { status: 404 }); }
   if (u.host === 'raw.githubusercontent.com') { porTipo.lab = (porTipo.lab || 0) + 1; return resp(LAB_JSON); }
   if (u.host !== 'api.hyperliquid.xyz') throw new Error('Host no simulado ' + u.host);
@@ -96,7 +98,10 @@ check(maxVivo <= 50, 'peticiones externas por minuto en vivo: máximo ' + maxViv
   const X = E.expertos.equipo_practicas;
   check(P1.equipo && P1.equipo.st.n >= 6 && E.equipo && X && X.activo && X.st.n >= 5 && Object.keys(X.pos).length > 0, 'el equipo de alumnos vota cada hora y compite en el sistema: ' + P1.equipo.st.n + ' h de equipo, ' + X.st.n + ' h como experto, ' + Object.keys(X.pos).length + ' posiciones'); }
 { const fc = db.prepare("SELECT json FROM ap_estado WHERE id = 'cazadores'").get(); const C = fc ? JSON.parse(fc.json) : null;
-  check(C && Object.keys(C.cz).length === 8 && Object.values(C.cz).every((X) => X.tUlt != null) && Object.keys(C.e24).length >= 20, 'los 8 cazadores de funding miran cada hora ' + (C ? Object.keys(C.e24).length : 0) + ' mercados sin peticiones de más'); }
+  const act = C ? Object.values(C.cz).filter((X) => !X.retirado) : [], ret = C ? Object.entries(C.cz).filter(([, X]) => X.retirado) : [];
+  check(C && Object.keys(C.cz).length === 8 && act.length === 6 && act.every((X) => X.tUlt != null) && Object.keys(C.e24).length >= 20, 'los 6 cazadores activos de funding miran cada hora ' + (C ? Object.keys(C.e24).length : 0) + ' mercados sin peticiones de más');
+  check(ret.length === 2 && ret.every(([id, X]) => /^cz_contra_(venta|ambos)$/.test(id) && X.retirado.regla === 'direccion' && X.tUlt == null && !Object.keys(X.pos).length), 'v2.13.0: la dirección retira a los 2 sin cubrir que pierden y no vuelven a operar');
+  check(C && (porTipo.czHist || 0) >= 1 && (porTipo.czHist || 0) <= 9 && C.historiaIntento > 0 && !C.historia, 'la prueba con la historia de los cazadores se busca en el minuto del laboratorio; sin ella, solo cuenta el límite de caída (' + (porTipo.czHist || 0) + ' veces en 8 h)'); }
 { const fp = db.prepare("SELECT json FROM ap_estado WHERE id = 'practicas'").get(); const P0 = fp ? JSON.parse(fp.json) : null;
   check(P0 && P0.alumnos.some((A) => Object.keys(A.pos).some((m) => m.startsWith('xyz:'))), 'los alumnos de la zona de prácticas también operan oro, petróleo, índices o divisas'); }
 { const fp = db.prepare("SELECT json FROM ap_estado WHERE id = 'practicas'").get(); const P = fp ? JSON.parse(fp.json) : null;
@@ -108,7 +113,7 @@ check(exp.length === 27, 'hay 27 expertos: 24 fijos (con el de aprendizaje autom
 const lab = await herramienta('aprendizaje', { vista: 'laboratorio' });
 check(lab.rows.length === 3 && lab.rows.every((r) => r.horasEnVivo > 0), 'los 3 del laboratorio aprenden en vivo: ' + lab.rows.map((r) => r.id + ' ' + r.horasEnVivo + ' h').join(', '));
 check(lab.laboratorio.estrategiasProbadas === 2232 && lab.laboratorio.fueraDeMuestraTop5.sharpeAnual === 1, 'la vista laboratorio resume lo publicado');
-check((porTipo.semana || 0) >= 7 && (porTipo.semana || 0) <= 9 && !porTipo.ntfy, 'avisos: el ranking semanal se mira una vez por hora (' + porTipo.semana + ' en 8 h) y con precios tranquilos no sale ningún aviso (ni resumen)');
+check((porTipo.semana || 0) >= 7 && (porTipo.semana || 0) <= 9 && ntfyTitulos.length === 1 && /comité de riesgos retira 2 cazadores/.test(ntfyTitulos[0]), 'avisos: el ranking semanal se mira una vez por hora (' + porTipo.semana + ' en 8 h) y con precios tranquilos solo sale el aviso del comité: ' + JSON.stringify(ntfyTitulos));
 check((porTipo.lab || 0) >= 1 && (porTipo.lab || 0) <= 3, 'consulta el laboratorio como mucho cada 6 horas: ' + porTipo.lab + ' veces en 8 h');
 check((porTipo.examen || 0) >= 1 && (porTipo.examen || 0) <= 9, 'busca la tabla del examen en el minuto del laboratorio (sin tabla, cada hora): ' + porTipo.examen + ' veces en 8 h');
 const al = (await herramienta('aprendizaje', { vista: 'alertas' })).rows;

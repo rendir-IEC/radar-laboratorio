@@ -16,7 +16,7 @@
 // y un disparador Cron cada minuto (* * * * *). Primero repasa unas 5000 horas de historia, 16 por minuto;
 // después aprende cada hora en vivo. Todo en papel: no mueve dinero.
 
-const VERSION = '2.12.0';
+const VERSION = '2.13.0';
 const HL = 'https://api.hyperliquid.xyz/info';
 const BINANCE = 'https://data-api.binance.vision/api/v3';
 const KRAKEN = 'https://api.kraken.com/0/public';
@@ -370,6 +370,16 @@ const LAB_URL = 'https://raw.githubusercontent.com/rendir-IEC/radar-laboratorio/
 // últimos 2 años con costes y cada riesgo. Un alumno nuevo solo nace si su idea aprueba con su riesgo (v2.10.0).
 const EX_URL = 'https://raw.githubusercontent.com/rendir-IEC/radar-laboratorio/main/resultados/examen.json';
 const EX_CADA_H = 2;
+// Prueba con la historia de los cazadores (laboratorio/lab/cazadores.py, cada domingo): la usa el comité de riesgos (v2.13.0).
+const CZ_HIST_URL = 'https://raw.githubusercontent.com/rendir-IEC/radar-laboratorio/main/resultados/cazadores/cazadores.json';
+const CZ_HIST_CADA_H = 6;
+// Comité de riesgos (v2.13.0): reglas fijas, sin decidir caso a caso. Un cazador se retira solo si suspende la prueba con la
+// historia (pierde dinero al año) y además pierde en directo, con al menos HORAS_MIN horas: más del PIERDE o una caída de CAIDA.
+// Con LIMITE de caída se retira siempre, diga lo que diga la historia. Los alumnos de prácticas ya tienen las suyas (rondas y quiebra).
+const COMITE = { HORAS_MIN: 24, PIERDE: 0.10, CAIDA: 0.20, LIMITE: 0.50 };
+// Puerta del dinero real (v2.13.0): lo mínimo para que la dirección se plantee usar dinero de verdad con una estrategia.
+// No es una orden ni una recomendación: es la regla interna. AUDITADA: última versión del servidor con auditoría independiente.
+const PUERTA = { DIAS: 90, T: 2, AUDITADA: '2.2.1' };
 const LAB_MAX = 6;
 const LAB_CADA_H = 6;
 const LAB_PESO_PRUEBA = 0.1;      // candidata no aprobada: entra con el 10 % del peso medio y sin reparto fijo: solo sube si gana (0 = solo observar)
@@ -1125,7 +1135,7 @@ async function apCiclo(env) {
   });
   // cazadores de funding: con los datos de esta misma hora (sin peticiones de más); si fallan, el sistema sigue
   let C = null, cz = null;
-  try { C = czMigra((await czCargar(env)) || czNuevo(horaActual), horaActual); cz = czPaso(C, czMercados(meta, ctxs), horaActual); } catch (e) { console.log('cazadores: ' + (e.message || e)); C = null; }
+  try { C = czDireccion(czMigra((await czCargar(env)) || czNuevo(horaActual), horaActual), horaActual); cz = czPaso(C, czMercados(meta, ctxs), horaActual); } catch (e) { console.log('cazadores: ' + (e.message || e)); C = null; cz = null; }
   const flujo = await apFlujoDeLaHora(env, horaActual - H1);
   const antes = prFoto(E);
   apPaso(E, { t: horaActual, px: p, f, carteras, pxTodos: todos, flujo });
@@ -1137,6 +1147,7 @@ async function apCiclo(env) {
   if (P) await prGuardar(env, P).catch((e) => console.log('prácticas: ' + (e.message || e)));
   if (C) await czGuardar(env, C).catch((e) => console.log('cazadores: ' + (e.message || e)));
   if (pr && pr.graduados.length) await avisosGraduados(env, pr.graduados, horaActual).catch((e) => console.log('avisos: ' + (e.message || e)));
+  if (C && cz && cz.retirados.length) await avisosComite(env, cz.retirados, horaActual).catch((e) => console.log('avisos: ' + (e.message || e)));
   return { ok: true, modo: 'en vivo', hora: iso(horaActual), carteras: Object.keys(carteras).length, practicas: pr ? { quiebras: pr.quiebras.length, retirados: pr.retirados, graduados: pr.graduados.length } : null };
 }
 
@@ -1183,6 +1194,7 @@ async function apLabMinuto(env) {
   const E = await apCargar(env);
   const ahora = Date.now();
   await exActualizar(env, ahora).catch((e) => console.log('examen: ' + (e.message || e)));
+  await czHistActualizar(env, ahora).catch((e) => console.log('historia de los cazadores: ' + (e.message || e)));
   const tocaLab = !(E.labIntento && ahora - E.labIntento < LAB_CADA_H * 3600e3);
   const tocaMl = !(E.mlIntento && ahora - E.mlIntento < ML_CADA_H * 3600e3);
   const tocaTraders = !(E.tradersIntento && ahora - E.tradersIntento < TRADERS_CADA_H * 3600e3);
@@ -1550,6 +1562,13 @@ async function avisosGraduados(env, nombres, ahora) {
   const A = await avisosCargar(env);
   await avisoMandar(A, { titulo: nombres.length > 1 ? 'Se gradúan ' + nombres.length + ' alumnos de la zona de prácticas' : 'Se gradúa un alumno de la zona de prácticas',
     texto: nombres.join('\n') + '\nGanó un mes en vivo pasando la prueba contra la suerte. Entra a competir en el sistema con poco peso; sigue en papel.', prioridad: deNoche(madrid(ahora).hora) ? 2 : 3, etiquetas: ['mortar_board'] }, ahora);
+  await avisosGuardar(env, A);
+}
+async function avisosComite(env, salen, ahora) {
+  const A = await avisosCargar(env);
+  const corto = (x) => x.nombre.replace(/ \(.*$/, '');
+  await avisoMandar(A, { titulo: salen.length > 1 ? 'El comité de riesgos retira ' + salen.length + ' cazadores' : 'El comité de riesgos retira un cazador',
+    texto: salen.map((x) => '• ' + corto(x) + '. ' + x.motivo).join('\n') + '\nEn papel: no se ha movido dinero. El resto del equipo sigue.', prioridad: deNoche(madrid(ahora).hora) ? 2 : 3, etiquetas: ['scales'] }, ahora);
   await avisosGuardar(env, A);
 }
 async function avisosMovimientos(env, movs, ahora) {
@@ -2151,8 +2170,10 @@ const CZ_CAZADORES = [
   { id: 'cz_cob_liq', nombre: 'Cubierto: las 10 que más pagan entre las muy líquidas (más de 5 M$ al día; media de 24 h)', modo: 'cubierto', entra: 0.1, sale: 0.05, k: 10, vol: 5e6, media: 24 },
   { id: 'cz_cob_const', nombre: 'Cubierto: solo si pagan de forma constante (media de 3 días desde 30 %)', modo: 'cubierto', entra: 0.3, sale: 0.15, k: 5, vol: 1e6, media: 72 },
   { id: 'cz_contra_compra', nombre: 'Sin cubrir: vende cuando los compradores pagan demasiado (desde 100 % al año)', modo: 'contra', lado: 'largos', entra: 1.0, sale: 0.3, k: 3, vol: 1e6 },
-  { id: 'cz_contra_venta', nombre: 'Sin cubrir: compra cuando los vendedores pagan demasiado (desde −50 % al año)', modo: 'contra', lado: 'cortos', entra: 0.5, sale: 0.15, k: 3, vol: 1e6 },
-  { id: 'cz_contra_ambos', nombre: 'Sin cubrir: contra los excesos de los dos lados (desde 75 % al año)', modo: 'contra', lado: 'ambos', entra: 0.75, sale: 0.25, k: 5, vol: 1e6 },
+  { id: 'cz_contra_venta', nombre: 'Sin cubrir: compra cuando los vendedores pagan demasiado (desde −50 % al año)', modo: 'contra', lado: 'cortos', entra: 0.5, sale: 0.15, k: 3, vol: 1e6,
+    direccion: 'Retirado por la dirección el 28-11-2026, a propuesta del comité de riesgos: pierde en la prueba con la historia (−99 % al año de mayo a noviembre de 2026) y también en directo.' },
+  { id: 'cz_contra_ambos', nombre: 'Sin cubrir: contra los excesos de los dos lados (desde 75 % al año)', modo: 'contra', lado: 'ambos', entra: 0.75, sale: 0.25, k: 5, vol: 1e6,
+    direccion: 'Retirado por la dirección el 28-11-2026, a propuesta del comité de riesgos: pierde en la prueba con la historia (−89 % al año de mayo a noviembre de 2026) y también en directo.' },
 ];
 function czNuevo(t) {
   const cz = {};
@@ -2168,6 +2189,47 @@ function czMigra(C, t) {
   C.v = 2;
   return C;
 }
+// v2.13.0: las decisiones de la dirección (campo «direccion» del cazador) se aplican una vez y quedan apuntadas. Idempotente.
+const czFoto = (X) => ({ horas: X.st.n, rentPct: (Math.exp(X.st.log) - 1) * 100, caidaMaxPct: X.st.dd * 100 });
+function czDireccion(C, t) {
+  if (!C) return C;
+  const salen = [];
+  for (const c of CZ_CAZADORES) {
+    const X = C.cz[c.id];
+    if (!c.direccion || !X || X.retirado) continue;
+    X.retirado = { t, regla: 'direccion', motivo: c.direccion, ...czFoto(X) };
+    salen.push(c.id);
+  }
+  if (salen.length) C.cambios = (C.cambios || []).concat([{ t, nota: 'v2.13.0: comité de riesgos con reglas fijas; la dirección retira ' + salen.length + ' cazador' + (salen.length > 1 ? 'es' : '') + ' sin cubrir que pierden (' + salen.map((id) => CZ_CAZADORES.find((c) => c.id === id).nombre.replace(/^Sin cubrir: /, '').replace(/ \(.*$/, '')).join('; ') + ')' }]);
+  return C;
+}
+// Dictamen del comité para un cazador activo. h: su prueba con la historia (null si no la hay: entonces solo cuenta el límite).
+function czDictamen(X, h) {
+  const n = X.st.n, rent = Math.exp(X.st.log) - 1, dd = X.st.dd;
+  const suspende = h ? h.rentAnualPct < 0 : null;
+  const pct = (x) => (x * 100).toFixed(1).replace('.', ',') + ' %';
+  if (dd >= COMITE.LIMITE) return { retira: true, regla: 'limite', suspende, motivo: 'Retirado por el comité de riesgos: llegó al límite de caída del ' + pctC(COMITE.LIMITE) + ' en directo (cayó un ' + pct(dd) + ').' };
+  if (suspende && n >= COMITE.HORAS_MIN && (rent <= -COMITE.PIERDE || dd >= COMITE.CAIDA))
+    return { retira: true, regla: 'comite', suspende, motivo: 'Retirado por el comité de riesgos: suspende la prueba con la historia (' + conSigno(h.rentAnualPct, 0) + ' % al año) y en directo ' + (rent <= -COMITE.PIERDE ? 'pierde un ' + pct(-rent) : 'cae un ' + pct(dd)) + ' en ' + n + ' h.' };
+  const texto = suspende === null ? 'Sin prueba con la historia: solo le aplica el límite de caída del ' + pctC(COMITE.LIMITE) + '.'
+    : suspende ? 'Vigilado: suspende la prueba con la historia; se retira si en directo pierde más del ' + pctC(COMITE.PIERDE) + ' o cae un ' + pctC(COMITE.CAIDA) + (n < COMITE.HORAS_MIN ? ' (desde las ' + COMITE.HORAS_MIN + ' h)' : '') + '.'
+    : 'Aprueba la prueba con la historia: solo le aplica el límite de caída del ' + pctC(COMITE.LIMITE) + '.';
+  return { retira: false, regla: null, suspende, motivo: texto };
+}
+function czComite(C, t) {
+  const H = (C.historia && C.historia.cazadores) || {}, salen = [];
+  for (const c of CZ_CAZADORES) {
+    const X = C.cz[c.id];
+    if (!X || X.retirado || X.tUlt == null) continue;
+    const d = czDictamen(X, H[c.id] || null);
+    if (!d.retira) continue;
+    X.retirado = { t, regla: d.regla, motivo: d.motivo, ...czFoto(X) };
+    salen.push(c.id);
+  }
+  return salen;
+}
+// Un cazador cuenta en el equipo mientras está activo o mientras le queda por pagar la salida de su retiro.
+const czCuenta = (C, id) => { const X = C.cz[id]; return !!X && (!X.retirado || X.tUlt != null); };
 // Lo que trae la hora en vivo (metaAndAssetCtxs del dex principal): precio, funding horario y volumen de cada perpetuo.
 function czMercados(meta, ctxs) {
   const out = {};
@@ -2205,7 +2267,7 @@ function czElige(C, c, M, pos0) {
   return pos;
 }
 const czPesos = (C) => {
-  const ids = CZ_CAZADORES.map((c) => c.id), s = ids.reduce((a, id) => a + Math.exp(C.eq.lw[id] || 0), 0), w = {};
+  const ids = CZ_CAZADORES.map((c) => c.id).filter((id) => czCuenta(C, id)), s = ids.reduce((a, id) => a + Math.exp(C.eq.lw[id] || 0), 0), w = {};
   for (const id of ids) w[id] = Math.exp(C.eq.lw[id] || 0) / s;
   return w;
 };
@@ -2226,14 +2288,15 @@ function czPaso(C, M, t) {
     }
     x -= X.coste || 0; X.coste = 0;
     apSuma(X.st, Math.max(-0.99, x));
-    r[c.id] = x; rEq += w0[c.id] * x; alguno = true;
+    r[c.id] = x; rEq += (w0[c.id] || 0) * x; alguno = true;
+    if (X.retirado && !Object.keys(X.pos).length) X.tUlt = null; // retirado: ya pagó su salida y deja de contar
   }
   if (alguno) apSuma(C.eq.st, Math.max(-0.99, rEq));
   for (const c of CZ_CAZADORES) if (r[c.id] != null) C.eq.lw[c.id] = (C.eq.lw[c.id] || 0) + CZ.ETA * Math.log(1 + Math.max(r[c.id], -0.99)); // 2) el equipo aprende
-  const w1 = czPesos(C), N = CZ_CAZADORES.length;
-  for (const c of CZ_CAZADORES) C.eq.lw[c.id] = Math.log((1 - CZ.REPARTO) * w1[c.id] + CZ.REPARTO / N);
-  const mx = Math.max(...CZ_CAZADORES.map((c) => C.eq.lw[c.id]));
-  for (const c of CZ_CAZADORES) C.eq.lw[c.id] -= mx;
+  const w1 = czPesos(C), activos = Object.keys(w1), N = activos.length;
+  for (const id of activos) C.eq.lw[id] = Math.log((1 - CZ.REPARTO) * w1[id] + CZ.REPARTO / N);
+  const mx = N ? Math.max(...activos.map((id) => C.eq.lw[id])) : 0;
+  for (const id of activos) C.eq.lw[id] -= mx;
   for (const [m, d] of Object.entries(M)) { // 3) memoria del funding de cada mercado
     const h = C.n[m] ? horas : 1;
     C.e24[m] = C.e24[m] == null ? d.f : C.e24[m] + (1 - Math.pow(1 - CZ.E24, h)) * (d.f - C.e24[m]);
@@ -2241,9 +2304,18 @@ function czPaso(C, M, t) {
     C.n[m] = (C.n[m] || 0) + 1;
   }
   for (const m of Object.keys(C.e24)) if (!M[m]) { delete C.e24[m]; delete C.e72[m]; delete C.n[m]; } // mercados que desaparecen
+  const retiradosAhora = czComite(C, t); // 4) el comité de riesgos aplica sus reglas
+  for (const c of CZ_CAZADORES) { const X = C.cz[c.id]; if (X && X.retirado && X.retirado.t === t && !retiradosAhora.includes(c.id)) retiradosAhora.push(c.id); } // y los de la dirección de esta hora
   const usados = new Set();
-  for (const c of CZ_CAZADORES) { // 4) cada cazador elige
+  for (const c of CZ_CAZADORES) { // 5) cada cazador elige; el retirado cierra lo que tenga (paga la salida la hora que viene)
     const X = C.cz[c.id];
+    if (X.retirado) {
+      if (X.tUlt == null) continue;
+      const giro = apGiro({}, X.pos);
+      X.coste = c.modo === 'cubierto' ? apCosteCarry(giro) : giro * AP.COMISION;
+      X.pos = {}; X.tUlt = giro > 0 ? t : null;
+      continue;
+    }
     const pos = czElige(C, c, M, X.pos);
     const giro = apGiro(pos, X.pos);
     X.coste = c.modo === 'cubierto' ? apCosteCarry(giro) : giro * AP.COMISION;
@@ -2253,7 +2325,35 @@ function czPaso(C, M, t) {
   C.px = {}; C.f = {};
   for (const m of usados) { C.px[m] = M[m].px; C.f[m] = M[m].f; }
   C.t = t;
-  return { cazadores: CZ_CAZADORES.length, mercados: Object.keys(M).length, conPosicion: usados.size };
+  return { cazadores: CZ_CAZADORES.length, activos: CZ_CAZADORES.filter((c) => !C.cz[c.id].retirado).length, mercados: Object.keys(M).length, conPosicion: usados.size,
+    retirados: retiradosAhora.map((id) => ({ id, nombre: CZ_CAZADORES.find((c) => c.id === id).nombre, motivo: C.cz[id].retirado.motivo })) };
+}
+// Prueba con la historia de los cazadores: se queda, por cazador, el periodo con más horas (los cubiertos, todo el año de funding;
+// los sin cubrir, las horas con precio). Pequeña: se guarda dentro del estado de los cazadores con json_set, sin leerlo entero.
+function czHistLimpia(j, ahora) {
+  if (!j || j.version !== 1 || !j.periodos || typeof j.periodos !== 'object') return null;
+  const ids = new Set(CZ_CAZADORES.map((c) => c.id)), out = {};
+  for (const [k, p] of Object.entries(j.periodos)) {
+    if (!p || !Array.isArray(p.cazadores)) continue;
+    for (const x of p.cazadores) {
+      if (!x || !ids.has(x.id) || ![x.rent_anual_pct, x.t, x.horas, x.caida_max_pct].every((v) => typeof v === 'number' && Number.isFinite(v))) continue;
+      if (out[x.id] && out[x.id].horas >= x.horas) continue;
+      out[x.id] = { periodo: k, desde: String(p.desde || '').slice(0, 30), hasta: String(p.hasta || '').slice(0, 30), horas: x.horas, rentAnualPct: x.rent_anual_pct, t: x.t, caidaMaxPct: x.caida_max_pct };
+    }
+  }
+  return Object.keys(out).length ? { generado: String(j.generado || '').slice(0, 30), leida: ahora, cazadores: out } : null;
+}
+async function czHistActualizar(env, ahora) {
+  const f = await env.DB.prepare("SELECT json_extract(json, '$.historiaIntento') AS i FROM ap_estado WHERE id = ?1").bind('cazadores').first();
+  if (!f || (f.i != null && ahora - f.i < CZ_HIST_CADA_H * 3600e3)) return false; // sin cazadores todavía, o ya se miró
+  let h = null;
+  try {
+    const r = await fetch(CZ_HIST_URL, { headers: { 'User-Agent': 'radar-mercados/' + VERSION } });
+    if (r.ok) h = czHistLimpia(await r.json(), ahora);
+  } catch (e) { h = null; }
+  if (h) await env.DB.prepare("UPDATE ap_estado SET json = json_set(json, '$.historia', json(?2), '$.historiaIntento', ?3) WHERE id = ?1").bind('cazadores', JSON.stringify(h), ahora).run();
+  else await env.DB.prepare("UPDATE ap_estado SET json = json_set(json, '$.historiaIntento', ?2) WHERE id = ?1").bind('cazadores', ahora).run();
+  return !!h;
 }
 async function czCargar(env) {
   const fila = await env.DB.prepare('SELECT json FROM ap_estado WHERE id = ?1').bind('cazadores').first();
@@ -2262,7 +2362,7 @@ async function czCargar(env) {
 async function czGuardar(env, C) {
   await env.DB.prepare('INSERT INTO ap_estado (id, json, t) VALUES (?1, ?2, ?3) ON CONFLICT(id) DO UPDATE SET json = excluded.json, t = excluded.t').bind('cazadores', JSON.stringify(C), C.t || Date.now()).run();
 }
-const CZ_NOTA = 'Cazadores de funding, en papel: 8 reglas que buscan cada hora, entre los perpetuos de Hyperliquid con más de 1 M$ de volumen al día, a quienes pagan demasiado por estar apalancados. Cubiertos: venden el perpetuo y compran lo mismo al contado, sin riesgo de precio, y cobran el funding (dos tercios del dinero lo cobran; coste de entrar y salir como el cobro del funding del sistema); desde la v2.9.1 deciden con la media del funding de 24 h (el de pago constante, de 3 días), no con el pago de una hora, y su cuenta empezó de cero; quien ya está dentro aguanta hasta que el volumen baje de la mitad del mínimo; supone que hay contado para cubrirse, y en monedas pequeñas no siempre lo hay. Sin cubrir: apuestan contra el exceso y sí dependen del precio. Trabajan en equipo: el resultado del equipo pondera a cada cazador por lo que gana. tStat por encima de 2: poco probable que sea suerte. No mueve dinero ni es una recomendación.';
+const CZ_NOTA = 'Cazadores de funding, en papel: 8 reglas (desde la v2.13.0, las que pierden las retira el comité de riesgos; ver la vista comite) que buscan cada hora, entre los perpetuos de Hyperliquid con más de 1 M$ de volumen al día, a quienes pagan demasiado por estar apalancados. Cubiertos: venden el perpetuo y compran lo mismo al contado, sin riesgo de precio, y cobran el funding (dos tercios del dinero lo cobran; coste de entrar y salir como el cobro del funding del sistema); desde la v2.9.1 deciden con la media del funding de 24 h (el de pago constante, de 3 días), no con el pago de una hora, y su cuenta empezó de cero; quien ya está dentro aguanta hasta que el volumen baje de la mitad del mínimo; supone que hay contado para cubrirse, y en monedas pequeñas no siempre lo hay. Sin cubrir: apuestan contra el exceso y sí dependen del precio. Trabajan en equipo: el resultado del equipo pondera a cada cazador por lo que gana. tStat por encima de 2: poco probable que sea suerte. No mueve dinero ni es una recomendación.';
 async function czVista(env, v) {
   await apTablas(env);
   const C = await czCargar(env);
@@ -2274,13 +2374,87 @@ async function czVista(env, v) {
       .sort((a, b) => Math.abs(b.media24hAnualPct) - Math.abs(a.media24hAnualPct) || (a.mercado < b.mercado ? -1 : 1)).slice(0, CZ.MAX_MERCADO);
     return { rows, hora: C.t ? iso(C.t) : null, nota: 'Los perpetuos que más funding pagan o cobran, por su media de unas 24 h, en % al año (todos los mercados, también los de poco volumen, que los cazadores no tocan). Positivo: los compradores pagan a los vendedores. cazadores: cuántos de los 8 están dentro. ' + CZ_NOTA };
   }
-  const w = czPesos(C), mq = apMomentos(C.eq.st);
+  const w = czPesos(C), mq = apMomentos(C.eq.st), H = (C.historia && C.historia.cazadores) || {};
   const rows = CZ_CAZADORES.map((c) => {
-    const X = C.cz[c.id], m = apMomentos(X.st);
-    return { id: c.id, cazador: c.nombre, modo: c.modo === 'cubierto' ? 'cubierto' : 'sin cubrir', horas: m.n, rentPct: (Math.exp(X.st.log) - 1) * 100, tStat: m.sr * Math.sqrt(m.n), caidaMaxPct: X.st.dd * 100,
-      pesoEquipoPct: w[c.id] * 100, mercados: Object.keys(X.pos).join(', ') || 'ninguno', exposicionPct: Object.values(X.pos).reduce((a, b) => a + Math.abs(b), 0) * 100 };
-  }).sort((a, b) => b.rentPct - a.rentPct);
-  return { rows, equipo: { horas: mq.n, rentPct: (Math.exp(C.eq.st.log) - 1) * 100, tStat: mq.sr * Math.sqrt(mq.n), caidaMaxPct: C.eq.st.dd * 100, desde: iso(C.creado) }, cambios: (C.cambios || []).map((x) => ({ fecha: iso(x.t), nota: x.nota })), hora: C.t ? iso(C.t) : null, nota: CZ_NOTA };
+    const X = C.cz[c.id], m = apMomentos(X.st), h = H[c.id] || null;
+    return { id: c.id, cazador: c.nombre, modo: c.modo === 'cubierto' ? 'cubierto' : 'sin cubrir', estado: X.retirado ? 'retirado' : 'activo', horas: m.n, rentPct: (Math.exp(X.st.log) - 1) * 100, tStat: m.sr * Math.sqrt(m.n), caidaMaxPct: X.st.dd * 100,
+      pesoEquipoPct: (w[c.id] || 0) * 100, mercados: Object.keys(X.pos).join(', ') || 'ninguno', exposicionPct: Object.values(X.pos).reduce((a, b) => a + Math.abs(b), 0) * 100,
+      historiaAnualPct: h ? h.rentAnualPct : null, historiaT: h ? h.t : null, retiradoFecha: X.retirado ? iso(X.retirado.t) : null, motivoRetiro: X.retirado ? X.retirado.motivo : null };
+  }).sort((a, b) => (a.estado === 'retirado') - (b.estado === 'retirado') || b.rentPct - a.rentPct);
+  return { rows, activos: rows.filter((x) => x.estado === 'activo').length, equipo: { horas: mq.n, rentPct: (Math.exp(C.eq.st.log) - 1) * 100, tStat: mq.sr * Math.sqrt(mq.n), caidaMaxPct: C.eq.st.dd * 100, desde: iso(C.creado) }, cambios: (C.cambios || []).map((x) => ({ fecha: iso(x.t), nota: x.nota })), hora: C.t ? iso(C.t) : null, nota: CZ_NOTA };
+}
+
+// ---------- dirección: comité de riesgos y puerta del dinero real (v2.13.0) ----------
+const pctC = (x, d = 0) => comaFija(x * 100, d) + ' %';
+function comiteReglas() {
+  return [
+    'Cazadores: se retira quien suspende la prueba con la historia (pierde dinero al año) y además, con al menos ' + COMITE.HORAS_MIN + ' h en directo, pierde más del ' + pctC(COMITE.PIERDE) + ' o cae un ' + pctC(COMITE.CAIDA) + '.',
+    'Cazadores: con una caída del ' + pctC(COMITE.LIMITE) + ' en directo se retira siempre, diga lo que diga la historia.',
+    'Alumnos de prácticas: cada ' + PR.RONDA_H + ' h se retira la cuarta parte peor de los que llevan ' + PR.JUZGAR_H + ' h (salvo los que van con t ≥ ' + PR.SALVA_T + '); quien pierde la mitad de su dinero de prácticas, quiebra.',
+    'Ideas nuevas: solo nacen si aprueban el examen de entrada (2 años de historia con costes, sin perder dinero ni bajar de la mitad).',
+    'Dinero real: nada pasa la puerta sin examen aprobado (y sin quiebra en toda la historia cuando se sabe), ' + PUERTA.DIAS + ' días en papel ganando con t ≥ ' + PUERTA.T + ' y la auditoría independiente del servidor (vista puerta).',
+    'Instalaciones del servidor: pruebas automáticas y revisión de un auditor que no ha escrito el código, antes de cada versión.',
+    'Cada retiro avisa al móvil con su motivo; los retirados quedan apuntados y no vuelven.',
+  ];
+}
+async function comiteVista(env) {
+  await apTablas(env);
+  const C = await czCargar(env), P = await prCargar(env);
+  const H = (C && C.historia && C.historia.cazadores) || {};
+  const orden = { vigilado: 0, activo: 1, retirado: 2 };
+  const rows = C ? CZ_CAZADORES.map((c) => {
+    const X = C.cz[c.id], h = H[c.id] || null, d = X.retirado ? null : czDictamen(X, h);
+    return { cazador: c.nombre, estado: X.retirado ? 'retirado' : d.suspende ? 'vigilado' : 'activo', horas: X.st.n, rentPct: (Math.exp(X.st.log) - 1) * 100, caidaMaxPct: X.st.dd * 100,
+      historiaAnualPct: h ? h.rentAnualPct : null, historiaT: h ? h.t : null, dictamen: X.retirado ? X.retirado.motivo : d.motivo };
+  }).sort((a, b) => orden[a.estado] - orden[b.estado] || b.rentPct - a.rentPct) : [];
+  const decisiones = [];
+  if (C) for (const c of CZ_CAZADORES) { const R = C.cz[c.id].retirado; if (R) decisiones.push({ fecha: iso(R.t), quien: c.nombre, tipo: 'cazador', regla: R.regla, motivo: R.motivo, horas: R.horas, rentPct: R.rentPct, caidaMaxPct: R.caidaMaxPct }); }
+  if (P) for (const r of P.retirados.slice(-20)) decisiones.push({ fecha: r.fin, quien: r.alumno, tipo: 'alumno', regla: r.motivo, motivo: PR_MOTIVOS[r.motivo] || r.motivo, horas: r.horas, rentPct: r.rentPct, caidaMaxPct: r.caidaMaxPct });
+  decisiones.sort((a, b) => (a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : 0));
+  return { rows, decisiones: decisiones.slice(0, 20), reglas: comiteReglas(),
+    historia: C && C.historia ? { generado: C.historia.generado, leida: iso(C.historia.leida) } : null,
+    cuenta: { cazadoresActivos: C ? CZ_CAZADORES.filter((c) => !C.cz[c.id].retirado).length : 0, cazadoresRetirados: C ? CZ_CAZADORES.filter((c) => C.cz[c.id].retirado).length : 0,
+      alumnosRetirados: P ? P.cuenta.retirados : 0, quiebras: P ? P.cuenta.quiebras : 0 },
+    nota: 'Comité de riesgos (desde la v2.13.0): reglas fijas que se aplican solas cada hora, sin decidir caso a caso. rows: cada cazador con su dictamen (vigilado: suspende la prueba con la historia y se retira si además pierde en directo). decisiones: los últimos retiros de cazadores y alumnos, con su motivo. La prueba con la historia de los cazadores la rehace el laboratorio cada domingo (los cubiertos, con todo el año de funding; los sin cubrir, desde mayo con precios). Todo en papel; no mueve dinero ni es una recomendación.' };
+}
+async function puertaVista(env) {
+  await apTablas(env);
+  const E = await apCargar(env), C = await czCargar(env), P = await prCargar(env), X = await exLeer(env).catch(() => null);
+  const ahora = Date.now(), auditada = PUERTA.AUDITADA === VERSION, H = (C && C.historia && C.historia.cazadores) || {};
+  const fila = (candidato, tipo, st, examen, examenTexto) => {
+    const m = apMomentos(st), tt = m.sr * Math.sqrt(m.n), rent = (Math.exp(st.log) - 1) * 100, dias = m.n / 24;
+    const okDias = dias >= PUERTA.DIAS, okGana = rent > 0 && tt >= PUERTA.T, falta = [];
+    if (examen !== true) falta.push(examen === false ? 'suspende el examen' : 'sin examen');
+    if (!okDias) falta.push('le faltan ' + Math.ceil(PUERTA.DIAS - dias) + ' días en papel');
+    if (!okGana) falta.push(rent > 0 ? 'gana con t ' + comaFija(tt, 1) + ' (hace falta ' + PUERTA.T + ')' : 'pierde en papel');
+    if (!auditada) falta.push('auditoría pendiente');
+    return { candidato, tipo, examen: examen === true, examenTexto, diasEnPapel: dias, horas: m.n, rentPct: rent, tStat: tt, caidaMaxPct: st.dd * 100, ganando: okGana, auditoria: auditada,
+      puerta: falta.length ? 'cerrada' : 'abierta', falta: falta.length ? falta.join('; ') : 'nada', diasMinimosHasta: okDias ? null : iso(ahora + Math.ceil(PUERTA.DIAS * 24 - m.n) * H1) };
+  };
+  const rows = [];
+  if (E.vivo && E.vivo.n) rows.push(fila('Sistema principal (todos los expertos juntos)', 'sistema', E.vivo, null, 'Sin examen independiente: el repaso de la historia usa los mismos datos con los que se diseñaron los expertos.'));
+  if (C) for (const c of CZ_CAZADORES) {
+    const Z = C.cz[c.id], h = H[c.id] || null;
+    if (Z.retirado) continue;
+    rows.push(fila('Cazador: ' + c.nombre, 'cazador', Z.st, h ? h.rentAnualPct > 0 && h.t >= PUERTA.T : null,
+      h ? conSigno(h.rentAnualPct, 1) + ' % al año en la prueba con la historia (t ' + comaFija(h.t, 1) + ')' + (c.modo === 'cubierto' ? '; supone que hay contado para cubrirse' : '') : 'Sin prueba con la historia todavía.'));
+  }
+  if (P) {
+    if (P.equipo && P.equipo.st && P.equipo.st.n) rows.push(fila('Equipo de la zona de prácticas', 'equipo', P.equipo.st, null, 'Sin examen como equipo.'));
+    const sug = new Map(((X && X.sugeridas) || []).map((s) => [prClave(prLimpia(s.spec), s.riesgo, s.conc == null ? null : s.conc), s]));
+    const juz = P.alumnos.filter((A) => A.st.n >= PR.JUZGAR_H).sort((a, b) => prT(b) - prT(a)).slice(0, 5);
+    const lista = [...new Set([...P.alumnos.filter((A) => A.origen === 'laboratorio' || A.graduado), ...juz])];
+    for (const A of lista) {
+      const s = sug.get(prClave(A.spec, A.riesgo, A.conc)), quiebra = !!(s && s.todaLaHistoria && s.todaLaHistoria.quiebra);
+      const ex = A.examenPct == null ? null : !quiebra;
+      const txt = A.examenPct == null ? 'Nació antes del examen de entrada.' : conSigno(A.examenPct, 0) + ' % en 2 años de historia (examen de entrada)' + (quiebra ? ', pero quiebra en toda la historia (desde 2021)' : s ? '; sin quiebra en toda la historia' : '') + '.';
+      rows.push(fila('Alumno: ' + prNombre(A), A.graduado ? 'graduado' : 'alumno', A.st, ex, txt));
+    }
+  }
+  rows.sort((a, b) => (b.puerta === 'abierta') - (a.puerta === 'abierta') || b.tStat - a.tStat);
+  return { rows, abiertas: rows.filter((x) => x.puerta === 'abierta').length,
+    condiciones: ['Examen aprobado (y sin quiebra en toda la historia cuando se sabe).', 'Al menos ' + PUERTA.DIAS + ' días en papel en directo.', 'Ganando en papel con t ≥ ' + PUERTA.T + ' (poco probable que sea suerte).', 'Auditoría independiente del servidor al día (última auditada: v' + PUERTA.AUDITADA + '; en marcha: v' + VERSION + ').'],
+    nota: 'Puerta del dinero real (desde la v2.13.0): la regla interna de lo mínimo que debe cumplir una estrategia para que la dirección se plantee usar dinero de verdad con ella, empezando con poco. Abierta no es una orden ni una recomendación; cerrada dice qué falta. diasMinimosHasta: cuándo cumpliría los días si sigue sin parar. Los días cuentan desde que esa estrategia empezó en directo con sus reglas de ahora (los cubiertos, desde la v2.9.1). Todo en papel.' };
 }
 
 async function aprendizaje({ vista } = {}, env) {
@@ -2296,6 +2470,8 @@ async function aprendizaje({ vista } = {}, env) {
   if (v === 'avisos' || v === 'avisos_prueba') return avisosVista(env, v === 'avisos_prueba');
   if (v === 'practicas' || v === 'practicas_lecciones' || v === 'practicas_retirados') return prVista(env, v);
   if (v === 'cazadores' || v === 'cazadores_mercado') return czVista(env, v);
+  if (v === 'comite') return comiteVista(env);
+  if (v === 'puerta') return puertaVista(env);
   const E = await apCargar(env);
   if (v === 'bot') return botVista(env);
   if (v === 'ml') {
@@ -2508,7 +2684,7 @@ const HERRAMIENTAS = [
   { name: 'historico_diario', title: 'Historial diario largo', description: 'Velas diarias (UTC) de un activo desde una fecha: BTC desde 2015 y ETH desde 2016 vía Bitstamp; el resto, lo que haya en Kraken (hasta 720 días) o Hyperliquid. Una fila por día.', inputSchema: { type: 'object', properties: { simbolo: { type: 'string', description: 'p. ej. BTC, ETH, ORO, SP500' }, desde: { type: 'string', description: 'Fecha AAAA-MM-DD. Por defecto, la más antigua disponible.' } }, required: ['simbolo'], additionalProperties: false }, fn: historicoDiario },
   { name: 'derivados', title: 'Financiación y posiciones abiertas', description: 'Funding de los perpetuos cripto de Hyperliquid (ahora, media de 7 días y percentil de 30 días, anualizados), posiciones abiertas en dólares y prima frente al oráculo. Sirve para detectar exceso de apalancamiento.', inputSchema: { type: 'object', properties: { simbolos: S_SIMBOLOS }, additionalProperties: false }, fn: derivados },
   { name: 'funding_diario', title: 'Funding diario', description: 'Funding diario (suma de las 24 tasas horarias, UTC) de los perpetuos cripto de Hyperliquid en los últimos días cerrados (7 a 90). Una fila por símbolo y día. Sirve para el motor de cobro del funding.', inputSchema: { type: 'object', properties: { simbolos: S_SIMBOLOS, dias: { type: 'integer', minimum: 7, maximum: 90, description: 'Días cerrados hacia atrás (por defecto 60).' } }, additionalProperties: false }, fn: fundingDiario },
-  { name: 'aprendizaje', title: 'Sistema que aprende', description: 'Estado del sistema que aprende cada hora (en papel): resumen, expertos y sus pesos, posiciones combinadas, curva diaria frente a Bitcoin, carteras seguidas con su habilidad, avisos, lo que propone el laboratorio y el bot de pruebas (50, 200 y 1000 € en papel en Kraken Futuros).', inputSchema: { type: 'object', properties: { vista: { type: 'string', enum: ['resumen', 'expertos', 'posiciones', 'curva', 'carteras', 'alertas', 'laboratorio', 'bot', 'ml', 'semana', 'semana_resumen', 'semana_fuerza', 'avisos', 'avisos_prueba', 'practicas', 'practicas_lecciones', 'practicas_retirados', 'cazadores', 'cazadores_mercado'], description: 'Qué parte ver. Por defecto, resumen. bot: carteras en papel de 50, 200 y 1000 € que siguen al sistema en Kraken Futuros con costes y mínimos reales. ml: la señal diaria del aprendizaje automático y cómo le va a su experto. semana: unos 25 mercados ordenados por su tendencia de 12 semanas, con su historial; semana_resumen: cómo le fue a comprar cada semana las 3 mejores; semana_fuerza: la semana siguiente según la fuerza de la señal. avisos: el canal de ntfy para recibir avisos en el móvil y los últimos enviados; avisos_prueba: manda un aviso de prueba (uno cada 10 minutos como mucho). practicas: la zona de prácticas (alumnos que prueban variantes de las estrategias con riesgo ×1, ×2 o ×3, en papel); practicas_lecciones: qué decisiones funcionan mejor; practicas_retirados: los que se retiraron o quebraron y por qué. cazadores: los 8 cazadores de funding (cubiertos y sin cubrir) y su equipo; cazadores_mercado: los mercados que más funding pagan ahora.' } }, additionalProperties: false }, fn: aprendizaje },
+  { name: 'aprendizaje', title: 'Sistema que aprende', description: 'Estado del sistema que aprende cada hora (en papel): resumen, expertos y sus pesos, posiciones combinadas, curva diaria frente a Bitcoin, carteras seguidas con su habilidad, avisos, lo que propone el laboratorio y el bot de pruebas (50, 200 y 1000 € en papel en Kraken Futuros).', inputSchema: { type: 'object', properties: { vista: { type: 'string', enum: ['resumen', 'expertos', 'posiciones', 'curva', 'carteras', 'alertas', 'laboratorio', 'bot', 'ml', 'semana', 'semana_resumen', 'semana_fuerza', 'avisos', 'avisos_prueba', 'practicas', 'practicas_lecciones', 'practicas_retirados', 'cazadores', 'cazadores_mercado', 'comite', 'puerta'], description: 'Qué parte ver. Por defecto, resumen. bot: carteras en papel de 50, 200 y 1000 € que siguen al sistema en Kraken Futuros con costes y mínimos reales. ml: la señal diaria del aprendizaje automático y cómo le va a su experto. semana: unos 25 mercados ordenados por su tendencia de 12 semanas, con su historial; semana_resumen: cómo le fue a comprar cada semana las 3 mejores; semana_fuerza: la semana siguiente según la fuerza de la señal. avisos: el canal de ntfy para recibir avisos en el móvil y los últimos enviados; avisos_prueba: manda un aviso de prueba (uno cada 10 minutos como mucho). practicas: la zona de prácticas (alumnos que prueban variantes de las estrategias con riesgo ×1, ×2 o ×3, en papel); practicas_lecciones: qué decisiones funcionan mejor; practicas_retirados: los que se retiraron o quebraron y por qué. cazadores: los 8 cazadores de funding (cubiertos y sin cubrir), su equipo y los retirados; cazadores_mercado: los mercados que más funding pagan ahora. comite: el comité de riesgos (reglas fijas, quién está vigilado y los últimos retiros con su motivo). puerta: la puerta del dinero real (qué le falta a cada estrategia para que la dirección se plantee usar dinero de verdad).' } }, additionalProperties: false }, fn: aprendizaje },
   { name: 'mercados', title: 'Mercados disponibles', description: 'Lista de símbolos del radar, de dónde sale cada uno y qué otros mercados (acciones de EE. UU., etc.) hay disponibles.', inputSchema: { type: 'object', properties: {}, additionalProperties: false }, fn: mercados },
   { name: 'estado_fuentes', title: 'Estado de las fuentes', description: 'Comprueba si Hyperliquid, Kraken y Binance responden y cuánto tardan.', inputSchema: { type: 'object', properties: {}, additionalProperties: false }, fn: estadoFuentes },
 ];
