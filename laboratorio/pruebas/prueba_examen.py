@@ -105,9 +105,17 @@ x5 = [x for x in L if x['concentracion'] == 1 and x['riesgo'] == 5 and '1 día' 
 check({'rent_pct', 'caida_max_pct', 'quiebra', 'peor_semana_pct', 'por_ano_pct'} <= set(x5['dos_anos']), 'la del alumno (1 día, 1 moneda, ×5): ' + json.dumps(x5['dos_anos'], ensure_ascii=False)[:160])
 check('NaN' not in json.dumps(res), 'sin NaN (con concentrados)')
 res2 = ex.examinar(panel, dias=200, limite=0, con_concentrados=False)
-S = res2['sugeridas']
-check(len(S) <= 3 and all(x['spec']['senal'] == 'funding_contra' and x['riesgo'] == 5 and (res2['ideas'][x['ident']][0] >> 3) & 1 for x in S), 'sugeridas: hasta 3 variantes contra el funding que aprueban con ×5 (%d: %s)' % (len(S), ', '.join(x['ident'] for x in S)))
+A = [x for x in res2['sugeridas'] if 'ambiciosas' in x['motivo']]
+S = [x for x in res2['sugeridas'] if x['spec']['senal'] == 'funding_contra' and 'ambiciosas' not in x['motivo']]
+check(len(S) <= 3 and all(x['riesgo'] == 5 and (res2['ideas'][x['ident']][0] >> 3) & 1 for x in S), 'sugeridas: hasta 3 variantes contra el funding que aprueban con ×5 (%d: %s)' % (len(S), ', '.join(x['ident'] for x in S)))
 check(len({(x['spec']['a'], x['spec']['modo'], x['spec']['lado'], x['spec']['filtro'], x['spec']['cada']) for x in S}) == len(S), 'sin repetir la misma combinación')
+i10, i5 = ex.RIESGOS.index(10), ex.RIESGOS.index(5)
+a10 = [x for x in A if x['riesgo'] == 10]
+ok10 = all((res2['ideas'][x['ident']][0] >> i10) & 1 for x in a10)
+mejor10 = max((v[1 + i10] for v in res2['ideas'].values() if (v[0] >> i10) & 1), default=None)
+check(len(A) <= 5 and ok10 and (not a10 or a10[0]['dos_anos']['rent_pct'] == round(mejor10, 1) or abs(res2['ideas'][a10[0]['ident']][1 + i10] - mejor10) < 1e-9), 'ambiciosas: %d, la primera es la mejor con ×10 (%s %%)' % (len(A), a10[0]['dos_anos']['rent_pct'] if a10 else '—'))
+check(len({(x['spec']['senal'], x['spec'].get('a'), x['spec'].get('b'), x['spec']['modo']) for x in A}) == len(A) and all({'caida_max_pct', 'peor_semana_pct'} <= set(x['dos_anos']) for x in A), 'cada una de una familia distinta y con su caída y su peor semana')
+check(res2['sugeridas'][:len(A)] == A, 'las ambiciosas van primero')
 
 print(('%d FALLOS' % fallos) if fallos else 'todo OK')
 sys.exit(1 if fallos else 0)

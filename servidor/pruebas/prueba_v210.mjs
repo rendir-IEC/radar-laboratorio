@@ -96,7 +96,7 @@ for (const A of arr5.slice(0, 4)) W.prRetira(P5, A, T0 + H1, 'ronda');
 W.prRellena(P5, T0 + H1, Xs);
 const lab5 = P5.alumnos.filter((A) => A.origen === 'laboratorio');
 check(lab5.length === 2 && lab5.every((A) => A.grupo === 'arriesgado' && A.riesgo === 5 && A.spec.lado === 'largos' && A.examenPct === 25), 'entran las 2 sugeridas que aprueban (las «solo compras» de la tabla de prueba): ' + lab5.map((A) => A.spec.a + 'h ×' + A.riesgo).join(', '));
-check(P5.alumnos.length === total && P5.alumnos.filter((A) => A.grupo === 'arriesgado').length === 12, 'y el resto de plazas se llena como siempre');
+check(P5.alumnos.length === total && P5.alumnos.filter((A) => A.grupo === 'arriesgado').length === PR.ARRIESGADOS, 'y el resto de plazas se llena como siempre');
 check(P5.sugeridasProbadas.length === 2, 'quedan apuntadas como probadas');
 for (const A of lab5) W.prRetira(P5, A, T0 + 2 * H1, 'ronda');
 W.prRellena(P5, T0 + 2 * H1, Xs);
@@ -105,7 +105,12 @@ const P6 = W.prNuevo(T0);
 for (const A of P6.alumnos.filter((A) => A.grupo === 'arriesgado').slice(0, 6)) W.prRetira(P6, A, T0 + H1, 'ronda');
 const Xmuchas = { ...X, ideas: new Proxy({}, { get: () => [31, 1, 2, 3, 5, 10] }), sugeridas: [3, 4, 5, 6, 7].map((h) => ({ spec: { senal: 'cruce', a: 24, b: 168, forma: 'signo', modo: 'serie', lado: 'ambos', filtro: 'ninguno', cada: h % 2 ? 1 : 24 }, riesgo: h < 5 ? 5 : 10, conc: null })) };
 W.prRellena(P6, T0 + H1, Xmuchas);
-check(P6.alumnos.filter((A) => A.origen === 'laboratorio').length === 3, 'como mucho 3 sugeridas a la vez');
+check(P6.alumnos.filter((A) => A.origen === 'laboratorio').length === 4, 'entran las 4 sugeridas distintas (la quinta repite): ' + P6.alumnos.filter((A) => A.origen === 'laboratorio').length);
+const P7 = W.prNuevo(T0);
+for (const A of P7.alumnos.filter((A) => A.grupo === 'arriesgado').slice(0, 12)) W.prRetira(P7, A, T0 + H1, 'ronda');
+const X12 = { ...Xmuchas, sugeridas: Array.from({ length: 10 }, (_, h) => ({ spec: { senal: 'impulso', a: [12, 24, 72, 168, 336, 720][h % 6], forma: 'signo', modo: h < 6 ? 'serie' : 'seccion', lado: 'ambos', filtro: 'ninguno', cada: 1 }, riesgo: 10, conc: null })) };
+W.prRellena(P7, T0 + H1, X12);
+check(P7.alumnos.filter((A) => A.origen === 'laboratorio').length === PR.SUGERIDAS_MAX && P7.alumnos.filter((A) => A.grupo === 'arriesgado').length === PR.ARRIESGADOS, 'como mucho ' + PR.SUGERIDAS_MAX + ' sugeridas a la vez; el resto de plazas, como siempre');
 
 // tabla en D1: validación, refresco cada 6 h y vista
 check(!W.exValido(null) && !W.exValido({ version: 1, riesgos: RIESGOS, ideas: { a: [1] }, ventana: {} }), 'una tabla vacía o pequeña no vale');
@@ -125,8 +130,8 @@ check(await W.exActualizar(ENV, ahora) === true && pedidas === 1, 'primera lectu
 const L = await W.exLeer(ENV);
 check(L && L.generado === tabla.generado && Object.keys(L.ideas).length === 1201 && L.riesgos.length === 5, 'guardada en D1 (' + JSON.stringify(L).length + ' bytes)');
 check(L.sugeridas.length === 1 && L.sugeridas[0].dosAnos.rent_pct === 40, 'guarda las sugeridas válidas (descarta las que no son ideas)');
-check(await W.exActualizar(ENV, ahora + 3 * H1) === false && pedidas === 1, 'a las 3 h no se vuelve a pedir');
-check(await W.exActualizar(ENV, ahora + 7 * H1) === true && pedidas === 2, 'a las 7 h sí');
+check(await W.exActualizar(ENV, ahora + 1 * H1) === false && pedidas === 1, 'a la hora no se vuelve a pedir (cada 2 h)');
+check(await W.exActualizar(ENV, ahora + 3 * H1) === true && pedidas === 2, 'a las 3 h sí');
 globalThis.fetch = async () => ({ ok: true, json: async () => ({ version: 1, riesgos: [], ideas: {} }) });
 check(await W.exActualizar(ENV, ahora + 14 * H1) === false && (await W.exLeer(ENV)).generado === tabla.generado, 'una tabla rota no sustituye a la buena');
 // vista

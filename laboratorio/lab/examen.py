@@ -171,6 +171,35 @@ def sugeridas(specs, tabla, Mu, Ru, Fu, hora, i_btc, coste, t, ini, ini_todo, fi
     return out[:n]
 
 
+def ambiciosas(specs, tabla, Mu, Ru, Fu, hora, i_btc, coste, t, ini, ini_todo, fin, cuantas=((10, 3), (5, 2))):
+    """Las ideas más ambiciosas que aprueban: las de mejor resultado en los 2 años con ×10 y con ×5 (repartidas), cada
+    una de una familia distinta (señal, plazos y modo). Elegidas mirando atrás entre todas: en vivo rendirán menos. Con
+    su ficha (caída, peor semana, año a año) para saber lo que habría costado aguantarlas."""
+    familias, out = set(), []
+    for riesgo, n in cuantas:
+        i = RIESGOS.index(riesgo)
+        cands = []
+        for e in specs:
+            v = tabla.get(ident(e))
+            if v and (v[0] >> i) & 1:
+                cands.append((v[1 + i], e))
+        cands.sort(key=lambda x: -x[0])
+        hechas = 0
+        for _, e in cands:
+            fam = (e['senal'], e.get('a'), e.get('b'), e['modo'])
+            if fam in familias:
+                continue
+            familias.add(fam)
+            r, _, _ = correr(e, Mu, Ru, Fu, hora, i_btc, coste)
+            out.append({'ident': ident(e), 'spec': {k: e[k] for k in ('senal', 'a', 'b', 'forma', 'k', 'modo', 'lado', 'filtro', 'cada') if k in e},
+                        'riesgo': riesgo, 'conc': None, 'dos_anos': ficha(r, t, ini, fin, riesgo), 'toda_la_historia': ficha(r, t, ini_todo, fin, riesgo),
+                        'motivo': 'De las más ambiciosas que aprueban con ×%d (elegida mirando atrás entre todas; la pidió Catalina)' % riesgo})
+            hechas += 1
+            if hechas >= n:
+                break
+    return out
+
+
 def examinar(panel, dias=730, limite=0, con_concentrados=True):
     M = memoria(panel)
     R, Fsig, hora = preparar(panel)
@@ -207,7 +236,7 @@ def examinar(panel, dias=730, limite=0, con_concentrados=True):
     lista = Mu['lista'].sum(axis=1)
     ini_todo = int(np.argmax(lista >= 5))
     linea = linea_contra_funding(Mu, Ru, Fu, hora, i_btc, coste, t, ini, ini_todo, fin, nombres)
-    sug = sugeridas(specs, tabla, Mu, Ru, Fu, hora, i_btc, coste, t, ini, ini_todo, fin)
+    sug = ambiciosas(specs, tabla, Mu, Ru, Fu, hora, i_btc, coste, t, ini, ini_todo, fin) + sugeridas(specs, tabla, Mu, Ru, Fu, hora, i_btc, coste, t, ini, ini_todo, fin)
     f = lambda ms: dt.datetime.fromtimestamp(ms / 1000, dt.timezone.utc).strftime('%Y-%m-%d')
     return {
         'generado': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'version': 1,

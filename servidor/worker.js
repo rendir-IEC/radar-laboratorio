@@ -16,7 +16,7 @@
 // y un disparador Cron cada minuto (* * * * *). Primero repasa unas 5000 horas de historia, 16 por minuto;
 // después aprende cada hora en vivo. Todo en papel: no mueve dinero.
 
-const VERSION = '2.11.0';
+const VERSION = '2.12.0';
 const HL = 'https://api.hyperliquid.xyz/info';
 const BINANCE = 'https://data-api.binance.vision/api/v3';
 const KRAKEN = 'https://api.kraken.com/0/public';
@@ -369,7 +369,7 @@ const LAB_URL = 'https://raw.githubusercontent.com/rendir-IEC/radar-laboratorio/
 // Examen de entrada de la zona de prácticas (laboratorio/lab/examen.py): cada idea que puede nacer, repasada en los
 // últimos 2 años con costes y cada riesgo. Un alumno nuevo solo nace si su idea aprueba con su riesgo (v2.10.0).
 const EX_URL = 'https://raw.githubusercontent.com/rendir-IEC/radar-laboratorio/main/resultados/examen.json';
-const EX_CADA_H = 6;
+const EX_CADA_H = 2;
 const LAB_MAX = 6;
 const LAB_CADA_H = 6;
 const LAB_PESO_PRUEBA = 0.1;      // candidata no aprobada: entra con el 10 % del peso medio y sin reparto fijo: solo sube si gana (0 = solo observar)
@@ -1656,7 +1656,7 @@ async function avisosVista(env, prueba) {
 // quiebra antes.
 const PR = {
   ALUMNOS: 24,               // grupo normal
-  ARRIESGADOS: 12,           // grupo arriesgado
+  ARRIESGADOS: 18,           // grupo arriesgado (v2.12.0: 12 → 18, para las ideas que sugiere el laboratorio)
   RIESGOS: [1, 2, 3],
   RIESGOS_ALTOS: [3, 5, 10], // en el grupo arriesgado, ×3 solo si concentra en 1 o 3 monedas
   CONC: [1, 3],
@@ -1670,7 +1670,7 @@ const PR = {
   GRADUA_DSR: 0.95,
   MAX_GRADUADOS: 4,
   INTENTOS_EXAMEN: 120,      // con examen, más intentos para encontrar ideas que aprueben
-  SUGERIDAS_MAX: 3,          // plazas del grupo arriesgado para las ideas que sugiere el laboratorio (v2.11.0)
+  SUGERIDAS_MAX: 8,          // plazas del grupo arriesgado para las ideas que sugiere el laboratorio (v2.11.0: 3; v2.12.0: 8)
   MAX_RETIRADOS: 80,
   // v2.8.0: trabajo en equipo
   EQUIPO_ETA: 10,            // cuánto se mueve el peso de cada alumno en el equipo según lo que gana o pierde cada hora
@@ -2061,7 +2061,7 @@ async function exActualizar(env, ahora) {
   if (!r.ok) return false;
   const j = await r.json();
   if (!exValido(j)) return false;
-  const sugeridas = Array.isArray(j.sugeridas) ? j.sugeridas.slice(0, 5).filter((x) => x && x.spec && apLabValida(x.spec) && typeof x.riesgo === 'number')
+  const sugeridas = Array.isArray(j.sugeridas) ? j.sugeridas.slice(0, 10).filter((x) => x && x.spec && apLabValida(x.spec) && typeof x.riesgo === 'number')
     .map((x) => ({ spec: x.spec, riesgo: x.riesgo, conc: x.conc == null ? null : x.conc, motivo: String(x.motivo || '').slice(0, 200),
       dosAnos: x.dos_anos || null, todaLaHistoria: x.toda_la_historia || null })) : [];
   const X = { generado: j.generado, ventana: j.ventana, riesgos: j.riesgos, resumen: j.resumen, coste: j.coste_por_giro_pct, ideas: j.ideas, sugeridas };

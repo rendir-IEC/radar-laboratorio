@@ -28,7 +28,7 @@ check(/^2\.(6\.[1-9]|([7-9]|\d\d)\.\d+)/.test(W.VERSION), 'versión ' + W.VERSIO
 const T0 = Date.UTC(2026, 10, 26, 13);
 const P0 = W.prNuevo(T0);
 const normales0 = P0.alumnos.filter((A) => A.grupo === 'normal'), arriesgados0 = P0.alumnos.filter((A) => A.grupo === 'arriesgado');
-check(P0.alumnos.length === TOTAL && normales0.length === 24 && arriesgados0.length === 12, 'nacen ' + normales0.length + ' normales y ' + arriesgados0.length + ' arriesgados');
+check(P0.alumnos.length === TOTAL && normales0.length === PR.ALUMNOS && arriesgados0.length === PR.ARRIESGADOS, 'nacen ' + normales0.length + ' normales y ' + arriesgados0.length + ' arriesgados');
 check(normales0.every((A) => W.apLabValida(A.spec) && [1, 2, 3].includes(A.riesgo) && A.conc == null), 'normales: estrategia válida, riesgo ×1, ×2 o ×3, repartidos');
 check(arriesgados0.every((A) => W.apLabValida(A.spec) && [3, 5, 10].includes(A.riesgo) && (A.riesgo >= 5 || A.conc)), 'arriesgados: ×5 o ×10, o ×3 con todo en 1 o 3 monedas: ' + arriesgados0.map((A) => '×' + A.riesgo + (A.conc ? '/' + A.conc : '')).join(' '));
 check(arriesgados0.some((A) => A.conc === 1) && arriesgados0.some((A) => A.riesgo === 10), 'hay alguno con todo en 1 moneda y alguno a ×10');
@@ -63,7 +63,7 @@ let E = preparar(sinVentaja, 800, T0 - 800 * H1);
 let P = W.prNuevo(E.t + H1);
 let r = vivir(E, P, sinVentaja, 1000);
 check(P.rondas === Math.floor(1000 / PR.RONDA_H) - (1000 % PR.RONDA_H === 0 ? 1 : 0) || P.rondas === Math.floor(999 / PR.RONDA_H), 'rondas cada 72 h: ' + P.rondas + ' en 1.000 h');
-check(P.alumnos.length === TOTAL && P.probadas === TOTAL + P.cuenta.retirados, 'siempre 24 + 12 alumnos; probados = 36 + retirados (' + P.probadas + ')');
+check(P.alumnos.length === TOTAL && P.probadas === TOTAL + P.cuenta.retirados, 'siempre ' + PR.ALUMNOS + ' + ' + PR.ARRIESGADOS + ' alumnos; probados = ' + TOTAL + ' + retirados (' + P.probadas + ')');
 const ga = P.cuenta.grupos.arriesgado || {};
 check(ga.retirados > 0 && P.alumnos.filter((A) => A.grupo === 'arriesgado').every((A) => [3, 5, 10].includes(A.riesgo) && (A.riesgo >= 5 || A.conc)), 'los arriesgados compiten aparte y siguen siendo arriesgados: ' + ga.retirados + ' retirados (' + (ga.quiebras || 0) + ' quiebras)');
 check(P.cuenta.retirados >= 20, 'se retiran los peores en cada ronda: ' + P.cuenta.retirados + ' retirados (' + P.cuenta.quiebras + ' quiebras)');
@@ -79,7 +79,7 @@ check(conc.length > 0 && conc.every((A) => Object.keys(A.pos).length <= A.conc &
 {
   const Q = P.equipo, w = W.prEquipoPesos(Q, P.alumnos.map((A) => A.id));
   const suma = Object.values(w).reduce((a, b) => a + b, 0);
-  check(Q && Math.abs(suma - 1) < 1e-9 && Object.keys(w).length === TOTAL && Q.st.n >= 990, 'el equipo: los 36 votan con pesos que suman 1; ' + Q.st.n + ' horas de cartera común');
+  check(Q && Math.abs(suma - 1) < 1e-9 && Object.keys(w).length === TOTAL && Q.st.n >= 990, 'el equipo: los ' + TOTAL + ' votan con pesos que suman 1; ' + Q.st.n + ' horas de cartera común');
   const esperada = {};
   for (const A of P.alumnos) for (const [m, q] of Object.entries(A.pos)) esperada[m] = (esperada[m] || 0) + (w[A.id] || 0) * q / A.riesgo;
   const dif = Object.keys({ ...esperada, ...Q.pos }).reduce((a, m) => Math.max(a, Math.abs((esperada[m] || 0) - (Q.pos[m] || 0))), 0);
@@ -177,7 +177,7 @@ const conStats = (P, f) => { for (const A of P.alumnos) { A.st = W.apStats(); fo
   P8.v = 1; P8.probadas = 24;
   const antes8 = P8.alumnos.map((A) => A.id).join();
   vivir(E8, P8, sinVentaja, 3);
-  check(P8.v === 2 && P8.alumnos.filter((A) => A.grupo === 'normal').map((A) => A.id).join() === antes8 && P8.alumnos.filter((A) => A.grupo === 'arriesgado').length === 12 && P8.probadas === 36, 'migración: los 24 de antes siguen igual y nacen 12 arriesgados');
+  check(P8.v === 2 && P8.alumnos.filter((A) => A.grupo === 'normal').map((A) => A.id).join() === antes8 && P8.alumnos.filter((A) => A.grupo === 'arriesgado').length === PR.ARRIESGADOS && P8.probadas === TOTAL, 'migración: los 24 de antes siguen igual y nacen ' + PR.ARRIESGADOS + ' arriesgados');
 }
 
 // 8) vistas, con la base de datos
@@ -190,7 +190,7 @@ db.prepare("INSERT INTO ap_estado (id, json, t) VALUES ('practicas', ?, ?)").run
 v = await W.aprendizaje({ vista: 'practicas' }, ENV);
 check(v.rows.length === TOTAL && v.rows.every((x) => typeof x.alumno === 'string' && /×(1|2|3|5|10)$/.test(x.alumno) && ['normal', 'arriesgado'].includes(x.grupo) && Number.isFinite(x.rentPct) && Number.isFinite(x.tStat) && x.estado), 'vista practicas: ' + v.rows[0].alumno + ', ' + v.rows[0].horas + ' h, t ' + v.rows[0].tStat.toFixed(2) + ' (' + v.rows[0].estado + ')');
 check(v.equipo && v.equipo.quienesPesan.length === 3 && Math.abs(v.rows.reduce((a, x) => a + x.pesoEquipoPct, 0) - 100) < 1e-6 && Number.isFinite(v.equipo.rentPct), 'vista: el equipo va ' + v.equipo.rentPct.toFixed(2) + ' % en ' + v.equipo.horas + ' h; pesan más ' + v.equipo.quienesPesan.map((x) => x.pesoPct.toFixed(1) + ' %').join(', '));
-check(v.resumen.arriesgados === 12 && v.resumen.probadas === P.probadas && v.resumen.rondas === P.rondas && /^\d{4}-/.test(v.resumen.proximaRonda), 'resumen: ' + JSON.stringify({ probadas: v.resumen.probadas, rondas: v.resumen.rondas, retirados: v.resumen.retirados, quiebras: v.resumen.quiebras }));
+check(v.resumen.arriesgados === PR.ARRIESGADOS && v.resumen.probadas === P.probadas && v.resumen.rondas === P.rondas && /^\d{4}-/.test(v.resumen.proximaRonda), 'resumen: ' + JSON.stringify({ probadas: v.resumen.probadas, rondas: v.resumen.rondas, retirados: v.resumen.retirados, quiebras: v.resumen.quiebras }));
 const vr = await W.aprendizaje({ vista: 'practicas_retirados' }, ENV);
 check(vr.rows.length > 0 && vr.rows.every((x) => /^(Quebró|Retirado)/.test(x.motivo) && x.spec === undefined), 'vista practicas_retirados: ' + vr.rows[0].alumno + ' — ' + vr.rows[0].motivo);
 const vl = await W.aprendizaje({ vista: 'practicas_lecciones' }, ENV);
