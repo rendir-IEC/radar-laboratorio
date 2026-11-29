@@ -142,9 +142,24 @@ with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as f:
 P2 = ex.leer_propuestas(rprop)
 check([x['id'] for x in P2] == ['a', 'c'] and P2[0]['riesgos'] == [1, 2] and ex.ident(P2[1]['spec']) == 'cruce_24_168_c1_sec_amb_nf_h24', 'ignora ideas que no existen y riesgos que no están en el examen; k=1.0 vale como 1')
 check(ex.leer_propuestas('/no/existe.json') == [] and ex.leer_propuestas(None) == [], 'sin archivo, sin propuestas')
+with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as f:
+    f.write('{"version": 1, "propuestas": [ {mal escrito')
+    rmal = f.name
+check(ex.leer_propuestas(rmal) == [], 'un archivo mal escrito se ignora sin parar el laboratorio')
+os.unlink(rmal)
+with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as f:
+    tm = {'senal': 'impulso', 'a': 720, 'forma': 'signo', 'modo': 'serie', 'lado': 'largos', 'filtro': 'ninguno', 'cada': 24}
+    json.dump({'version': 1, 'propuestas': [{'id': 'x', 'spec': tm, 'riesgos': [True, 1, 1, 2, '3', 2.0]}, {'id': 'y', 'spec': tm, 'riesgos': 5},
+                                            {'id': 'z', 'spec': dict(tm, forma='continua', k=None), 'riesgos': [1]}, {'id': 'w', 'spec': dict(tm, forma='continua', k='abc'), 'riesgos': [1]}]}, f)
+    rraro = f.name
+PR_ = ex.leer_propuestas(rraro)
+os.unlink(rraro)
+check([x['id'] for x in PR_] == ['x'] and PR_[0]['riesgos'] == [1, 2], 'riesgos raros (true, repetidos, texto) y k vacía o mal escrita se descartan sin romper nada')
 res3 = ex.examinar(panel, dias=200, limite=0, con_concentrados=False, propuestas=rprop)
 os.unlink(rprop)
 pb = res3['resumen']['pbo']
+eleg10 = sum(1 for v in res3['ideas'].values() if (v[0] >> ex.RIESGOS.index(10)) & 1) - sum(1 for k, v in res3['ideas'].items() if k.endswith(('_c1', '_c3')) and (v[0] >> ex.RIESGOS.index(10)) & 1)
+check(pb['x10']['ideas'] == eleg10 and all('pierde_fuera' in v for v in pb.values()), 'la PBO se mide entre las que aprueban con cada riesgo (×10: %d) y dice cuántas veces la elegida pierde fuera (%s)' % (eleg10, pb['x10']['pierde_fuera']))
 check(set(pb) == {'x1', 'x2', 'x3', 'x5', 'x10', 'contra_funding_x5'} and all(v['pbo'] is None or 0 <= v['pbo'] <= 1 for v in pb.values()), 'el examen publica la PBO por riesgo: ' + ', '.join('%s %s' % (k, v['pbo']) for k, v in pb.items()))
 inv = [x for x in res3['sugeridas'] if x.get('origen') == 'investigacion']
 pasan = [(ex.ident(e['spec']), R) for e in P2 for R in e['riesgos'] if (res3['ideas'][ex.ident(e['spec'])][0] >> ex.RIESGOS.index(R)) & 1]

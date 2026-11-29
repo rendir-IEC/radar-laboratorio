@@ -1788,10 +1788,14 @@ function prUnoNuevo(P, t, maestros, grupo = 'normal', X = null) {
   const alto = grupo === 'arriesgado';
   const examina = (sp, r, c) => { const e = prExamen(X, sp, r, c); if (!e.ok) P.cuenta.suspendidos = (P.cuenta.suspendidos || 0) + 1; return e; };
   const nace = (sp, r, padre, origen, c, e) => { const A = prNace(P, sp, r, t, padre, origen, grupo, c); if (!e.sin) { A.examenPct = e.rentPct; P.cuenta.aprobados = (P.cuenta.aprobados || 0) + 1; } return A; };
-  // v2.14.0: con CURIOSIDAD_MAX alumnos vivos de curiosidad, las plazas van a hijos de los mejores (si hay maestros)
+  // v2.14.0: con CURIOSIDAD_MAX alumnos vivos de curiosidad, la primera mitad de los intentos solo prueba hijos de los mejores
+  // (o ideas de compañeros); si ninguno aprueba el examen, la segunda mitad vuelve a permitir la curiosidad: nunca se
+  // quedan plazas vacías por este tope.
   const sinCuriosidad = maestros.length > 0 && P.alumnos.filter((A) => A.origen === 'curiosidad').length >= PR.CURIOSIDAD_MAX;
-  for (let intento = 0; intento < (X ? PR.INTENTOS_EXAMEN : 40); intento++) {
-    if (maestros.length && (sinCuriosidad || prRng(P) >= PR.CURIOSIDAD)) {
+  const limite = X ? PR.INTENTOS_EXAMEN : 40;
+  for (let intento = 0; intento < limite; intento++) {
+    const soloHijos = sinCuriosidad && intento < limite / 2;
+    if (maestros.length && (soloHijos || prRng(P) >= PR.CURIOSIDAD)) {
       const otro = maestros.filter((A) => prGrupo(A) !== grupo), mios = maestros.filter((A) => prGrupo(A) === grupo);
       if (otro.length && (!mios.length || prRng(P) < PR.MENTOR)) { // se pasan ideas: la misma idea, con el riesgo de este grupo
         const padre = prElige(P, otro);
@@ -1821,7 +1825,7 @@ function prUnoNuevo(P, t, maestros, grupo = 'normal', X = null) {
       const n = (P.mapa[prVecindario(sp)] || 0) + prRng(P) * 0.5;
       if (n < menos) { menos = n; mejor = [sp, r, c, e]; }
     }
-    if (mejor && !sinCuriosidad) return nace(mejor[0], mejor[1], null, 'curiosidad', mejor[2], mejor[3]);
+    if (mejor) return nace(mejor[0], mejor[1], null, 'curiosidad', mejor[2], mejor[3]);
   }
   return null;
 }
@@ -2089,7 +2093,7 @@ async function exActualizar(env, ahora) {
   if (!r.ok) return false;
   const j = await r.json();
   if (!exValido(j)) return false;
-  const sugeridas = Array.isArray(j.sugeridas) ? j.sugeridas.slice(0, 10).filter((x) => x && x.spec && apLabValida(x.spec) && typeof x.riesgo === 'number')
+  const sugeridas = Array.isArray(j.sugeridas) ? j.sugeridas.filter((x) => x && x.spec && apLabValida(x.spec) && typeof x.riesgo === 'number').slice(0, 16)
     .map((x) => ({ spec: x.spec, riesgo: x.riesgo, conc: x.conc == null ? null : x.conc, motivo: String(x.motivo || '').slice(0, 400),
       origen: x.origen === 'investigacion' ? 'investigacion' : 'laboratorio', dosAnos: x.dos_anos || null, todaLaHistoria: x.toda_la_historia || null })) : [];
   const X = { generado: j.generado, ventana: j.ventana, riesgos: j.riesgos, resumen: j.resumen, coste: j.coste_por_giro_pct, ideas: j.ideas, sugeridas };
@@ -2365,9 +2369,9 @@ function czHistLimpia(j, ahora) {
   // v2.14.0: la prueba de los cubiertos solo con monedas que tienen contado en Hyperliquid (periodo funding_contado)
   const pc = j.periodos.funding_contado;
   if (pc && Array.isArray(pc.cazadores)) for (const x of pc.cazadores) {
-    if (!x || !out[x.id] || modo.get(x.id) !== 'cubierto' || ![x.rent_anual_pct, x.t, x.horas, x.caida_max_pct].every((v) => typeof v === 'number' && Number.isFinite(v))) continue;
-    out[x.id].contado = { horas: x.horas, rentAnualPct: x.rent_anual_pct, t: x.t, caidaMaxPct: x.caida_max_pct,
-      monedas: j.contado && j.contado.monedas && typeof j.contado.monedas === 'object' ? Object.keys(j.contado.monedas).slice(0, 60) : [] };
+    const monedas = j.contado && j.contado.monedas && typeof j.contado.monedas === 'object' ? Object.keys(j.contado.monedas) : [];
+    if (!monedas.length || !x || !out[x.id] || modo.get(x.id) !== 'cubierto' || ![x.rent_anual_pct, x.t, x.horas, x.caida_max_pct].every((v) => typeof v === 'number' && Number.isFinite(v))) continue;
+    out[x.id].contado = { horas: x.horas, rentAnualPct: x.rent_anual_pct, t: x.t, caidaMaxPct: x.caida_max_pct, monedas: monedas.slice(0, 60), nMonedas: monedas.length };
   }
   return Object.keys(out).length ? { generado: String(j.generado || '').slice(0, 30), leida: ahora, cazadores: out } : null;
 }
@@ -2474,7 +2478,7 @@ async function puertaVista(env) {
     else if (c.modo !== 'cubierto') txt = conSigno(h.rentAnualPct, 1) + ' % al año en la prueba con la historia (t ' + comaFija(h.t, 1) + ')' + (h.t < PUERTA.T && h.rentAnualPct > 0 ? ', pero con t por debajo de ' + PUERTA.T + ' puede ser suerte.' : '.');
     else if (hc) {
       ex = hc.rentAnualPct > 0 && hc.t >= PUERTA.T;
-      txt = conSigno(hc.rentAnualPct, 1) + ' % al año (t ' + comaFija(hc.t, 1) + ') solo con las ' + hc.monedas.length + ' monedas que tienen contado en Hyperliquid (con todas: ' + conSigno(h.rentAnualPct, 1) + ' %). La lista de contado es la de hoy.';
+      txt = conSigno(hc.rentAnualPct, 1) + ' % al año (t ' + comaFija(hc.t, 1) + ') solo con las ' + (hc.nMonedas || hc.monedas.length) + ' monedas que tienen contado en Hyperliquid (con todas: ' + conSigno(h.rentAnualPct, 1) + ' %). La lista de contado es la de hoy.';
     } else { ex = pasa ? 'incompleto' : pasa; txt = conSigno(h.rentAnualPct, 1) + ' % al año en la prueba con la historia (t ' + comaFija(h.t, 1) + '), pero supone que siempre hay contado para cubrirse: falta comprobarlo con datos reales de cada moneda.'; }
     rows.push(fila('Cazador: ' + c.nombre, 'cazador', Z.st, ex, txt));
   }

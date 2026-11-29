@@ -87,6 +87,16 @@ for (const A of P5.alumnos.filter((A) => A.grupo === 'normal' && A.origen !== 'b
 const nuevo = W.prUnoNuevo(P5, T0, [], 'normal', { ...X, sugeridas: [] });
 check(nuevo && nuevo.origen === 'curiosidad', 'sin maestros, la plaza se llena por curiosidad igualmente');
 
+// arreglo de la auditoría: si los hijos no aprueban, la curiosidad vuelve a estar permitida y las plazas no se quedan vacías
+const soloRebote = new Proxy({}, { get: (_, k) => (typeof k === 'string' ? (k.startsWith('rebote_') ? [31, 4, 8, 12, 20, 40] : [0, -1, -2, -3, -5, -10]) : undefined) });
+const P7 = W.prNuevo(T0);
+const curVivos = P7.alumnos.filter((A) => A.origen === 'curiosidad').length;
+const hueco = P7.alumnos.filter((A) => A.grupo === 'normal' && A.origen !== 'base' && A.spec.senal !== 'rebote').slice(0, 3);
+for (const A of hueco) W.prRetira(P7, A, T0 + H1, 'ronda');
+W.prRellena(P7, T0 + H1, { ...X, ideas: soloRebote, sugeridas: [] });
+const nacidos7 = P7.alumnos.filter((A) => A.nace === T0 + H1);
+check(curVivos >= PR.CURIOSIDAD_MAX && P7.alumnos.length === total && nacidos7.length === 3 && nacidos7.every((A) => A.spec.senal === 'rebote'), 'con ' + curVivos + ' de curiosidad vivos y hijos que suspenden, las 3 plazas se llenan igual (' + nacidos7.map((A) => A.origen).join(', ') + ')');
+
 // tabla del examen: guarda origen y PBO; vista
 const db = new DatabaseSync(':memory:');
 const stmt = (sql, args = []) => ({ bind: (...a) => stmt(sql, a), first: async () => db.prepare(sql).get(...args) ?? null, all: async () => ({ results: db.prepare(sql).all(...args) }), run: async () => { db.prepare(sql).run(...args); return { success: true }; }, _run: () => db.prepare(sql).run(...args) });
@@ -102,7 +112,12 @@ globalThis.fetch = async (url) => { if (String(url) !== W.EX_URL) throw new Erro
 const ahora = Date.UTC(2026, 10, 29, 10, 37);
 check(await W.exActualizar(ENV, ahora) === true, 'se guarda la tabla nueva');
 const Xg = JSON.parse(db.prepare("SELECT json FROM ap_estado WHERE id = 'examen'").get().json);
-check(Xg.sugeridas[0].origen === 'investigacion' && Xg.sugeridas[1].origen === 'laboratorio' && Xg.sugeridas[0].motivo.startsWith('Comité de investigación'), 'guarda el origen de cada sugerida (lo desconocido cuenta como laboratorio)');
+tabla.sugeridas = [{ spec: { senal: 'nada' }, riesgo: 1 }, null, ...Array.from({ length: 12 }, (_, i) => ({ spec: { ...tsmom, a: [12, 24, 72, 168, 336, 720][i % 6], cada: i < 6 ? 24 : 1 }, riesgo: 1, conc: null, origen: 'investigacion' })), ...tabla.sugeridas];
+check(await W.exActualizar(ENV, ahora + 3 * 3600e3) === true && JSON.parse(db.prepare("SELECT json FROM ap_estado WHERE id = 'examen'").get().json).sugeridas.length === 14, 'primero se quitan las inválidas y luego se cortan (14 de 16 posibles)');
+tabla.sugeridas = tabla.sugeridas.slice(14);
+check(await W.exActualizar(ENV, ahora + 6 * 3600e3) === true, 'y vuelve a la tabla de antes');
+const Xg2 = JSON.parse(db.prepare("SELECT json FROM ap_estado WHERE id = 'examen'").get().json);
+check(Xg2.sugeridas[0].origen === 'investigacion' && Xg2.sugeridas[1].origen === 'laboratorio' && Xg2.sugeridas[0].motivo.startsWith('Comité de investigación'), 'guarda el origen de cada sugerida (lo desconocido cuenta como laboratorio)');
 check(JSON.stringify(W.exPbo(Xg)) === JSON.stringify({ x1: 0.41, x10: 0.62, contra_funding_x5: 0.3 }) && W.exPbo(null) === null && W.exPbo({ resumen: {} }) === null, 'PBO: solo números válidos y claves conocidas');
 const Pv = W.prNuevo(T0);
 db.prepare("INSERT INTO ap_estado (id, json, t) VALUES ('practicas', ?, ?)").run(JSON.stringify(Pv), T0);
@@ -125,6 +140,8 @@ const h = W.czHistLimpia(conContado, 5);
 check(h.cazadores.cz_cob_20.contado && h.cazadores.cz_cob_20.contado.rentAnualPct === 9.5 && h.cazadores.cz_cob_20.contado.monedas.join() === 'BTC,ETH,HYPE', 'lee la prueba de los cubiertos solo con contado (3 monedas)');
 check(!h.cazadores.cz_contra_compra.contado && !h.cazadores.cz_cob_50.contado && h.cazadores.cz_cob_20.periodo === 'funding', 'solo para cubiertos y con números válidos; la prueba principal sigue siendo la de siempre');
 check(!W.czHistLimpia(real, 5).cazadores.cz_cob_20.contado, 'sin periodo de contado, nada');
+const vacio = JSON.parse(JSON.stringify(conContado)); vacio.contado.monedas = {};
+check(!W.czHistLimpia(vacio, 5).cazadores.cz_cob_20.contado, 'con la lista de contado vacía (petición fallida), cuenta como sin dato');
 const C = W.czNuevo(T0);
 for (const c of W.CZ_CAZADORES) { C.cz[c.id].st.n = 30; C.cz[c.id].st.log = Math.log(1.001); }
 C.historia = h;

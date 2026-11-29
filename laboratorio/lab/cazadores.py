@@ -634,9 +634,11 @@ def estudiar(horas_f, cobros_f, horas_p, cobros_p, horas_e, cobros_e, info, regi
         out['periodos']['funding'] = {'desde': fecha(info['desde_funding']), 'hasta': fecha(info['hasta']), 'horas': len(horas_f),
                                       'explicacion': 'Los 5 cubiertos con todo el funding horario disponible (no dependen del precio).',
                                       'cazadores': filas, 'equipo_cubiertos': eq}
-    contado = info.get('contado')
-    if horas_f and contado is not None:
-        cubre = {m for m, v in contado.items() if v['vol'] >= CONTADO_VOL}
+    contado = info.get('contado') or {}
+    cubre = {m for m, v in contado.items() if v['vol'] >= CONTADO_VOL}
+    if not cubre:
+        registro['contado_aviso'] = 'Sin lista de contado (la petición falló o ninguna moneda llega al volumen): no se repite el examen de los cubiertos.'
+    if horas_f and cubre:
         hf = [(t, {m: x for m, x in M.items() if m in cubre}) for t, M in horas_f]
         cf = None if cobros_f is None else [None if cob is None else {m: x for m, x in cob.items() if m in cubre} for cob in cobros_f]
         C, s = repasar(hf, cub, cf)

@@ -141,6 +141,9 @@ check(fc and len(fc['cazadores']) == 5 and list(r2['contado']['monedas']) == ['X
 hf = [(t, {m: x for m, x in M.items() if m == 'XXX'}) for t, M in horas[:200]]
 Cx, _ = cz.repasar(hf, [c for c in cz.CAZADORES if c['modo'] == 'cubierto'], [None] * 200)
 check(all(abs(f['rent_pct'] - round(math.expm1(Cx['cz'][f['id']]['st']['log']) * 100, 3)) < 0.01 for f in fc['cazadores']), 'da lo mismo que repasar a mano solo con XXX')
+reg3 = {'universo': 12}
+r3 = cz.estudiar(horas[:200], [None] * 200, horas, [{} for _ in horas], hs, [None] * len(hs), dict(info, contado={}), reg3)
+check('funding_contado' not in r3['periodos'] and 'contado' not in r3 and 'contado_aviso' in reg3, 'si la petición de contado falla, no se publica un examen con 0 monedas')
 txt2 = cz.informe(r2)
 check('solo con monedas que tienen contado' in txt2 and 'Contado en Hyperliquid' in txt2 and 'NaN' not in json.dumps(r2), 'el informe lo cuenta')
 

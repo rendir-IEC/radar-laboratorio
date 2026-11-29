@@ -1,16 +1,28 @@
 {
  "version": 1,
- "explicacion": "Propuestas del comité de investigación, registradas antes de probarlas (hipótesis, fuente y riesgos). El examen del laboratorio las pasa igual que las demás y, si aprueban, entran las primeras en la zona de prácticas. Ver el documento claude/comite-investigacion.md del proyecto Finanzas.",
+ "explicacion": "Propuestas del comité de investigación, registradas antes de probarlas (hipótesis, fuente y riesgos). El examen del laboratorio las pasa igual que las demás y, si aprueban, entran las primeras en la zona de prácticas. Ver el documento claude/comite-investigacion.md del proyecto Finanzas. tabla_examen_vista: la fecha de la tabla del examen que se había visto al proponerla (la propuesta también es una elección después de mirar).",
  "propuestas": [
   {
    "id": "inv-2026-11-29-tsmom",
    "semana": "2026-11-29",
-   "spec": {"senal": "impulso", "a": 720, "forma": "signo", "modo": "serie", "lado": "largos", "filtro": "ninguno", "cada": 24},
-   "riesgos": [1, 2],
+   "spec": {
+    "senal": "impulso",
+    "a": 720,
+    "forma": "signo",
+    "modo": "serie",
+    "lado": "largos",
+    "filtro": "ninguno",
+    "cada": 24
+   },
+   "riesgos": [
+    1,
+    2
+   ],
    "motivo": "Impulso de 1 mes solo compras, reajuste diario: la tendencia solo compradora aguanta con costes y liquidaciones; la relativa entre monedas con apalancamiento no",
    "fuente": "Han, Kang y Ryu, Time-Series and Cross-Sectional Momentum in the Cryptocurrency Market (documento de trabajo, datos hasta 2023)",
    "hipotesis": "Gana en papel con Sharpe positivo; esperado, con el descuento de la mitad, cerca de 0,7.",
-   "se_abandona_si": "Pierde en papel 3 meses seguidos o la retira el comité de riesgos."
+   "se_abandona_si": "Pierde en papel 3 meses seguidos o la retira el comité de riesgos.",
+   "tabla_examen_vista": "2026-11-28T22:55:58Z"
   }
  ]
 }

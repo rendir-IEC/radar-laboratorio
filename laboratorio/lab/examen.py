@@ -62,9 +62,9 @@ def pbo(B, S=BLOQUES, trozo=2000):
     B = np.asarray(B, dtype=float)
     N = B.shape[0]
     if N < 2:
-        return {'pbo': None, 'combinaciones': 0, 'ideas': int(N), 'puesto_medio': None}
+        return {'pbo': None, 'combinaciones': 0, 'ideas': int(N), 'puesto_medio': None, 'pierde_fuera': None}
     combos = np.array([[1.0 if j in c else 0.0 for j in range(S)] for c in itertools.combinations(range(S), S // 2)])
-    bajo, puestos = 0, []
+    bajo, pierde, puestos = 0, 0, []
     for k in range(0, len(combos), trozo):
         Cc = combos[k:k + trozo]
         dentro, fuera = Cc @ B.T, (1 - Cc) @ B.T
@@ -74,9 +74,11 @@ def pbo(B, S=BLOQUES, trozo=2000):
         igual = (fuera == v[:, None]).sum(axis=1) - 1
         w = (menos + 0.5 * igual + 0.5) / N  # puesto relativo en (0, 1)
         bajo += int((w <= 0.5).sum())
+        pierde += int((v < 0).sum())
         puestos.append(w)
     w = np.concatenate(puestos)
-    return {'pbo': round(bajo / len(combos), 3), 'combinaciones': int(len(combos)), 'ideas': int(N), 'puesto_medio': round(float(w.mean()), 3)}
+    return {'pbo': round(bajo / len(combos), 3), 'combinaciones': int(len(combos)), 'ideas': int(N), 'puesto_medio': round(float(w.mean()), 3),
+            'pierde_fuera': round(pierde / len(combos), 3)}
 
 
 def leer_propuestas(ruta):
@@ -84,23 +86,28 @@ def leer_propuestas(ruta):
     "motivo", "semana"}]}. Las que no tienen forma válida se ignoran."""
     if not ruta or not os.path.exists(ruta):
         return []
-    with open(ruta) as f:
-        j = json.load(f)
+    try:  # un archivo mal escrito no puede parar el laboratorio: se ignora entero
+        with open(ruta) as f:
+            j = json.load(f)
+    except (OSError, ValueError) as err:
+        print('propuestas: no se pueden leer (%s)' % err)
+        return []
     if not isinstance(j, dict) or j.get('version') != 1 or not isinstance(j.get('propuestas'), list):
         return []
     validas = {ident(e): e for e in gramatica()}
     out = []
     for p in j['propuestas']:
-        if not isinstance(p, dict) or not isinstance(p.get('spec'), dict):
-            continue
-        sp = dict(p['spec'])
-        if sp.get('forma') == 'continua' and 'k' in sp:
-            sp['k'] = float(sp['k']) if float(sp['k']) != int(float(sp['k'])) else int(float(sp['k']))
         try:
+            if not isinstance(p, dict) or not isinstance(p.get('spec'), dict):
+                continue
+            sp = dict(p['spec'])
+            if sp.get('forma') == 'continua' and 'k' in sp:
+                sp['k'] = float(sp['k']) if float(sp['k']) != int(float(sp['k'])) else int(float(sp['k']))
             e = validas.get(ident(sp))
-        except (KeyError, TypeError, ValueError):
-            e = None
-        riesgos = [r for r in p.get('riesgos', []) if r in RIESGOS]
+            rs = p.get('riesgos')
+            riesgos = list(dict.fromkeys(r for r in rs if isinstance(r, int) and not isinstance(r, bool) and r in RIESGOS)) if isinstance(rs, list) else []
+        except (KeyError, TypeError, ValueError, OverflowError):
+            continue
         if e is None or not riesgos:
             continue
         out.append({'id': str(p.get('id', ''))[:60], 'spec': e, 'riesgos': riesgos, 'fuente': str(p.get('fuente', ''))[:300],
@@ -319,16 +326,17 @@ def examinar(panel, dias=730, limite=0, con_concentrados=True, propuestas=None):
     if limite:
         specs = specs[:limite]
     tabla, aprueban, aprueban_c = {}, [0] * len(RIESGOS), [0] * len(RIESGOS)
-    blq = {R: [] for R in RIESGOS}       # crecimiento por bloques de cada idea repartida, para la PBO
-    cf = {R: [] for R in RIESGOS}        # lo mismo, solo la línea contra el funding
+    blq = {rg: [] for rg in RIESGOS}     # crecimiento por bloques de cada idea repartida, para la PBO
+    elig = {rg: [] for rg in RIESGOS}    # si aprueba con ese riesgo (la PBO se mide entre las que se pueden elegir)
+    es_cf = []                           # si es de la línea contra el funding
     for e in specs:
         r, _, _ = correr(e, Mu, Ru, Fu, hora, i_btc, coste)
-        for R in RIESGOS:
-            b = bloques(r[ini:fin], R)
-            blq[R].append(b)
-            if e['senal'] == 'funding_contra':
-                cf[R].append(b)
+        for rg in RIESGOS:
+            blq[rg].append(bloques(r[ini:fin], rg))
+        es_cf.append(e['senal'] == 'funding_contra')
         mask, rents = nota(r[ini:fin])
+        for i, rg in enumerate(RIESGOS):
+            elig[rg].append(bool((mask >> i) & 1))
         tabla[ident(e)] = [mask] + rents
         for i in range(len(RIESGOS)):
             aprueban[i] += (mask >> i) & 1
@@ -342,9 +350,15 @@ def examinar(panel, dias=730, limite=0, con_concentrados=True, propuestas=None):
     lista = Mu['lista'].sum(axis=1)
     ini_todo = int(np.argmax(lista >= 5))
     linea = linea_contra_funding(Mu, Ru, Fu, hora, i_btc, coste, t, ini, ini_todo, fin, nombres)
-    pbos = {('x%d' % R): pbo(np.array(blq[R])) for R in RIESGOS}
-    for R in (5,):
-        pbos['contra_funding_x%d' % R] = pbo(np.array(cf[R]))
+    # PBO entre las ideas que se pueden elegir con cada riesgo (las que aprueban): elegir «la mejor» de esas tiene que
+    # superar a la mediana de esas, no a la de todas (con mucho riesgo, la mayoría pierde y la mediana es fácil de batir)
+    pbos = {}
+    for rg in RIESGOS:
+        B, ok = np.array(blq[rg]), np.array(elig[rg], dtype=bool)
+        pbos['x%d' % rg] = pbo(B[ok]) if ok.any() else pbo(B[:0])
+    for rg in (5,):
+        B, ok = np.array(blq[rg]), np.array(elig[rg], dtype=bool) & np.array(es_cf, dtype=bool)
+        pbos['contra_funding_x%d' % rg] = pbo(B[ok]) if ok.any() else pbo(B[:0])
     props = leer_propuestas(propuestas)
     sug = (investigacion(props, tabla, Mu, Ru, Fu, hora, i_btc, coste, t, ini, ini_todo, fin)
            + ambiciosas(specs, tabla, Mu, Ru, Fu, hora, i_btc, coste, t, ini, ini_todo, fin, pbos=pbos)
@@ -360,7 +374,7 @@ def examinar(panel, dias=730, limite=0, con_concentrados=True, propuestas=None):
         'resumen': {'ideas': len(tabla), 'aprueban': {('x%d' % R): n for R, n in zip(RIESGOS, aprueban)},
                     'aprueban_concentradas': {('x%d' % R): n for R, n in zip(RIESGOS, aprueban_c)},
                     'pbo': pbos, 'pbo_max': PBO_MAX, 'propuestas_investigacion': len(props)},
-        'pbo_explicacion': 'Probabilidad de sobreajuste (CSCV con %d bloques): de cada 100 veces que se elige la mejor idea mirando la mitad de la ventana, cuántas queda por debajo de la mediana en la otra mitad. Con 0,5 o más, elegir «la mejor» es casi azar y no se sugiere.' % BLOQUES,
+        'pbo_explicacion': 'Probabilidad de sobreajuste (CSCV con %d bloques), entre las ideas que aprueban con cada riesgo: de cada 100 veces que se elige la mejor mirando la mitad de la ventana, cuántas queda por debajo de la mediana de esas en la otra mitad. Con 0,5 o más, elegir «la mejor» es casi azar y no se sugiere. pierde_fuera: cuántas veces la elegida pierde dinero en la otra mitad.' % BLOQUES,
         'linea_contra_funding': {'toda_la_historia_desde': f(int(t[ini_todo])), 'filas': linea,
                                  'explicacion': 'Contra el funding: vende donde los compradores pagan mucho y compra donde pagan los vendedores (media de 1 día o de 1 semana). Concentrada: todo en las 1 o 3 monedas con el funding más extremo, sin ajustar por volatilidad, como los alumnos arriesgados.'},
         'sugeridas': sug,
