@@ -91,6 +91,8 @@ check(!K.cz.cz_contra_venta.retirado && !K.cz.cz_cob_20.retirado, 'sin la decisi
 
 // 4) la prueba con la historia: limpieza y lectura del laboratorio
 const real = JSON.parse(fs.readFileSync(new URL('../../resultados/cazadores/cazadores.json', import.meta.url), 'utf8'));
+// (desde la v2.14.0 el laboratorio publica también la prueba solo con contado; aquí se prueba el caso sin ella)
+delete real.periodos.funding_contado; delete real.contado;
 const h = W.czHistLimpia(real, 123);
 check(h && Object.keys(h.cazadores).length === 8 && h.leida === 123, 'lee la prueba real del laboratorio: 8 cazadores (' + (h && h.generado) + ')');
 check(h.cazadores.cz_cob_20.periodo === 'funding' && h.cazadores.cz_cob_20.horas >= 8000 && h.cazadores.cz_contra_venta.periodo === 'precio' && h.cazadores.cz_contra_venta.rentAnualPct < -90, 'por cazador, el periodo con más horas: cubiertos con el año de funding; contra la venta ' + h.cazadores.cz_contra_venta.rentAnualPct + ' % al año');
@@ -139,7 +141,7 @@ check(cob && cob.examen === false && /examen incompleto/.test(cob.falta) && /fal
 check(vp.rows.some((x) => /sin resultado todavía/.test(x.falta)) && !vp.rows.some((x) => x.rentPct === 0 && /pierde en papel/.test(x.falta)), 'quien aún no ha operado sale «sin resultado todavía», no «pierde»');
 const compra = vp.rows.find((x) => /compradores pagan/.test(x.candidato));
 check(compra && compra.examen === false && /suspende el examen/.test(compra.falta), 'contra la compra: +69 % al año pero con t 0,8: no aprueba el examen de la puerta');
-check(vp.condiciones.length === 4 && /v2\.2\.1/.test(vp.condiciones[3]), 'la puerta explica sus 4 condiciones');
+check(vp.condiciones.length === 5 && vp.condiciones.some((x) => /v2\.2\.1/.test(x)), 'la puerta explica sus 5 condiciones (desde la v2.15.0, el listón de los cubiertos)');
 // a mitad de hora: la historia nueva ya dice que se retira, pero aún no ha pasado la hora en vivo
 const G2 = JSON.parse(db.prepare("SELECT json FROM ap_estado WHERE id = 'cazadores'").get().json);
 G2.cz.cz_contra_compra.st = { ...G2.cz.cz_contra_compra.st, n: 50, log: Math.log(0.85), dd: 0.15 };

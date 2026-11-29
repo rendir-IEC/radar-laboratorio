@@ -129,10 +129,11 @@ check(!JSON.stringify(v).includes('NaN'), 'sin NaN en la vista');
 
 // puerta: el examen del cubierto con solo monedas que tienen contado
 const real = JSON.parse(fs.readFileSync(new URL('../../resultados/cazadores/cazadores.json', import.meta.url), 'utf8'));
+delete real.periodos.funding_contado; delete real.contado; // el caso «sin prueba con contado»
 const conContado = JSON.parse(JSON.stringify(real));
 conContado.periodos.funding_contado = { horas: 8761, cazadores: [
-  { id: 'cz_cob_20', rent_anual_pct: 9.5, t: 12.3, horas: 8761, caida_max_pct: 0.3 },
-  { id: 'cz_cob_liq', rent_anual_pct: -0.4, t: -0.8, horas: 8761, caida_max_pct: 1.2 },
+  { id: 'cz_cob_20', rent_anual_pct: 9.5, t: 12.3, horas: 8761, caida_max_pct: 0.3, primera_mitad_pct: 4.8, segunda_mitad_pct: 4.7 },
+  { id: 'cz_cob_liq', rent_anual_pct: -0.4, t: -0.8, horas: 8761, caida_max_pct: 1.2, primera_mitad_pct: -0.3, segunda_mitad_pct: -0.1 },
   { id: 'cz_contra_compra', rent_anual_pct: 50, t: 3, horas: 8761, caida_max_pct: 1 },
   { id: 'cz_cob_50', rent_anual_pct: 'x', t: 1, horas: 1, caida_max_pct: 1 }] };
 conContado.contado = { umbral_volumen: 250000, monedas: { BTC: {}, ETH: {}, HYPE: {} } };
@@ -151,7 +152,7 @@ const f20 = vp.rows.find((x) => /las 5 que más pagan/.test(x.candidato)), fl = 
 check(f20.examen === true && !/examen/.test(f20.falta) && /solo con las 3 monedas que tienen contado/.test(f20.examenTexto), 'cubierto 20 %: examen completo y aprobado con contado: ' + f20.examenTexto);
 check(fl.examen === false && /suspende el examen/.test(fl.falta), 'cubierto muy líquidas: con contado pierde, suspende');
 check(f50.examen === false && /examen incompleto/.test(f50.falta), 'sin dato de contado, sigue incompleto');
-check(/solo en monedas que tienen contado/.test(vp.condiciones[0]) && !JSON.stringify(vp).includes('NaN'), 'la puerta lo explica y sin NaN');
+check(/solo con monedas que tienen contado/.test(vp.condiciones.join(' ')) && !JSON.stringify(vp).includes('NaN'), 'la puerta lo explica y sin NaN');
 
 console.log(fallos ? fallos + ' FALLOS' : 'todo OK');
 process.exit(fallos ? 1 : 0);
