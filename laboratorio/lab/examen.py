@@ -374,7 +374,7 @@ def examinar(panel, dias=730, limite=0, con_concentrados=True, propuestas=None):
         'resumen': {'ideas': len(tabla), 'aprueban': {('x%d' % R): n for R, n in zip(RIESGOS, aprueban)},
                     'aprueban_concentradas': {('x%d' % R): n for R, n in zip(RIESGOS, aprueban_c)},
                     'pbo': pbos, 'pbo_max': PBO_MAX, 'propuestas_investigacion': len(props)},
-        'pbo_explicacion': 'Probabilidad de sobreajuste (CSCV con %d bloques), entre las ideas que aprueban con cada riesgo: de cada 100 veces que se elige la mejor mirando la mitad de la ventana, cuántas queda por debajo de la mediana de esas en la otra mitad. Con 0,5 o más, elegir «la mejor» es casi azar y no se sugiere. pierde_fuera: cuántas veces la elegida pierde dinero en la otra mitad.' % BLOQUES,
+        'pbo_explicacion': 'Probabilidad de sobreajuste (CSCV con %d bloques), entre las ideas que aprueban con cada riesgo: de cada 100 veces que se elige la mejor mirando la mitad de la ventana, cuántas queda por debajo de la mediana de esas en la otra mitad. Con 0,5 o más, elegir «la mejor» es casi azar y no se sugiere. Ojo: como «aprobar» se mira con toda la ventana, la cifra sale algo más alta de lo que sería (más prudente). pierde_fuera: cuántas veces la elegida pierde dinero en la otra mitad.' % BLOQUES,
         'linea_contra_funding': {'toda_la_historia_desde': f(int(t[ini_todo])), 'filas': linea,
                                  'explicacion': 'Contra el funding: vende donde los compradores pagan mucho y compra donde pagan los vendedores (media de 1 día o de 1 semana). Concentrada: todo en las 1 o 3 monedas con el funding más extremo, sin ajustar por volatilidad, como los alumnos arriesgados.'},
         'sugeridas': sug,
