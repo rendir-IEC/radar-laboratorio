@@ -381,28 +381,37 @@ const COMITE = { HORAS_MIN: 24, PIERDE: 0.10, CAIDA: 0.20, LIMITE: 0.50 };
 // Puerta del dinero real (v2.13.0): lo mínimo para que la dirección se plantee usar dinero de verdad con una estrategia.
 // No es una orden ni una recomendación: es la regla interna. AUDITADA: última versión del servidor con auditoría independiente.
 const PUERTA = { DIAS: 90, T: 2, AUDITADA: '2.2.1' };
-// v2.15.0 (Catalina: «súbelo, sé estricto»): un cazador cubierto solo pasa la puerta si gana claramente más que el dinero
-// sin riesgo. Sin riesgo: la más alta de las Letras del Tesoro de EE. UU. a 6 meses y de España a 12 meses (revisar cada
-// mes; con más de SIN_RIESGO_DIAS días sin revisar, el examen de los cubiertos queda incompleto). Listón: sin riesgo +
-// PRIMA puntos al año, en la prueba solo con monedas que tienen contado (y en cada medio año, la mitad) y en papel.
-const PUERTA_CUBIERTO = { SIN_RIESGO_PCT: 4.31, SIN_RIESGO_FECHA: '2026-11-16', SIN_RIESGO_DIAS: 45, PRIMA: 5,
+// v2.15.0 (Catalina: «súbelo, sé estricto» y «necesito más, sube la exigencia»): un cazador cubierto solo pasa la puerta
+// si gana claramente más que el dinero sin riesgo. Sin riesgo: la más alta de las Letras del Tesoro de EE. UU. a 6 meses
+// y de España a 12 meses (revisar cada mes; con más de SIN_RIESGO_DIAS días sin revisar, el examen de los cubiertos queda
+// incompleto). Listón: sin riesgo + PRIMA puntos al año. En la prueba solo con monedas que tienen contado: al menos
+// HORAS_MIN horas, t ≥ T y la mitad del listón en cada medio año. En papel: DIAS días, t ≥ T, a ese ritmo, sin caer más
+// del CAIDA_MAX % y contando solo monedas con contado (esa cuenta en papel aún no existe: hasta entonces, no cumple).
+const PUERTA_CUBIERTO = { SIN_RIESGO_PCT: 4.31, SIN_RIESGO_FECHA: '2026-11-16', SIN_RIESGO_DIAS: 31, PRIMA: 8, T: 3, DIAS: 180, CAIDA_MAX: 2, HORAS_MIN: 8000, RITMO_DESDE_DIAS: 30,
+  PAPEL_SOLO_CONTADO: false,
   SIN_RIESGO_FUENTE: 'Letras del Tesoro de EE. UU. a 6 meses, 4,31 % (subasta del 16-11-2026); las de España a 12 meses dieron 3,07 % (3-11-2026): se toma la más alta' };
-const pcListon = () => PUERTA_CUBIERTO.SIN_RIESGO_PCT + PUERTA_CUBIERTO.PRIMA;
+const pcListon = () => Math.round((PUERTA_CUBIERTO.SIN_RIESGO_PCT + PUERTA_CUBIERTO.PRIMA) * 100) / 100;
 const pcCaducado = (ahora) => !(ahora - Date.parse(PUERTA_CUBIERTO.SIN_RIESGO_FECHA + 'T00:00:00Z') <= PUERTA_CUBIERTO.SIN_RIESGO_DIAS * 864e5);
+const pcFecha = (f) => String(f).slice(8, 10) + '-' + String(f).slice(5, 7) + '-' + String(f).slice(0, 4);
+const pcN = (x, d = 1) => (typeof x === 'number' && Number.isFinite(x) ? comaFija(x, d) : '?');
+const pcS = (x, d = 1) => (typeof x === 'number' && Number.isFinite(x) ? conSigno(x, d) : '?');
 // examen de un cubierto con la prueba solo en monedas con contado: true / false / 'incompleto', y su texto
 function pcExamen(h, ahora) {
-  const L = pcListon(), hc = h && h.contado, Ltxt = conSigno(L, 1) + ' % al año';
+  const PC = PUERTA_CUBIERTO, L = pcListon(), hc = h && h.contado, Ltxt = pcS(L, 1) + ' % al año';
   if (!hc) return { ex: h && h.rentAnualPct > 0 && h.t >= PUERTA.T ? 'incompleto' : h ? false : null,
-    txt: h ? conSigno(h.rentAnualPct, 1) + ' % al año en la prueba con la historia (t ' + comaFija(h.t, 1) + '), pero supone que siempre hay contado para cubrirse: falta comprobarlo con datos reales de cada moneda.' : 'Sin prueba con la historia todavía.' };
-  const base = conSigno(hc.rentAnualPct, 1) + ' % al año (t ' + comaFija(hc.t, 1) + ') solo con las ' + (hc.nMonedas || hc.monedas.length) + ' monedas que tienen contado en Hyperliquid (con todas: ' + conSigno(h.rentAnualPct, 1) + ' %). La lista de contado es la de hoy. ';
-  if (pcCaducado(ahora)) return { ex: 'incompleto', txt: base + 'El listón (dinero sin riesgo) lleva más de ' + PUERTA_CUBIERTO.SIN_RIESGO_DIAS + ' días sin revisar (' + PUERTA_CUBIERTO.SIN_RIESGO_FECHA + '): examen incompleto hasta actualizarlo.' };
+    txt: h ? pcS(h.rentAnualPct, 1) + ' % al año en la prueba con la historia (t ' + pcN(h.t, 1) + '), pero supone que siempre hay contado para cubrirse: falta comprobarlo con datos reales de cada moneda.' : 'Sin prueba con la historia todavía.' };
+  const nMon = hc.nMonedas || (Array.isArray(hc.monedas) ? hc.monedas.length : 0);
+  const base = pcS(hc.rentAnualPct, 1) + ' % al año (t ' + pcN(hc.t, 1) + ') solo con las ' + nMon + ' monedas que tienen contado en Hyperliquid (con todas: ' + pcS(h.rentAnualPct, 1) + ' %). La lista de contado es la de hoy. ';
+  if (pcCaducado(ahora)) return { ex: 'incompleto', txt: base + 'El listón (dinero sin riesgo) lleva más de ' + PC.SIN_RIESGO_DIAS + ' días sin revisar (desde el ' + pcFecha(PC.SIN_RIESGO_FECHA) + '): examen incompleto hasta actualizarlo.' };
   const m = Array.isArray(hc.mitades) && hc.mitades.length === 2 ? hc.mitades : null;
   if (!m) return { ex: 'incompleto', txt: base + 'Falta el resultado de cada medio año para comprobar que gana en los dos.' };
   const falla = [];
-  if (!(hc.rentAnualPct >= L)) falla.push('gana menos que el listón (' + Ltxt + ': sin riesgo ' + comaFija(PUERTA_CUBIERTO.SIN_RIESGO_PCT, 2) + ' % + ' + PUERTA_CUBIERTO.PRIMA + ' puntos)');
-  if (!(hc.t >= PUERTA.T)) falla.push('t por debajo de ' + PUERTA.T);
-  if (!m.every((x) => x >= L / 2)) falla.push('algún medio año por debajo de la mitad del listón (' + m.map((x) => conSigno(x, 1) + ' %').join(' y ') + ')');
-  return { ex: !falla.length, txt: base + (falla.length ? 'Suspende: ' + falla.join('; ') + '.' : 'Aprueba: supera el listón de ' + Ltxt + ' en el año y en cada medio año.') };
+  if (!(hc.rentAnualPct >= L)) falla.push('gana menos que el listón (' + Ltxt + ': sin riesgo ' + pcN(PC.SIN_RIESGO_PCT, 2) + ' % + ' + PC.PRIMA + ' puntos)');
+  if (!(hc.t >= PC.T)) falla.push('t por debajo de ' + PC.T);
+  if (!m.every((x) => x >= L / 2)) falla.push('algún medio año por debajo de la mitad del listón (' + m.map((x) => pcS(x, 1) + ' %').join(' y ') + '; hace falta ' + pcS(L / 2, 1) + ' % en cada uno)');
+  if (!(hc.horas >= PC.HORAS_MIN)) falla.push('la prueba cubre solo ' + pcN(hc.horas, 0) + ' horas (hacen falta ' + PC.HORAS_MIN + ')');
+  if (!(nMon > 0)) falla.push('sin lista de monedas con contado');
+  return { ex: !falla.length, txt: base + (falla.length ? 'Suspende: ' + falla.join('; ') + '.' : 'Aprueba: supera el listón de ' + Ltxt + ' en el año y al menos la mitad en cada medio año, con t ≥ ' + PC.T + '.') };
 }
 const LAB_MAX = 6;
 const LAB_CADA_H = 6;
@@ -2450,7 +2459,7 @@ function comiteReglas() {
     'Cazadores: con una caída del ' + pctC(COMITE.LIMITE) + ' en directo se retira siempre, diga lo que diga la historia.',
     'Alumnos de prácticas: cada ' + PR.RONDA_H + ' h se retira la cuarta parte peor de los que llevan ' + PR.JUZGAR_H + ' h (salvo los que van con t ≥ ' + PR.SALVA_T + '); quien pierde la mitad de su dinero de prácticas, quiebra.',
     'Ideas nuevas de prácticas: solo nacen si aprueban el examen de entrada (2 años de historia con costes, sin perder dinero ni bajar de la mitad), mientras el laboratorio tenga publicada la tabla; sin tabla, nacen sin examen.',
-    'Dinero real: nada pasa la puerta sin examen aprobado (y sin quiebra en toda la historia cuando se sabe), ' + PUERTA.DIAS + ' días en papel ganando con t ≥ ' + PUERTA.T + ' y la auditoría independiente del servidor (vista puerta). Los cazadores cubiertos, además, deben ganar al menos el dinero sin riesgo más ' + PUERTA_CUBIERTO.PRIMA + ' puntos al año (' + conSigno(pcListon(), 1) + ' %), en la historia solo con monedas que tienen contado y en papel.',
+    'Dinero real: nada pasa la puerta sin examen aprobado (y sin quiebra en toda la historia cuando se sabe), ' + PUERTA.DIAS + ' días en papel ganando con t ≥ ' + PUERTA.T + ' y la auditoría independiente del servidor (vista puerta). Los cazadores cubiertos, más duro: el dinero sin riesgo más ' + PUERTA_CUBIERTO.PRIMA + ' puntos al año (' + conSigno(pcListon(), 1) + ' %) en la historia solo con monedas que tienen contado y en papel, con t ≥ ' + PUERTA_CUBIERTO.T + ', ' + PUERTA_CUBIERTO.DIAS + ' días en papel (contando solo monedas con contado) y sin caer más del ' + PUERTA_CUBIERTO.CAIDA_MAX + ' %.',
     'Instalaciones del servidor: desde la v2.13.0, pruebas automáticas y revisión de cada cambio por un auditor que no ha escrito el código, antes de instalar. La auditoría completa de las versiones 2.3 en adelante sigue pendiente.',
     'Cada retiro de un cazador avisa al móvil con su motivo, y el cazador no vuelve. Los retiros de alumnos quedan en la lista de retirados (una idea retirada puede volver a nacer si aprueba el examen).',
   ];
@@ -2480,18 +2489,28 @@ async function puertaVista(env) {
   await apTablas(env);
   const E = await apCargar(env), C = await czCargar(env), P = await prCargar(env), X = await exLeer(env).catch(() => null);
   const ahora = Date.now(), auditada = PUERTA.AUDITADA === VERSION, H = (C && C.historia && C.historia.cazadores) || {};
-  const fila = (candidato, tipo, st, examen, examenTexto, liston = null) => {
+  // cub: reglas más duras de los cazadores cubiertos (v2.15.0): { liston, dias, t, caida }
+  const fila = (candidato, tipo, st, examen, examenTexto, cub = null) => {
     const m = apMomentos(st), tt = m.sr * Math.sqrt(m.n), rent = (Math.exp(st.log) - 1) * 100, dias = m.n / 24;
+    const DIAS = cub ? cub.dias : PUERTA.DIAS, T = cub ? cub.t : PUERTA.T, caida = st.dd * 100;
     const ritmo = dias > 0 ? (Math.exp(st.log * 365 / dias) - 1) * 100 : 0; // al año, al ritmo de lo que lleva en papel
-    const okRitmo = liston == null || ritmo >= liston;
-    const okDias = dias >= PUERTA.DIAS, okGana = rent > 0 && tt >= PUERTA.T && okRitmo, falta = [];
+    const okRitmo = !cub || ritmo >= cub.liston, okCaida = !cub || caida <= cub.caida, okContado = !cub || cub.papelContado;
+    const okDias = dias >= DIAS, okGana = rent > 0 && tt >= T && okRitmo && okCaida && okContado, falta = [];
     if (examen !== true) falta.push(examen === false ? 'suspende el examen' : examen === 'incompleto' ? 'examen incompleto' : 'sin examen');
-    if (!okDias) falta.push('le faltan ' + Math.ceil(PUERTA.DIAS - dias) + ' días en papel');
-    if (!okGana) falta.push(rent > 0 ? (tt < PUERTA.T ? 'gana con t ' + comaFija(tt, 1) + ' (hace falta ' + PUERTA.T + ')' : 'gana en papel a un ritmo de ' + conSigno(Math.min(ritmo, 9999), 1) + ' % al año (hace falta ' + conSigno(liston, 1) + ' %)') : rent < 0 ? 'pierde en papel' : 'sin resultado todavía');
+    if (!okDias) falta.push('le faltan ' + Math.ceil(DIAS - dias) + ' días en papel');
+    if (!okGana) {
+      if (!(rent > 0)) falta.push(rent < 0 ? 'pierde en papel' : 'sin resultado todavía');
+      else {
+        if (tt < T) falta.push('gana con t ' + comaFija(tt, 1) + ' (hace falta ' + T + ')');
+        if (!okRitmo) falta.push('gana en papel a un ritmo de ' + conSigno(Math.min(ritmo, 9999), 1) + ' % al año (hace falta ' + conSigno(cub.liston, 1) + ' %)');
+      }
+      if (!okCaida) falta.push('ha caído un ' + comaFija(caida, 1) + ' % en papel (como mucho ' + comaFija(cub.caida, 0) + ' %)');
+      if (!okContado) falta.push('en papel también usa monedas sin contado: falta su cuenta en papel solo con monedas que tienen contado');
+    }
     if (!auditada) falta.push('auditoría pendiente');
     return { candidato, tipo, examen: examen === true, examenTexto, diasEnPapel: dias, horas: m.n, rentPct: rent, tStat: tt, caidaMaxPct: st.dd * 100, ganando: okGana, auditoria: auditada,
-      puerta: falta.length ? 'cerrada' : 'abierta', falta: falta.length ? falta.join('; ') : 'nada', diasMinimosHasta: okDias ? null : iso(ahora + Math.ceil(PUERTA.DIAS * 24 - m.n) * H1),
-      ...(liston == null ? {} : { listonAnualPct: liston, ritmoAnualPct: dias >= 7 ? ritmo : null }) };
+      puerta: falta.length ? 'cerrada' : 'abierta', falta: falta.length ? falta.join('; ') : 'nada', diasMinimosHasta: okDias ? null : iso(ahora + Math.ceil(DIAS * 24 - m.n) * H1),
+      ...(cub ? { listonAnualPct: cub.liston, ritmoAnualPct: dias >= PUERTA_CUBIERTO.RITMO_DESDE_DIAS ? Math.round(Math.min(ritmo, 9999) * 100) / 100 : null, diasNecesarios: DIAS, tNecesaria: T, caidaMaxPermitidaPct: cub.caida, papelSoloContado: !!cub.papelContado } : {}) };
   };
   const rows = [];
   if (E.vivo && E.vivo.n) rows.push(fila('Sistema principal (todos los expertos juntos)', 'sistema', E.vivo, null, 'Sin examen independiente: el repaso de la historia usa los mismos datos con los que se diseñaron los expertos.'));
@@ -2504,7 +2523,7 @@ async function puertaVista(env) {
     if (c.modo === 'cubierto') ({ ex, txt } = pcExamen(h, ahora));
     else if (!h) txt = 'Sin prueba con la historia todavía.';
     else txt = conSigno(h.rentAnualPct, 1) + ' % al año en la prueba con la historia (t ' + comaFija(h.t, 1) + ')' + (h.t < PUERTA.T && h.rentAnualPct > 0 ? ', pero con t por debajo de ' + PUERTA.T + ' puede ser suerte.' : '.');
-    rows.push(fila('Cazador: ' + c.nombre, 'cazador', Z.st, ex, txt, c.modo === 'cubierto' ? pcListon() : null));
+    rows.push(fila('Cazador: ' + c.nombre, 'cazador', Z.st, ex, txt, c.modo === 'cubierto' ? { liston: pcListon(), dias: PUERTA_CUBIERTO.DIAS, t: PUERTA_CUBIERTO.T, caida: PUERTA_CUBIERTO.CAIDA_MAX, papelContado: PUERTA_CUBIERTO.PAPEL_SOLO_CONTADO } : null));
   }
   if (P) {
     if (P.equipo && P.equipo.st && P.equipo.st.n) rows.push(fila('Equipo de la zona de prácticas', 'equipo', P.equipo.st, null, 'Sin examen como equipo.'));
@@ -2520,9 +2539,9 @@ async function puertaVista(env) {
   }
   rows.sort((a, b) => (b.puerta === 'abierta') - (a.puerta === 'abierta') || b.tStat - a.tStat);
   return { rows, abiertas: rows.filter((x) => x.puerta === 'abierta').length,
-    listonCubiertos: { anualPct: pcListon(), sinRiesgoPct: PUERTA_CUBIERTO.SIN_RIESGO_PCT, primaPuntos: PUERTA_CUBIERTO.PRIMA, revisado: PUERTA_CUBIERTO.SIN_RIESGO_FECHA, caducado: pcCaducado(ahora), fuente: PUERTA_CUBIERTO.SIN_RIESGO_FUENTE },
+    listonCubiertos: { anualPct: pcListon(), sinRiesgoPct: PUERTA_CUBIERTO.SIN_RIESGO_PCT, primaPuntos: PUERTA_CUBIERTO.PRIMA, t: PUERTA_CUBIERTO.T, diasEnPapel: PUERTA_CUBIERTO.DIAS, caidaMaxPct: PUERTA_CUBIERTO.CAIDA_MAX, horasMinHistoria: PUERTA_CUBIERTO.HORAS_MIN, papelSoloContado: PUERTA_CUBIERTO.PAPEL_SOLO_CONTADO, revisado: PUERTA_CUBIERTO.SIN_RIESGO_FECHA, caducaTrasDias: PUERTA_CUBIERTO.SIN_RIESGO_DIAS, caducado: pcCaducado(ahora), fuente: PUERTA_CUBIERTO.SIN_RIESGO_FUENTE },
     condiciones: ['Examen aprobado (y sin quiebra en toda la historia cuando se sabe).', 'Al menos ' + PUERTA.DIAS + ' días en papel en directo.', 'Ganando en papel con t ≥ ' + PUERTA.T + ' (poco probable que sea suerte).',
-      'Cazadores cubiertos (desde la v2.15.0): ganar al menos ' + conSigno(pcListon(), 1) + ' % al año, el dinero sin riesgo (' + comaFija(PUERTA_CUBIERTO.SIN_RIESGO_PCT, 2) + ' %) más ' + PUERTA_CUBIERTO.PRIMA + ' puntos: en la prueba con la historia solo con monedas que tienen contado (y la mitad en cada medio año) y, en papel, a ese ritmo.', 'Auditoría independiente del servidor al día (última auditada: v' + PUERTA.AUDITADA + '; en marcha: v' + VERSION + ').'],
+      'Cazadores cubiertos (desde la v2.15.0), más duro: ganar al menos ' + conSigno(pcListon(), 1) + ' % al año, el dinero sin riesgo (' + comaFija(PUERTA_CUBIERTO.SIN_RIESGO_PCT, 2) + ' %) más ' + PUERTA_CUBIERTO.PRIMA + ' puntos. En la prueba con la historia, solo con monedas que tienen contado, al menos ' + PUERTA_CUBIERTO.HORAS_MIN + ' horas, con t ≥ ' + PUERTA_CUBIERTO.T + ' y la mitad del listón en cada medio año. En papel, solo con monedas que tienen contado, ' + PUERTA_CUBIERTO.DIAS + ' días, t ≥ ' + PUERTA_CUBIERTO.T + ', a ese ritmo y sin caer más del ' + PUERTA_CUBIERTO.CAIDA_MAX + ' %. El dinero sin riesgo se revisa cada mes (con más de ' + PUERTA_CUBIERTO.SIN_RIESGO_DIAS + ' días sin revisar, examen incompleto).', 'Auditoría independiente del servidor al día (última auditada: v' + PUERTA.AUDITADA + '; en marcha: v' + VERSION + ').'],
     nota: 'Puerta del dinero real (desde la v2.13.0): la regla interna de lo mínimo que debe cumplir una estrategia para que la dirección se plantee usar dinero de verdad con ella, empezando con poco. Abierta no es una orden ni una recomendación; cerrada dice qué falta. diasMinimosHasta: cuándo cumpliría los días si sigue sin parar. Los días cuentan desde que esa estrategia empezó en directo con sus reglas de ahora (los cubiertos, desde la v2.9.1). Todo en papel.' };
 }
 

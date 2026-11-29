@@ -132,13 +132,13 @@ const real = JSON.parse(fs.readFileSync(new URL('../../resultados/cazadores/caza
 delete real.periodos.funding_contado; delete real.contado; // el caso «sin prueba con contado»
 const conContado = JSON.parse(JSON.stringify(real));
 conContado.periodos.funding_contado = { horas: 8761, cazadores: [
-  { id: 'cz_cob_20', rent_anual_pct: 9.5, t: 12.3, horas: 8761, caida_max_pct: 0.3, primera_mitad_pct: 4.8, segunda_mitad_pct: 4.7 },
+  { id: 'cz_cob_20', rent_anual_pct: 15.5, t: 12.3, horas: 8761, caida_max_pct: 0.3, primera_mitad_pct: 7.8, segunda_mitad_pct: 7.2 },
   { id: 'cz_cob_liq', rent_anual_pct: -0.4, t: -0.8, horas: 8761, caida_max_pct: 1.2, primera_mitad_pct: -0.3, segunda_mitad_pct: -0.1 },
   { id: 'cz_contra_compra', rent_anual_pct: 50, t: 3, horas: 8761, caida_max_pct: 1 },
   { id: 'cz_cob_50', rent_anual_pct: 'x', t: 1, horas: 1, caida_max_pct: 1 }] };
 conContado.contado = { umbral_volumen: 250000, monedas: { BTC: {}, ETH: {}, HYPE: {} } };
 const h = W.czHistLimpia(conContado, 5);
-check(h.cazadores.cz_cob_20.contado && h.cazadores.cz_cob_20.contado.rentAnualPct === 9.5 && h.cazadores.cz_cob_20.contado.monedas.join() === 'BTC,ETH,HYPE', 'lee la prueba de los cubiertos solo con contado (3 monedas)');
+check(h.cazadores.cz_cob_20.contado && h.cazadores.cz_cob_20.contado.rentAnualPct === 15.5 && h.cazadores.cz_cob_20.contado.monedas.join() === 'BTC,ETH,HYPE', 'lee la prueba de los cubiertos solo con contado (3 monedas)');
 check(!h.cazadores.cz_contra_compra.contado && !h.cazadores.cz_cob_50.contado && h.cazadores.cz_cob_20.periodo === 'funding', 'solo para cubiertos y con números válidos; la prueba principal sigue siendo la de siempre');
 check(!W.czHistLimpia(real, 5).cazadores.cz_cob_20.contado, 'sin periodo de contado, nada');
 const vacio = JSON.parse(JSON.stringify(conContado)); vacio.contado.monedas = {};
