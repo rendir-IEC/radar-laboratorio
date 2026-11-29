@@ -126,5 +126,23 @@ fk = sorted(set((t - k * H, r / 4) for t, r in filas_k for k in range(4)))
 check(len(fk) == 20 and abs(fk[0][1] - 0.0001) < 1e-15, 'funding de Kraken cada 4 h: una cuarta parte en cada hora')
 check(cz.base_kraken('PF_1000PEPEUSD') == ('PEPE', 1000) and cz.base_hl('kPEPE') == ('PEPE', 1000) and cz.base_kraken('PF_XBTUSD') == ('BTC', 1), 'nombres de las monedas en los dos sitios')
 
+# contado en Hyperliquid (29-11-2026): qué perpetuos se pueden cubrir y examen de los cubiertos solo con esos
+check(cz.perpetuos_de('UBTC')[:2] == ['UBTC', 'BTC'] and 'HYPE' in cz.perpetuos_de('HYPE') and 'XAUT' in cz.perpetuos_de('XAUT0') and 'FARTCOIN' in cz.perpetuos_de('UFART') and cz.perpetuos_de(None) == [], 'nombres del contado de Hyperliquid')
+spot = [{'tokens': [{'name': 'USDC', 'index': 0}, {'name': 'HYPE', 'index': 150}, {'name': 'UBTC', 'index': 197}, {'name': 'USDT0', 'index': 268}, {'name': 'XXX', 'index': 300}],
+         'universe': [{'name': '@107', 'tokens': [150, 0]}, {'name': '@142', 'tokens': [197, 0]}, {'name': '@166', 'tokens': [268, 0]}, {'name': '@999', 'tokens': [150, 268]}, {'name': '@500', 'tokens': [300, 0]}]},
+        [{'coin': '@107', 'dayNtlVlm': '9000000'}, {'coin': '@142', 'dayNtlVlm': '50000'}, {'coin': '@166', 'dayNtlVlm': '1e7'}, {'coin': '@999', 'dayNtlVlm': '1e9'}, {'coin': '@500', 'dayNtlVlm': '1e6'}]]
+cont = cz.contado_desde(spot, ['HYPE', 'BTC', 'XXX', 'ETH'])
+check(set(cont) == {'HYPE', 'BTC', 'XXX'} and cont['HYPE']['vol'] == 9e6 and cont['BTC']['par'] == '@142' and cont['BTC']['vol'] == 5e4, 'pares contra USDC que cubren perpetuos (no cuenta HYPE/USDT0 ni monedas sin perpetuo): %s' % sorted(cont))
+check(cz.contado_desde(None, ['BTC']) == {} and cz.contado_desde([{}, []], ['BTC']) == {}, 'sin respuesta, sin contado')
+info = {'desde_funding': horas[0][0], 'desde_precio': horas[0][0], 'hasta': horas[-1][0], 'contado': {'XXX': {'par': '@1', 'token': 'XXX', 'vol': 1e6}, 'YYY': {'par': '@2', 'token': 'YYY', 'vol': 1e3}}}
+r2 = cz.estudiar(horas[:200], [None] * 200, horas, [{} for _ in horas], hs, [None] * len(hs), info, {'universo': 12, 'con_contado': 2})
+fc = r2['periodos'].get('funding_contado')
+check(fc and len(fc['cazadores']) == 5 and list(r2['contado']['monedas']) == ['XXX'] and list(r2['contado']['sin_volumen']) == ['YYY'], 'examen de los cubiertos solo con monedas con contado (XXX sí; YYY tiene poco volumen)')
+hf = [(t, {m: x for m, x in M.items() if m == 'XXX'}) for t, M in horas[:200]]
+Cx, _ = cz.repasar(hf, [c for c in cz.CAZADORES if c['modo'] == 'cubierto'], [None] * 200)
+check(all(abs(f['rent_pct'] - round(math.expm1(Cx['cz'][f['id']]['st']['log']) * 100, 3)) < 0.01 for f in fc['cazadores']), 'da lo mismo que repasar a mano solo con XXX')
+txt2 = cz.informe(r2)
+check('solo con monedas que tienen contado' in txt2 and 'Contado en Hyperliquid' in txt2 and 'NaN' not in json.dumps(r2), 'el informe lo cuenta')
+
 print(('%d FALLOS' % fallos) if fallos else 'todo OK')
 sys.exit(1 if fallos else 0)

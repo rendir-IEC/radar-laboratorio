@@ -117,5 +117,43 @@ check(len(A) <= 5 and ok10 and (not a10 or a10[0]['dos_anos']['rent_pct'] == rou
 check(len({(x['spec']['senal'], x['spec'].get('a'), x['spec'].get('b'), x['spec']['modo']) for x in A}) == len(A) and all({'caida_max_pct', 'peor_semana_pct'} <= set(x['dos_anos']) for x in A), 'cada una de una familia distinta y con su caída y su peor semana')
 check(res2['sugeridas'][:len(A)] == A, 'las ambiciosas van primero')
 
+# --- probabilidad de sobreajuste (CSCV) y propuestas del comité de investigación (29-11-2026) ---
+rng = np.random.default_rng(7)
+ruido = rng.normal(0, 1, size=(60, 16))
+p0 = ex.pbo(ruido)
+check(p0['combinaciones'] == 12870 and 0.3 <= p0['pbo'] <= 0.7, 'PBO de 60 ideas al azar: %s (cerca de 0,5: elegir la mejor es azar)' % p0['pbo'])
+buena = ruido.copy()
+buena[0] += 3.0
+p1 = ex.pbo(buena)
+check(p1['pbo'] <= 0.02 and p1['puesto_medio'] > 0.9, 'PBO con una idea de verdad mejor: %s (puesto medio fuera de muestra %s)' % (p1['pbo'], p1['puesto_medio']))
+check(ex.pbo(ruido[:1])['pbo'] is None, 'con una sola idea no hay selección que medir')
+rr = rng.normal(0.0001, 0.01, 5000)
+check(abs(ex.bloques(rr, 3).sum() - np.log(1 + 3 * rr[5000 - 5000 // 16 * 16:]).sum()) < 1e-9 and ex.bloques(rr, 3).shape == (16,), 'los 16 bloques suman el crecimiento total')
+real = os.path.join(os.path.dirname(__file__), '..', '..', 'investigacion', 'propuestas.json')
+P = ex.leer_propuestas(real)
+check(len(P) == 1 and ex.ident(P[0]['spec']) == 'impulso_720_s_ser_lar_nf_h24' and P[0]['riesgos'] == [1, 2], 'lee la propuesta real del comité: %s' % [ex.ident(x['spec']) for x in P])
+with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as f:
+    json.dump({'version': 1, 'propuestas': [
+        {'id': 'a', 'spec': {'senal': 'impulso', 'a': 720, 'forma': 'signo', 'modo': 'serie', 'lado': 'largos', 'filtro': 'ninguno', 'cada': 24}, 'riesgos': [1, 2, 7], 'fuente': 'x', 'motivo': 'y'},
+        {'id': 'b', 'spec': {'senal': 'inventada', 'a': 5}, 'riesgos': [1]},
+        {'id': 'c', 'spec': {'senal': 'cruce', 'a': 24, 'b': 168, 'forma': 'continua', 'k': 1.0, 'modo': 'seccion', 'lado': 'ambos', 'filtro': 'ninguno', 'cada': 24}, 'riesgos': [2]},
+        {'id': 'd', 'spec': {'senal': 'impulso', 'a': 720, 'forma': 'signo', 'modo': 'serie', 'lado': 'largos', 'filtro': 'ninguno', 'cada': 24}, 'riesgos': [4]}]}, f)
+    rprop = f.name
+P2 = ex.leer_propuestas(rprop)
+check([x['id'] for x in P2] == ['a', 'c'] and P2[0]['riesgos'] == [1, 2] and ex.ident(P2[1]['spec']) == 'cruce_24_168_c1_sec_amb_nf_h24', 'ignora ideas que no existen y riesgos que no están en el examen; k=1.0 vale como 1')
+check(ex.leer_propuestas('/no/existe.json') == [] and ex.leer_propuestas(None) == [], 'sin archivo, sin propuestas')
+res3 = ex.examinar(panel, dias=200, limite=0, con_concentrados=False, propuestas=rprop)
+os.unlink(rprop)
+pb = res3['resumen']['pbo']
+check(set(pb) == {'x1', 'x2', 'x3', 'x5', 'x10', 'contra_funding_x5'} and all(v['pbo'] is None or 0 <= v['pbo'] <= 1 for v in pb.values()), 'el examen publica la PBO por riesgo: ' + ', '.join('%s %s' % (k, v['pbo']) for k, v in pb.items()))
+inv = [x for x in res3['sugeridas'] if x.get('origen') == 'investigacion']
+pasan = [(ex.ident(e['spec']), R) for e in P2 for R in e['riesgos'] if (res3['ideas'][ex.ident(e['spec'])][0] >> ex.RIESGOS.index(R)) & 1]
+check([(x['ident'], x['riesgo']) for x in inv] == pasan and res3['sugeridas'][:len(inv)] == inv, 'las propuestas del comité que aprueban van primero (%d de 3 posibles: %s)' % (len(inv), pasan))
+check(all(x['grupo'] == ('normal' if x['riesgo'] <= 3 else 'arriesgado') and 'Comité de investigación' in x['motivo'] for x in inv), 'con ×1–×3 van al grupo normal, y dicen de dónde vienen')
+amb = [x for x in res3['sugeridas'] if 'ambiciosas' in x['motivo']]
+check(all(pb['x%d' % x['riesgo']]['pbo'] is None or pb['x%d' % x['riesgo']]['pbo'] < ex.PBO_MAX for x in amb), 'no se sugiere ninguna ambiciosa de un riesgo sobreajustado (%d sugeridas)' % len(amb))
+cfs = [x for x in res3['sugeridas'] if x.get('origen') != 'investigacion' and 'ambiciosas' not in x['motivo']]
+check(not cfs or pb['contra_funding_x5']['pbo'] < ex.PBO_MAX, 'ni de la línea contra el funding si está sobreajustada')
+
 print(('%d FALLOS' % fallos) if fallos else 'todo OK')
 sys.exit(1 if fallos else 0)

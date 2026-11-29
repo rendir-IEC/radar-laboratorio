@@ -13,6 +13,11 @@ Datos públicos, sin claves. Hyperliquid: universo con las monedas retiradas (me
 diarias (volumen), velas de 1 h recientes (unas 5000, lo que da su API) y funding horario (con caché entre
 ejecuciones). Kraken Futures: instrumentos, funding histórico y velas de 1 h.
 
+Desde el 29-11-2026 (comité de investigación, propuesta 1): comprueba qué perpetuos tienen contado contra USDC en
+Hyperliquid con volumen suficiente para cubrirse (lista de hoy) y repite el examen de los cubiertos solo con esos
+(periodo «funding_contado»). Es lo que la puerta del dinero real del servidor necesita para dar su examen por completo.
+Aviso: la lista es la de hoy; una moneda pudo no tener contado en parte del año.
+
 Uso: python -m lab.cazadores --salida /tmp/cz [--horas-funding 8760] [--horas-precio 5000] [--cache datos/cazadores]
 """
 import argparse
@@ -48,6 +53,50 @@ CAZADORES = [
     {'id': 'cz_contra_venta', 'nombre': 'Sin cubrir: compra cuando los vendedores pagan demasiado (desde −50 % al año)', 'modo': 'contra', 'lado': 'cortos', 'entra': 0.5, 'sale': 0.15, 'k': 3, 'vol': 1e6},
     {'id': 'cz_contra_ambos', 'nombre': 'Sin cubrir: contra los excesos de los dos lados (desde 75 % al año)', 'modo': 'contra', 'lado': 'ambos', 'entra': 0.75, 'sale': 0.25, 'k': 5, 'vol': 1e6},
 ]
+# --- contado en Hyperliquid (para cubrirse) ---------------------------------------------------------------------
+CONTADO_VOL = 250_000          # $ negociados al día en el par de contado: de sobra para cubrir unos 1.000 €
+ALIAS_CONTADO = {'UBTC': 'BTC', 'UETH': 'ETH', 'USOL': 'SOL', 'UFART': 'FARTCOIN', 'UPUMP': 'PUMP', 'UXPL': 'XPL', 'UENA': 'ENA'}
+
+
+def perpetuos_de(token):
+    """Nombres de perpetuo que puede cubrir un token de contado de Hyperliquid (HYPE→HYPE, UBTC→BTC, XAUT0→XAUT…)."""
+    if not token:
+        return []
+    c = [token]
+    if token in ALIAS_CONTADO:
+        c.append(ALIAS_CONTADO[token])
+    if token.startswith('U') and len(token) > 2:
+        c.append(token[1:])
+    if token.endswith('0') and len(token) > 2:
+        c.append(token[:-1])
+    return list(dict.fromkeys(c))
+
+
+def contado_desde(j, perps):
+    """j: respuesta de spotMetaAndAssetCtxs. perps: nombres de los perpetuos. Devuelve {perpetuo: {'par', 'token', 'vol'}}
+    con el par contra USDC de más volumen que lo cubre."""
+    if not j or len(j) < 2:
+        return {}
+    meta, ctxs = j[0] or {}, j[1] or []
+    tokens = {t.get('index'): t.get('name') for t in meta.get('tokens', [])}
+    vol_por_par = {c.get('coin'): float(c.get('dayNtlVlm') or 0) for c in ctxs if isinstance(c, dict)}
+    perps, out = set(perps), {}
+    for u in meta.get('universe', []):
+        tk = u.get('tokens') or []
+        if len(tk) != 2 or tokens.get(tk[1]) != 'USDC':
+            continue
+        base = tokens.get(tk[0])
+        vol = vol_por_par.get(u.get('name'), 0.0)
+        for p in perpetuos_de(base):
+            if p in perps and (p not in out or vol > out[p]['vol']):
+                out[p] = {'par': u.get('name'), 'token': base, 'vol': vol}
+    return out
+
+
+def contado_hl(perps):
+    return contado_desde(hl({'type': 'spotMetaAndAssetCtxs'}, peso=20), perps)
+
+
 # --- entre exchanges (propuesta) -----------------------------------------------------------------------------------
 PARTE_ENTRE = 2 / 3            # cada pata a ~1,33x: dos tercios del dinero en cada lado sin riesgo de liquidación cercano
 COSTE_LADO = 0.00045 + 0.0005 + 2 * 0.00025  # por unidad de pareja y por sentido: toma en Hyperliquid y en Kraken + diferencial
@@ -563,7 +612,10 @@ def montar(horas_funding, horas_precio, cache, registro):
                 cob[coin] = (fund[coin][t + H], fk[coin][t + H])
         horas_e.append((t, M))
         cobros_e.append(cob)
-    info = {'desde_funding': ini_f, 'desde_precio': ini_p, 'hasta': fin}
+    contado = contado_hl([c for c, _ in uni])
+    registro['con_contado'] = len(contado)
+    registro['con_contado_y_volumen'] = sum(1 for v in contado.values() if v['vol'] >= CONTADO_VOL)
+    info = {'desde_funding': ini_f, 'desde_precio': ini_p, 'hasta': fin, 'contado': contado}
     return horas_f, cobros_f, horas_p, cobros_p, horas_e, cobros_e, info
 
 
@@ -582,6 +634,19 @@ def estudiar(horas_f, cobros_f, horas_p, cobros_p, horas_e, cobros_e, info, regi
         out['periodos']['funding'] = {'desde': fecha(info['desde_funding']), 'hasta': fecha(info['hasta']), 'horas': len(horas_f),
                                       'explicacion': 'Los 5 cubiertos con todo el funding horario disponible (no dependen del precio).',
                                       'cazadores': filas, 'equipo_cubiertos': eq}
+    contado = info.get('contado')
+    if horas_f and contado is not None:
+        cubre = {m for m, v in contado.items() if v['vol'] >= CONTADO_VOL}
+        hf = [(t, {m: x for m, x in M.items() if m in cubre}) for t, M in horas_f]
+        cf = None if cobros_f is None else [None if cob is None else {m: x for m, x in cob.items() if m in cubre} for cob in cobros_f]
+        C, s = repasar(hf, cub, cf)
+        filas, eq = resumen(C, s, cub, len(hf))
+        out['periodos']['funding_contado'] = {'desde': fecha(info['desde_funding']), 'hasta': fecha(info['hasta']), 'horas': len(hf),
+                                              'explicacion': 'Los 5 cubiertos con todo el funding, pero solo en las monedas con contado contra USDC en Hyperliquid y más de %d $ al día (lista de hoy: %d monedas).' % (CONTADO_VOL, len(cubre)),
+                                              'cazadores': filas, 'equipo_cubiertos': eq}
+        out['contado'] = {'umbral_volumen': CONTADO_VOL, 'monedas': {m: contado[m] for m in sorted(cubre)},
+                          'sin_volumen': {m: contado[m] for m in sorted(set(contado) - cubre)},
+                          'aviso': 'Lista de pares de contado de hoy: una moneda pudo no tener contado en parte del periodo.'}
     if horas_p:
         C, s = repasar(horas_p, CAZADORES, cobros_p)
         filas, eq = resumen(C, s, CAZADORES, len(horas_p))
@@ -603,8 +668,11 @@ def informe(r):
     reg = r.get('registro', {})
     L.append('Universo de Hyperliquid: %s perpetuos (%s ya retirados); %s llegaron a 1 M$ al día. Kraken Futures: %s perpetuos; en los dos sitios: %s.' % (
         reg.get('universo'), reg.get('retiradas'), reg.get('con_volumen'), reg.get('kraken_perpetuos'), reg.get('en_los_dos')))
+    if 'contado' in r:
+        L.append('Contado en Hyperliquid contra USDC: %d perpetuos lo tienen; %d con más de %d $ al día: %s.' % (
+            reg.get('con_contado', 0), len(r['contado']['monedas']), r['contado']['umbral_volumen'], ', '.join(r['contado']['monedas']) or 'ninguno'))
     for clave, p in r['periodos'].items():
-        L += ['', '## ' + {'funding': 'Cubiertos, con todo el funding', 'precio': 'Los 8, con precio', 'entre_exchanges': 'Entre exchanges'}[clave],
+        L += ['', '## ' + {'funding': 'Cubiertos, con todo el funding', 'funding_contado': 'Cubiertos, solo con monedas que tienen contado', 'precio': 'Los 8, con precio', 'entre_exchanges': 'Entre exchanges'}[clave],
               '%s → %s (%d horas). %s' % (p['desde'], p['hasta'], p['horas'], p['explicacion']), '',
               '| Cazador | Resultado | Al año | t | Caída máx. | Semanas + | Con posición | Costes |', '|---|---:|---:|---:|---:|---:|---:|---:|']
         for f in p['cazadores']:

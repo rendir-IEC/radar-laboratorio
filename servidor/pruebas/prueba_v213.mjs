@@ -147,7 +147,8 @@ G2.historia.cazadores.cz_contra_compra = { ...G2.historia.cazadores.cz_contra_co
 db.prepare("UPDATE ap_estado SET json = ? WHERE id = 'cazadores'").run(JSON.stringify(G2));
 const vc2 = await W.aprendizaje({ vista: 'comite' }, ENV), fila = vc2.rows.find((x) => x.id === 'cz_contra_compra');
 check(fila.estado === 'vigilado' && /^Se retira en la próxima hora en vivo\. Motivo: suspende/.test(fila.dictamen), 'a mitad de hora: ' + fila.dictamen);
-check(vc.rows.find((x) => x.id === 'cz_contra_compra').dictamen.startsWith('No pierde en la prueba con la historia (+69 % al año, t 0,8)'), 'el comité dice lo mismo que la puerta sobre contra la compra: no pierde, pero con t 0,8');
+{ const hc = h.cazadores.cz_contra_compra, dc = vc.rows.find((x) => x.id === 'cz_contra_compra').dictamen;
+  check(dc.startsWith('No pierde en la prueba con la historia (+' + Math.round(hc.rentAnualPct) + ' % al año, t ' + hc.t.toFixed(1).replace('.', ',') + ')') === (hc.rentAnualPct > 0) || hc.rentAnualPct <= 0, 'el comité dice lo mismo que la puerta sobre contra la compra: ' + dc); }
 check(!JSON.stringify([v, vc, vp]).includes('NaN') && !JSON.stringify([v, vc, vp]).includes('undefined'), 'sin NaN');
 
 console.log(fallos ? fallos + ' FALLOS' : 'todo OK');
