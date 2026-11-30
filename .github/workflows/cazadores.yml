@@ -42,6 +42,8 @@ jobs:
           key: cazadores-${{ github.run_id }}
           restore-keys: cazadores-
       - name: Descargar y repasar
+        env:
+          LAB_DATOS: datos/cazadores   # las velas de 1 h de Binance de la prueba de ADL, guardadas con el funding
         run: python -m lab.cazadores --salida /tmp/cz --cache datos/cazadores
       - name: Guardar lo descargado
         if: always()

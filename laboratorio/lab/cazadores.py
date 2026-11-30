@@ -18,6 +18,12 @@ Hyperliquid con volumen suficiente para cubrirse (lista de hoy) y repite el exam
 (periodo «funding_contado»). Es lo que la puerta del dinero real del servidor necesita para dar su examen por completo.
 Aviso: la lista es la de hoy; una moneda pudo no tener contado en parte del año.
 
+Desde el 30-11-2026 (comité de investigación, propuesta 3 de la ronda del 29-11; registro previo, 6.º intento de la
+familia de cubiertos, sin variantes): «cubierto siempre» en las monedas con contado (a partes iguales, 2/3 del dinero
+en contado, sin umbral de entrada) y prueba de ADL (en la peor caída de 24 h de cada moneda desde 2021, el ADL cierra
+la pata vendida y el contado queda sin cubrir esas 24 h). Se abandona como candidato al dinero real si, después de
+costes, gana menos del 3,5 % al año o si la pérdida de la prueba de ADL supera 2 años de cobro neto.
+
 Uso: python -m lab.cazadores --salida /tmp/cz [--horas-funding 8760] [--horas-precio 5000] [--cache datos/cazadores]
 """
 import argparse
@@ -391,6 +397,136 @@ def resumen(C, series, reglas, horas_total):
     return filas, eq
 
 
+# --- cubierto siempre y prueba de ADL (propuesta 3 del comité de investigación, 29-11-2026) -------------------------
+COMISION_CONTADO = 0.00070     # tarifa base de toma en el contado de Hyperliquid
+COMISION_PERP = 0.00045        # tarifa base de toma en los perpetuos de Hyperliquid
+COSTE_SIEMPRE = COMISION_CONTADO + COMISION_PERP + COSTE_CARRY / 2   # por sentido y por unidad de pareja: las dos comisiones y el coste de la prueba de la mañana
+SIEMPRE_ABANDONO_ANUAL = 3.5   # % al año después de costes: depósito del BCE (2,50 %) + 1 punto por el riesgo de la plataforma
+SIEMPRE_ABANDONO_ADL_ANOS = 2  # la pérdida de la prueba de ADL no puede superar 2 años de cobro neto
+
+
+def siempre_cubierto(horas_f, cobros_f, cubre):
+    """Contado comprado y perpetuo vendido siempre, a partes iguales en las monedas de `cubre` que están cotizando
+    (desde su primer funding hasta el último del periodo, para que un hueco de datos no haga entrar y salir), con
+    PARTE_CARRY del dinero en cada pata y sin umbral: cobra todo el funding, positivo o negativo. Cobra en cada hora
+    con lo decidido la hora anterior (el funding de la hora siguiente, como el repaso), y paga entrar, salir y
+    reequilibrar cuando cambia el número de monedas. Devuelve (fila, serie)."""
+    primero, ultimo = {}, {}
+    for t, M in horas_f:
+        for m in M:
+            if m in cubre:
+                primero.setdefault(m, t)
+                ultimo[m] = t
+    st, serie = stats(), []
+    w, f_visto, coste, costes, giro_tot, dentro = {}, {}, 0.0, 0.0, 0.0, 0
+    for i, (t, M) in enumerate(horas_f):
+        if w:
+            cob = (cobros_f[i - 1] if cobros_f is not None and i > 0 else None) or {}
+            x = sum(q * PARTE_CARRY * cob.get(m, f_visto.get(m, 0.0)) for m, q in w.items()) - coste
+            coste = 0.0
+            suma(st, max(-0.99, x))
+            serie.append(x)
+            dentro += 1
+        vivas = sorted(m for m in primero if primero[m] <= t <= ultimo[m])
+        nuevo_w = {m: 1.0 / len(vivas) for m in vivas} if vivas else {}
+        g = giro(nuevo_w, w)
+        coste = g * PARTE_CARRY * COSTE_SIEMPRE
+        costes += coste
+        giro_tot += g
+        w = nuevo_w
+        for m in w:
+            if m in M:
+                f_visto[m] = M[m]['f']
+    salida = giro({}, w) * PARTE_CARRY * COSTE_SIEMPRE   # salir al final del periodo también cuesta
+    if st['n'] and (coste or salida):
+        st['log'] += math.log1p(-(coste + salida))
+        costes += salida
+    fila = {'id': 'cz_cob_siempre', 'cazador': 'Cubierto siempre en las monedas con contado (a partes iguales, sin umbral)', 'modo': 'cubierto'}
+    fila.update(medir(st, len(horas_f), serie))
+    fila['horas_con_posicion_pct'] = round(dentro / max(len(horas_f), 1) * 100, 1)
+    fila['costes_pct'] = round(costes * 100, 3)
+    fila['giro_anual'] = round(giro_tot * 8760 / max(st['n'], 1), 1)
+    fila['monedas'] = sorted(primero)
+    return fila, serie
+
+
+def peor_caida_24h(serie):
+    """serie: lista de (t_ms, cierre) en orden, cada hora (o cada día). Peor caída de un cierre al primero que está a
+    24 h o más (en %, negativa) y cuándo."""
+    if len(serie) < 2:
+        return None
+    ts = np.array([t for t, _ in serie], dtype=np.int64)
+    px = np.array([c for _, c in serie], dtype=np.float64)
+    j = np.searchsorted(ts, ts + 24 * H)
+    ok = (j < len(ts)) & (px > 0)
+    if not ok.any():
+        return None
+    i = np.nonzero(ok)[0]
+    jj = j[ok]
+    r = px[jj] / px[i] - 1
+    k = int(np.argmin(r))
+    return {'caida_pct': round(float(r[k]) * 100, 2), 'desde': fecha(int(ts[i[k]])), 'hasta': fecha(int(ts[jj[k]]))}
+
+
+def caidas_24h(monedas, registro):
+    """Peor caída de 24 h de cada moneda desde 2021: velas de 1 h de Binance (archivo público) si existen; si no, velas
+    diarias de Hyperliquid desde que cotiza allí. Y la peor caída de 24 h de la cesta a partes iguales de las que
+    tienen velas de 1 h a la vez (el caso de un ADL en todas en la misma caída)."""
+    from .datos import descargar_binance, _cargar_binance
+    try:
+        descargar_binance(list(monedas), registro=registro)
+    except Exception as e:  # sin Binance, se usa Hyperliquid
+        registro['adl_binance_error'] = str(e)[:200]
+    out, horarias = {}, {}
+    for coin in sorted(monedas):
+        kl, _ = _cargar_binance(coin)
+        if kl.shape[0] > 24 * 30:
+            kl = kl[np.argsort(kl[:, 0])]
+            serie = [(int(t) + H, float(c)) for t, c in kl[:, :2]]   # cierre de la vela = apertura + 1 h
+            fuente = 'Binance, velas de 1 h desde %s' % fecha(serie[0][0])[:10]
+            horarias[coin] = dict(serie)
+        else:
+            v = velas(coin, '1d', int(dt.datetime(2021, 1, 1, tzinfo=dt.timezone.utc).timestamp() * 1000), int(time.time() * 1000))
+            serie = [(t + 24 * H, c) for t, c, _ in v]
+            fuente = 'Hyperliquid, velas diarias desde %s' % (fecha(serie[0][0])[:10] if serie else '—')
+        p = peor_caida_24h(serie)
+        if p:
+            p['fuente'] = fuente
+            out[coin] = p
+    cesta = None
+    if len(horarias) >= 2:
+        comunes = sorted(set.intersection(*[set(d) for d in horarias.values()]))
+        if len(comunes) > 48:
+            base = {c: horarias[c][comunes[0]] for c in horarias}
+            idx = [(t, sum(horarias[c][t] / base[c] for c in horarias) / len(horarias)) for t in comunes]
+            cesta = peor_caida_24h(idx)
+            if cesta:
+                cesta['monedas'] = sorted(horarias)
+    return {'monedas': out, 'cesta': cesta}
+
+
+def prueba_adl(fila, caidas, n_monedas):
+    """Pérdida si el ADL cierra la pata vendida en la peor caída de 24 h y el contado (PARTE_CARRY del dinero, repartido
+    a partes iguales) queda sin cubrir esas 24 h: (a) cada moneda en su peor día, sola; (b) todas a la vez en la peor caída
+    de la cesta; (c) lo peor: cada una en su peor día, todas a la vez. Comparada con 2 años de cobro neto."""
+    mon = (caidas or {}).get('monedas') or {}
+    if not mon or not n_monedas:
+        return None
+    parte = PARTE_CARRY / n_monedas
+    por_moneda = {m: round(parte * v['caida_pct'], 2) for m, v in mon.items()}
+    peor_sola = min(por_moneda.values())
+    todas_su_peor = round(sum(por_moneda.values()), 2)
+    cesta = (caidas or {}).get('cesta')
+    en_la_cesta = round(PARTE_CARRY * cesta['caida_pct'], 2) if cesta else None
+    anual = fila.get('rent_anual_pct', 0.0)
+    dos_anos = round(((1 + anual / 100) ** 2 - 1) * 100, 2)
+    referencia = en_la_cesta if en_la_cesta is not None else todas_su_peor
+    return {'perdida_por_moneda_pct': por_moneda, 'peor_una_moneda_pct': peor_sola, 'todas_en_la_peor_caida_de_la_cesta_pct': en_la_cesta,
+            'todas_en_su_peor_dia_pct': todas_su_peor, 'cobro_neto_2_anos_pct': dos_anos,
+            'supera_2_anos': bool(-referencia > dos_anos), 'referencia': 'cesta' if en_la_cesta is not None else 'cada una en su peor día',
+            'explicacion': 'Con %d monedas a partes iguales, cada una lleva el %.1f %% del dinero en contado; si el ADL cierra la pata vendida al empezar la caída, el contado cae sin cubrir 24 h.' % (n_monedas, parte * 100)}
+
+
 # --- datos ----------------------------------------------------------------------------------------------------------
 def _get_kraken(url):
     estado, b = _http(url, intentos=4, timeout=60)
@@ -616,6 +752,12 @@ def montar(horas_funding, horas_precio, cache, registro):
     registro['con_contado'] = len(contado)
     registro['con_contado_y_volumen'] = sum(1 for v in contado.values() if v['vol'] >= CONTADO_VOL)
     info = {'desde_funding': ini_f, 'desde_precio': ini_p, 'hasta': fin, 'contado': contado}
+    cubre = [m for m, v in contado.items() if v['vol'] >= CONTADO_VOL]
+    if cubre:
+        try:
+            info['caidas'] = caidas_24h(cubre, registro)
+        except Exception as e:  # la prueba de ADL no debe tumbar el examen
+            registro['adl_error'] = str(e)[:200]
     return horas_f, cobros_f, horas_p, cobros_p, horas_e, cobros_e, info
 
 
@@ -649,6 +791,22 @@ def estudiar(horas_f, cobros_f, horas_p, cobros_p, horas_e, cobros_e, info, regi
         out['contado'] = {'umbral_volumen': CONTADO_VOL, 'monedas': {m: contado[m] for m in sorted(cubre)},
                           'sin_volumen': {m: contado[m] for m in sorted(set(contado) - cubre)},
                           'aviso': 'Lista de pares de contado de hoy: una moneda pudo no tener contado en parte del periodo.'}
+        # propuesta 3 del comité (29-11-2026): cubierto siempre en esas monedas y prueba de ADL
+        fila, _ = siempre_cubierto(hf, cf, cubre)
+        adl = prueba_adl(fila, info.get('caidas') or {}, len(fila['monedas']))
+        abandono = []
+        if not fila.get('rent_anual_pct', 0) >= SIEMPRE_ABANDONO_ANUAL:
+            abandono.append('gana %s %% al año después de costes, menos del %s %% (depósito del BCE + 1 punto)' % (fila.get('rent_anual_pct'), SIEMPRE_ABANDONO_ANUAL))
+        if adl and adl['supera_2_anos']:
+            abandono.append('la pérdida de la prueba de ADL (%s %%) supera 2 años de cobro neto (%s %%)' % (adl['todas_en_la_peor_caida_de_la_cesta_pct'] if adl['referencia'] == 'cesta' else adl['todas_en_su_peor_dia_pct'], adl['cobro_neto_2_anos_pct']))
+        if adl is None:
+            abandono.append('sin prueba de ADL (faltan las caídas de 24 h)')
+        out['periodos']['siempre_cubierto'] = {
+            'desde': fecha(info['desde_funding']), 'hasta': fecha(info['hasta']), 'horas': len(hf),
+            'explicacion': 'Propuesta 3 del comité de investigación (registro previo del 29-11-2026, 6.º intento de los cubiertos, sin variantes): contado comprado y perpetuo vendido siempre, a partes iguales en las %d monedas con contado, 2/3 del dinero en cada pata, sin umbral. Costes por sentido: contado %.3f %% + perpetuo %.3f %% + %.3f %% (el de la prueba de la mañana), sobre 2/3 del dinero.' % (len(cubre), COMISION_CONTADO * 100, COMISION_PERP * 100, COSTE_CARRY / 2 * 100),
+            'cazadores': [fila], 'adl': adl, 'caidas_24h': info.get('caidas'),
+            'reglas_de_abandono': 'Se abandona como candidato al dinero real si, después de costes, gana menos del %s %% al año o si la pérdida de la prueba de ADL supera %d años de cobro neto.' % (SIEMPRE_ABANDONO_ANUAL, SIEMPRE_ABANDONO_ADL_ANOS),
+            'veredicto': 'se abandona: ' + '; '.join(abandono) if abandono else 'sigue: cumple las dos reglas del registro previo'}
     if horas_p:
         C, s = repasar(horas_p, CAZADORES, cobros_p)
         filas, eq = resumen(C, s, CAZADORES, len(horas_p))
@@ -674,13 +832,19 @@ def informe(r):
         L.append('Contado en Hyperliquid contra USDC: %d perpetuos lo tienen; %d con más de %d $ al día: %s.' % (
             reg.get('con_contado', 0), len(r['contado']['monedas']), r['contado']['umbral_volumen'], ', '.join(r['contado']['monedas']) or 'ninguno'))
     for clave, p in r['periodos'].items():
-        L += ['', '## ' + {'funding': 'Cubiertos, con todo el funding', 'funding_contado': 'Cubiertos, solo con monedas que tienen contado', 'precio': 'Los 8, con precio', 'entre_exchanges': 'Entre exchanges'}[clave],
+        L += ['', '## ' + {'funding': 'Cubiertos, con todo el funding', 'funding_contado': 'Cubiertos, solo con monedas que tienen contado', 'siempre_cubierto': 'Cubierto siempre en las monedas con contado, con prueba de ADL', 'precio': 'Los 8, con precio', 'entre_exchanges': 'Entre exchanges'}[clave],
               '%s → %s (%d horas). %s' % (p['desde'], p['hasta'], p['horas'], p['explicacion']), '',
               '| Cazador | Resultado | Al año | t | Caída máx. | Semanas + | Con posición | Costes |', '|---|---:|---:|---:|---:|---:|---:|---:|']
         for f in p['cazadores']:
             L.append('| %s | %s %% | %s %% | %s | %s %% | %s %% | %s %% | %s %% |' % (
                 f['cazador'], f.get('rent_pct', '—'), f.get('rent_anual_pct', '—'), f.get('t', '—'), f.get('caida_max_pct', '—'),
                 f.get('semanas_positivas_pct', '—'), f.get('horas_con_posicion_pct', '—'), f.get('costes_pct', '—')))
+        if clave == 'siempre_cubierto':
+            a = p.get('adl') or {}
+            L += ['', 'Prueba de ADL: %s Peor caída de una moneda sola: %s %% del dinero; todas a la vez en la peor caída de la cesta: %s %%; cada una en su peor día a la vez: %s %%. Cobro neto de 2 años: %s %%.' % (
+                a.get('explicacion', 'sin datos.'), a.get('peor_una_moneda_pct', '—'), a.get('todas_en_la_peor_caida_de_la_cesta_pct', '—'), a.get('todas_en_su_peor_dia_pct', '—'), a.get('cobro_neto_2_anos_pct', '—')),
+                  '', p['reglas_de_abandono'], '', '**Veredicto: ' + p['veredicto'] + '.**']
+            continue
         eq = p.get('equipo') or p.get('equipo_cubiertos') or {}
         L.append('| **Equipo** | %s %% | %s %% | %s | %s %% | %s %% | | |' % (eq.get('rent_pct', '—'), eq.get('rent_anual_pct', '—'), eq.get('t', '—'),
                                                                         eq.get('caida_max_pct', '—'), eq.get('semanas_positivas_pct', '—')))

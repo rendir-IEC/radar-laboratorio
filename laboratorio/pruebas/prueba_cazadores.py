@@ -147,5 +147,39 @@ check('funding_contado' not in r3['periodos'] and 'contado' not in r3 and 'conta
 txt2 = cz.informe(r2)
 check('solo con monedas que tienen contado' in txt2 and 'Contado en Hyperliquid' in txt2 and 'NaN' not in json.dumps(r2), 'el informe lo cuenta')
 
+# cubierto siempre y prueba de ADL (propuesta 3 del comité, 30-11-2026)
+t0 = 1_780_000_000_000 // H * H
+hs3 = [(t0 + i * H, {'AAA': {'px': 1.0, 'f': 0.10 / 8760, 'vol': 1e6}, 'BBB': {'px': 1.0, 'f': 0.10 / 8760, 'vol': 1e6}, 'ZZZ': {'px': 1.0, 'f': 5.0 / 8760, 'vol': 1e6}}) for i in range(2000)]
+cob3 = [{m: x['f'] for m, x in M.items()} for _, M in hs3]
+f3, s3 = cz.siempre_cubierto(hs3, cob3, {'AAA', 'BBB'})
+esperado = (math.exp(math.log1p(2 / 3 * 0.10 / 8760) * 1999 + math.log1p(-2 / 3 * cz.COSTE_SIEMPRE) + math.log1p(-2 / 3 * cz.COSTE_SIEMPRE)) - 1) * 100
+check(f3['monedas'] == ['AAA', 'BBB'] and abs(f3['rent_pct'] - esperado) < 0.01 and f3['horas_con_posicion_pct'] > 99 and len(s3) == 1999,
+      'cubierto siempre: con funding fijo del 10 %% cobra 2/3 y paga entrar y salir (%.3f %% frente a %.3f %%), y no toca ZZZ (sin contado)' % (f3['rent_pct'], esperado))
+hs4 = [(t, {m: x for m, x in M.items() if not (m == 'BBB' and 500 <= i < 510)}) for i, (t, M) in enumerate(hs3)]
+f4, _ = cz.siempre_cubierto(hs4, cob3, {'AAA', 'BBB'})
+check(abs(f4['rent_pct'] - f3['rent_pct']) < 0.01, 'un hueco de 10 h en los datos de una moneda no la hace salir y entrar (sin costes de más)')
+hs5 = [(t, dict(M, CCC={'px': 1.0, 'f': -0.2 / 8760, 'vol': 1e6})) if i >= 1000 else (t, M) for i, (t, M) in enumerate(hs3)]
+cob5 = [{m: x['f'] for m, x in M.items()} for _, M in hs5]
+f5, _ = cz.siempre_cubierto(hs5, cob5, {'AAA', 'BBB', 'CCC'})
+check(f5['rent_pct'] < f3['rent_pct'] and f5['giro_anual'] > f3['giro_anual'], 'una moneda que entra a mitad y paga funding negativo: reequilibra (cuesta) y resta')
+serie = [(t0 + i * H, 100.0) for i in range(30)] + [(t0 + (30 + i) * H, 100.0 - i) for i in range(30)]
+pc = cz.peor_caida_24h(serie)
+check(pc and abs(pc['caida_pct'] - round((71 / 95 - 1) * 100, 2)) < 1e-9, 'peor caída de 24 h: de 95 a 71 (%s %%)' % (pc and pc['caida_pct']))
+check(cz.peor_caida_24h([(t0, 1.0)]) is None and cz.peor_caida_24h([]) is None, 'sin datos suficientes, sin caída')
+adl = cz.prueba_adl({'rent_anual_pct': 5.0}, {'monedas': {'AAA': {'caida_pct': -30.0}, 'BBB': {'caida_pct': -60.0}}, 'cesta': {'caida_pct': -36.0}}, 2)
+check(adl['perdida_por_moneda_pct'] == {'AAA': -10.0, 'BBB': -20.0} and adl['todas_en_la_peor_caida_de_la_cesta_pct'] == -24.0 and adl['cobro_neto_2_anos_pct'] == 10.25 and adl['supera_2_anos'] is True,
+      'prueba de ADL: 1/3 del dinero en contado de cada una; la cesta cae un 36 % → −24 % del dinero, más que 2 años de cobro (10,25 %)')
+adl2 = cz.prueba_adl({'rent_anual_pct': 5.0}, {'monedas': {'AAA': {'caida_pct': -6.0}}, 'cesta': None}, 2)
+check(adl2['referencia'] == 'cada una en su peor día' and adl2['supera_2_anos'] is False and cz.prueba_adl({}, {}, 2) is None, 'sin cesta usa cada una en su peor día; sin caídas, sin prueba')
+info5 = dict(info, contado={'AAA': {'par': '@1', 'token': 'AAA', 'vol': 1e6}, 'BBB': {'par': '@2', 'token': 'BBB', 'vol': 1e6}},
+             caidas={'monedas': {'AAA': {'caida_pct': -30.0}, 'BBB': {'caida_pct': -60.0}}, 'cesta': {'caida_pct': -36.0}})
+r5 = cz.estudiar(hs3, cob3, hs3[:100], [{} for _ in range(100)], [], [], dict(info5, desde_funding=hs3[0][0], hasta=hs3[-1][0]), {})
+ps = r5['periodos'].get('siempre_cubierto')
+check(ps and ps['cazadores'][0]['id'] == 'cz_cob_siempre' and ps['veredicto'].startswith('se abandona') and 'ADL' in ps['veredicto'] and '3.5' not in ps['veredicto'].split('ADL')[0],
+      'el examen publica el cubierto siempre con su veredicto (gana más del 3,5 % pero la prueba de ADL lo tumba): ' + (ps or {}).get('veredicto', ''))
+r6 = cz.estudiar(hs3, cob3, hs3[:100], [{} for _ in range(100)], [], [], dict(info5, caidas=None, desde_funding=hs3[0][0], hasta=hs3[-1][0]), {})
+check('sin prueba de ADL' in r6['periodos']['siempre_cubierto']['veredicto'], 'sin caídas de 24 h no da el visto bueno')
+md = cz.informe(r5)
+check('Cubierto siempre' in md and 'Veredicto: se abandona' in md, 'el informe lo cuenta')
 print(('%d FALLOS' % fallos) if fallos else 'todo OK')
 sys.exit(1 if fallos else 0)
