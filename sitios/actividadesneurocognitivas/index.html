@@ -71,6 +71,10 @@ nav a.l:hover{opacity:1;text-decoration:underline}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;justify-items:center}
 .nums span{width:100%;aspect-ratio:1;max-width:62px;display:grid;place-items:center;font-weight:700;font-size:26px;border-radius:50%;border:2px dashed #cfc5dd}
 .nums span.c{border:3px solid #c2416a}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.words span{font-size:17px;font-weight:700;padding:5px 9px;border-radius:20px;border:2px dashed #cfc5dd}
+.words span.k{background:#efe8fa;border:2px solid #efe8fa}
+.words span.c{border:3px solid #c2416a}
 .objs{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center}
 .objs svg{width:46px;height:46px}
 .objs .w{font-weight:700;font-size:19px;border-bottom:2px solid #cfc5dd;padding-bottom:2px}
@@ -138,7 +142,7 @@ footer a{color:#fff}
 <header class="hero band" id="inicio">
   <div class="in">
     <h1>Fichas de estimulación cognitiva para imprimir, hechas para su enfermedad, su fase y sus estudios</h1>
-    <p class="sub">No es lo mismo un Parkinson que un Alzheimer, ni un deterioro leve que uno avanzado, ni alguien que apenas fue a la escuela que alguien con carrera. Elige su perfil, descarga un mes de fichas e imprímelas en casa o en el centro. Y si no hay ninguna enfermedad, también hay fichas para mantener la mente activa o para buscar un reto de verdad.</p>
+    <p class="sub">No es lo mismo un Parkinson que un Alzheimer, ni un deterioro leve que uno avanzado, ni alguien que apenas fue a la escuela que alguien con carrera. Elige su perfil, descarga un mes de fichas e imprímelas en casa o en el centro. Y si no hay ninguna enfermedad, estamos preparando fichas para mantener la mente activa o para buscar un reto de verdad.</p>
     <div class="cta"><a class="btn y" href="muestra-gratis-alzheimer-leve.pdf" download>Descargar 5 fichas gratis</a><a class="btn o" href="#buscar">Encontrar sus fichas</a></div>
     <div class="sheets" aria-label="Tres fichas de ejemplo">
       <article class="sheet">
@@ -152,31 +156,26 @@ footer a{color:#fff}
       <article class="sheet">
         <span class="tag">Parkinson, demencia leve</span>
         <h3>Atención</h3>
-        <p class="q">Rodea el 7 solo cuando va justo después de un 3.</p>
-        <div class="nums"><span>3</span><span class="c">7</span><span>1</span><span>7</span><span>5</span><span>3</span><span class="c">7</span><span>3</span></div>
-        <p class="foot">Casillas grandes para rodear, sin escribir y sin tiempo.</p>
+        <p class="q">Rodea en esta cita el día, la hora y el nombre de la doctora.</p>
+        <p class="q" style="font-weight:400">Centro de salud: <b>jueves 18</b>, a las <b>9:40</b>, con la doctora <b>Ruiz</b>. Traer la tarjeta.</p>
+        <p class="foot">En vez de copiar la cita, se rodea lo importante. Nada se cronometra.</p>
       </article>
       <article class="sheet">
         <span class="tag">Cuerpos de Lewy, moderada</span>
-        <h3>Lenguaje</h3>
-        <p class="q">¿Cuál sobra? Rodéalo y di por qué.</p>
-        <div class="objs">
-          <svg viewBox="0 0 48 48" role="img" aria-label="Taza"><path d="M9 14h24v16a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z" fill="#3d2466"/><path d="M33 18h4a5 5 0 0 1 0 10h-4" fill="none" stroke="#3d2466" stroke-width="3.5"/></svg><span class="w">Taza</span>
-          <svg viewBox="0 0 48 48" role="img" aria-label="Plato"><ellipse cx="24" cy="25" rx="21" ry="12" fill="none" stroke="#3d2466" stroke-width="3.5"/><ellipse cx="24" cy="25" rx="11" ry="6" fill="none" stroke="#3d2466" stroke-width="2.5"/></svg><span class="w">Plato</span>
-          <svg viewBox="0 0 48 48" role="img" aria-label="Cuchara"><ellipse cx="15" cy="15" rx="7.5" ry="10.5" transform="rotate(-45 15 15)" fill="#3d2466"/><path d="M21 21l20 20" stroke="#3d2466" stroke-width="4.5" stroke-linecap="round"/></svg><span class="w">Cuchara</span>
-          <svg viewBox="0 0 48 48" role="img" aria-label="Llave"><circle cx="15" cy="24" r="9" fill="none" stroke="#3d2466" stroke-width="4.5"/><path d="M24 24h18M36 24v7M41 24v5" stroke="#3d2466" stroke-width="4.5" stroke-linecap="round"/></svg><span class="w">Llave</span>
-        </div>
-        <p class="foot">Dibujos claros, sin figuras que confundan.</p>
+        <h3>Atención</h3>
+        <p class="q">En cada fila, rodea las palabras iguales a la del recuadro.</p>
+        <div class="words"><span class="k">MESA</span><span>MEZA</span><span class="c">MESA</span><span>MOSA</span><span class="c">MESA</span><span>MASA</span></div>
+        <p class="foot">Filas limpias, sin líneas que se crucen ni figuras que confundan.</p>
       </article>
     </div>
-    <p class="note">Ejemplos de fichas. La muestra gratuita es real y se descarga al momento.</p>
+    <p class="note">Ejercicios sacados de los packs. La muestra gratuita es real y se descarga al momento.</p>
   </div>
 </header>
 
 <section class="band" id="buscar">
   <div class="in">
-    <h2>Encuentra sus fichas, hechas a su medida</h2>
-    <p class="lead">Cuanto más nos cuentes, más suyas serán: la dificultad, el tamaño de la letra, la forma de responder y los temas de cada ficha.</p>
+    <h2>Encuentra su pack</h2>
+    <p class="lead">La enfermedad, la fase y los estudios deciden las fichas; la edad, los nombres y los hechos de su época. Cómo escribe, cómo ve, sus gustos y su región nos sirven para preparar los packs a medida, que llegarán más adelante.</p>
     <div class="finder">
       <form id="f" novalidate>
         <label class="lb" for="enf">¿Para quién son?</label>
@@ -211,8 +210,8 @@ footer a{color:#fff}
     <h2 id="entrenamiento" style="margin-top:56px">Entrenamiento cognitivo sin enfermedad</h2>
     <p class="lead">Para quien está bien y quiere mantener el hábito, o para quien busca un reto de verdad. Son práctica y entretenimiento: no previenen ninguna enfermedad ni aumentan la inteligencia.</p>
     <div class="ill">
-      <article class="card"><h3>Mente activa</h3><p><b>Para quién:</b> personas sin alteración cognitiva, a partir de los 50 años o al jubilarse, y quien nota algún despiste propio de la edad.</p><p><b>Qué trae:</b> un rato al día de atención, memoria, lenguaje, razonamiento, orientación en el espacio y cálculo, en tres niveles, con ejercicios parecidos a tareas reales: planificar un viaje, cuadrar un presupuesto o resumir una noticia.</p></article>
-      <article class="card"><h3>Alto rendimiento</h3><p><b>Para quién:</b> adultos que buscan un reto exigente: profesionales, jubilados muy activos y aficionados a la lógica y los pasatiempos difíciles.</p><p><b>Qué trae:</b> lógica de varios pasos, memoria de trabajo, cálculo mental, planificación con condiciones y lenguaje avanzado. Con la práctica se mejora en este tipo de problemas.</p></article>
+      <article class="card"><h3>Mente activa (en preparación)</h3><p><b>Para quién:</b> personas sin alteración cognitiva, a partir de los 50 años o al jubilarse, y quien nota algún despiste propio de la edad.</p><p><b>Qué trae:</b> un rato al día de atención, memoria, lenguaje, razonamiento, orientación en el espacio y cálculo, en tres niveles, con ejercicios parecidos a tareas reales: planificar un viaje, cuadrar un presupuesto o resumir una noticia.</p></article>
+      <article class="card"><h3>Alto rendimiento (en preparación)</h3><p><b>Para quién:</b> adultos que buscan un reto exigente: profesionales, jubilados muy activos y aficionados a la lógica y los pasatiempos difíciles.</p><p><b>Qué trae:</b> lógica de varios pasos, memoria de trabajo, cálculo mental, planificación con condiciones y lenguaje avanzado. Con la práctica se mejora en este tipo de problemas.</p></article>
     </div>
   </div>
 </section>
@@ -220,13 +219,13 @@ footer a{color:#fff}
 <section class="band" id="estudios">
   <div class="in">
     <h2>La misma ficha, adaptada a sus estudios y a su edad</h2>
-    <p class="lead">Una ficha demasiado difícil frustra y una demasiado fácil aburre o se vive como infantil. Por eso cada ejercicio tiene tres versiones según los estudios, y temas de su época según la edad.</p>
+    <p class="lead">Una ficha demasiado difícil frustra y una demasiado fácil aburre o se vive como infantil. Por eso cada ejercicio cambia según los estudios, y los nombres y hechos de su época según la edad.</p>
     <div class="three"><table>
-      <thead><tr><th>Ejercicio: la compra</th><th>Lee poco o nada</th><th>Estudios básicos</th><th>Estudios medios o superiores</th></tr></thead>
+      <thead><tr><th>Ejercicio: la compra</th><th>Lee poco o nada (en preparación)</th><th>Estudios básicos</th><th>Estudios medios o superiores</th></tr></thead>
       <tbody>
-        <tr><td>Qué se pide</td><td>Rodea lo que se compra en la frutería entre 12 dibujos.</td><td>Con una lista de precios, calcula cuánto pagas y cuánto te devuelven.</td><td>Organiza la compra de una comida para seis con 30 €.</td></tr>
-        <tr><td>Cómo se presenta</td><td>Dibujos grandes y monedas dibujadas, sin texto que leer</td><td>Frases cortas y precios con céntimos</td><td>Enunciados de varios pasos y una tabla que rellenar</td></tr>
-        <tr><td>Cálculo</td><td>Contar monedas y billetes</td><td>Sumar, multiplicar y dar el cambio</td><td>Presupuestos, ofertas y porcentajes sencillos</td></tr>
+        <tr><td>Qué se pide</td><td>Rodea lo que se compra en la frutería entre 12 dibujos.</td><td>Con una lista de precios, calcula cuánto pagas y cuánto te devuelven.</td><td>Lo mismo, y además un descuento en porcentaje y comparar qué sale más barato.</td></tr>
+        <tr><td>Cómo se presenta</td><td>Dibujos grandes y monedas dibujadas, sin texto que leer</td><td>Frases cortas y precios con céntimos</td><td>Preguntas de varios pasos y un ticket más largo que revisar</td></tr>
+        <tr><td>Cálculo</td><td>Contar monedas y billetes</td><td>Sumar, multiplicar y dar el cambio</td><td>Sumar, dar el cambio, descuentos y comparar precios</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -236,8 +235,8 @@ footer a{color:#fff}
   <div class="in">
     <h2>Cómo funciona</h2>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Eliges su perfil</h3><p>Enfermedad o entrenamiento, fase, estudios y edad, y también cómo responde, cómo ve, qué le gusta y de dónde es.</p></div>
-      <div class="step"><div class="n">2</div><h3>Lo descargas al momento</h3><p>Un PDF que puedes guardar y volver a imprimir cuando quieras.</p></div>
+      <div class="step"><div class="n">1</div><h3>Eliges su perfil</h3><p>Enfermedad, fase y estudios. Cada pack trae una versión para cada tramo de edad.</p></div>
+      <div class="step"><div class="n">2</div><h3>Lo descargas al momento</h3><p>Tres PDF, uno por tramo de edad, que puedes guardar y volver a imprimir cuando quieras.</p></div>
       <div class="step"><div class="n">3</div><h3>Imprimís y empezáis</h3><p>En A4, en blanco y negro o en color. Una ficha al día, de 20 a 30 minutos.</p></div>
     </div>
     <h3 style="margin-top:36px">Qué trae cada pack</h3>
@@ -312,16 +311,16 @@ footer a{color:#fff}
 <script>
 {
   const ENF = [
-    ['Alzheimer','La memoria de lo reciente, la orientación en el tiempo y el lugar, y encontrar las palabras.','Más orientación, memoria y recuerdos de su vida; nombrar objetos; rutinas que se repiten cada semana.'],
-    ['Parkinson','La atención, la rapidez para pensar, organizar los pasos y la visión del espacio. Además, temblor y rigidez.','Casillas grandes para rodear o tachar en vez de escribir, sin tiempo ni prisa, y ejercicios de atención y de pasos en orden.'],
+    ['Alzheimer','La memoria de lo reciente, la orientación en el tiempo y el lugar, y encontrar las palabras.','Orientación y memoria todas las semanas, recuerdos de su vida, objetos de antes y la misma rutina cada semana.'],
+    ['Parkinson','La atención, la rapidez para pensar, organizar los pasos y la visión del espacio. Además, temblor y rigidez.','Nada se cronometra; copiar la cita y dibujar las agujas se cambian por rodear, y la nota y los recuerdos se pueden dictar.'],
     ['Demencia con cuerpos de Lewy','La atención, que cambia mucho de un día a otro, y la percepción visual. Puede haber alucinaciones visuales.','Fichas visualmente limpias, sin líneas cruzadas ni figuras ambiguas, y una pauta para los días malos.'],
     ['Demencia frontotemporal','Organizar, controlar los impulsos y entender las emociones. La memoria suele aguantar más al principio.','Secuencias para ordenar, categorías, una ficha de emociones y situaciones de la vida diaria, y pautas para frenar la respuesta impulsiva.'],
     ['Afasia progresiva primaria','El lenguaje: nombrar, entender o construir frases, según la variante.','En las fichas de memoria y lenguaje se contesta eligiendo entre opciones, rodeando o uniendo, sin tener que buscar la palabra.'],
     ['Demencia vascular y mixta','La rapidez, la atención y la organización. Varía según la zona afectada.','Atención y orden con instrucciones claras; en las fichas de atención se apunta el tiempo para ver cómo mejora.'],
-    ['Enfermedad de Huntington','Organizar, la rapidez y la atención. Además, movimientos involuntarios.','Tareas algo más cortas, nada cronometrado y, donde haría falta escribir mucho, se rodea, se señala o se contesta en voz alta.'],
-    ['Esclerosis múltiple','La rapidez para procesar, la memoria de trabajo y la fatiga.','Primera semana más suave, dificultad que sube poco a poco y descansos marcados dentro de cada ficha.'],
+    ['Enfermedad de Huntington','Organizar, la rapidez y la atención. Además, movimientos involuntarios.','Tareas cortas, nada cronometrado y, donde haría falta escribir mucho, se rodea, se señala o se contesta en voz alta.'],
+    ['Esclerosis múltiple','La rapidez para procesar, la memoria de trabajo y la fatiga.','La guía propone partir cada ficha en dos ratos con un descanso y, salvo en el nivel más sencillo, la primera semana es más suave.'],
     ['ELA','En parte de las personas, el lenguaje y la organización. Además, la movilidad.','Donde haría falta escribir mucho, se contesta rodeando, señalando o en voz alta, y quien acompaña lo apunta.'],
-    ['Parálisis supranuclear y otros parkinsonismos','La lentitud, la organización y, en la parálisis supranuclear, mover la vista arriba y abajo.','Menos cosas por hoja, filas horizontales en lugar de líneas cruzadas, casi todo se contesta marcando y la guía explica cómo poner la hoja a la altura de los ojos.'],
+    ['Parálisis supranuclear y otros parkinsonismos','La lentitud, la organización y, en la parálisis supranuclear, mover la vista arriba y abajo.','Menos cosas por hoja, filas horizontales en lugar de líneas cruzadas, rodear en vez de escribir mucho y la guía explica cómo poner la hoja a la altura de los ojos.'],
     ['Aún sin diagnóstico','Despistes y olvidos más allá de lo esperado para su edad y sus estudios.','Fichas de mantenimiento con algo de reto, hasta que haya diagnóstico.']
   ];
   const ENT = [
@@ -391,9 +390,6 @@ footer a{color:#fff}
     document.getElementById('fasewrap').hidden = Boolean(ent);
     const s = pick('est', EST), a = pick('edad', EDAD), w = pick('escr', ESCR), v = pick('vista', VISTA);
     const gustos = [...document.querySelectorAll('input[name=gusto]:checked')].map((x) => GUSTO.find((g) => g[0] === x.value)[1].toLowerCase());
-    const temas = gustos.length ? `Temas de sus fichas: ${gustos.join(', ')}.` : 'Temas variados de la vida diaria.';
-    const r = REG[Number(reg.value) || 0];
-    const lugar = r[1] ? `Fiestas, comidas y lugares conocidos ${r[1]}.` : 'Temas generales, sin fiestas ni lugares de una región concreta.';
     const edad = a[0] === 'm65' ? 'menos de 65 años' : a[0] === '80' ? 'más de 80 años' : 'de 65 a 80 años';
     let titulo, lineas;
     if (ent) {
@@ -408,11 +404,13 @@ footer a{color:#fff}
     const clave = ent ? '' : `${sel.value}|${pick('fase', FASE)[0]}|${pick('est', EST)[0]}`;
     const url = TIENDA[clave] ? 'https://payhip.com/b/' + TIENDA[clave] : '', rb = document.getElementById('rb');
     document.getElementById('rp').textContent = url ? 'Disponible, 1,99 €' : 'En preparación';
-    document.getElementById('rx').textContent = url ? '20 fichas para 4 semanas, con guía, soluciones y registro. Recibes 3 PDF, uno por cada tramo de edad, para que uses el que le corresponda. Pago seguro en nuestra tienda de Payhip y descarga al momento. Los gustos y la región que has elegido llegarán más adelante en los packs a medida.' : 'Estamos preparando este pack. Mientras tanto, la muestra gratuita está completa y puedes usarla las veces que quieras.';
+    document.getElementById('rx').textContent = url ? '20 fichas para 4 semanas, con guía, soluciones y registro. Recibes 3 PDF, uno por cada tramo de edad, para que uses el que le corresponda. Pago seguro en nuestra tienda de Payhip y descarga al momento.' : 'Estamos preparando este pack. Mientras tanto, la muestra gratuita está completa y puedes usarla las veces que quieras.';
     if (url) { rb.textContent = 'Comprar el pack, 1,99 €'; rb.href = url; rb.removeAttribute('download'); }
     else { rb.textContent = 'Descargar la muestra gratis'; rb.href = 'muestra-gratis-alzheimer-leve.pdf'; rb.setAttribute('download', ''); }
     const cierre = ent ? 'Soluciones de todas las fichas y una hoja para anotar cómo vas' : 'Guía para quien acompaña y soluciones';
-    document.getElementById('rl').innerHTML = ['20 fichas para 4 semanas, en PDF para imprimir en A4', ...lineas, s[2], a[2], w[2], v[2], temas, lugar, cierre].map((t) => `<li>${esc(t)}</li>`).join('');
+    const extra = (w[0] === 'no' || v[0] === 'grande' || gustos.length || (Number(reg.value) || 0) > 0) ? ' Lo que has marcado sobre la escritura, la letra, sus gustos o su región todavía no cambia el pack: llegará con los packs a medida.' : '';
+    document.getElementById('rx').textContent += extra;
+    document.getElementById('rl').innerHTML = ['20 fichas para 4 semanas, en PDF para imprimir en A4', ...lineas, s[2], 'Tres PDF: menos de 65, de 65 a 80 y más de 80 años. ' + a[2], cierre].map((t) => `<li>${esc(t)}</li>`).join('');
   };
   document.getElementById('f').addEventListener('change', update);
   document.getElementById('f').addEventListener('submit', (ev) => ev.preventDefault());
