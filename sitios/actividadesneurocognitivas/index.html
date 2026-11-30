@@ -62,9 +62,12 @@ nav a.l:hover{opacity:1;text-decoration:underline}
 .sheet h3{font-size:19px;margin:10px 0 4px}
 .sheet .q{font-size:16px;color:#4a4356;margin-bottom:12px}
 .sheet .foot{font-size:13px;color:#6b6377;margin-top:12px;border-top:1px dashed #cfc5dd;padding-top:8px}
-.cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.cal div{border:2px solid #3d2466;border-radius:6px;padding:6px;font-size:14px;min-height:62px}
-.cal b{display:block;font-size:13px;color:#3d2466}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center;font-size:13px;line-height:1.5}
+.cal span{border:1px solid #cfc5dd;border-radius:4px}
+.cal .h{border:0;font-weight:700;color:#3d2466}
+.cal .e{border:0}
+.ans{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;color:#3d2466}
+.ans span{display:inline-block;width:64px;height:34px;border:2px solid #3d2466;border-radius:6px}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;justify-items:center}
 .nums span{width:100%;aspect-ratio:1;max-width:62px;display:grid;place-items:center;font-weight:700;font-size:26px;border-radius:50%;border:2px dashed #cfc5dd}
 .nums span.c{border:3px solid #c2416a}
@@ -137,27 +140,29 @@ footer a{color:#fff}
     <div class="cta"><a class="btn y" href="muestra-gratis-alzheimer-leve.pdf" download>Descargar 5 fichas gratis</a><a class="btn o" href="#buscar">Encontrar sus fichas</a></div>
     <div class="sheets" aria-label="Tres fichas de ejemplo">
       <article class="sheet">
-        <span class="tag">Alzheimer · leve</span>
+        <span class="tag">Alzheimer, demencia leve</span>
         <h3>Orientación</h3>
-        <p class="q">Rellena con la fecha de hoy.</p>
-        <div class="cal"><div><b>Día</b>&nbsp;</div><div><b>Mes</b>&nbsp;</div><div><b>Año</b>&nbsp;</div></div>
-        <p class="foot">Para quien acompaña: si duda, mirad juntos un calendario.</p>
+        <p class="q">La cita del médico es el tercer martes de marzo. ¿Qué día es?</p>
+        <div class="cal" role="img" aria-label="Calendario de marzo de 2027, que empieza en lunes"><span class="h">L</span><span class="h">M</span><span class="h">X</span><span class="h">J</span><span class="h">V</span><span class="h">S</span><span class="h">D</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span><span class="e"></span><span class="e"></span><span class="e"></span><span class="e"></span></div>
+        <p class="ans">Día: <span aria-hidden="true"></span></p>
+        <p class="foot">Para quien acompaña: si se pierde, que vaya contando los martes con el dedo.</p>
       </article>
       <article class="sheet">
-        <span class="tag">Parkinson · leve</span>
+        <span class="tag">Parkinson, demencia leve</span>
         <h3>Atención</h3>
-        <p class="q">Rodea todos los 7. Sin prisa: no se cuenta el tiempo.</p>
-        <div class="nums"><span class="c">7</span><span>4</span><span>1</span><span class="c">7</span><span>9</span><span class="c">7</span><span>2</span><span>5</span></div>
-        <p class="foot">Casillas grandes para rodear o tachar, sin escribir.</p>
+        <p class="q">Rodea el 7 solo cuando va justo después de un 3.</p>
+        <div class="nums"><span>3</span><span class="c">7</span><span>1</span><span>7</span><span>5</span><span>3</span><span class="c">7</span><span>3</span></div>
+        <p class="foot">Casillas grandes para rodear, sin escribir y sin tiempo.</p>
       </article>
       <article class="sheet">
-        <span class="tag">Cuerpos de Lewy · moderada</span>
+        <span class="tag">Cuerpos de Lewy, moderada</span>
         <h3>Lenguaje</h3>
-        <p class="q">¿Qué es? Une cada dibujo con su nombre.</p>
+        <p class="q">¿Cuál sobra? Rodéalo y di por qué.</p>
         <div class="objs">
           <svg viewBox="0 0 48 48" role="img" aria-label="Taza"><path d="M9 14h24v16a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z" fill="#3d2466"/><path d="M33 18h4a5 5 0 0 1 0 10h-4" fill="none" stroke="#3d2466" stroke-width="3.5"/></svg><span class="w">Taza</span>
-          <svg viewBox="0 0 48 48" role="img" aria-label="Llave"><circle cx="15" cy="24" r="9" fill="none" stroke="#c2416a" stroke-width="4.5"/><path d="M24 24h18M36 24v7M41 24v5" stroke="#c2416a" stroke-width="4.5" stroke-linecap="round"/></svg><span class="w">Llave</span>
-          <svg viewBox="0 0 48 48" role="img" aria-label="Manzana"><path d="M24 14c-5-4-15-3-15 9 0 10 7 17 12 17 2 0 2-1 3-1s1 1 3 1c5 0 12-7 12-17 0-12-10-13-15-9z" fill="#d8a400"/><path d="M24 14c0-4 2-7 6-8" stroke="#3d2466" stroke-width="3" fill="none"/></svg><span class="w">Manzana</span>
+          <svg viewBox="0 0 48 48" role="img" aria-label="Plato"><ellipse cx="24" cy="25" rx="21" ry="12" fill="none" stroke="#3d2466" stroke-width="3.5"/><ellipse cx="24" cy="25" rx="11" ry="6" fill="none" stroke="#3d2466" stroke-width="2.5"/></svg><span class="w">Plato</span>
+          <svg viewBox="0 0 48 48" role="img" aria-label="Cuchara"><ellipse cx="15" cy="15" rx="7.5" ry="10.5" transform="rotate(-45 15 15)" fill="#3d2466"/><path d="M21 21l20 20" stroke="#3d2466" stroke-width="4.5" stroke-linecap="round"/></svg><span class="w">Cuchara</span>
+          <svg viewBox="0 0 48 48" role="img" aria-label="Llave"><circle cx="15" cy="24" r="9" fill="none" stroke="#3d2466" stroke-width="4.5"/><path d="M24 24h18M36 24v7M41 24v5" stroke="#3d2466" stroke-width="4.5" stroke-linecap="round"/></svg><span class="w">Llave</span>
         </div>
         <p class="foot">Dibujos claros, sin figuras que confundan.</p>
       </article>
@@ -180,7 +185,7 @@ footer a{color:#fff}
       </form>
       <aside class="result" aria-live="polite">
         <p class="kicker">Su pack</p>
-        <h3 id="rt">Alzheimer · demencia leve · estudios básicos · de 65 a 80 años</h3>
+        <h3 id="rt">Alzheimer, demencia leve, estudios básicos, de 65 a 80 años</h3>
         <span class="pill">En preparación</span>
         <ul id="rl"></ul>
         <p style="margin-bottom:14px">Estamos preparando los primeros packs. Mientras tanto, la muestra gratuita está completa y puedes usarla las veces que quieras.</p>
@@ -205,9 +210,9 @@ footer a{color:#fff}
     <div class="three"><table>
       <thead><tr><th>Ejercicio: la compra</th><th>Lee poco o nada</th><th>Estudios básicos</th><th>Estudios medios o superiores</th></tr></thead>
       <tbody>
-        <tr><td>Qué se pide</td><td>Señala con una X lo que se compra en la frutería.</td><td>Escribe tres cosas que se compran en la frutería.</td><td>Haz la lista de la compra para una comida de cuatro personas.</td></tr>
-        <tr><td>Cómo se presenta</td><td>Dibujos grandes, sin texto que leer</td><td>Palabras cortas y una frase de ayuda</td><td>Frases completas y una pequeña cuenta</td></tr>
-        <tr><td>Cálculo</td><td>Contar objetos</td><td>Sumar precios redondos</td><td>Calcular el cambio de un billete</td></tr>
+        <tr><td>Qué se pide</td><td>Rodea lo que se compra en la frutería entre 12 dibujos.</td><td>Con una lista de precios, calcula cuánto pagas y cuánto te devuelven.</td><td>Organiza la compra de una comida para seis con 30 €.</td></tr>
+        <tr><td>Cómo se presenta</td><td>Dibujos grandes y monedas dibujadas, sin texto que leer</td><td>Frases cortas y precios con céntimos</td><td>Enunciados de varios pasos y una tabla que rellenar</td></tr>
+        <tr><td>Cálculo</td><td>Contar monedas y billetes</td><td>Sumar, multiplicar y dar el cambio</td><td>Presupuestos, ofertas y porcentajes sencillos</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -219,7 +224,7 @@ footer a{color:#fff}
     <div class="steps">
       <div class="step"><div class="n">1</div><h3>Eliges su perfil</h3><p>Enfermedad, fase, estudios y edad. Si dudas de la fase, empieza por la más leve que encaje.</p></div>
       <div class="step"><div class="n">2</div><h3>Lo descargas al momento</h3><p>Un PDF que puedes guardar y volver a imprimir cuando quieras.</p></div>
-      <div class="step"><div class="n">3</div><h3>Imprimís y empezáis</h3><p>En A4, en blanco y negro o en color. Una ficha al día, unos 15 a 20 minutos.</p></div>
+      <div class="step"><div class="n">3</div><h3>Imprimís y empezáis</h3><p>En A4, en blanco y negro o en color. Una ficha al día, de 20 a 30 minutos.</p></div>
     </div>
     <h3 style="margin-top:36px">Qué trae cada pack</h3>
     <div class="pack">
@@ -235,13 +240,13 @@ footer a{color:#fff}
   <div class="in cols">
     <div>
       <h2>Descarga gratis 5 fichas de estimulación cognitiva</h2>
-      <p class="lead">Para Alzheimer en fase leve y estudios básicos. Diez páginas A4 en PDF, listas para imprimir.</p>
+      <p class="lead">Para Alzheimer en fase de demencia leve y estudios básicos. Once páginas A4 en PDF, listas para imprimir.</p>
       <ul class="inside">
-        <li>Orientación: «Hoy es...»</li>
-        <li>Memoria: la lista de la compra</li>
-        <li>Atención: busca la letra A</li>
-        <li>Lenguaje: palabras y refranes</li>
-        <li>Cálculo: en la frutería</li>
+        <li>Orientación: el calendario del mes</li>
+        <li>Memoria: el recado de Carmen, con recuerdo a la media hora</li>
+        <li>Atención: dos letras a la vez y serie alterna</li>
+        <li>Lenguaje: palabras, contrarios y un refrán</li>
+        <li>Cálculo: la compra con céntimos y el cambio</li>
         <li>Guía para quien acompaña, soluciones y hoja de registro</li>
       </ul>
       <p style="margin-top:18px"><a class="btn y" href="muestra-gratis-alzheimer-leve.pdf" download>Descargar la muestra (PDF)</a></p>
@@ -282,7 +287,7 @@ footer a{color:#fff}
       <p style="margin-top:8px">Fichas de estimulación cognitiva para imprimir. No es un producto sanitario y no sustituye la atención profesional.</p>
     </div>
     <div>
-      <p><a href="#muestra">Muestra gratis</a> · <a href="#privacidad">Privacidad</a></p>
+      <p><a href="#muestra">Muestra gratis</a> | <a href="#privacidad">Privacidad</a></p>
       <p style="margin-top:6px">Tipografía Lexend, licencia <a href="fonts/OFL-Lexend.txt">SIL Open Font</a>.</p>
     </div>
   </div>
@@ -304,15 +309,15 @@ footer a{color:#fff}
     ['Aún sin diagnóstico','Despistes y olvidos más allá de lo esperado para su edad y sus estudios.','Fichas de mantenimiento con algo de reto, hasta que haya diagnóstico.']
   ];
   const FASE = [
-    ['dcl','Deterioro leve','Más reto: ejercicios para mantener lo que conserva.'],
-    ['leve','Demencia leve','Fichas completas con ayudas visibles si se atasca.'],
+    ['dcl','Deterioro leve','Máximo reto: textos largos, recuerdo a la media hora y problemas de varios pasos.'],
+    ['leve','Demencia leve','Fichas de dos o tres partes: textos para recordar, problemas y razonamiento, con pistas para quien acompaña.'],
     ['mod','Moderada','Fichas más cortas, con más dibujos y un solo ejercicio por hoja.'],
     ['av','Avanzada','Reconocer, tocar y recordar: objetos, fotos, música y sensaciones.']
   ];
   const EST = [
     ['poco','Lee poco o nada','Casi sin lectura: dibujos y respuestas para marcar.'],
-    ['bas','Estudios básicos','Palabras y frases cortas, y cuentas sencillas.'],
-    ['sup','Medios o superiores','Textos, cálculo y problemas de la vida diaria.']
+    ['bas','Estudios básicos','Frases y textos cortos, y cuentas de la vida diaria con céntimos.'],
+    ['sup','Medios o superiores','Textos largos, cálculo y problemas de varios pasos.']
   ];
   const EDAD = [
     ['m65','Menos de 65','Temas de hoy: trabajo, familia y tecnología del día a día.'],
@@ -333,7 +338,7 @@ footer a{color:#fff}
   const update = () => {
     const e = ENF[Number(sel.value) || 0], f = pick('fase', FASE), s = pick('est', EST), a = pick('edad', EDAD);
     const edad = a[0] === 'm65' ? 'menos de 65 años' : a[0] === '80' ? 'más de 80 años' : 'de 65 a 80 años';
-    document.getElementById('rt').textContent = `${e[0]} · ${f[1].toLowerCase()} · ${s[1].toLowerCase()} · ${edad}`;
+    document.getElementById('rt').textContent = `${e[0]}, ${f[1].toLowerCase()}, ${s[1].toLowerCase()}, ${edad}`;
     document.getElementById('rl').innerHTML = ['20 fichas para 4 semanas, en PDF para imprimir en A4', e[2], f[2], s[2], a[2], 'Guía para quien acompaña y soluciones'].map((t) => `<li>${esc(t)}</li>`).join('');
   };
   document.getElementById('f').addEventListener('change', update);

@@ -42,7 +42,7 @@ def parrafo(c, texto, x, y, ancho, st):
 def pie(c, n):
     c.setFont(R, 10)
     c.setFillColor(GRIS)
-    c.drawString(M, 12 * mm, 'Actividades Neurocognitivas · Muestra gratuita · Alzheimer, demencia leve')
+    c.drawString(M, 12 * mm, 'Actividades Neurocognitivas. Muestra gratuita: Alzheimer, demencia leve')
     c.drawRightString(W - M, 12 * mm, f'{n} / {TOTAL}')
     c.setFillColor(black)
 
@@ -51,7 +51,7 @@ def cabecera(c, num, area, titulo):
     c.rect(0, H - 34 * mm, W, 34 * mm, stroke=0, fill=1)
     c.setFillColor(white)
     c.setFont(MED, 13)
-    c.drawString(M, H - 13 * mm, f'Ficha {num} de 5 · {area}')
+    c.drawString(M, H - 13 * mm, f'Ficha {num} de 5: {area}')
     c.setFont(B, 26)
     c.drawString(M, H - 26 * mm, titulo)
     c.setFillColor(black)
@@ -84,6 +84,9 @@ c = canvas.Canvas(sys.argv[1] if len(sys.argv) > 1 else 'muestra.pdf', pagesize=
 c.setTitle('Muestra gratuita de fichas de estimulación cognitiva: Alzheimer, demencia leve')
 c.setAuthor('Actividades Neurocognitivas')
 c.setSubject('5 fichas para imprimir, con guía para quien acompaña y soluciones')
+# Sin nombres de herramientas en los metadatos del PDF (regla de Catalina).
+c.setCreator('Actividades Neurocognitivas')
+c.setProducer('Actividades Neurocognitivas')
 
 # ---------------------------------------------------------------- 1. Portada
 c.setFillColor(VIO)
@@ -191,7 +194,7 @@ historia = ('El martes por la mañana, Carmen salió de casa a las diez. Primero
             'un pollo y dos barras de pan. En la puerta del mercado se encontró con su vecina Lola, que le '
             'contó que su nieto se casa en junio. Carmen volvió a casa a las doce y media, justo cuando '
             'empezaba a llover.')
-y = cabecera(c, 2, 'Memoria · hoja 1 de 2', 'El recado de Carmen')
+y = cabecera(c, 2, 'Memoria, hoja 1 de 2', 'El recado de Carmen')
 y = instruccion(c, y, '1. Lee la historia en voz alta dos veces, despacio. Fíjate en los detalles: quién, cuándo, dónde y qué.')
 p = Paragraph(historia, estilo(21, lead=33))
 _, hh = p.wrap(W - 2 * M - 20 * mm, H)
@@ -206,7 +209,7 @@ c.showPage()
 preguntas2 = ['¿Qué día de la semana salió Carmen?', '¿A qué hora salió de casa?', '¿Adónde fue primero?',
               '¿Para quién eran las pastillas? ¿Cómo se llama?', '¿Qué tres cosas compró en el mercado?',
               '¿Con quién se encontró?', '¿Qué noticia le dio?', '¿Qué tiempo hacía cuando volvió a casa?']
-y = cabecera(c, 2, 'Memoria · hoja 2 de 2', 'Sin mirar la historia')
+y = cabecera(c, 2, 'Memoria, hoja 2 de 2', 'Sin mirar la historia')
 y = instruccion(c, y, '3. Contesta a las preguntas sin mirar la historia.')
 for i, q in enumerate(preguntas2, 1):
     c.setFont(R, 15); c.drawString(M, y - 6 * mm, f'{i}. {q}')
@@ -279,10 +282,10 @@ for i, (pal, _) in enumerate(contrarios):
     raya(c, x + 34 * mm, x + 80 * mm, yy - 1 * mm)
 y -= 6 * mm + 3 * 12.5 * mm + 2 * mm
 y = instruccion(c, y, '3. Explica con tus palabras qué quiere decir este refrán.')
-c.setFont(B, 17); c.drawString(M, y - 6 * mm, '«En boca cerrada no entran moscas».')
+c.setFont(B, 17); c.drawString(M, y - 6 * mm, '“En boca cerrada no entran moscas”.')
 raya(c, M, W - M, y - 18 * mm)
 raya(c, M, W - M, y - 29 * mm)
-ayuda(c, 'en «Empiezan por M» no valen nombres de personas ni repetir la misma palabra (mesa, mesas). Si se atasca, da una pista: «algo que se usa para cortar...». En el refrán vale cualquier explicación con sentido.', 22)
+ayuda(c, 'en “Empiezan por M” no valen nombres de personas ni repetir la misma palabra (mesa, mesas). Si se atasca, da una pista: “algo que se usa para cortar...”. En el refrán vale cualquier explicación con sentido.', 22)
 pie(c, 7)
 c.showPage()
 
@@ -331,16 +334,16 @@ detalles = ['el martes', 'a las diez', 'la farmacia', 'las pastillas', 'de su ma
             'vuelve a las doce y media, cuando empieza a llover']
 assert len(detalles) == 12
 sol = [
-    ('Ficha 1 · Orientación', f'Datos de hoy: comprobadlos juntos. Calendario: 1) {dia_sem(18)}. 2) el día {martes[2]}. '
+    ('Ficha 1. Orientación', f'Datos de hoy: comprobadlos juntos. Calendario: 1) {dia_sem(18)}. 2) el día {martes[2]}. '
      f'3) {len(domingos)} domingos ({", ".join(map(str, domingos[:-1]))} y {domingos[-1]}). 4) el {next(d for d in range(13, 32) if dia_sem(d) == "miércoles")}. '
      f'5) el {dentro_semana.day} de abril.'),
-    ('Ficha 2 · Memoria', '1) El martes. 2) A las diez. 3) A la farmacia. 4) Para su marido, Antonio. 5) Gambas, un pollo y pan. '
+    ('Ficha 2. Memoria', '1) El martes. 2) A las diez. 3) A la farmacia. 4) Para su marido, Antonio. 5) Gambas, un pollo y pan. '
      '6) Con su vecina Lola. 7) Que su nieto se casa en junio. 8) Empezaba a llover. '
      'Los 12 detalles de la parte 4: ' + '; '.join(detalles) + '.'),
-    ('Ficha 3 · Atención', f'Hay {nm} letras M y {nn} letras N. Serie: ' + ' '.join(serie) + '.'),
-    ('Ficha 4 · Lenguaje', 'Grupos: vale cualquier palabra correcta. Contrarios: ' + ', '.join(b for _, b in contrarios) +
+    ('Ficha 3. Atención', f'Hay {nm} letras M y {nn} letras N. Serie: ' + ' '.join(serie) + '.'),
+    ('Ficha 4. Lenguaje', 'Grupos: vale cualquier palabra correcta. Contrarios: ' + ', '.join(b for _, b in contrarios) +
      '. Refrán: a veces es mejor callar; quien habla sin pensar se puede meter en líos.'),
-    ('Ficha 5 · Cálculo', f'1) {euros(r1)}. 2) {euros(r2)}. 3) {euros(r3)}. 4) {euros(r4)}. '
+    ('Ficha 5. Cálculo', f'1) {euros(r1)}. 2) {euros(r2)}. 3) {euros(r3)}. 4) {euros(r4)}. '
      f'5) No llega: cuesta {euros(r5)} y faltan {euros(r5 - 5)}. Series: 20, 25, 30 y 79, 72, 65.'),
 ]
 y = H - 42 * mm
@@ -383,4 +386,14 @@ parrafo(c, 'Material de estimulación cognitiva. No es un producto sanitario y n
 pie(c, 11)
 c.showPage()
 c.save()
+
+# Quitar los comentarios que reportlab escribe en la cabecera y el final del PDF
+# (ningún rastro de la herramienta). Si no está pikepdf, se avisa y se deja como está.
+try:
+    import pikepdf
+    salida = sys.argv[1] if len(sys.argv) > 1 else 'muestra.pdf'
+    with pikepdf.open(salida, allow_overwriting_input=True) as pdf:
+        pdf.save(salida)
+except ImportError:
+    print('Aviso: instala pikepdf (pip install pikepdf) para limpiar los comentarios del PDF.')
 print('M:', nm, 'N:', nn, '| calc:', r1, r2, r3, r4, r5)
