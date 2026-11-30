@@ -1,5 +1,5 @@
 {
- "generado": "2026-11-29T11:43:35Z",
+ "generado": "2026-11-30T09:08:20Z",
  "version": 1,
  "aviso": "Investigación en papel con datos pasados y costes estimados; no garantiza nada en el futuro.",
  "reglas": "servidor v2.9.1 (cazadores) y propuesta entre exchanges",
@@ -10,13 +10,18 @@
   "kraken_perpetuos": 195,
   "en_los_dos": 107,
   "con_contado": 22,
-  "con_contado_y_volumen": 6,
-  "segundos_descarga": 2729
+  "con_contado_y_volumen": 7,
+  "binance_estado_prueba": 404,
+  "binance_descargas": {
+   "404": 405,
+   "200": 994
+  },
+  "segundos_descarga": 2792
  },
  "periodos": {
   "funding": {
-   "desde": "2025-11-29 09:00 UTC",
-   "hasta": "2026-11-29 09:00 UTC",
+   "desde": "2025-11-30 07:00 UTC",
+   "hasta": "2026-11-30 07:00 UTC",
    "horas": 8761,
    "explicacion": "Los 5 cubiertos con todo el funding horario disponible (no dependen del precio).",
    "cazadores": [
@@ -25,17 +30,17 @@
      "cazador": "Cubierto: las 5 que más pagan (media de 24 h desde 20 % al año)",
      "modo": "cubierto",
      "horas": 8760,
-     "rent_pct": 14.55,
+     "rent_pct": 14.554,
      "rent_anual_pct": 14.55,
-     "sharpe_anual": 39.06,
-     "t": 39.06,
+     "sharpe_anual": 39.09,
+     "t": 39.09,
      "caida_max_pct": 0.16,
      "semanas_positivas_pct": 98.1,
-     "primera_mitad_pct": 4.84,
-     "segunda_mitad_pct": 9.261,
-     "horas_con_posicion_pct": 97.5,
-     "costes_pct": 2.581,
-     "giro_anual": 70.4
+     "primera_mitad_pct": 4.872,
+     "segunda_mitad_pct": 9.232,
+     "horas_con_posicion_pct": 96.9,
+     "costes_pct": 2.567,
+     "giro_anual": 70.0
     },
     {
      "id": "cz_cob_50",
@@ -47,9 +52,9 @@
      "sharpe_anual": 24.51,
      "t": 24.51,
      "caida_max_pct": 0.29,
-     "semanas_positivas_pct": 88.5,
-     "primera_mitad_pct": 5.323,
-     "segunda_mitad_pct": 9.239,
+     "semanas_positivas_pct": 86.5,
+     "primera_mitad_pct": 5.362,
+     "segunda_mitad_pct": 9.199,
      "horas_con_posicion_pct": 63.7,
      "costes_pct": 4.009,
      "giro_anual": 109.3
@@ -76,87 +81,87 @@
      "cazador": "Cubierto: las 10 que más pagan entre las muy líquidas (más de 5 M$ al día; media de 24 h)",
      "modo": "cubierto",
      "horas": 8760,
-     "rent_pct": 6.043,
+     "rent_pct": 6.039,
      "rent_anual_pct": 6.04,
-     "sharpe_anual": 29.66,
-     "t": 29.66,
+     "sharpe_anual": 29.64,
+     "t": 29.64,
      "caida_max_pct": 0.21,
-     "semanas_positivas_pct": 84.6,
-     "primera_mitad_pct": 1.337,
-     "segunda_mitad_pct": 4.644,
+     "semanas_positivas_pct": 86.5,
+     "primera_mitad_pct": 1.319,
+     "segunda_mitad_pct": 4.659,
      "horas_con_posicion_pct": 99.8,
-     "costes_pct": 4.03,
-     "giro_anual": 109.9
+     "costes_pct": 4.026,
+     "giro_anual": 109.8
     },
     {
      "id": "cz_cob_const",
      "cazador": "Cubierto: solo si pagan de forma constante (media de 3 días desde 30 %)",
      "modo": "cubierto",
      "horas": 8760,
-     "rent_pct": 11.588,
-     "rent_anual_pct": 11.59,
-     "sharpe_anual": 33.66,
-     "t": 33.66,
+     "rent_pct": 11.572,
+     "rent_anual_pct": 11.57,
+     "sharpe_anual": 33.62,
+     "t": 33.62,
      "caida_max_pct": 0.24,
      "semanas_positivas_pct": 86.5,
-     "primera_mitad_pct": 3.99,
-     "segunda_mitad_pct": 7.306,
-     "horas_con_posicion_pct": 82.0,
-     "costes_pct": 2.053,
-     "giro_anual": 56.0
+     "primera_mitad_pct": 3.998,
+     "segunda_mitad_pct": 7.283,
+     "horas_con_posicion_pct": 80.7,
+     "costes_pct": 2.039,
+     "giro_anual": 55.6
     }
    ],
    "equipo_cubiertos": {
     "horas": 8760,
-    "rent_pct": 11.882,
+    "rent_pct": 11.878,
     "rent_anual_pct": 11.88,
-    "sharpe_anual": 32.93,
-    "t": 32.93,
+    "sharpe_anual": 32.92,
+    "t": 32.92,
     "caida_max_pct": 0.19,
     "semanas_positivas_pct": 90.4,
-    "primera_mitad_pct": 3.946,
-    "segunda_mitad_pct": 7.634
+    "primera_mitad_pct": 3.959,
+    "segunda_mitad_pct": 7.618
    }
   },
   "funding_contado": {
-   "desde": "2025-11-29 09:00 UTC",
-   "hasta": "2026-11-29 09:00 UTC",
+   "desde": "2025-11-30 07:00 UTC",
+   "hasta": "2026-11-30 07:00 UTC",
    "horas": 8761,
-   "explicacion": "Los 5 cubiertos con todo el funding, pero solo en las monedas con contado contra USDC en Hyperliquid y más de 250000 $ al día (lista de hoy: 6 monedas).",
+   "explicacion": "Los 5 cubiertos con todo el funding, pero solo en las monedas con contado contra USDC en Hyperliquid y más de 250000 $ al día (lista de hoy: 7 monedas).",
    "cazadores": [
     {
      "id": "cz_cob_20",
      "cazador": "Cubierto: las 5 que más pagan (media de 24 h desde 20 % al año)",
      "modo": "cubierto",
      "horas": 8760,
-     "rent_pct": 1.773,
-     "rent_anual_pct": 1.77,
-     "sharpe_anual": 15.96,
-     "t": 15.96,
+     "rent_pct": 2.012,
+     "rent_anual_pct": 2.01,
+     "sharpe_anual": 17.19,
+     "t": 17.19,
      "caida_max_pct": 0.06,
-     "semanas_positivas_pct": 59.6,
-     "primera_mitad_pct": 0.342,
-     "segunda_mitad_pct": 1.426,
-     "horas_con_posicion_pct": 47.5,
-     "costes_pct": 0.601,
-     "giro_anual": 16.4
+     "semanas_positivas_pct": 57.7,
+     "primera_mitad_pct": 0.376,
+     "segunda_mitad_pct": 1.63,
+     "horas_con_posicion_pct": 50.3,
+     "costes_pct": 0.66,
+     "giro_anual": 18.0
     },
     {
      "id": "cz_cob_50",
      "cazador": "Cubierto: las 3 que más pagan (media de 24 h desde 50 % al año)",
      "modo": "cubierto",
      "horas": 8760,
-     "rent_pct": 1.465,
-     "rent_anual_pct": 1.47,
-     "sharpe_anual": 10.01,
-     "t": 10.01,
+     "rent_pct": 1.558,
+     "rent_anual_pct": 1.56,
+     "sharpe_anual": 10.16,
+     "t": 10.16,
      "caida_max_pct": 0.08,
-     "semanas_positivas_pct": 36.5,
-     "primera_mitad_pct": 0.376,
-     "segunda_mitad_pct": 1.085,
-     "horas_con_posicion_pct": 14.8,
-     "costes_pct": 0.587,
-     "giro_anual": 16.0
+     "semanas_positivas_pct": 30.8,
+     "primera_mitad_pct": 0.412,
+     "segunda_mitad_pct": 1.141,
+     "horas_con_posicion_pct": 15.4,
+     "costes_pct": 0.636,
+     "giro_anual": 17.3
     },
     {
      "id": "cz_cob_100",
@@ -168,7 +173,7 @@
      "sharpe_anual": 6.6,
      "t": 6.6,
      "caida_max_pct": 0.07,
-     "semanas_positivas_pct": 21.2,
+     "semanas_positivas_pct": 19.2,
      "primera_mitad_pct": 0.228,
      "segunda_mitad_pct": 0.495,
      "horas_con_posicion_pct": 5.2,
@@ -180,51 +185,164 @@
      "cazador": "Cubierto: las 10 que más pagan entre las muy líquidas (más de 5 M$ al día; media de 24 h)",
      "modo": "cubierto",
      "horas": 8760,
-     "rent_pct": 0.859,
-     "rent_anual_pct": 0.86,
-     "sharpe_anual": 12.06,
-     "t": 12.06,
-     "caida_max_pct": 0.06,
-     "semanas_positivas_pct": 78.8,
-     "primera_mitad_pct": 0.179,
-     "segunda_mitad_pct": 0.679,
-     "horas_con_posicion_pct": 91.3,
-     "costes_pct": 1.089,
-     "giro_anual": 29.7
+     "rent_pct": 1.121,
+     "rent_anual_pct": 1.12,
+     "sharpe_anual": 13.76,
+     "t": 13.76,
+     "caida_max_pct": 0.07,
+     "semanas_positivas_pct": 65.4,
+     "primera_mitad_pct": 0.216,
+     "segunda_mitad_pct": 0.904,
+     "horas_con_posicion_pct": 95.9,
+     "costes_pct": 1.36,
+     "giro_anual": 37.1
     },
     {
      "id": "cz_cob_const",
      "cazador": "Cubierto: solo si pagan de forma constante (media de 3 días desde 30 %)",
      "modo": "cubierto",
      "horas": 8760,
-     "rent_pct": 1.22,
-     "rent_anual_pct": 1.22,
-     "sharpe_anual": 13.26,
-     "t": 13.26,
+     "rent_pct": 1.292,
+     "rent_anual_pct": 1.29,
+     "sharpe_anual": 13.49,
+     "t": 13.49,
      "caida_max_pct": 0.03,
      "semanas_positivas_pct": 38.5,
-     "primera_mitad_pct": 0.186,
-     "segunda_mitad_pct": 1.033,
+     "primera_mitad_pct": 0.208,
+     "segunda_mitad_pct": 1.082,
      "horas_con_posicion_pct": 25.0,
-     "costes_pct": 0.279,
-     "giro_anual": 7.6
+     "costes_pct": 0.293,
+     "giro_anual": 8.0
     }
    ],
    "equipo_cubiertos": {
     "horas": 8760,
-    "rent_pct": 1.211,
-    "rent_anual_pct": 1.21,
-    "sharpe_anual": 14.61,
-    "t": 14.61,
+    "rent_pct": 1.345,
+    "rent_anual_pct": 1.34,
+    "sharpe_anual": 15.56,
+    "t": 15.56,
     "caida_max_pct": 0.04,
-    "semanas_positivas_pct": 80.8,
-    "primera_mitad_pct": 0.262,
-    "segunda_mitad_pct": 0.946
+    "semanas_positivas_pct": 78.8,
+    "primera_mitad_pct": 0.288,
+    "segunda_mitad_pct": 1.054
    }
   },
+  "siempre_cubierto": {
+   "desde": "2025-11-30 07:00 UTC",
+   "hasta": "2026-11-30 07:00 UTC",
+   "horas": 8761,
+   "explicacion": "Propuesta 3 del comité de investigación (registro previo del 29-11-2026, 6.º intento de los cubiertos, sin variantes): contado comprado y perpetuo vendido siempre, a partes iguales en las 7 monedas con contado, 2/3 del dinero en cada pata, sin umbral. Costes por sentido: contado 0.070 % + perpetuo 0.045 % + 0.055 % (el de la prueba de la mañana), sobre 2/3 del dinero.",
+   "cazadores": [
+    {
+     "id": "cz_cob_siempre",
+     "cazador": "Cubierto siempre en las monedas con contado (a partes iguales, sin umbral)",
+     "modo": "cubierto",
+     "horas": 8760,
+     "rent_pct": 5.819,
+     "rent_anual_pct": 5.82,
+     "sharpe_anual": 38.82,
+     "t": 38.82,
+     "caida_max_pct": 0.11,
+     "semanas_positivas_pct": 98.1,
+     "primera_mitad_pct": 2.148,
+     "segunda_mitad_pct": 3.711,
+     "horas_con_posicion_pct": 100.0,
+     "costes_pct": 0.227,
+     "giro_anual": 1.0,
+     "monedas": [
+      "BTC",
+      "ETH",
+      "HYPE",
+      "PUMP",
+      "PURR",
+      "SOL",
+      "ZEC"
+     ]
+    }
+   ],
+   "adl": {
+    "perdida_por_moneda_pct": {
+     "BTC": -1.94,
+     "ETH": -3.19,
+     "HYPE": -1.65,
+     "PUMP": -8.56,
+     "PURR": -3.03,
+     "SOL": -5.46,
+     "ZEC": -4.63
+    },
+    "peor_una_moneda_pct": -8.56,
+    "todas_en_la_peor_caida_de_la_cesta_pct": -24.3,
+    "todas_en_su_peor_dia_pct": -28.46,
+    "cobro_neto_2_anos_pct": 11.98,
+    "supera_2_anos": true,
+    "referencia": "cesta",
+    "explicacion": "Con 7 monedas a partes iguales, cada una lleva el 9.5 % del dinero en contado; si el ADL cierra la pata vendida al empezar la caída, el contado cae sin cubrir 24 h."
+   },
+   "caidas_24h": {
+    "monedas": {
+     "BTC": {
+      "caida_pct": -20.4,
+      "desde": "2021-01-10 16:00 UTC",
+      "hasta": "2021-01-11 16:00 UTC",
+      "fuente": "Binance, velas de 1 h desde 2021-01-01"
+     },
+     "ETH": {
+      "caida_pct": -33.52,
+      "desde": "2021-05-19 01:00 UTC",
+      "hasta": "2021-05-20 01:00 UTC",
+      "fuente": "Binance, velas de 1 h desde 2021-01-01"
+     },
+     "HYPE": {
+      "caida_pct": -17.31,
+      "desde": "2025-11-20 12:00 UTC",
+      "hasta": "2025-11-21 12:00 UTC",
+      "fuente": "Binance, velas de 1 h desde 2025-05-30"
+     },
+     "PUMP": {
+      "caida_pct": -89.83,
+      "desde": "2025-07-09 15:00 UTC",
+      "hasta": "2025-07-10 15:00 UTC",
+      "fuente": "Binance, velas de 1 h desde 2025-04-12"
+     },
+     "PURR": {
+      "caida_pct": -31.79,
+      "desde": "2025-10-10 00:00 UTC",
+      "hasta": "2025-10-11 00:00 UTC",
+      "fuente": "Hyperliquid, velas diarias desde 2024-11-05"
+     },
+     "SOL": {
+      "caida_pct": -57.35,
+      "desde": "2022-11-08 22:00 UTC",
+      "hasta": "2022-11-09 22:00 UTC",
+      "fuente": "Binance, velas de 1 h desde 2021-01-01"
+     },
+     "ZEC": {
+      "caida_pct": -48.64,
+      "desde": "2021-05-18 13:00 UTC",
+      "hasta": "2021-05-19 13:00 UTC",
+      "fuente": "Binance, velas de 1 h desde 2021-01-01"
+     }
+    },
+    "cesta": {
+     "caida_pct": -36.45,
+     "desde": "2026-06-04 07:00 UTC",
+     "hasta": "2026-06-05 07:00 UTC",
+     "monedas": [
+      "BTC",
+      "ETH",
+      "HYPE",
+      "PUMP",
+      "SOL",
+      "ZEC"
+     ]
+    }
+   },
+   "reglas_de_abandono": "Se abandona como candidato al dinero real si, después de costes, gana menos del 3.5 % al año o si la pérdida de la prueba de ADL supera 2 años de cobro neto.",
+   "veredicto": "se abandona: la pérdida de la prueba de ADL (-24.3 %) supera 2 años de cobro neto (11.98 %)"
+  },
   "precio": {
-   "desde": "2026-05-05 01:00 UTC",
-   "hasta": "2026-11-29 09:00 UTC",
+   "desde": "2026-05-05 23:00 UTC",
+   "hasta": "2026-11-30 07:00 UTC",
    "horas": 5001,
    "explicacion": "Los 8 cazadores, también los que dependen del precio, en las horas con velas de 1 h.",
    "cazadores": [
@@ -233,15 +351,15 @@
      "cazador": "Cubierto: las 5 que más pagan (media de 24 h desde 20 % al año)",
      "modo": "cubierto",
      "horas": 5000,
-     "rent_pct": 10.19,
-     "rent_anual_pct": 18.53,
-     "sharpe_anual": 42.53,
-     "t": 32.13,
+     "rent_pct": 10.042,
+     "rent_anual_pct": 18.25,
+     "sharpe_anual": 41.97,
+     "t": 31.71,
      "caida_max_pct": 0.14,
      "semanas_positivas_pct": 100.0,
-     "primera_mitad_pct": 4.41,
-     "segunda_mitad_pct": 5.536,
-     "horas_con_posicion_pct": 99.1,
+     "primera_mitad_pct": 4.331,
+     "segunda_mitad_pct": 5.474,
+     "horas_con_posicion_pct": 98.7,
      "costes_pct": 1.584,
      "giro_anual": 75.7
     },
@@ -250,15 +368,15 @@
      "cazador": "Cubierto: las 3 que más pagan (media de 24 h desde 50 % al año)",
      "modo": "cubierto",
      "horas": 5000,
-     "rent_pct": 10.505,
-     "rent_anual_pct": 19.13,
-     "sharpe_anual": 26.3,
-     "t": 19.87,
+     "rent_pct": 10.195,
+     "rent_anual_pct": 18.54,
+     "sharpe_anual": 25.67,
+     "t": 19.39,
      "caida_max_pct": 0.26,
-     "semanas_positivas_pct": 100.0,
-     "primera_mitad_pct": 5.467,
-     "segunda_mitad_pct": 4.776,
-     "horas_con_posicion_pct": 77.1,
+     "semanas_positivas_pct": 93.1,
+     "primera_mitad_pct": 5.223,
+     "segunda_mitad_pct": 4.725,
+     "horas_con_posicion_pct": 76.6,
      "costes_pct": 2.762,
      "giro_anual": 132.0
     },
@@ -267,15 +385,15 @@
      "cazador": "Cubierto: solo extremos (media de 24 h desde 100 % al año)",
      "modo": "cubierto",
      "horas": 5000,
-     "rent_pct": 8.127,
-     "rent_anual_pct": 14.67,
-     "sharpe_anual": 22.04,
-     "t": 16.65,
+     "rent_pct": 7.908,
+     "rent_anual_pct": 14.26,
+     "sharpe_anual": 21.55,
+     "t": 16.28,
      "caida_max_pct": 0.23,
-     "semanas_positivas_pct": 89.7,
-     "primera_mitad_pct": 3.886,
-     "segunda_mitad_pct": 4.083,
-     "horas_con_posicion_pct": 46.1,
+     "semanas_positivas_pct": 93.1,
+     "primera_mitad_pct": 3.713,
+     "segunda_mitad_pct": 4.045,
+     "horas_con_posicion_pct": 45.6,
      "costes_pct": 1.491,
      "giro_anual": 71.2
     },
@@ -284,102 +402,102 @@
      "cazador": "Cubierto: las 10 que más pagan entre las muy líquidas (más de 5 M$ al día; media de 24 h)",
      "modo": "cubierto",
      "horas": 5000,
-     "rent_pct": 4.792,
-     "rent_anual_pct": 8.55,
-     "sharpe_anual": 40.86,
-     "t": 30.87,
+     "rent_pct": 4.764,
+     "rent_anual_pct": 8.5,
+     "sharpe_anual": 39.89,
+     "t": 30.13,
      "caida_max_pct": 0.09,
      "semanas_positivas_pct": 96.6,
-     "primera_mitad_pct": 1.902,
-     "segunda_mitad_pct": 2.836,
+     "primera_mitad_pct": 1.906,
+     "segunda_mitad_pct": 2.804,
      "horas_con_posicion_pct": 99.8,
-     "costes_pct": 2.303,
-     "giro_anual": 110.0
+     "costes_pct": 2.339,
+     "giro_anual": 111.8
     },
     {
      "id": "cz_cob_const",
      "cazador": "Cubierto: solo si pagan de forma constante (media de 3 días desde 30 %)",
      "modo": "cubierto",
      "horas": 5000,
-     "rent_pct": 7.652,
-     "rent_anual_pct": 13.79,
-     "sharpe_anual": 36.85,
-     "t": 27.84,
+     "rent_pct": 7.598,
+     "rent_anual_pct": 13.69,
+     "sharpe_anual": 36.62,
+     "t": 27.67,
      "caida_max_pct": 0.18,
      "semanas_positivas_pct": 93.1,
-     "primera_mitad_pct": 3.311,
-     "segunda_mitad_pct": 4.202,
-     "horas_con_posicion_pct": 93.9,
-     "costes_pct": 1.393,
-     "giro_anual": 66.6
+     "primera_mitad_pct": 3.333,
+     "segunda_mitad_pct": 4.127,
+     "horas_con_posicion_pct": 93.5,
+     "costes_pct": 1.364,
+     "giro_anual": 65.2
     },
     {
      "id": "cz_contra_compra",
      "cazador": "Sin cubrir: vende cuando los compradores pagan demasiado (desde 100 % al año)",
      "modo": "contra",
      "horas": 5000,
-     "rent_pct": 69.741,
-     "rent_anual_pct": 152.69,
-     "sharpe_anual": 1.51,
-     "t": 1.14,
+     "rent_pct": 52.796,
+     "rent_anual_pct": 110.17,
+     "sharpe_anual": 1.3,
+     "t": 0.99,
      "caida_max_pct": 38.86,
-     "semanas_positivas_pct": 62.1,
-     "primera_mitad_pct": 50.798,
-     "segunda_mitad_pct": 12.562,
-     "horas_con_posicion_pct": 47.8,
-     "costes_pct": 18.0,
-     "giro_anual": 700.8
+     "semanas_positivas_pct": 65.5,
+     "primera_mitad_pct": 40.449,
+     "segunda_mitad_pct": 8.791,
+     "horas_con_posicion_pct": 47.4,
+     "costes_pct": 17.985,
+     "giro_anual": 700.2
     },
     {
      "id": "cz_contra_venta",
      "cazador": "Sin cubrir: compra cuando los vendedores pagan demasiado (desde −50 % al año)",
      "modo": "contra",
      "horas": 5000,
-     "rent_pct": -93.053,
-     "rent_anual_pct": -99.06,
-     "sharpe_anual": -3.38,
-     "t": -2.56,
-     "caida_max_pct": 93.57,
-     "semanas_positivas_pct": 24.1,
-     "primera_mitad_pct": -77.616,
-     "segunda_mitad_pct": -68.964,
+     "rent_pct": -93.642,
+     "rent_anual_pct": -99.2,
+     "sharpe_anual": -3.47,
+     "t": -2.62,
+     "caida_max_pct": 94.26,
+     "semanas_positivas_pct": 27.6,
+     "primera_mitad_pct": -77.18,
+     "segunda_mitad_pct": -72.139,
      "horas_con_posicion_pct": 92.6,
-     "costes_pct": 27.165,
-     "giro_anual": 1057.6
+     "costes_pct": 27.105,
+     "giro_anual": 1055.3
     },
     {
      "id": "cz_contra_ambos",
      "cazador": "Sin cubrir: contra los excesos de los dos lados (desde 75 % al año)",
      "modo": "contra",
      "horas": 5000,
-     "rent_pct": -70.84,
-     "rent_anual_pct": -88.46,
-     "sharpe_anual": -1.85,
-     "t": -1.4,
+     "rent_pct": -74.317,
+     "rent_anual_pct": -90.76,
+     "sharpe_anual": -2.08,
+     "t": -1.57,
      "caida_max_pct": 77.54,
-     "semanas_positivas_pct": 41.4,
-     "primera_mitad_pct": -52.478,
-     "segunda_mitad_pct": -38.639,
+     "semanas_positivas_pct": 34.5,
+     "primera_mitad_pct": -52.992,
+     "segunda_mitad_pct": -45.364,
      "horas_con_posicion_pct": 96.7,
-     "costes_pct": 30.33,
-     "giro_anual": 1180.8
+     "costes_pct": 30.384,
+     "giro_anual": 1183.0
     }
    ],
    "equipo": {
     "horas": 5000,
-    "rent_pct": -27.964,
-    "rent_anual_pct": -43.71,
-    "sharpe_anual": -1.08,
-    "t": -0.82,
-    "caida_max_pct": 33.91,
-    "semanas_positivas_pct": 41.4,
-    "primera_mitad_pct": -15.747,
-    "segunda_mitad_pct": -14.5
+    "rent_pct": -30.161,
+    "rent_anual_pct": -46.68,
+    "sharpe_anual": -1.29,
+    "t": -0.97,
+    "caida_max_pct": 33.83,
+    "semanas_positivas_pct": 37.9,
+    "primera_mitad_pct": -16.492,
+    "segunda_mitad_pct": -16.369
    }
   },
   "entre_exchanges": {
-   "desde": "2026-05-05 01:00 UTC",
-   "hasta": "2026-11-29 09:00 UTC",
+   "desde": "2026-05-05 23:00 UTC",
+   "hasta": "2026-11-30 07:00 UTC",
    "horas": 5001,
    "explicacion": "Hyperliquid contra Kraken Futures en las monedas que están en los dos, con precio y funding de los dos.",
    "cazadores": [
@@ -388,32 +506,32 @@
      "cazador": "Entre exchanges: las 5 con más diferencia (media de 24 h desde 20 % al año)",
      "modo": "entre exchanges",
      "horas": 5000,
-     "rent_pct": -14.941,
-     "rent_anual_pct": -24.69,
-     "sharpe_anual": -3.36,
+     "rent_pct": -14.845,
+     "rent_anual_pct": -24.54,
+     "sharpe_anual": -3.37,
      "t": -2.54,
-     "caida_max_pct": 15.37,
+     "caida_max_pct": 15.3,
      "semanas_positivas_pct": 10.3,
-     "primera_mitad_pct": -9.364,
-     "segunda_mitad_pct": -6.153,
+     "primera_mitad_pct": -9.17,
+     "segunda_mitad_pct": -6.248,
      "horas_con_posicion_pct": 99.5,
-     "costes_pct": 28.169,
-     "giro_anual": 510.5
+     "costes_pct": 28.246,
+     "giro_anual": 511.9
     },
     {
      "id": "cz_entre_50",
      "cazador": "Entre exchanges: las 3 con más diferencia (media de 24 h desde 50 % al año)",
      "modo": "entre exchanges",
      "horas": 5000,
-     "rent_pct": -1.216,
-     "rent_anual_pct": -2.12,
-     "sharpe_anual": -0.15,
-     "t": -0.11,
+     "rent_pct": -1.521,
+     "rent_anual_pct": -2.65,
+     "sharpe_anual": -0.2,
+     "t": -0.15,
      "caida_max_pct": 3.89,
-     "semanas_positivas_pct": 34.5,
-     "primera_mitad_pct": -1.2,
-     "segunda_mitad_pct": -0.016,
-     "horas_con_posicion_pct": 84.2,
+     "semanas_positivas_pct": 44.8,
+     "primera_mitad_pct": -1.387,
+     "segunda_mitad_pct": -0.135,
+     "horas_con_posicion_pct": 84.3,
      "costes_pct": 18.012,
      "giro_anual": 326.5
     },
@@ -422,29 +540,29 @@
      "cazador": "Entre exchanges: solo diferencias extremas (media de 24 h desde 100 % al año)",
      "modo": "entre exchanges",
      "horas": 5000,
-     "rent_pct": 0.545,
-     "rent_anual_pct": 0.96,
-     "sharpe_anual": 0.16,
-     "t": 0.12,
+     "rent_pct": 0.779,
+     "rent_anual_pct": 1.37,
+     "sharpe_anual": 0.21,
+     "t": 0.16,
      "caida_max_pct": 2.06,
-     "semanas_positivas_pct": 34.5,
-     "primera_mitad_pct": -0.666,
-     "segunda_mitad_pct": 1.219,
-     "horas_con_posicion_pct": 34.7,
-     "costes_pct": 6.348,
-     "giro_anual": 115.0
+     "semanas_positivas_pct": 37.9,
+     "primera_mitad_pct": -0.428,
+     "segunda_mitad_pct": 1.212,
+     "horas_con_posicion_pct": 34.8,
+     "costes_pct": 6.283,
+     "giro_anual": 113.9
     }
    ],
    "equipo": {
     "horas": 5000,
-    "rent_pct": -5.102,
-    "rent_anual_pct": -8.77,
+    "rent_pct": -5.088,
+    "rent_anual_pct": -8.74,
     "sharpe_anual": -1.13,
-    "t": -0.86,
-    "caida_max_pct": 5.5,
-    "semanas_positivas_pct": 13.8,
-    "primera_mitad_pct": -3.658,
-    "segunda_mitad_pct": -1.499
+    "t": -0.85,
+    "caida_max_pct": 5.53,
+    "semanas_positivas_pct": 20.7,
+    "primera_mitad_pct": -3.568,
+    "segunda_mitad_pct": -1.577
    }
   }
  },
@@ -454,32 +572,37 @@
    "BTC": {
     "par": "@142",
     "token": "UBTC",
-    "vol": 15190954.753220014
+    "vol": 30344441.553069983
    },
    "ETH": {
     "par": "@151",
     "token": "UETH",
-    "vol": 4969616.8147399975
+    "vol": 13012984.679260004
    },
    "HYPE": {
     "par": "@107",
     "token": "HYPE",
-    "vol": 17933104.85185997
+    "vol": 44309972.745200075
+   },
+   "PUMP": {
+    "par": "@188",
+    "token": "UPUMP",
+    "vol": 712495.6393302002
    },
    "PURR": {
     "par": "PURR/USDC",
     "token": "PURR",
-    "vol": 339438.4045180003
+    "vol": 627212.2341259999
    },
    "SOL": {
     "par": "@156",
     "token": "USOL",
-    "vol": 5415419.389267997
+    "vol": 6965925.824829
    },
    "ZEC": {
     "par": "@272",
     "token": "UZEC",
-    "vol": 2343926.684282
+    "vol": 7536244.954806999
    }
   },
   "sin_volumen": {
@@ -491,12 +614,12 @@
    "AVAX": {
     "par": "@306",
     "token": "UAVAX",
-    "vol": 440.4799451
+    "vol": 4056.297528
    },
    "AZTEC": {
     "par": "@285",
     "token": "AZTEC",
-    "vol": 414.6794506
+    "vol": 1223.4279464
    },
    "BERA": {
     "par": "@117",
@@ -506,27 +629,27 @@
    "BNB": {
     "par": "@277",
     "token": "BNB0",
-    "vol": 0.0
+    "vol": 23.25
    },
    "CFX": {
     "par": "@370",
     "token": "CFX0",
-    "vol": 0.0
+    "vol": 263.99304228
    },
    "ENA": {
     "par": "@206",
     "token": "UENA",
-    "vol": 13351.7704219
+    "vol": 20367.7447476
    },
    "FARTCOIN": {
     "par": "@162",
     "token": "UFART",
-    "vol": 94356.3593171
+    "vol": 34001.1113929
    },
    "LINK": {
     "par": "@213",
     "token": "LINK0",
-    "vol": 57.20701
+    "vol": 12.83114
    },
    "MEGA": {
     "par": "@257",
@@ -536,17 +659,12 @@
    "MON": {
     "par": "@243",
     "token": "UMON",
-    "vol": 1420.83879518
-   },
-   "PUMP": {
-    "par": "@188",
-    "token": "UPUMP",
-    "vol": 244742.8939057001
+    "vol": 7666.7606413
    },
    "STABLE": {
     "par": "@258",
     "token": "STABLE",
-    "vol": 1070.15936036
+    "vol": 111.55176986
    },
    "TRUMP": {
     "par": "@9",
@@ -561,7 +679,7 @@
    "XPL": {
     "par": "@210",
     "token": "UXPL",
-    "vol": 37032.6843033
+    "vol": 13112.7296478
    }
   },
   "aviso": "Lista de pares de contado de hoy: una moneda pudo no tener contado en parte del periodo."
