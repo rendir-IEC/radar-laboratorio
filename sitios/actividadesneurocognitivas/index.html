@@ -194,10 +194,10 @@ footer a{color:#fff}
       <aside class="result" aria-live="polite">
         <p class="kicker">Su pack</p>
         <h3 id="rt">Alzheimer, demencia leve, estudios básicos, de 65 a 80 años</h3>
-        <span class="pill">En preparación</span>
+        <span class="pill" id="rp">En preparación</span>
         <ul id="rl"></ul>
-        <p style="margin-bottom:14px">Estamos preparando los primeros packs. Mientras tanto, la muestra gratuita está completa y puedes usarla las veces que quieras.</p>
-        <a class="btn v" href="muestra-gratis-alzheimer-leve.pdf" download>Descargar la muestra gratis</a>
+        <p style="margin-bottom:14px" id="rx">Estamos preparando este pack. Mientras tanto, la muestra gratuita está completa y puedes usarla las veces que quieras.</p>
+        <a class="btn v" id="rb" href="muestra-gratis-alzheimer-leve.pdf" download>Descargar la muestra gratis</a>
       </aside>
     </div>
   </div>
@@ -381,6 +381,7 @@ footer a{color:#fff}
   chips('gusto', GUSTO, '', 'checkbox');
   document.getElementById('ill').innerHTML = ENF.slice(0, 10).map((e) => `<article class="card"><h3>${esc(e[0])}</h3><p><b>Suele afectar:</b> ${esc(e[1])}</p><p><b>Cómo lo adaptamos:</b> ${esc(e[2])}</p></article>`).join('');
   const pick = (name, arr) => { const v = (document.querySelector(`input[name=${name}]:checked`) || {}).value; return arr.find((x) => x[0] === v) || arr[0]; };
+  const TIENDA = {'0|leve|bas|6580': 'https://payhip.com/b/N4Opi'};
   const update = () => {
     const ent = ENT.find((x) => x[0] === sel.value);
     const poco = document.querySelector('#est .chip[data-v="poco"]');
@@ -404,6 +405,12 @@ footer a{color:#fff}
       lineas = [e[2], f[2]];
     }
     document.getElementById('rt').textContent = titulo;
+    const clave = ent ? '' : `${sel.value}|${pick('fase', FASE)[0]}|${pick('est', EST)[0]}|${pick('edad', EDAD)[0]}`;
+    const url = TIENDA[clave], rb = document.getElementById('rb');
+    document.getElementById('rp').textContent = url ? 'Disponible, 1,99 €' : 'En preparación';
+    document.getElementById('rx').textContent = url ? 'Un PDF de 20 fichas para 4 semanas, con guía, soluciones y registro. Pago seguro en nuestra tienda de Payhip y descarga al momento. Los gustos y la región que has elegido llegarán más adelante en los packs a medida.' : 'Estamos preparando este pack. Mientras tanto, la muestra gratuita está completa y puedes usarla las veces que quieras.';
+    if (url) { rb.textContent = 'Comprar el pack, 1,99 €'; rb.href = url; rb.removeAttribute('download'); }
+    else { rb.textContent = 'Descargar la muestra gratis'; rb.href = 'muestra-gratis-alzheimer-leve.pdf'; rb.setAttribute('download', ''); }
     const cierre = ent ? 'Soluciones de todas las fichas y una hoja para anotar cómo vas' : 'Guía para quien acompaña y soluciones';
     document.getElementById('rl').innerHTML = ['20 fichas para 4 semanas, en PDF para imprimir en A4', ...lineas, s[2], a[2], w[2], v[2], temas, lugar, cierre].map((t) => `<li>${esc(t)}</li>`).join('');
   };
