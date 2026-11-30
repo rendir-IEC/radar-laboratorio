@@ -44,6 +44,48 @@ RIESGOS = [1, 2, 3, 5, 10]
 QUIEBRA = math.log(0.5)
 BLOQUES = 16          # CSCV: la ventana en 16 bloques; se miran 8 y se comprueba en los otros 8
 PBO_MAX = 0.5         # una selección con PBO de 0,5 o más se considera sobreajustada
+CLON_CORR = 0.95      # comité de investigación (propuesta 2 del 29-11-2026): dos ideas cuya serie de la ventana tiene una
+                      # correlación de más de 0,95 son la misma apuesta («familia de serie»)
+
+
+def diaria(r):
+    """Rendimiento de cada día (24 h) de r (horarios con ×1), en float32: para comparar series entre ideas."""
+    r = np.asarray(r, dtype=np.float64)
+    n = len(r) // 24 * 24
+    return r[len(r) - n:].reshape(-1, 24).sum(axis=1).astype(np.float32) if n else np.zeros(0, np.float32)
+
+
+def familias_de_serie(series, umbral=CLON_CORR):
+    """series: lista de (ident, rendimientos diarios). Agrupa por líder: cada idea, en orden, va con el primer líder
+    cuya correlación con ella pasa del umbral; si ninguno, es líder de una familia nueva. Devuelve {ident: id} con ids
+    desde 1; una serie plana (nunca opera) queda en None. Como es por líder, dos ideas de una misma familia tienen una
+    correlación de más de 0,80 entre sí, y dos de familias distintas pueden pasar de 0,95 si están en el borde."""
+    out, lideres, n = {}, None, 0
+    for k, v in series:
+        v = np.asarray(v, dtype=np.float64)
+        v = v - v.mean() if len(v) else v
+        nv = float(np.linalg.norm(v)) if len(v) else 0.0
+        if not len(v) or nv <= 1e-12:
+            out[k] = None
+            continue
+        z = (v / nv).astype(np.float32)
+        if lideres is None:
+            lideres = np.zeros((256, len(z)), np.float32)
+        if lideres.shape[1] != len(z):
+            out[k] = None
+            continue
+        if n:
+            c = lideres[:n] @ z
+            j = int(np.argmax(c))
+            if float(c[j]) > umbral:
+                out[k] = j + 1
+                continue
+        if n == lideres.shape[0]:
+            lideres = np.vstack([lideres, np.zeros_like(lideres)])
+        lideres[n] = z
+        n += 1
+        out[k] = n
+    return out
 
 
 def bloques(r, R, S=BLOQUES):
@@ -329,8 +371,10 @@ def examinar(panel, dias=730, limite=0, con_concentrados=True, propuestas=None):
     blq = {rg: [] for rg in RIESGOS}     # crecimiento por bloques de cada idea repartida, para la PBO
     elig = {rg: [] for rg in RIESGOS}    # si aprueba con ese riesgo (la PBO se mide entre las que se pueden elegir)
     es_cf = []                           # si es de la línea contra el funding
+    series = []                          # (ident, rendimientos diarios con ×1) para las familias de serie
     for e in specs:
         r, _, _ = correr(e, Mu, Ru, Fu, hora, i_btc, coste)
+        series.append((ident(e), diaria(r[ini:fin])))
         for rg in RIESGOS:
             blq[rg].append(bloques(r[ini:fin], rg))
         es_cf.append(e['senal'] == 'funding_contra')
@@ -345,8 +389,14 @@ def examinar(panel, dias=730, limite=0, con_concentrados=True, propuestas=None):
                 rc, _ = simular(objetivo_concentrado(e, Mu, i_btc, conc, nombres), Ru, Fu, hora, int(e["cada"]), coste, BANDA)
                 mc, rentc = nota(rc[ini:fin])
                 tabla[ident(e) + '_c%d' % conc] = [mc] + rentc
+                series.append((ident(e) + '_c%d' % conc, diaria(rc[ini:fin])))
                 for i in range(len(RIESGOS)):
                     aprueban_c[i] += (mc >> i) & 1
+    # familia de serie de cada idea (riesgo aparte: con ×2 la serie es la de ×1 multiplicada), al final de su fila
+    fams = familias_de_serie(series)
+    for k in tabla:
+        tabla[k].append(fams.get(k))
+    n_fams = len({v for v in fams.values() if v is not None})
     lista = Mu['lista'].sum(axis=1)
     ini_todo = int(np.argmax(lista >= 5))
     linea = linea_contra_funding(Mu, Ru, Fu, hora, i_btc, coste, t, ini, ini_todo, fin, nombres)
@@ -370,7 +420,9 @@ def examinar(panel, dias=730, limite=0, con_concentrados=True, propuestas=None):
         'regla': 'Aprueba con un riesgo si en la ventana no pierde dinero y nunca baja de la mitad (quiebra).',
         'ventana': {'desde': f(int(t[ini])), 'hasta': f(int(t[fin])), 'dias': dias, 'horas': int(fin - ini)},
         'universo': [monedas[c] for c in cols], 'coste_por_giro_pct': round(coste * 100, 4), 'riesgos': RIESGOS,
-        'formato': 'ident: [máscara de riesgos aprobados (bit i = riesgos[i]), resultado % con ×1, ×2, ×3, ×5, ×10]',
+        'formato': 'ident: [máscara de riesgos aprobados (bit i = riesgos[i]), resultado % con ×1, ×2, ×3, ×5, ×10, familia de serie]',
+        'familias_de_serie': {'umbral_correlacion': CLON_CORR, 'familias': n_fams, 'ideas': len(fams), 'planas': sum(1 for v in fams.values() if v is None),
+                              'explicacion': 'Dos ideas con una correlación de más de %.2f en sus rendimientos diarios de la ventana son la misma apuesta (propuesta 2 del comité de investigación, 29-11-2026): en la zona de prácticas no nace un alumno de una familia que ya tiene un vivo en su grupo, y los de una misma familia reparten un solo voto en el equipo. Agrupación por líder; las variantes de riesgo de una idea son de su misma familia.' % CLON_CORR},
         'resumen': {'ideas': len(tabla), 'aprueban': {('x%d' % R): n for R, n in zip(RIESGOS, aprueban)},
                     'aprueban_concentradas': {('x%d' % R): n for R, n in zip(RIESGOS, aprueban_c)},
                     'pbo': pbos, 'pbo_max': PBO_MAX, 'propuestas_investigacion': len(props)},

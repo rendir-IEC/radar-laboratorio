@@ -54,7 +54,21 @@ check(m == 0, 'sin horas no aprueba')
 # examen completo en un panel sintético con algunas ideas
 panel = panel_sintetico(MONEDAS_SERVIDOR[:8], horas=24 * 400, mundo='ruido', semilla=3)
 res = ex.examinar(panel, dias=200, limite=40, con_concentrados=False)
-check(len(res['ideas']) == 40 and all(len(v) == 6 for v in res['ideas'].values()), 'examen: 40 ideas con máscara y 5 resultados')
+check(len(res['ideas']) == 40 and all(len(v) == 7 for v in res['ideas'].values()), 'examen: 40 ideas con máscara, 5 resultados y su familia de serie')
+fam = [v[6] for v in res['ideas'].values()]
+check(all(x is None or (isinstance(x, int) and x >= 1) for x in fam) and res['familias_de_serie']['ideas'] == 40 and 1 <= res['familias_de_serie']['familias'] <= 40,
+      'familias de serie: ids enteros desde 1 (o None si la serie es plana): %d familias para 40 ideas' % res['familias_de_serie']['familias'])
+# familias por correlación: una serie y su doble son la misma; una independiente, otra; una plana, ninguna
+rng_ = np.random.default_rng(3)
+a_, b_ = rng_.normal(0, 1, 300), rng_.normal(0, 1, 300)
+casi = a_ + rng_.normal(0, 0.1, 300)   # correlación ~0,995
+medio = a_ + rng_.normal(0, 1.0, 300)  # correlación ~0,7
+F = ex.familias_de_serie([('A', a_), ('A2', 2 * a_), ('B', b_), ('C', casi), ('D', medio), ('P', np.zeros(300)), ('V', np.zeros(0))])
+check(F['A'] == F['A2'] == F['C'] and F['B'] != F['A'] and F['D'] not in (F['A'], F['B']) and F['P'] is None and F['V'] is None and sorted({F['A'], F['B'], F['D']}) == [1, 2, 3],
+      'familias de serie: ×2 y casi iguales con la misma, independientes y medio parecidas aparte, planas sin familia')
+check(len(ex.diaria(np.ones(50))) == 2 and float(ex.diaria(np.ones(50))[0]) == 24.0 and len(ex.diaria([])) == 0, 'rendimientos diarios: suma de 24 h, desde el final')
+G_ = ex.familias_de_serie([('k%d' % i, rng_.normal(0, 1, 50)) for i in range(600)])
+check(len(set(G_.values())) == 600, 'más de 256 líderes: la matriz crece sin errores')
 check(res['ventana']['dias'] == 200 and 4700 <= res['ventana']['horas'] <= 4801, 'ventana de los últimos 200 días: %d horas' % res['ventana']['horas'])
 check(set(res['ideas']) <= set(ids) and res['riesgos'] == [1, 2, 3, 5, 10], 'claves = identificadores del servidor')
 check('NaN' not in json.dumps(res), 'sin NaN')
