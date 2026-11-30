@@ -14,6 +14,8 @@ import subprocess
 import sys
 import tempfile
 
+import numpy as np
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 from lab import cazadores as cz  # noqa: E402
 from lab.comun import H  # noqa: E402
@@ -181,5 +183,9 @@ r6 = cz.estudiar(hs3, cob3, hs3[:100], [{} for _ in range(100)], [], [], dict(in
 check('sin prueba de ADL' in r6['periodos']['siempre_cubierto']['veredicto'], 'sin caídas de 24 h no da el visto bueno')
 md = cz.informe(r5)
 check('Cubierto siempre' in md and 'Veredicto: se abandona' in md, 'el informe lo cuenta')
+kl_ok = np.array([[t0 + i * H, 100.0 + (i % 24) * 0.01] for i in range(24 * 40)])
+hl_ok = {(t0 + i * H) // (24 * H): 100.2 for i in range(0, 24 * 40, 24)}
+kl_otra = np.array([[t0 + i * H, 0.004] for i in range(24 * 40)])
+check(cz.es_la_misma(kl_ok, hl_ok) and not cz.es_la_misma(kl_otra, hl_ok) and cz.es_la_misma(kl_otra, {}), 'Binance y Hyperliquid: el mismo símbolo puede ser otra moneda (precios distintos): entonces no se usa Binance')
 print(('%d FALLOS' % fallos) if fallos else 'todo OK')
 sys.exit(1 if fallos else 0)

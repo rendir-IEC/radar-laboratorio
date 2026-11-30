@@ -49,6 +49,9 @@ REPARTO = 0.001
 PARTE_CARRY = 2 / 3
 COSTE_CARRY = 0.0011
 COMISION = 0.00045
+COSTE_PAPEL = 0.0007      # servidor v2.16 (auditoría I7): los sin cubrir pagan el coste prudente del laboratorio (comisión + deslizamiento)
+FALTA_OLVIDA_H = 48       # servidor v2.16 (auditoría I5): la memoria de un mercado se borra si falta más de 48 h
+FALTA_MANTIENE_H = 6      # y una posición en un mercado sin datos se mantiene hasta 6 h
 CAZADORES = [
     {'id': 'cz_cob_20', 'nombre': 'Cubierto: las 5 que más pagan (media de 24 h desde 20 % al año)', 'modo': 'cubierto', 'entra': 0.2, 'sale': 0.1, 'k': 5, 'vol': 1e6, 'media': 24},
     {'id': 'cz_cob_50', 'nombre': 'Cubierto: las 3 que más pagan (media de 24 h desde 50 % al año)', 'modo': 'cubierto', 'entra': 0.5, 'sale': 0.2, 'k': 3, 'vol': 1e6, 'media': 24},
@@ -227,23 +230,34 @@ def paso(C, M, t, reglas=None, cobro=None):
         C['e24'][m] = d['f'] if C['e24'].get(m) is None else C['e24'][m] + (1 - (1 - E24) ** h) * (d['f'] - C['e24'][m])
         C['e72'][m] = d['f'] if C['e72'].get(m) is None else C['e72'][m] + (1 - (1 - E72) ** h) * (d['f'] - C['e72'][m])
         C['n'][m] = C['n'].get(m, 0) + 1
+    falta = C.setdefault('falta', {})
     for m in [m for m in C['e24'] if m not in M]:
-        C['e24'].pop(m, None)
-        C['e72'].pop(m, None)
-        C['n'].pop(m, None)
+        falta[m] = falta.get(m, 0) + horas
+        if falta[m] > FALTA_OLVIDA_H:
+            C['e24'].pop(m, None)
+            C['e72'].pop(m, None)
+            C['n'].pop(m, None)
+            falta.pop(m, None)
+    for m in list(falta):
+        if m in M or C['e24'].get(m) is None:
+            falta.pop(m, None)
     usados = set()
     for c in reglas:
         X = C['cz'][c['id']]
         pos = elige(C, c, M, X['pos'])
+        for m, q in X['pos'].items():  # sin datos de un mercado que tiene (hasta 6 h): se mantiene, sin coste
+            if m not in M and falta.get(m) is not None and falta[m] <= FALTA_MANTIENE_H and len(pos) < c['k']:
+                pos[m] = q
         g = giro(pos, X['pos'])
-        X['coste'] = g * PARTE_CARRY * COSTE_CARRY / 2 if c['modo'] == 'cubierto' else g * COMISION
+        X['coste'] = g * PARTE_CARRY * COSTE_CARRY / 2 if c['modo'] == 'cubierto' else g * COSTE_PAPEL
         X['costes'] += X['coste']
         X['giro'] += g
         X['pos'] = pos
         X['tUlt'] = t
         usados |= set(pos)
-    C['px'] = {m: M[m]['px'] for m in usados}
-    C['f'] = {m: M[m]['f'] for m in usados}
+    px0, f0 = C['px'], C['f']
+    C['px'] = {m: (M[m]['px'] if m in M else px0.get(m)) for m in usados}
+    C['f'] = {m: (M[m]['f'] if m in M else f0.get(m, 0)) for m in usados}
     C['t'] = t
     return C
 
@@ -468,6 +482,23 @@ def peor_caida_24h(serie):
     return {'caida_pct': round(float(r[k]) * 100, 2), 'desde': fecha(int(ts[i[k]])), 'hasta': fecha(int(ts[jj[k]]))}
 
 
+def es_la_misma(kl, hl_d, tolerancia=0.05):
+    """¿Las velas de 1 h de Binance (kl: [apertura, cierre, ...]) son de la misma moneda que la de Hyperliquid? Compara el
+    último cierre de cada día con el cierre diario de Hyperliquid en los días que tienen los dos: la mediana de la diferencia
+    tiene que ser de menos del 5 % y la serie de Binance no puede empezar más de 7 días antes que la de Hyperliquid si en
+    esos días no coinciden. Sin días en común (moneda que no está en Hyperliquid), se da por buena."""
+    if not hl_d:
+        return True
+    dia = {}
+    for t, c in kl[:, :2]:
+        dia[int(t) // (24 * H)] = float(c)   # el último cierre de cada día (vela de 23:00)
+    comunes = [d for d in dia if d in hl_d and hl_d[d] > 0]
+    if len(comunes) < 10:
+        return True
+    dif = np.median([abs(dia[d] / hl_d[d] - 1) for d in comunes])
+    return bool(dif < tolerancia)
+
+
 def caidas_24h(monedas, registro):
     """Peor caída de 24 h de cada moneda desde 2021: velas de 1 h de Binance (archivo público) si existen; si no, velas
     diarias de Hyperliquid desde que cotiza allí. Y la peor caída de 24 h de la cesta a partes iguales de las que
@@ -478,8 +509,13 @@ def caidas_24h(monedas, registro):
     except Exception as e:  # sin Binance, se usa Hyperliquid
         registro['adl_binance_error'] = str(e)[:200]
     out, horarias = {}, {}
+    desde21 = int(dt.datetime(2021, 1, 1, tzinfo=dt.timezone.utc).timestamp() * 1000)
     for coin in sorted(monedas):
         kl, _ = _cargar_binance(coin)
+        hl_d = {t // (24 * H): c for t, c, _ in velas(coin, '1d', desde21, int(time.time() * 1000))}
+        if kl.shape[0] > 24 * 30 and not es_la_misma(kl, hl_d):
+            registro.setdefault('adl_binance_otra_moneda', []).append(coin)  # mismo símbolo en Binance, otra moneda (p. ej. PUMP antes de julio de 2025)
+            kl = kl[:0]
         if kl.shape[0] > 24 * 30:
             kl = kl[np.argsort(kl[:, 0])]
             serie = [(int(t) + H, float(c)) for t, c in kl[:, :2]]   # cierre de la vela = apertura + 1 h
