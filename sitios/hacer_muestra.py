@@ -48,29 +48,44 @@ def pie(c, n):
 
 def cabecera(c, num, area, titulo, objetivo):
     c.setFillColor(VIO)
-    c.rect(0, H - 38 * mm, W, 38 * mm, stroke=0, fill=1)
+    c.rect(0, H - 24 * mm, W, 24 * mm, stroke=0, fill=1)
     c.setFillColor(white)
-    c.setFont(MED, 13)
-    c.drawString(M, H - 12 * mm, f'Ficha {num} de 5: {area}')
-    c.setFont(B, 26)
-    c.drawString(M, H - 24 * mm, titulo)
+    c.setFont(MED, 9.5)
+    c.drawString(M, H - 6.5 * mm, f'Ficha {num} de 5: {area}')
+    c.setFont(B, 20)
+    c.drawString(M, H - 14 * mm, titulo)
     c.setFillColor(HexColor('#e9e1f6'))
-    c.setFont(R, 11.5)
-    c.drawString(M, H - 32.5 * mm, 'Para qué sirve: ' + objetivo)
+    c.setFont(R, 10.5)
+    c.drawString(M, H - 20.5 * mm, 'Para qué sirve: ' + objetivo)
     c.setFillColor(black)
-    c.setFont(R, 13)
-    c.drawString(M, H - 46 * mm, 'Nombre: ________________________')
-    c.drawString(W / 2 + 22 * mm, H - 46 * mm, 'Fecha: ____________')
-    return H - 54 * mm
+    c.setFont(R, 12)
+    c.drawString(M, H - 31 * mm, 'Nombre: ________________________')
+    c.drawString(W / 2 + 22 * mm, H - 31 * mm, 'Fecha: ____________')
+    return H - 37 * mm
 
 def instruccion(c, y, texto, tam=17):
     return parrafo(c, f'<b>{texto}</b>', M, y, W - 2 * M, estilo(tam, B, VIO)) - 4 * mm
 
-def ayuda(c, texto, alto=24):
+def ayuda(c, texto, alto=None):
+    """Recuadro para quien acompaña; el alto se ajusta al texto. Devuelve la y de su borde superior."""
+    p = Paragraph('<b>Para quien acompaña:</b> ' + texto, estilo(10.5, color=HexColor('#2b2533')))
+    _, h = p.wrap(W - 2 * M - 10 * mm, H)
+    alto_ = h + 6 * mm
+    if os.environ.get('SIN_AYUDA'):
+        print('AYUDA', c.getPageNumber(), round((18 * mm + alto_) / mm, 1)); return 18 * mm + alto_
     c.setFillColor(LIL)
-    c.roundRect(M, 19 * mm, W - 2 * M, alto * mm, 4 * mm, stroke=0, fill=1)
+    c.roundRect(M, 18 * mm, W - 2 * M, alto_, 4 * mm, stroke=0, fill=1)
     c.setFillColor(black)
-    parrafo(c, '<b>Para quien acompaña:</b> ' + texto, M + 5 * mm, (19 + alto - 4) * mm, W - 2 * M - 10 * mm, estilo(11.5, color=HexColor('#2b2533')))
+    p.drawOn(c, M + 5 * mm, 18 * mm + 3 * mm)
+    return 18 * mm + alto_
+
+def anota(c, y, texto, total):
+    """Línea 'lo anota quien acompaña' con su casilla, medida para que no se monte."""
+    c.setFont(R, 13); c.setFillColor(GRIS); c.drawString(M, y - 6 * mm, texto); c.setFillColor(black)
+    x = M + pdfmetrics.stringWidth(texto, R, 13) + 4 * mm
+    caja(c, x, y - 9 * mm, 20 * mm, 11 * mm, 1.3)
+    c.setFont(R, 13); c.drawString(x + 23 * mm, y - 6 * mm, f'de {total}')
+    return y - 13 * mm
 
 def caja(c, x, y, w, h, grosor=1.6):
     c.setStrokeColor(VIO)
@@ -157,14 +172,14 @@ for fila in filas_hoy:
     x = M
     for et, ancho in fila:
         c.setFont(B, 12); c.setFillColor(GRIS); c.drawString(x, y - 4 * mm, et); c.setFillColor(black)
-        caja(c, x, y - 18 * mm, ancho * mm, 12 * mm)
+        caja(c, x, y - 16 * mm, ancho * mm, 10.5 * mm)
         x += (ancho + 4) * mm
-    y -= 21 * mm
+    y -= 18.5 * mm
 y -= 1 * mm
 y = instruccion(c, y, '2. Mira el calendario y contesta a las preguntas.')
 c.setFont(B, 15); c.setFillColor(VIO); c.drawString(M, y - 4 * mm, f'Marzo de {ANIO}'); c.setFillColor(black)
 y -= 7 * mm
-cw, ch = (W - 2 * M) / 7, 7 * mm
+cw, ch = (W - 2 * M) / 7, 6.3 * mm
 c.setFillColor(LIL); c.rect(M, y - ch, W - 2 * M, ch, stroke=0, fill=1); c.setFillColor(black)
 for i, d in enumerate(['L', 'M', 'X', 'J', 'V', 'S', 'D']):
     c.setFont(B, 13); c.drawCentredString(M + cw * (i + .5), y - 5 * mm, d)
@@ -174,7 +189,7 @@ for r, sem in enumerate(semanas):
     for i, d in enumerate(sem):
         c.rect(M + cw * i, yy - ch, cw, ch, stroke=1, fill=0)
         if d:
-            c.setFont(R, 14); c.drawCentredString(M + cw * (i + .5), yy - 5 * mm, str(d))
+            c.setFont(R, 13.5); c.drawCentredString(M + cw * (i + .5), yy - 4.6 * mm, str(d))
 y -= ch * (len(semanas) + 1) + 6 * mm
 preguntas1 = [
     '¿Qué día de la semana es el 18 de marzo?',
@@ -186,8 +201,13 @@ preguntas1 = [
 for i, q in enumerate(preguntas1, 1):
     yq = parrafo(c, f'{i}. {q}', M, y, W - 2 * M - 48 * mm, estilo(14.5))
     caja(c, W - M - 44 * mm, y - 9.5 * mm, 44 * mm, 10.5 * mm, 1.3)
-    y = min(yq, y - 10 * mm) - 2.5 * mm
-ayuda(c, 'la primera parte no se corrige: si duda, mirad juntos el periódico o el móvil y que lo copie. En el calendario, si se pierde, que vaya contando con el dedo; para la pregunta 5 hace falta pasar al mes siguiente.', 22)
+    y = min(yq, y - 10 * mm) - 1.5 * mm
+y -= 2 * mm
+y = instruccion(c, y, '3. Escribe el mes que va antes y el que va después.')
+for i, mes in enumerate(['marzo', 'julio', 'enero']):
+    x = M + i * 57 * mm
+    raya(c, x, x + 15 * mm, y - 7 * mm); c.setFont(B, 15); c.drawCentredString(x + 26 * mm, y - 6 * mm, mes); raya(c, x + 37 * mm, x + 52 * mm, y - 7 * mm)
+ayuda(c, 'la primera parte no se corrige: si duda, mirad juntos el periódico o el móvil y que lo copie. En el calendario, si se pierde, que vaya contando con el dedo; para la pregunta 5 hace falta pasar al mes siguiente. En la parte 3, que recite los meses desde enero.')
 pie(c, 3)
 c.showPage()
 
@@ -205,7 +225,7 @@ c.setFillColor(LIL); c.roundRect(M, y - hh - 20 * mm, W - 2 * M, hh + 20 * mm, 4
 p.drawOn(c, M + 10 * mm, y - 10 * mm - hh)
 y -= hh + 32 * mm
 y = instruccion(c, y, '2. Cuando la hayas leído dos veces, di con tus palabras de qué trata. Después da la vuelta a la hoja y contesta sin mirar.')
-ayuda(c, 'si le cuesta leer, léela tú en voz alta, dos veces y despacio. No comentéis los detalles antes de dar la vuelta. Guardad esta hoja: la historia se vuelve a usar más tarde, en la parte 4.', 22)
+ayuda(c, 'si le cuesta leer, léela tú en voz alta, dos veces y despacio. No comentéis los detalles antes de dar la vuelta. Guardad esta hoja: la historia se vuelve a usar más tarde, en la parte 4.')
 pie(c, 4)
 c.showPage()
 
@@ -220,10 +240,8 @@ for i, q in enumerate(preguntas2, 1):
     y -= 17.5 * mm
 y -= 2 * mm
 y = instruccion(c, y, '4. Más tarde, dentro de media hora y sin volver a leerla: cuenta la historia en voz alta con todos los detalles que recuerdes.')
-c.setFont(R, 14); c.setFillColor(GRIS); c.drawString(M, y - 6 * mm, 'Detalles que recordó (lo anota quien acompaña):'); c.setFillColor(black)
-caja(c, M + 118 * mm, y - 9 * mm, 22 * mm, 11 * mm, 1.3)
-c.setFont(R, 14); c.drawString(M + 143 * mm, y - 6 * mm, 'de 12')
-ayuda(c, 'corrige con las soluciones; en la pregunta 5 cuenta cada cosa por separado. Para la parte 4, haced mientras tanto otra cosa (la ficha 3 o un café) y luego pídele que cuente la historia.', 22)
+anota(c, y, 'Detalles que recordó (lo anota quien acompaña):', 12)
+ayuda(c, 'corrige con las soluciones; en la pregunta 5 cuenta cada cosa por separado. Para la parte 4, haced mientras tanto otra cosa (la ficha 3 o un café) y luego pídele que cuente la historia.')
 pie(c, 5)
 c.showPage()
 
@@ -246,8 +264,8 @@ paso = (W - 2 * M) / cols
 c.setFont(MED, 23)
 for r, fila in enumerate(rej):
     for k, ch_ in enumerate(fila):
-        c.drawCentredString(M + paso * (k + .5), y - 9 * mm - r * 11.5 * mm, ch_)
-y -= 9 * mm + filas * 11.5 * mm
+        c.drawCentredString(M + paso * (k + .5), y - 9 * mm - r * 10.3 * mm, ch_)
+y -= 9 * mm + filas * 10.3 * mm
 c.setFont(B, 15); c.drawString(M, y - 3 * mm, '¿Cuántas M has tachado?')
 caja(c, M + 75 * mm, y - 7 * mm, 20 * mm, 10.5 * mm, 1.3)
 c.drawString(M + 104 * mm, y - 3 * mm, '¿Y cuántas N?')
@@ -261,7 +279,14 @@ for i, s in enumerate(serie):
     caja(c, fx + 1.5 * mm, fy, bw - 3 * mm, 12 * mm, 1.3)
     if i < 4:
         c.setFont(B, 19); c.drawCentredString(fx + bw / 2, fy + 3.6 * mm, s)
-ayuda(c, 'si se salta letras, que ponga una regla debajo de la fila. En la serie, si se atasca, pregúntale qué número va después del último que ha escrito y qué letra va después de la última. Las soluciones están al final.', 22)
+y -= 2 * 16 * mm + 2 * mm
+y = instruccion(c, y, '3. Cuenta hacia atrás de 3 en 3, empezando en 30.')
+x = M
+for i, s_ in enumerate(['30', '27'] + [''] * 6):
+    caja(c, x, y - 12 * mm, 19 * mm, 11 * mm, 1.3)
+    if s_: c.setFont(B, 17); c.drawCentredString(x + 9.5 * mm, y - 8.6 * mm, s_)
+    x += 21.4 * mm
+ayuda(c, 'si se salta letras, que ponga una regla debajo de la fila. En la serie, si se atasca, pregúntale qué número va después del último que ha escrito y qué letra va después de la última. En la cuenta atrás, que diga los números en voz alta. Las soluciones están al final.')
 pie(c, 6)
 c.showPage()
 
@@ -274,21 +299,27 @@ for i, g in enumerate(grupos):
     x = M + i * (anch + 5 * mm)
     c.setFont(B, 15); c.drawString(x, y - 5 * mm, g)
     for j in range(5):
-        raya(c, x, x + anch - 4 * mm, y - 16 * mm - j * 10 * mm)
-y -= 62 * mm
+        raya(c, x, x + anch - 4 * mm, y - 15 * mm - j * 9 * mm)
+y -= 56 * mm
 y = instruccion(c, y, '2. Escribe lo contrario de cada palabra.')
 contrarios = [('caliente', 'frío'), ('abrir', 'cerrar'), ('comprar', 'vender'), ('temprano', 'tarde'), ('lleno', 'vacío'), ('ganar', 'perder')]
 for i, (pal, _) in enumerate(contrarios):
     x = M + (i % 2) * 87 * mm
-    yy = y - 6 * mm - (i // 2) * 12.5 * mm
+    yy = y - 6 * mm - (i // 2) * 11 * mm
     c.setFont(R, 16); c.drawString(x, yy, pal)
     raya(c, x + 34 * mm, x + 80 * mm, yy - 1 * mm)
-y -= 6 * mm + 3 * 12.5 * mm + 2 * mm
+y -= 6 * mm + 3 * 11 * mm + 1 * mm
 y = instruccion(c, y, '3. Explica con tus palabras qué quiere decir este refrán.')
 c.setFont(B, 17); c.drawString(M, y - 6 * mm, '“En boca cerrada no entran moscas”.')
-raya(c, M, W - M, y - 18 * mm)
-raya(c, M, W - M, y - 29 * mm)
-ayuda(c, 'en “Empiezan por M” no valen nombres de personas ni repetir la misma palabra (mesa, mesas). Si se atasca, da una pista: “algo que se usa para cortar...”. En el refrán vale cualquier explicación con sentido.', 22)
+raya(c, M, W - M, y - 16 * mm)
+raya(c, M, W - M, y - 26 * mm)
+y -= 31 * mm
+y = instruccion(c, y, '4. Completa cada frase con la palabra que falta.')
+completar = [('Para cortar el pan uso el', 'cuchillo'), ('Cuando llueve, salgo a la calle con', 'paraguas'), ('Para abrir la puerta de casa necesito la', 'llave')]
+for f_, _ in completar:
+    c.setFont(R, 15); c.drawString(M, y - 6 * mm, f_); x0 = M + pdfmetrics.stringWidth(f_, R, 15) + 3 * mm
+    raya(c, x0, min(x0 + 45 * mm, W - M), y - 7 * mm); y -= 10 * mm
+ayuda(c, 'en “Empiezan por M” no valen nombres de personas ni repetir la misma palabra (mesa, mesas). Si se atasca, da una pista: “algo que se usa para cortar...”. En el refrán vale cualquier explicación con sentido.')
 pie(c, 7)
 c.showPage()
 
@@ -302,10 +333,10 @@ r4 = pr['Plátanos'] / 2
 r5 = pr['Plátanos'] + pr['Naranjas'] + pr['Pan']
 y = cabecera(c, 5, 'Cálculo', 'La compra en el mercado', 'manejar el dinero de la compra y comprobar el cambio.')
 y = instruccion(c, y, '1. Mira los precios y contesta. Puedes hacer las cuentas en el margen.')
-alto = len(precios) * 7.8 * mm + 5 * mm
+alto = len(precios) * 7 * mm + 5 * mm
 c.setFillColor(LIL); c.roundRect(M, y - alto, W - 2 * M, alto, 4 * mm, stroke=0, fill=1); c.setFillColor(black)
 for i, (f, v, u) in enumerate(precios):
-    cy = y - 8.5 * mm - i * 7.8 * mm
+    cy = y - 8 * mm - i * 7 * mm
     c.setFont(B, 17); c.drawString(M + 10 * mm, cy, f)
     c.setFont(R, 17); c.drawRightString(W - M - 10 * mm, cy, f'{euros(v)} {u}')
 y -= alto + 5 * mm
@@ -313,20 +344,22 @@ qs = ['¿Cuánto cuestan 2 kilos de naranjas?',
       'Compras una docena de huevos y 2 barras de pan. ¿Cuánto pagas?',
       'Pagas esa compra con un billete de 10 €. ¿Cuánto te devuelven?',
       '¿Cuánto cuesta medio kilo de plátanos?',
-      'Llevas 5 €. ¿Te llega para 1 kilo de plátanos, 1 kilo de naranjas y una barra de pan? ¿Cuánto te sobra o te falta?']
+      'Llevas 5 €. ¿Te llega para 1 kilo de plátanos, 1 kilo de naranjas y una barra de pan? ¿Cuánto te sobra o te falta?',
+      '¿Qué cuesta más: 3 litros de leche o una docena de huevos? ¿Cuánto más?',
+      'Compras 3 barras de pan para toda la semana. ¿Cuánto pagas?']
 for i, q in enumerate(qs, 1):
-    yq = parrafo(c, f'{i}. {q}', M, y, W - 2 * M - 42 * mm, estilo(15))
-    caja(c, W - M - 36 * mm, y - 10 * mm, 36 * mm, 11 * mm, 1.3)
-    y = min(yq, y - 11 * mm) - 3 * mm
+    yq = parrafo(c, f'{i}. {q}', M, y, W - 2 * M - 42 * mm, estilo(14))
+    caja(c, W - M - 36 * mm, y - 9.5 * mm, 36 * mm, 10.5 * mm, 1.3)
+    y = min(yq, y - 10.5 * mm) - 1.8 * mm
 y = instruccion(c, y, '2. Continúa cada serie.')
 for ini in (['5', '10', '15'], ['100', '93', '86']):
     x = M
     for s in ini + ['', '', '']:
-        caja(c, x, y - 12 * mm, 24 * mm, 11 * mm, 1.3)
-        if s: c.setFont(B, 17); c.drawCentredString(x + 12 * mm, y - 8.6 * mm, s)
+        caja(c, x, y - 11 * mm, 24 * mm, 10 * mm, 1.3)
+        if s: c.setFont(B, 16); c.drawCentredString(x + 12 * mm, y - 7.8 * mm, s)
         x += 28 * mm
-    y -= 13.5 * mm
-ayuda(c, 'si le cuestan los céntimos, usad monedas de verdad. Lo importante es razonar cada paso, no la rapidez: dejad que escriba las cuentas. Si se atasca en la segunda serie, pregúntale cuánto baja de un número al siguiente.', 22)
+    y -= 12.5 * mm
+ayuda(c, 'si le cuestan los céntimos, usad monedas de verdad. Lo importante es razonar cada paso, no la rapidez: dejad que escriba las cuentas. Si se atasca en la segunda serie, pregúntale cuánto baja de un número al siguiente.')
 pie(c, 8)
 c.showPage()
 
@@ -339,15 +372,15 @@ assert len(detalles) == 12
 sol = [
     ('Ficha 1. Orientación', f'Datos de hoy: comprobadlos juntos. Calendario: 1) {dia_sem(18)}. 2) el día {martes[2]}. '
      f'3) {len(domingos)} domingos ({", ".join(map(str, domingos[:-1]))} y {domingos[-1]}). 4) el {next(d for d in range(13, 32) if dia_sem(d) == "miércoles")}. '
-     f'5) el {dentro_semana.day} de abril.'),
+     f'5) el {dentro_semana.day} de abril. Meses: febrero y abril; junio y agosto; diciembre y febrero.'),
     ('Ficha 2. Memoria', '1) El martes. 2) A las diez. 3) A la farmacia. 4) Para su marido, Antonio. 5) Gambas, un pollo y pan. '
      '6) Con su vecina Lola. 7) Que su nieto se casa en junio. 8) Empezaba a llover. '
      'Los 12 detalles de la parte 4: ' + '; '.join(detalles) + '.'),
-    ('Ficha 3. Atención', f'Hay {nm} letras M y {nn} letras N. Serie: ' + ' '.join(serie) + '.'),
+    ('Ficha 3. Atención', f'Hay {nm} letras M y {nn} letras N. Serie: ' + ' '.join(serie) + '. Cuenta atrás: 30, 27, 24, 21, 18, 15, 12, 9.'),
     ('Ficha 4. Lenguaje', 'Grupos: vale cualquier palabra correcta. Contrarios: ' + ', '.join(b for _, b in contrarios) +
-     '. Refrán: a veces es mejor callar; quien habla sin pensar se puede meter en líos.'),
+     '. Refrán: a veces es mejor callar; quien habla sin pensar se puede meter en líos. Frases: ' + ', '.join(b for _, b in completar) + '.'),
     ('Ficha 5. Cálculo', f'1) {euros(r1)}. 2) {euros(r2)}. 3) {euros(r3)}. 4) {euros(r4)}. '
-     f'5) No llega: cuesta {euros(r5)} y faltan {euros(r5 - 5)}. Series: 20, 25, 30 y 79, 72, 65.'),
+     f'5) No llega: cuesta {euros(r5)} y faltan {euros(r5 - 5)}. 6) {"Los 3 litros de leche" if 3 * pr["Leche"] > pr["Huevos"] else "La docena de huevos"}, {euros(abs(3 * pr["Leche"] - pr["Huevos"]))} más ({euros(3 * pr["Leche"])} la leche y {euros(pr["Huevos"])} los huevos). 7) {euros(3 * pr["Pan"])}. Series: 20, 25, 30 y 79, 72, 65.'),
 ]
 y = H - 42 * mm
 for t, d in sol:
