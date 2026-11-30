@@ -16,7 +16,7 @@
 // y un disparador Cron cada minuto (* * * * *). Primero repasa unas 5000 horas de historia, 16 por minuto;
 // después aprende cada hora en vivo. Todo en papel: no mueve dinero.
 
-const VERSION = '2.16.0';
+const VERSION = '2.16.1';
 const HL = 'https://api.hyperliquid.xyz/info';
 const BINANCE = 'https://data-api.binance.vision/api/v3';
 const KRAKEN = 'https://api.kraken.com/0/public';
@@ -382,7 +382,7 @@ const CZ_HIST_MAX_BYTES = 65536;
 const COMITE = { HORAS_MIN: 24, PIERDE: 0.10, CAIDA: 0.20, LIMITE: 0.50 };
 // Puerta del dinero real (v2.13.0): lo mínimo para que la dirección se plantee usar dinero de verdad con una estrategia.
 // No es una orden ni una recomendación: es la regla interna. AUDITADA: última versión del servidor con auditoría independiente.
-const PUERTA = { DIAS: 90, T: 2, ALFA: 0.05, AUDITADA: '2.16.0' }; // v2.16.0: auditoría completa de la v2.15.0 (30-11-2026) con sus arreglos, y revisión de los cambios de la v2.16.0
+const PUERTA = { DIAS: 90, T: 2, ALFA: 0.05, AUDITADA: '2.16.1' }; // auditoría completa de la v2.15.0 (30-11-2026) con sus arreglos, y revisión de la v2.16.0 con los suyos (v2.16.1)
 // Auditoría v2.15: con muchos candidatos a la vez, una t de 2 sale por suerte casi seguro. Para alumnos y cazadores, la t
 // mínima se corrige por el nº de candidatos (Bonferroni, de una cola): t ≥ Φ⁻¹(1 − ALFA / N), y nunca menos de PUERTA.T.
 const puertaT = (N) => Math.max(PUERTA.T, Math.round(apPhiInv(1 - PUERTA.ALFA / Math.max(1, N)) * 100) / 100);
@@ -1583,6 +1583,10 @@ async function avisoMandar(A, { titulo, texto, prioridad = 3, etiquetas = [] }, 
 }
 // v2.16.0: reintenta los avisos que ntfy no aceptó. Devuelve si ha cambiado algo (para guardar).
 async function avisosReintentos(A, ahora) {
+  if (A.reintentar === undefined) { // auditoría v2.16: al instalar, los rechazados de las últimas 24 h (p. ej. el plan del 30-11 a las 9:47) entran en la cola
+    A.reintentar = (A.enviados || []).filter((x) => x && !x.ok && !x.reintento && avisoReintentable(x.estado) && ahora - Date.parse(x.t) <= AVISO.REINTENTO_H * 3600e3 && x.titulo !== 'Radar: aviso de prueba')
+      .reverse().slice(-AVISO.MAX_REINTENTAR).map((x) => ({ titulo: x.titulo, texto: x.texto, prioridad: x.prioridad, etiquetas: [], t: x.t, intentos: 1 }));
+  }
   if (!Array.isArray(A.reintentar) || !A.reintentar.length) return false;
   const quedan = [];
   for (const x of A.reintentar) {
@@ -1734,6 +1738,7 @@ async function avisosVista(env, prueba) {
       A.pruebaT = iso(ahora);
       const ok = await avisoMandar(A, { titulo: 'Radar: aviso de prueba', texto: 'Si lees esto, los avisos del radar llegan a tu móvil.', prioridad: 3, etiquetas: ['white_check_mark'] }, ahora);
       resultado = ok ? 'Prueba enviada.' : 'ntfy no aceptó la prueba: ' + A.enviados[0].estado;
+      if (!ok && Array.isArray(A.reintentar)) A.reintentar = A.reintentar.filter((x) => x.titulo !== 'Radar: aviso de prueba'); // la prueba no se reintenta
       await avisosGuardar(env, A);
     }
   }
@@ -1875,12 +1880,16 @@ const prFamilia = (A) => A.familia || A.padre || A.id;
 function prSerieDe(X, sp, conc = null) {
   if (!X || !X.ideas || !Array.isArray(X.riesgos)) return null;
   const v = X.ideas[apLabIdent(sp) + (conc ? '_c' + conc : '')], k = 1 + X.riesgos.length;
+  if (typeof v === 'number') return Number.isInteger(v) && v > 0 ? v : null; // idea que no aprueba: solo su familia (exActualizar)
   return Array.isArray(v) && Number.isInteger(v[k]) && v[k] > 0 ? v[k] : null;
 }
-function prSeries(P, X) { // pone la familia de serie a los que no la tienen (null si la tabla no la trae)
+function prSeries(P, X) { // pone la familia de serie a TODOS con la tabla que se lee (null si la tabla no la trae)
+  // auditoría v2.16: el laboratorio numera las familias de nuevo en cada tabla (por orden de líder): una etiqueta guardada
+  // con una tabla vieja no se puede comparar con la de una tabla nueva. Todas las comparaciones, con la misma tabla.
   if (!X) return 0;
   let n = 0;
-  for (const A of P.alumnos) if (A.serie == null) { A.serie = prSerieDe(X, A.spec, A.conc); if (A.serie != null) n++; }
+  for (const A of P.alumnos) { A.serie = prSerieDe(X, A.spec, A.conc); if (A.serie != null) n++; }
+  P.serieGen = X.generado || null;
   return n;
 }
 const prSinSerie = (P) => !!P && Array.isArray(P.alumnos) && P.alumnos.some((A) => A.serie === undefined); // nunca se ha mirado: se lee la tabla una vez
@@ -1893,8 +1902,11 @@ function prUnoNuevo(P, t, maestros, grupo = 'normal', X = null) {
   const examina = (sp, r, c) => { const e = prExamen(X, sp, r, c); if (!e.ok) P.cuenta.suspendidos = (P.cuenta.suspendidos || 0) + 1; return e; };
   const nace = (sp, r, padre, origen, c, e) => { const A = prNace(P, sp, r, t, padre, origen, grupo, c); A.serie = prSerieDe(X, sp, c); if (!e.sin) { A.examenPct = e.rentPct; P.cuenta.aprobados = (P.cuenta.aprobados || 0) + 1; } return A; };
   // v2.16.0: un hijo no nace si su familia ya tiene FAMILIA_MAX vivos en el grupo; nadie nace si su familia de serie ya tiene un vivo en el grupo
-  const clon = (sp, c) => { if (!prClon(P, grupo, prSerieDe(X, sp, c))) return false; cuenta('clones'); return true; };
-  const llena = (padre) => { if (!prFamiliaLlena(P, grupo, prFamilia(padre))) return false; cuenta('familiaLlena'); return true; };
+  // auditoría v2.16: familias y apuestas vivas del grupo, contadas una vez por plaza (antes, en cada intento: hasta 10 ms con 10 plazas)
+  const porFam = {}, apuestas = new Set();
+  for (const A of P.alumnos) if (prGrupo(A) === grupo) { const f = prFamilia(A); porFam[f] = (porFam[f] || 0) + 1; if (A.serie != null) apuestas.add(A.serie); }
+  const clon = (sp, c) => { const s = prSerieDe(X, sp, c); if (s == null || !apuestas.has(s)) return false; cuenta('clones'); return true; };
+  const llena = (padre) => { if ((porFam[prFamilia(padre)] || 0) < PR.FAMILIA_MAX) return false; cuenta('familiaLlena'); return true; };
   // v2.14.0: con CURIOSIDAD_MAX alumnos vivos de curiosidad, la primera mitad de los intentos solo prueba hijos de los mejores
   // (o ideas de compañeros); si ninguno aprueba el examen, la segunda mitad vuelve a permitir la curiosidad: nunca se
   // quedan plazas vacías por este tope.
@@ -2211,7 +2223,7 @@ function exValido(j) {
   return !!(j && j.version === 1 && Array.isArray(j.riesgos) && j.riesgos.length && j.ideas && typeof j.ideas === 'object' && Object.keys(j.ideas).length >= 1000 && j.ventana);
 }
 async function exActualizar(env, ahora) {
-  const fila = await env.DB.prepare("SELECT t, json_extract(json, '$.generado') AS g FROM ap_estado WHERE id = ?1").bind('examen').first();
+  const fila = await env.DB.prepare("SELECT t, json_extract(json, '$.generado') AS g, json_type(json, '$.conConc') AS cc FROM ap_estado WHERE id = ?1").bind('examen').first();
   if (fila && ahora - fila.t < EX_CADA_H * 3600e3) return false;
   const r = await fetch(EX_URL, { headers: { 'User-Agent': 'radar-mercados/' + VERSION } });
   if (!r.ok) return false;
@@ -2220,13 +2232,18 @@ async function exActualizar(env, ahora) {
   if (txt.length > EX_MAX_BYTES) return false;
   // sin cambios (mismo «generado», que va al principio del archivo): no se analiza ni se reescribe (~1 MB de JSON)
   const g = (/"generado"\s*:\s*"([^"]{1,64})"/.exec(txt.slice(0, 1024)) || [])[1];
-  if (fila && g && fila.g === g) { await env.DB.prepare('UPDATE ap_estado SET t = ?2 WHERE id = ?1').bind('examen', ahora).run(); return false; }
+  if (fila && g && fila.g === g && fila.cc != null) { await env.DB.prepare('UPDATE ap_estado SET t = ?2 WHERE id = ?1').bind('examen', ahora).run(); return false; }
   const j = JSON.parse(txt);
   if (!exValido(j)) return false;
   // solo se guardan las ideas que aprueban con algún riesgo (las demás suspenden igual): de ~910 KB a ~230 KB en D1
   const ideas = {};
   let conConc = false;
   for (const k in j.ideas) { const v = j.ideas[k]; if (!conConc && k.endsWith('_c1')) conConc = true; if (Array.isArray(v) && v[0] | 0) ideas[k] = v; }
+  // auditoría v2.16: de las que no aprueban, solo su familia de serie (un número) si la comparte con alguna que aprueba: un
+  // vivo con esa idea puede tener clones que sí aprueban (~700 ideas, +26 KB). prExamen las suspende igual (no son filas).
+  const ks = 1 + j.riesgos.length, conFam = new Set();
+  for (const k in ideas) if (Number.isInteger(ideas[k][ks])) conFam.add(ideas[k][ks]);
+  for (const k in j.ideas) { const v = j.ideas[k]; if (!ideas[k] && Array.isArray(v) && conFam.has(v[ks])) ideas[k] = v[ks]; }
   const sugeridas = Array.isArray(j.sugeridas) ? j.sugeridas.filter((x) => x && x.spec && apLabValida(x.spec) && typeof x.riesgo === 'number').slice(0, 16)
     .map((x) => ({ spec: x.spec, riesgo: x.riesgo, conc: x.conc == null ? null : x.conc, motivo: String(x.motivo || '').slice(0, 400),
       origen: x.origen === 'investigacion' ? 'investigacion' : 'laboratorio', dosAnos: x.dos_anos || null, todaLaHistoria: x.toda_la_historia || null })) : [];
@@ -2303,7 +2320,7 @@ async function prVista(env, v) {
       origen: s.origen === 'investigacion' ? 'investigacion' : 'laboratorio', grupo: prGrupoDe(s.riesgo, s.conc == null ? null : s.conc), motivo: s.motivo || '',
       dosAnosPct: s.dosAnos ? s.dosAnos.rent_pct : null, caidaMaxDosAnosPct: s.dosAnos ? s.dosAnos.caida_max_pct : null, quiebraEnLaHistoria: s.todaLaHistoria ? !!s.todaLaHistoria.quiebra : null,
       viva: P.alumnos.some((A) => prClave(A.spec, A.riesgo, A.conc) === prClave(prLimpia(s.spec), s.riesgo, s.conc == null ? null : s.conc)),
-      probada: (P.sugeridasProbadas || []).includes(prClave(prLimpia(s.spec), s.riesgo, s.conc == null ? null : s.conc)) })) : [] }, nota: nota + ' Examen de entrada (desde la v2.10.0): un alumno nuevo solo nace si su idea, con su riesgo, no perdió dinero ni bajó de la mitad en los últimos 2 años de historia con costes (laboratorio, 20 monedas cripto; los concentrados, con su propio examen: todo en sus 1 o 3 monedas). examenPct: lo que hizo esa idea en esos 2 años; suspendidos: ideas descartadas por no aprobar. Sugeridas (desde la v2.11.0): el laboratorio propone las mejores variantes de una línea que aprueban con su riesgo y entran en el grupo arriesgado cuando hay plaza (como mucho ' + PR.SUGERIDAS_MAX + ' a la vez, cada una una vez); origen «laboratorio». Desde la v2.14.0: las propuestas del comité de investigación (origen «investigacion», como mucho ' + PR.INVESTIGACION_MAX + ' a la vez) entran las primeras, en el grupo que toca por su riesgo; el laboratorio ya no sugiere ideas de una selección con probabilidad de sobreajuste (examen.pbo) de 0,5 o más; y las plazas son para hijos de los mejores mientras alguno apruebe el examen; si en la mitad de los intentos ninguno lo aprueba, la plaza la ocupa una idea al azar que sí lo apruebe, aunque ya haya ' + PR.CURIOSIDAD_MAX + ' o más alumnos vivos nacidos por curiosidad (hoy: ' + P.alumnos.filter((A) => A.origen === 'curiosidad').length + '). Desde la v2.16.0 (comité de investigación): un alumno solo tiene hijos si lleva al menos ' + PR.PADRE_H + ' h y va con t ≥ ' + PR.PADRE_T + ' (padresValidos); como mucho ' + PR.FAMILIA_MAX + ' vivos por familia en cada grupo; no nace nadie cuya idea es la misma apuesta que la de un vivo de su grupo (familia de serie del laboratorio: correlación de más de 0,95 en los 2 años del examen); los de una misma apuesta reparten un solo voto en el equipo (pesoEquipoPct ya lo descuenta); y si no hay padres válidos, las plazas van a las sugeridas y a ideas nuevas: nunca se quedan vacías. apuestas: cuántas apuestas distintas hay entre los vivos; bloqueados: nacimientos evitados por ser la misma apuesta o por familia llena.' };
+      probada: (P.sugeridasProbadas || []).includes(prClave(prLimpia(s.spec), s.riesgo, s.conc == null ? null : s.conc)) })) : [] }, nota: nota + ' Examen de entrada (desde la v2.10.0): un alumno nuevo solo nace si su idea, con su riesgo, no perdió dinero ni bajó de la mitad en los últimos 2 años de historia con costes (laboratorio, 20 monedas cripto; los concentrados, con su propio examen: todo en sus 1 o 3 monedas). examenPct: lo que hizo esa idea en esos 2 años; suspendidos: ideas descartadas por no aprobar. Sugeridas (desde la v2.11.0): el laboratorio propone las mejores variantes de una línea que aprueban con su riesgo y entran en el grupo arriesgado cuando hay plaza (como mucho ' + PR.SUGERIDAS_MAX + ' a la vez, cada una una vez); origen «laboratorio». Desde la v2.14.0: las propuestas del comité de investigación (origen «investigacion», como mucho ' + PR.INVESTIGACION_MAX + ' a la vez) entran las primeras, en el grupo que toca por su riesgo; el laboratorio ya no sugiere ideas de una selección con probabilidad de sobreajuste (examen.pbo) de 0,5 o más; y las plazas son para hijos de los mejores mientras alguno apruebe el examen; si en la mitad de los intentos ninguno lo aprueba, la plaza la ocupa una idea al azar que sí lo apruebe, aunque ya haya ' + PR.CURIOSIDAD_MAX + ' o más alumnos vivos nacidos por curiosidad (hoy: ' + P.alumnos.filter((A) => A.origen === 'curiosidad').length + '). Desde la v2.16.0 (comité de investigación): un alumno solo tiene hijos si lleva al menos ' + PR.PADRE_H + ' h y va con t ≥ ' + PR.PADRE_T + ' (padresValidos); como mucho ' + PR.FAMILIA_MAX + ' vivos por familia en cada grupo para los que nacen desde la v2.16.0 (las familias de antes se quedan como estaban hasta que se retiren: familiaMayor); no nace nadie cuya idea es la misma apuesta que la de un vivo de su grupo, según la familia de serie de la tabla del laboratorio que se lee en ese momento (correlación de más de 0,95 en los 2 años del examen); los de una misma apuesta reparten un solo voto en el equipo (pesoEquipoPct ya lo descuenta); y si no hay padres válidos, las plazas van a las sugeridas y a ideas nuevas (las que se vacían en una ronda o por una quiebra se llenan en la hora siguiente). apuestas: cuántas apuestas distintas hay entre los vivos; bloqueados: intentos de nacer descartados por ser la misma apuesta o por familia llena (una misma plaza puede descartar muchos).' };
 }
 
 // ---------- cazadores de funding (v2.9.0) ----------
@@ -2572,7 +2589,7 @@ function comiteReglas() {
     'Alumnos de prácticas: cada ' + PR.RONDA_H + ' h se retira la cuarta parte peor de los que llevan ' + PR.JUZGAR_H + ' h (salvo los que van con t ≥ ' + PR.SALVA_T + '); quien pierde la mitad de su dinero de prácticas, quiebra.',
     'Ideas nuevas de prácticas: solo nacen si aprueban el examen de entrada (2 años de historia con costes, sin perder dinero ni bajar de la mitad), mientras el laboratorio tenga publicada la tabla; sin tabla, nacen sin examen.',
     'Dinero real: nada pasa la puerta sin examen aprobado (y sin quiebra en toda la historia cuando se sabe), ' + PUERTA.DIAS + ' días en papel ganando con t ≥ ' + PUERTA.T + ' (alumnos y cazadores, con la t corregida por el nº de candidatos: ver vista puerta) y la auditoría independiente del servidor (vista puerta). Los cazadores cubiertos, más duro: el dinero sin riesgo más ' + PUERTA_CUBIERTO.PRIMA + ' puntos al año (' + conSigno(pcListon(), 1) + ' %) en la historia solo con monedas que tienen contado y en papel, con t ≥ ' + PUERTA_CUBIERTO.T + ', ' + PUERTA_CUBIERTO.DIAS + ' días en papel (contando solo monedas con contado) y sin caer más del ' + PUERTA_CUBIERTO.CAIDA_MAX + ' %.',
-    'Instalaciones del servidor: desde la v2.13.0, pruebas automáticas y revisión de cada cambio por un auditor que no ha escrito el código, antes de instalar. Auditoría completa de la v2.3 a la v2.15.0 hecha el 30-11-2026 (informe en el proyecto: claude/auditoria-servidor-v2.15.md); sus arreglos van en la v2.16.0.',
+    'Instalaciones del servidor: desde la v2.13.0, pruebas automáticas y revisión de cada cambio por un auditor que no ha escrito el código, antes de instalar. Auditoría completa de la v2.3 a la v2.15.0 hecha el 30-11-2026 (informe en el proyecto: claude/auditoria-servidor-v2.15.md) y revisión de la v2.16.0; sus arreglos van en la v2.16.1.',
     'Cada retiro de un cazador avisa al móvil con su motivo, y el cazador no vuelve. Los retiros de alumnos quedan en la lista de retirados (una idea retirada puede volver a nacer si aprueba el examen).',
   ];
 }
