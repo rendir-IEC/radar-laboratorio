@@ -331,7 +331,7 @@ footer a{color:#fff}
   const FASE = [
     ['dcl','Deterioro leve','Máximo reto: textos largos, recuerdo a la media hora y problemas de varios pasos.'],
     ['leve','Demencia leve','Fichas de dos o tres partes: textos para recordar, problemas y razonamiento, con pistas para quien acompaña.'],
-    ['mod','Moderada','Fichas más cortas, con más dibujos y un solo ejercicio por hoja.'],
+    ['mod','Moderada','Fichas más cortas, con menos elementos, letra grande y más apoyos.'],
     ['av','Avanzada','Reconocer, tocar y recordar: objetos, fotos, música y sensaciones.']
   ];
   const EST = [
@@ -340,9 +340,9 @@ footer a{color:#fff}
     ['sup','Medios o superiores','Textos largos, cálculo y problemas de varios pasos.']
   ];
   const EDAD = [
-    ['m65','Menos de 65','Temas de hoy: trabajo, familia y tecnología del día a día.'],
-    ['6580','De 65 a 80','Recuerdos, canciones y objetos de los años 60 a 80.'],
-    ['80','Más de 80','Oficios, costumbres y canciones de su juventud.']
+    ['m65','Menos de 65','Nombres y hechos de su época, como el euro o el Mundial de 2010.'],
+    ['6580','De 65 a 80','Nombres y hechos de su época, del Mundial del 82 a la llegada del euro.'],
+    ['80','Más de 80','Nombres y hechos de su juventud, como la llegada de la televisión o del hombre a la Luna.']
   ];
   const ESCR = [
     ['si','Sí, escribe','Respuestas cortas para escribir, con espacio amplio.'],
@@ -381,7 +381,7 @@ footer a{color:#fff}
   chips('gusto', GUSTO, '', 'checkbox');
   document.getElementById('ill').innerHTML = ENF.slice(0, 10).map((e) => `<article class="card"><h3>${esc(e[0])}</h3><p><b>Suele afectar:</b> ${esc(e[1])}</p><p><b>Cómo lo adaptamos:</b> ${esc(e[2])}</p></article>`).join('');
   const pick = (name, arr) => { const v = (document.querySelector(`input[name=${name}]:checked`) || {}).value; return arr.find((x) => x[0] === v) || arr[0]; };
-  const TIENDA = {'0|leve|bas|6580': 'https://payhip.com/b/N4Opi'};
+  const TIENDA = {'0|leve|bas': 'N4Opi', '0|leve|sup': 'rLoGZ', '0|mod|bas': 'gG6He', '0|mod|sup': 'n57ga', '0|dcl|bas': 'tDAjy', '0|dcl|sup': '8MKX5', '1|leve|bas': '9r56D', '1|leve|sup': 'Y4cxr', '1|mod|bas': 'd5HZY', '1|mod|sup': 'TGpSd', '1|dcl|bas': '9iJkZ', '1|dcl|sup': 'g2oRT'};
   const update = () => {
     const ent = ENT.find((x) => x[0] === sel.value);
     const poco = document.querySelector('#est .chip[data-v="poco"]');
@@ -405,10 +405,10 @@ footer a{color:#fff}
       lineas = [e[2], f[2]];
     }
     document.getElementById('rt').textContent = titulo;
-    const clave = ent ? '' : `${sel.value}|${pick('fase', FASE)[0]}|${pick('est', EST)[0]}|${pick('edad', EDAD)[0]}`;
-    const url = TIENDA[clave], rb = document.getElementById('rb');
+    const clave = ent ? '' : `${sel.value}|${pick('fase', FASE)[0]}|${pick('est', EST)[0]}`;
+    const url = TIENDA[clave] ? 'https://payhip.com/b/' + TIENDA[clave] : '', rb = document.getElementById('rb');
     document.getElementById('rp').textContent = url ? 'Disponible, 1,99 €' : 'En preparación';
-    document.getElementById('rx').textContent = url ? 'Un PDF de 20 fichas para 4 semanas, con guía, soluciones y registro. Pago seguro en nuestra tienda de Payhip y descarga al momento. Los gustos y la región que has elegido llegarán más adelante en los packs a medida.' : 'Estamos preparando este pack. Mientras tanto, la muestra gratuita está completa y puedes usarla las veces que quieras.';
+    document.getElementById('rx').textContent = url ? '20 fichas para 4 semanas, con guía, soluciones y registro. Recibes 3 PDF, uno por cada tramo de edad, para que uses el que le corresponda. Pago seguro en nuestra tienda de Payhip y descarga al momento. Los gustos y la región que has elegido llegarán más adelante en los packs a medida.' : 'Estamos preparando este pack. Mientras tanto, la muestra gratuita está completa y puedes usarla las veces que quieras.';
     if (url) { rb.textContent = 'Comprar el pack, 1,99 €'; rb.href = url; rb.removeAttribute('download'); }
     else { rb.textContent = 'Descargar la muestra gratis'; rb.href = 'muestra-gratis-alzheimer-leve.pdf'; rb.setAttribute('download', ''); }
     const cierre = ent ? 'Soluciones de todas las fichas y una hoja para anotar cómo vas' : 'Guía para quien acompaña y soluciones';
