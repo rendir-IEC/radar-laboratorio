@@ -1,7 +1,7 @@
 # Muestra gratuita: 5 fichas de estimulación cognitiva (Alzheimer, demencia leve, estudios básicos).
 # Versión 2: más exigente (texto para recordar con recuerdo diferido, calendario con razonamiento,
 # dos letras a la vez y serie alterna, fluidez con letra, contrarios y refrán, compra con céntimos y cambio).
-# Uso: python3 hacer_muestra.py salida.pdf
+# Uso: python3 sitios/hacer_muestra.py salida.pdf   (necesita reportlab: pip install reportlab)
 import calendar, datetime, random, sys
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
@@ -12,7 +12,8 @@ from reportlab.platypus import Paragraph
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfgen import canvas
 
-F = '/home/claude/muestra/fonts/'
+import os
+F = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fuentes') + os.sep  # Lexend en TTF, licencia OFL
 for n in ('Lexend-Regular', 'Lexend-Medium', 'Lexend-Bold'):
     pdfmetrics.registerFont(TTFont(n, F + n + '.ttf'))
 from reportlab.pdfbase.pdfmetrics import registerFontFamily
