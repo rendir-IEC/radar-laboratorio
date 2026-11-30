@@ -2,3 +2,11 @@ laboratorio/datos/
 laboratorio/trozos/
 __pycache__/
 *.pyc
+
+# Páginas legales con datos personales del titular: solo se publican en la web, no aquí
+sitios/actividadesneurocognitivas/aviso-legal.html
+sitios/actividadesneurocognitivas/condiciones.html
+sitios/actividadesneurocognitivas/desistimiento.html
+sitios/actividadesneurocognitivas/privacidad.html
+# El zip de despliegue se genera en local (lleva las páginas legales)
+sitios/actividadesneurocognitivas.zip
