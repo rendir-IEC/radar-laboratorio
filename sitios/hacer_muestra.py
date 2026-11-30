@@ -46,19 +46,22 @@ def pie(c, n):
     c.drawRightString(W - M, 12 * mm, f'{n} / {TOTAL}')
     c.setFillColor(black)
 
-def cabecera(c, num, area, titulo):
+def cabecera(c, num, area, titulo, objetivo):
     c.setFillColor(VIO)
-    c.rect(0, H - 34 * mm, W, 34 * mm, stroke=0, fill=1)
+    c.rect(0, H - 38 * mm, W, 38 * mm, stroke=0, fill=1)
     c.setFillColor(white)
     c.setFont(MED, 13)
-    c.drawString(M, H - 13 * mm, f'Ficha {num} de 5: {area}')
+    c.drawString(M, H - 12 * mm, f'Ficha {num} de 5: {area}')
     c.setFont(B, 26)
-    c.drawString(M, H - 26 * mm, titulo)
+    c.drawString(M, H - 24 * mm, titulo)
+    c.setFillColor(HexColor('#e9e1f6'))
+    c.setFont(R, 11.5)
+    c.drawString(M, H - 32.5 * mm, 'Para qué sirve: ' + objetivo)
     c.setFillColor(black)
     c.setFont(R, 13)
-    c.drawString(M, H - 44 * mm, 'Nombre: ________________________')
-    c.drawString(W / 2 + 22 * mm, H - 44 * mm, 'Fecha: ____________')
-    return H - 52 * mm
+    c.drawString(M, H - 46 * mm, 'Nombre: ________________________')
+    c.drawString(W / 2 + 22 * mm, H - 46 * mm, 'Fecha: ____________')
+    return H - 54 * mm
 
 def instruccion(c, y, texto, tam=17):
     return parrafo(c, f'<b>{texto}</b>', M, y, W - 2 * M, estilo(tam, B, VIO)) - 4 * mm
@@ -146,7 +149,7 @@ domingos = [d for d in range(1, 32) if datetime.date(ANIO, MES, d).weekday() == 
 assert dia_sem(12) == 'viernes' and dia_sem(17) == 'miércoles'
 dentro_semana = datetime.date(ANIO, MES, 29) + datetime.timedelta(days=7)
 
-y = cabecera(c, 1, 'Orientación', 'El calendario del mes')
+y = cabecera(c, 1, 'Orientación', 'El calendario del mes', 'situarse en el tiempo y llevar las citas y los recados del mes.')
 y = instruccion(c, y, '1. Escribe los datos de hoy.')
 filas_hoy = [[('Día de la semana', 52), ('Día', 22), ('Mes', 50), ('Año', 34)],
              [('Estación del año', 70), ('Pueblo o ciudad donde estamos', 94)]]
@@ -194,7 +197,7 @@ historia = ('El martes por la mañana, Carmen salió de casa a las diez. Primero
             'un pollo y dos barras de pan. En la puerta del mercado se encontró con su vecina Lola, que le '
             'contó que su nieto se casa en junio. Carmen volvió a casa a las doce y media, justo cuando '
             'empezaba a llover.')
-y = cabecera(c, 2, 'Memoria, hoja 1 de 2', 'El recado de Carmen')
+y = cabecera(c, 2, 'Memoria, hoja 1 de 2', 'El recado de Carmen', 'retener lo que se lee o se oye, como un recado o una noticia.')
 y = instruccion(c, y, '1. Lee la historia en voz alta dos veces, despacio. Fíjate en los detalles: quién, cuándo, dónde y qué.')
 p = Paragraph(historia, estilo(21, lead=33))
 _, hh = p.wrap(W - 2 * M - 20 * mm, H)
@@ -209,7 +212,7 @@ c.showPage()
 preguntas2 = ['¿Qué día de la semana salió Carmen?', '¿A qué hora salió de casa?', '¿Adónde fue primero?',
               '¿Para quién eran las pastillas? ¿Cómo se llama?', '¿Qué tres cosas compró en el mercado?',
               '¿Con quién se encontró?', '¿Qué noticia le dio?', '¿Qué tiempo hacía cuando volvió a casa?']
-y = cabecera(c, 2, 'Memoria, hoja 2 de 2', 'Sin mirar la historia')
+y = cabecera(c, 2, 'Memoria, hoja 2 de 2', 'Sin mirar la historia', 'recordar sin apoyo lo leído, ahora y media hora después.')
 y = instruccion(c, y, '3. Contesta a las preguntas sin mirar la historia.')
 for i, q in enumerate(preguntas2, 1):
     c.setFont(R, 15); c.drawString(M, y - 6 * mm, f'{i}. {q}')
@@ -237,7 +240,7 @@ for r in range(filas):
         elif u < .20: fila.append('N'); nn += 1
         else: fila.append(rng.choice(distr))
     rej.append(fila)
-y = cabecera(c, 3, 'Atención', 'Dos letras a la vez')
+y = cabecera(c, 3, 'Atención', 'Dos letras a la vez', 'mantener la atención y alternar dos tareas sin perder el hilo.')
 y = instruccion(c, y, '1. Tacha todas las letras M y todas las letras N. Ve fila a fila, de izquierda a derecha.')
 paso = (W - 2 * M) / cols
 c.setFont(MED, 23)
@@ -263,7 +266,7 @@ pie(c, 6)
 c.showPage()
 
 # ---------------------------------------------------------------- 7. Ficha 4: lenguaje
-y = cabecera(c, 4, 'Lenguaje', 'Palabras, contrarios y refranes')
+y = cabecera(c, 4, 'Lenguaje', 'Palabras, contrarios y refranes', 'encontrar la palabra justa y entender lo que se dice con doble sentido.')
 y = instruccion(c, y, '1. Escribe cinco palabras de cada grupo.')
 grupos = ['Cosas de la cocina', 'Oficios', 'Empiezan por M']
 anch = (W - 2 * M - 10 * mm) / 3
@@ -297,7 +300,7 @@ r2 = pr['Huevos'] + 2 * pr['Pan']
 r3 = 10 - r2
 r4 = pr['Plátanos'] / 2
 r5 = pr['Plátanos'] + pr['Naranjas'] + pr['Pan']
-y = cabecera(c, 5, 'Cálculo', 'La compra en el mercado')
+y = cabecera(c, 5, 'Cálculo', 'La compra en el mercado', 'manejar el dinero de la compra y comprobar el cambio.')
 y = instruccion(c, y, '1. Mira los precios y contesta. Puedes hacer las cuentas en el margen.')
 alto = len(precios) * 7.8 * mm + 5 * mm
 c.setFillColor(LIL); c.roundRect(M, y - alto, W - 2 * M, alto, 4 * mm, stroke=0, fill=1); c.setFillColor(black)
