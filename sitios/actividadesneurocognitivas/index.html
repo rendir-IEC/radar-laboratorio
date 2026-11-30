@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fichas de estimulación cognitiva para imprimir | Actividades Neurocognitivas</title>
-<meta name="description" content="Fichas de estimulación cognitiva para imprimir, adaptadas a cada enfermedad neurodegenerativa (Alzheimer, Parkinson, cuerpos de Lewy, frontotemporal…), a su fase, a sus estudios y a su edad. Descarga gratis 5 fichas.">
+<meta name="description" content="Fichas de estimulación cognitiva para imprimir, adaptadas a cada enfermedad neurodegenerativa (Alzheimer, Parkinson, cuerpos de Lewy, frontotemporal…), a su fase, a sus estudios y a su edad. También entrenamiento cognitivo sin enfermedad y de alto rendimiento. Descarga gratis 5 fichas.">
 <link rel="canonical" href="https://actividadesneurocognitivas.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Actividades Neurocognitivas">
 <meta property="og:title" content="Fichas de estimulación cognitiva para imprimir">
-<meta property="og:description" content="Adaptadas a cada enfermedad, a su fase, a sus estudios y a su edad. Descarga gratis 5 fichas.">
+<meta property="og:description" content="Adaptadas a cada enfermedad, a su fase, a sus estudios, a su edad y a sus gustos. También entrenamiento cognitivo sin enfermedad y de alto rendimiento.">
 <meta property="og:url" content="https://actividadesneurocognitivas.pages.dev/">
 <meta name="theme-color" content="#3d2466">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -85,6 +85,7 @@ select{width:100%;font:17px Lexend,sans-serif;min-height:52px;padding:10px 12px;
 .chip input{position:absolute;opacity:0;width:1px;height:1px}
 .chip span{display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;border:2px solid var(--line);border-radius:10px;cursor:pointer;font-size:16px;background:var(--bg)}
 .chip input:checked+span{background:var(--vio);border-color:var(--vio);color:#fff}
+.chip[hidden]{display:none}
 .result{background:var(--vio2);border-radius:14px;padding:clamp(18px,3vw,28px);position:sticky;top:16px}
 .result .kicker{font-size:14px;color:var(--soft)}
 .result h3{font-size:clamp(21px,2.3vw,27px);margin:6px 0 14px}
@@ -129,6 +130,7 @@ footer a{color:#fff}
   <a class="logo" href="#inicio"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="3" width="20" height="25" rx="3" fill="#fff"/><path d="M9 10h10M9 15h10M9 20h6" stroke="#3d2466" stroke-width="2.2" stroke-linecap="round"/><path d="M20 26l7-12 2.5 1.4-7 12-3 1z" fill="#f2c230"/></svg>Actividades Neurocognitivas</a>
   <a class="l" href="#buscar">Encontrar fichas</a>
   <a class="l" href="#enfermedades">Enfermedades</a>
+  <a class="l" href="#entrenamiento">Entrenamiento</a>
   <a class="l" href="#como">Cómo funciona</a>
   <a class="l" href="#muestra">Muestra gratis</a>
 </nav>
@@ -136,7 +138,7 @@ footer a{color:#fff}
 <header class="hero band" id="inicio">
   <div class="in">
     <h1>Fichas de estimulación cognitiva para imprimir, hechas para su enfermedad, su fase y sus estudios</h1>
-    <p class="sub">No es lo mismo un Parkinson que un Alzheimer, ni un deterioro leve que uno avanzado, ni alguien que apenas fue a la escuela que alguien con carrera. Elige su perfil, descarga un mes de fichas e imprímelas en casa o en el centro.</p>
+    <p class="sub">No es lo mismo un Parkinson que un Alzheimer, ni un deterioro leve que uno avanzado, ni alguien que apenas fue a la escuela que alguien con carrera. Elige su perfil, descarga un mes de fichas e imprímelas en casa o en el centro. Y si no hay ninguna enfermedad, también hay fichas para mantener la mente activa o para buscar un reto de verdad.</p>
     <div class="cta"><a class="btn y" href="muestra-gratis-alzheimer-leve.pdf" download>Descargar 5 fichas gratis</a><a class="btn o" href="#buscar">Encontrar sus fichas</a></div>
     <div class="sheets" aria-label="Tres fichas de ejemplo">
       <article class="sheet">
@@ -173,15 +175,21 @@ footer a{color:#fff}
 
 <section class="band" id="buscar">
   <div class="in">
-    <h2>Encuentra sus fichas en cuatro pasos</h2>
+    <h2>Encuentra sus fichas, hechas a su medida</h2>
+    <p class="lead">Cuanto más nos cuentes, más suyas serán: la dificultad, el tamaño de la letra, la forma de responder y los temas de cada ficha.</p>
     <div class="finder">
       <form id="f" novalidate>
-        <label class="lb" for="enf">1. ¿Qué enfermedad tiene?</label>
+        <label class="lb" for="enf">¿Para quién son?</label>
         <select id="enf"></select>
-        <fieldset style="margin-top:20px"><legend>2. ¿En qué fase está?</legend><div class="chips" id="fase"></div></fieldset>
-        <fieldset><legend>3. ¿Qué estudios tiene?</legend><div class="chips" id="est"></div></fieldset>
-        <fieldset><legend>4. ¿Qué edad tiene?</legend><div class="chips" id="edad"></div></fieldset>
-        <p class="note">Si no sabes la fase, elige la que mejor describa su día a día y pregunta en su próxima consulta.</p>
+        <fieldset id="fasewrap" style="margin-top:20px"><legend>¿En qué fase está?</legend><div class="chips" id="fase"></div><p class="note" style="margin-top:10px">Si no sabes la fase, elige la que mejor describa su día a día y pregunta en su próxima consulta.</p></fieldset>
+        <fieldset style="margin-top:20px"><legend>¿Qué estudios tiene?</legend><div class="chips" id="est"></div></fieldset>
+        <fieldset><legend>¿Qué edad tiene?</legend><div class="chips" id="edad"></div></fieldset>
+        <fieldset><legend>¿Puede escribir?</legend><div class="chips" id="escr"></div></fieldset>
+        <fieldset><legend>¿Cómo ve la letra?</legend><div class="chips" id="vista"></div></fieldset>
+        <fieldset><legend>¿Qué le gusta? Puedes marcar varias</legend><div class="chips" id="gusto"></div></fieldset>
+        <label class="lb" for="reg">¿De dónde es?</label>
+        <select id="reg"></select>
+        <p class="note" style="margin-top:12px">Lo que eliges aquí no se envía ni se guarda: solo sirve para mostrarte su pack.</p>
       </form>
       <aside class="result" aria-live="polite">
         <p class="kicker">Su pack</p>
@@ -200,6 +208,12 @@ footer a{color:#fff}
     <h2>Actividades para cada enfermedad neurodegenerativa</h2>
     <p class="lead">Cada enfermedad afecta primero a cosas distintas y trae sus propias dificultades a la hora de hacer una ficha. Por eso cada pack está pensado para una enfermedad concreta.</p>
     <div class="ill" id="ill"></div>
+    <h2 id="entrenamiento" style="margin-top:56px">Entrenamiento cognitivo sin enfermedad</h2>
+    <p class="lead">Para quien está bien y quiere mantener el hábito, o para quien busca un reto de verdad. Son práctica y entretenimiento: no previenen ninguna enfermedad ni aumentan la inteligencia.</p>
+    <div class="ill">
+      <article class="card"><h3>Mente activa</h3><p><b>Para quién:</b> personas sin alteración cognitiva, a partir de los 50 años o al jubilarse, y quien nota algún despiste propio de la edad.</p><p><b>Qué trae:</b> un rato al día de atención, memoria, lenguaje, razonamiento, orientación en el espacio y cálculo, en tres niveles, con ejercicios parecidos a tareas reales: planificar un viaje, cuadrar un presupuesto o resumir una noticia.</p></article>
+      <article class="card"><h3>Alto rendimiento</h3><p><b>Para quién:</b> adultos que buscan un reto exigente: profesionales, jubilados muy activos y aficionados a la lógica y los pasatiempos difíciles.</p><p><b>Qué trae:</b> lógica de varios pasos, memoria de trabajo, cálculo mental, planificación con condiciones y lenguaje avanzado. Con la práctica se mejora en este tipo de problemas.</p></article>
+    </div>
   </div>
 </section>
 
@@ -222,7 +236,7 @@ footer a{color:#fff}
   <div class="in">
     <h2>Cómo funciona</h2>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Eliges su perfil</h3><p>Enfermedad, fase, estudios y edad. Si dudas de la fase, empieza por la más leve que encaje.</p></div>
+      <div class="step"><div class="n">1</div><h3>Eliges su perfil</h3><p>Enfermedad o entrenamiento, fase, estudios y edad, y también cómo responde, cómo ve, qué le gusta y de dónde es.</p></div>
       <div class="step"><div class="n">2</div><h3>Lo descargas al momento</h3><p>Un PDF que puedes guardar y volver a imprimir cuando quieras.</p></div>
       <div class="step"><div class="n">3</div><h3>Imprimís y empezáis</h3><p>En A4, en blanco y negro o en color. Una ficha al día, de 20 a 30 minutos.</p></div>
     </div>
@@ -266,9 +280,10 @@ footer a{color:#fff}
     <div style="margin-top:14px;max-width:820px">
       <details><summary>¿Qué es la estimulación cognitiva?</summary><p>Son actividades que ponen a trabajar la memoria, la atención, el lenguaje, la orientación o el cálculo, adaptadas a lo que la persona puede hacer. Se usa con frecuencia en asociaciones, centros de día y en casa como parte del cuidado de personas con deterioro cognitivo.</p></details>
       <details><summary>¿Sustituye a la terapia o al tratamiento?</summary><p>No. Son ejercicios para hacer en casa o en el centro. No curan ni frenan la enfermedad, y no sustituyen la valoración ni el tratamiento de los profesionales que la atienden.</p></details>
+      <details><summary>¿Y si no tiene ninguna enfermedad?</summary><p>Para eso están Mente activa y Alto rendimiento: fichas para mantener el hábito o para ponerse a prueba. Con la práctica se mejora en este tipo de tareas, pero no previenen ninguna enfermedad ni aumentan la inteligencia.</p></details>
       <details><summary>¿Cómo sé en qué fase está?</summary><p>La fase la indica su neurólogo o su médico. Como guía: en el deterioro leve hace casi todo solo, con algunos olvidos; en la demencia leve empieza a necesitar ayuda para tareas complicadas; en la fase moderada necesita ayuda para muchas cosas del día a día; en la avanzada depende de otros para casi todo.</p></details>
       <details><summary>¿Puedo imprimir la muestra varias veces?</summary><p>Sí, para uso personal o de tu centro, todas las veces que quieras.</p></details>
-      <details><summary>¿Cuándo estarán los packs completos?</summary><p>Estamos preparándolos. Los primeros serán los de Alzheimer y Parkinson; después, el resto de enfermedades.</p></details>
+      <details><summary>¿Cuándo estarán los packs completos?</summary><p>Estamos preparándolos. Los primeros serán los de Alzheimer y Parkinson; después, el resto de enfermedades y los de entrenamiento sin enfermedad.</p></details>
     </div>
   </div>
 </section>
@@ -308,6 +323,10 @@ footer a{color:#fff}
     ['Parálisis supranuclear y otros parkinsonismos','La lentitud, la organización y, en la parálisis supranuclear, mover la vista arriba y abajo.','Todo en una línea horizontal, a la altura de los ojos, con letra grande.'],
     ['Aún sin diagnóstico','Despistes y olvidos más allá de lo esperado para su edad y sus estudios.','Fichas de mantenimiento con algo de reto, hasta que haya diagnóstico.']
   ];
+  const ENT = [
+    ['sano','Sin alteración: mente activa','Mente activa','Un rato al día de atención, memoria, lenguaje, razonamiento y cálculo, con ejercicios parecidos a tareas reales.'],
+    ['alto','Alto rendimiento: un reto exigente','Alto rendimiento','Lógica de varios pasos, memoria de trabajo, cálculo mental y planificación, de dificultad alta.']
+  ];
   const FASE = [
     ['dcl','Deterioro leve','Máximo reto: textos largos, recuerdo a la media hora y problemas de varios pasos.'],
     ['leve','Demencia leve','Fichas de dos o tres partes: textos para recordar, problemas y razonamiento, con pistas para quien acompaña.'],
@@ -324,22 +343,68 @@ footer a{color:#fff}
     ['6580','De 65 a 80','Recuerdos, canciones y objetos de los años 60 a 80.'],
     ['80','Más de 80','Oficios, costumbres y canciones de su juventud.']
   ];
+  const ESCR = [
+    ['si','Sí, escribe','Respuestas cortas para escribir, con espacio amplio.'],
+    ['no','Solo marca o señala','Todo se responde marcando, rodeando o señalando: nada que escribir.']
+  ];
+  const VISTA = [
+    ['normal','Bien','Letra clara de tamaño normal.'],
+    ['grande','Mejor letra grande','Letra grande, mucho contraste y una sola tarea por página.']
+  ];
+  const GUSTO = [
+    ['cocina','Cocina'], ['campo','Campo y huerta'], ['mar','Mar y pesca'], ['deporte','Fútbol y deporte'],
+    ['musica','Música y baile'], ['costura','Costura y manualidades'], ['viajes','Viajes'], ['lectura','Lectura y cine']
+  ];
+  const REG = [
+    ['Toda España','de toda España'], ['Andalucía','de Andalucía'], ['Aragón','de Aragón'], ['Asturias','de Asturias'],
+    ['Islas Baleares','de las Islas Baleares'], ['Canarias','de Canarias'], ['Cantabria','de Cantabria'],
+    ['Castilla-La Mancha','de Castilla-La Mancha'], ['Castilla y León','de Castilla y León'], ['Cataluña','de Cataluña'],
+    ['Comunidad Valenciana','de la Comunidad Valenciana'], ['Extremadura','de Extremadura'], ['Galicia','de Galicia'],
+    ['Comunidad de Madrid','de la Comunidad de Madrid'], ['Región de Murcia','de la Región de Murcia'], ['Navarra','de Navarra'],
+    ['País Vasco','del País Vasco'], ['La Rioja','de La Rioja'], ['Ceuta','de Ceuta'], ['Melilla','de Melilla'], ['Fuera de España','']
+  ];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const sel = document.getElementById('enf');
-  sel.innerHTML = ENF.map((e, i) => `<option value="${i}">${esc(e[0])}</option>`).join('');
-  const chips = (id, arr, def) => {
-    document.getElementById(id).innerHTML = arr.map((x) => `<label class="chip"><input type="radio" name="${id}" value="${x[0]}"${x[0] === def ? ' checked' : ''}><span>${esc(x[1])}</span></label>`).join('');
+  sel.innerHTML = '<optgroup label="Con una enfermedad o deterioro">' + ENF.map((e, i) => `<option value="${i}">${esc(e[0])}</option>`).join('') + '</optgroup>'
+    + '<optgroup label="Sin enfermedad">' + ENT.map((e) => `<option value="${e[0]}">${esc(e[1])}</option>`).join('') + '</optgroup>';
+  const reg = document.getElementById('reg');
+  reg.innerHTML = REG.map((x, i) => `<option value="${i}">${esc(x[0])}</option>`).join('');
+  const chips = (id, arr, def, type = 'radio') => {
+    document.getElementById(id).innerHTML = arr.map((x) => `<label class="chip" data-v="${x[0]}"><input type="${type}" name="${id}" value="${x[0]}"${x[0] === def ? ' checked' : ''}><span>${esc(x[1])}</span></label>`).join('');
   };
   chips('fase', FASE, 'leve');
   chips('est', EST, 'bas');
   chips('edad', EDAD, '6580');
+  chips('escr', ESCR, 'si');
+  chips('vista', VISTA, 'normal');
+  chips('gusto', GUSTO, '', 'checkbox');
   document.getElementById('ill').innerHTML = ENF.slice(0, 10).map((e) => `<article class="card"><h3>${esc(e[0])}</h3><p><b>Suele afectar:</b> ${esc(e[1])}</p><p><b>Cómo lo adaptamos:</b> ${esc(e[2])}</p></article>`).join('');
   const pick = (name, arr) => { const v = (document.querySelector(`input[name=${name}]:checked`) || {}).value; return arr.find((x) => x[0] === v) || arr[0]; };
   const update = () => {
-    const e = ENF[Number(sel.value) || 0], f = pick('fase', FASE), s = pick('est', EST), a = pick('edad', EDAD);
+    const ent = ENT.find((x) => x[0] === sel.value);
+    const poco = document.querySelector('#est .chip[data-v="poco"]');
+    const alto = Boolean(ent && ent[0] === 'alto');
+    poco.hidden = alto;
+    if (alto && poco.querySelector('input').checked) document.querySelector('#est input[value="sup"]').checked = true;
+    document.getElementById('fasewrap').hidden = Boolean(ent);
+    const s = pick('est', EST), a = pick('edad', EDAD), w = pick('escr', ESCR), v = pick('vista', VISTA);
+    const gustos = [...document.querySelectorAll('input[name=gusto]:checked')].map((x) => GUSTO.find((g) => g[0] === x.value)[1].toLowerCase());
+    const temas = gustos.length ? `Temas de sus fichas: ${gustos.join(', ')}.` : 'Temas variados de la vida diaria.';
+    const r = REG[Number(reg.value) || 0];
+    const lugar = r[1] ? `Fiestas, comidas y lugares conocidos ${r[1]}.` : 'Temas generales, sin fiestas ni lugares de una región concreta.';
     const edad = a[0] === 'm65' ? 'menos de 65 años' : a[0] === '80' ? 'más de 80 años' : 'de 65 a 80 años';
-    document.getElementById('rt').textContent = `${e[0]}, ${f[1].toLowerCase()}, ${s[1].toLowerCase()}, ${edad}`;
-    document.getElementById('rl').innerHTML = ['20 fichas para 4 semanas, en PDF para imprimir en A4', e[2], f[2], s[2], a[2], 'Guía para quien acompaña y soluciones'].map((t) => `<li>${esc(t)}</li>`).join('');
+    let titulo, lineas;
+    if (ent) {
+      titulo = `${ent[2]}, ${s[1].toLowerCase()}, ${edad}`;
+      lineas = [ent[3]];
+    } else {
+      const e = ENF[Number(sel.value) || 0], f = pick('fase', FASE);
+      titulo = `${e[0]}, ${f[1].toLowerCase()}, ${s[1].toLowerCase()}, ${edad}`;
+      lineas = [e[2], f[2]];
+    }
+    document.getElementById('rt').textContent = titulo;
+    const cierre = ent ? 'Soluciones de todas las fichas y una hoja para anotar cómo vas' : 'Guía para quien acompaña y soluciones';
+    document.getElementById('rl').innerHTML = ['20 fichas para 4 semanas, en PDF para imprimir en A4', ...lineas, s[2], a[2], w[2], v[2], temas, lugar, cierre].map((t) => `<li>${esc(t)}</li>`).join('');
   };
   document.getElementById('f').addEventListener('change', update);
   document.getElementById('f').addEventListener('submit', (ev) => ev.preventDefault());
