@@ -1,10 +1,10 @@
 {
- "generado": "2026-11-25T13:03:05.783Z",
+ "generado": "2026-11-30T09:46:56.680Z",
  "datos": {
   "fuente": "Bitstamp BTC/USD diario",
   "desde": "2015-01-01",
-  "hasta": "2026-11-24",
-  "dias": 4346,
+  "hasta": "2026-11-29",
+  "dias": 4351,
   "huecos": 0
  },
  "reglas": {
@@ -92,11 +92,11 @@
   }
  ],
  "planHoy": {
-  "fecha": "2026-11-24",
-  "precio": 59743.5,
-  "media200": 72129.70084999996,
-  "multiploMayer": 0.8282787713793773,
-  "distanciaMediaPct": -17.172122862062267,
+  "fecha": "2026-11-29",
+  "precio": 59942.1,
+  "media200": 71607.89119999995,
+  "multiploMayer": 0.8370879102218282,
+  "distanciaMediaPct": -16.291208977817185,
   "veces": 1.5,
   "baseEur": 80.16666666666667,
   "compraEur": 120.25
@@ -104,12 +104,12 @@
  "reto": [
   {
    "que": "Con la regla, desde 2015",
-   "semanas": 600,
-   "objetivoPct": 30.5,
-   "stopPct": 67.33333333333333,
-   "ganadorasPct": 32,
-   "totalEur": -1631.815522140545,
-   "mediaSemanaEur": -2.7196925369009084,
+   "semanas": 601,
+   "objetivoPct": 30.449251247920134,
+   "stopPct": 67.38768718801997,
+   "ganadorasPct": 31.94675540765391,
+   "totalEur": -1681.815522140545,
+   "mediaSemanaEur": -2.7983619336781116,
    "peorRachaSemanas": 15,
    "peorCaidaEur": -3123.3795873738713
   },
@@ -122,16 +122,16 @@
    "totalEur": -1555.5800620589202,
    "mediaSemanaEur": -14.957500596720386,
    "peorRachaSemanas": 15,
-   "peorCaidaEur": -1655.5800620589202
+   "peorCaidaEur": -1605.5800620589202
   },
   {
    "que": "Siempre al alza, desde 2015",
-   "semanas": 600,
-   "objetivoPct": 30.833333333333336,
-   "stopPct": 66.66666666666666,
-   "ganadorasPct": 32.5,
-   "totalEur": -1088.1271644184967,
-   "mediaSemanaEur": -1.8135452740308278,
+   "semanas": 601,
+   "objetivoPct": 30.948419301164726,
+   "stopPct": 66.55574043261231,
+   "ganadorasPct": 32.61231281198003,
+   "totalEur": -988.1271644184967,
+   "mediaSemanaEur": -1.6441383767362674,
    "peorRachaSemanas": 13,
    "peorCaidaEur": -2961.2334264370156
   },
@@ -141,17 +141,17 @@
   }
  ],
  "retoHoy": {
-  "fecha": "2026-11-24",
+  "fecha": "2026-11-29",
   "direccion": "a la baja",
-  "precio": 59743.5,
-  "media140": 73702.88271428573,
-  "distanciaMediaPct": -18.940076968766927,
+  "precio": 59942.1,
+  "media140": 73581.0655,
+  "distanciaMediaPct": -18.535971730390344,
   "nocionalEur": 2886,
   "apalancamiento": 3,
   "ganarEur": 100,
   "perderEur": 50,
-  "precioObjetivo": 57583.770404885654,
-  "precioStop": 60688.94192255718,
+  "precioObjetivo": 57775.191008004156,
+  "precioStop": 60890.68477099793,
   "movimientoObjetivoPct": 3.615003465003465,
   "movimientoStopPct": 1.5825017325017325,
   "costeEur": 4.329
@@ -225,20 +225,12 @@
   },
   {
    "ano": "2026",
-   "semanas": 46,
-   "totalEur": -650,
-   "ganadorasPct": 24
+   "semanas": 47,
+   "totalEur": -700,
+   "ganadorasPct": 23
   }
  ],
  "ultimas12": [
-  {
-   "semana": "2026-08-31",
-   "direccion": "al alza",
-   "entrada": 77701.7,
-   "resultadoEur": -50,
-   "cierre": "stop",
-   "dia": 2
-  },
   {
    "semana": "2026-09-07",
    "direccion": "al alza",
@@ -326,6 +318,14 @@
    "resultadoEur": 100,
    "cierre": "objetivo",
    "dia": 3
+  },
+  {
+   "semana": "2026-11-23",
+   "direccion": "a la baja",
+   "entrada": 61169.55,
+   "resultadoEur": -50,
+   "cierre": "stop",
+   "dia": 1
   }
  ]
 }
