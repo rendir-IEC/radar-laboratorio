@@ -87,9 +87,9 @@ pagina('condiciones.html', 'Condiciones de venta', 'Condiciones de compra de los
 <h2>4. Pago</h2>
 <p>La compra se hace en la tienda de Payhip, que gestiona el cobro y el IVA. Se puede pagar con tarjeta, a través de Stripe, o con PayPal. El titular no ve ni guarda los datos de tu tarjeta.</p>
 <h2>5. Entrega</h2>
-<p>Al terminar el pago, el PDF se descarga al momento y recibes además un correo con el enlace de descarga.</p>
+<p>Al terminar el pago, los archivos del pack (uno o varios PDF, según se indique en la ficha del producto) se descargan al momento y recibes además un correo con el enlace de descarga.</p>
 <h2>6. Licencia de uso</h2>
-<p>Puedes imprimir las copias que necesites para la persona a la que van destinadas o, si eres un profesional o un centro, para las personas que atiendes. No se permite revender las fichas, compartir el PDF con otras personas o centros ni publicarlo en internet.</p>
+<p>Puedes imprimir las copias que necesites para la persona a la que van destinadas o, si eres un profesional o un centro, para las personas que atiendes. No se permite revender las fichas, compartir los PDF con otras personas o centros ni publicarlo en internet.</p>
 <h2>7. Derecho de desistimiento</h2>
 <p>Como regla general, al comprar a distancia tienes 14 días naturales para desistir sin dar explicaciones. Con el contenido digital hay una excepción: si, antes de la descarga, pides expresamente la entrega inmediata y aceptas que así pierdes el derecho de desistimiento, lo pierdes en cuanto empieza la descarga. En la compra se te pedirá ese consentimiento y lo recibirás confirmado por escrito.</p>
 <p>Si todavía no has descargado el pack, puedes desistir dentro de los 14 días desde la compra. Cómo hacerlo: <a href="desistimiento.html">Desistimiento</a>. Te devolveremos el importe en un plazo máximo de 14 días, por el mismo medio de pago.</p>
