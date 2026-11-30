@@ -22,6 +22,10 @@ jobs:
         run: node laboratorio/plan/prueba_plan.js
       - name: Probar con el historial real
         run: node laboratorio/plan/probar_plan.mjs /tmp/plan
+      - name: Pruebas sin red de la simulación de 2 años
+        run: node laboratorio/plan/prueba_dos_anos.mjs
+      - name: Simulación de 2 años de compras semanales
+        run: node laboratorio/plan/dos_anos.mjs /tmp/plan
       - name: Publicar en el repositorio
         run: |
           git config user.name "laboratorio"
@@ -29,7 +33,7 @@ jobs:
           for i in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
             mkdir -p resultados/plan
-            cp /tmp/plan/plan.json resultados/plan/
+            cp /tmp/plan/plan.json /tmp/plan/dos_anos.json resultados/plan/
             git add resultados/plan
             git diff --cached --quiet && exit 0
             git commit -q -m "Plan semanal $(date -u +%Y-%m-%dT%H:%MZ)"
