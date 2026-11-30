@@ -7,7 +7,7 @@ import { DatabaseSync } from 'node:sqlite';
 
 let fallos = 0;
 const check = (ok, msg) => { console.log((ok ? 'OK    ' : 'FALLO ') + msg); if (!ok) fallos++; };
-const fuente = fs.readFileSync(new URL('../worker.js', import.meta.url), 'utf8') + '\nexport { aprendizaje, apMinuto, avisosHora, avisoMovimientos, madrid, fmtPx, AVISO, AP, VERSION };\n';
+const fuente = fs.readFileSync(new URL('../worker.js', import.meta.url), 'utf8') + '\nexport { aprendizaje, apMinuto, avisosHora, avisosReintentar, avisoMovimientos, madrid, fmtPx, AVISO, AP, VERSION };\n';
 const tmp = path.join(os.tmpdir(), 'worker_v252_' + process.pid + '.mjs');
 fs.writeFileSync(tmp, fuente);
 const W = await import(tmp);
@@ -96,6 +96,17 @@ NTFY_OK = false; PX.ETH = 3300; alDia(); r = await W.apMinuto(ENV); AHORA += MIN
 let vista = await W.aprendizaje({ vista: 'avisos' }, ENV);
 check(r.ok && vista.rows[0].ok === false && vista.rows[0].estado === 429, 'ntfy rechaza: se anota el estado y el minuto sigue');
 check(vista.canal === a1.topic && vista.servidor === 'ntfy.sh', 'la vista avisos da el canal guardado');
+// v2.16.0: el aviso rechazado se reintenta (a los 5 minutos, :52, y luego cada hora)
+check(vista.vigilando.porReintentar.length === 1 && vista.vigilando.porReintentar[0].intentos === 1, 'v2.16.0: el aviso rechazado queda por reintentar');
+const nAntes = ntfy.length;
+NTFY_OK = false; await W.avisosReintentar(ENV, AHORA); NTFY_OK = true;
+vista = await W.aprendizaje({ vista: 'avisos' }, ENV);
+check(ntfy.length === nAntes + 1 && vista.vigilando.porReintentar.length === 1 && vista.vigilando.porReintentar[0].intentos === 2 && vista.rows[0].reintento === 2, 'si vuelve a fallar, sigue pendiente con un intento más');
+await W.avisosReintentar(ENV, AHORA + 5 * MIN);
+vista = await W.aprendizaje({ vista: 'avisos' }, ENV);
+check(ntfy.length === nAntes + 2 && /ETH/.test(ntfy[ntfy.length - 1].title) && /Enviado con retraso/.test(ntfy[ntfy.length - 1].message) && vista.vigilando.porReintentar.length === 0, 'cuando ntfy lo acepta, sale con la hora original y se quita de la lista');
+await W.avisosReintentar(ENV, AHORA + 10 * MIN);
+check(ntfy.length === nAntes + 2, 'sin pendientes, no manda nada');
 
 // 2) ranking semanal: señal de tendencia fuerte, sin resúmenes
 ntfy = [];

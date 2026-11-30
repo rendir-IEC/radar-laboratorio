@@ -16,7 +16,7 @@
 // y un disparador Cron cada minuto (* * * * *). Primero repasa unas 5000 horas de historia, 16 por minuto;
 // después aprende cada hora en vivo. Todo en papel: no mueve dinero.
 
-const VERSION = '2.15.0';
+const VERSION = '2.16.0';
 const HL = 'https://api.hyperliquid.xyz/info';
 const BINANCE = 'https://data-api.binance.vision/api/v3';
 const KRAKEN = 'https://api.kraken.com/0/public';
@@ -314,6 +314,7 @@ const AP = {
   CARRY_BASE: ['BTC', 'ETH'],
   SPANS: [12, 24, 72, 168, 336, 720],
   COMISION: 0.00045,
+  COSTE_PAPEL: 0.0007,      // auditoría v2.15: alumnos, equipo y cazadores sin cubrir pagan el coste prudente del laboratorio (comisión + deslizamiento)
   COSTE_CARRY: 0.0011,
   PARTE_CARRY: 2 / 3,
   ETA: 10,
@@ -370,6 +371,7 @@ const LAB_URL = 'https://raw.githubusercontent.com/rendir-IEC/radar-laboratorio/
 // últimos 2 años con costes y cada riesgo. Un alumno nuevo solo nace si su idea aprueba con su riesgo (v2.10.0).
 const EX_URL = 'https://raw.githubusercontent.com/rendir-IEC/radar-laboratorio/main/resultados/examen.json';
 const EX_CADA_H = 2;
+const EX_MAX_BYTES = 4194304; // el archivo pesa ~1 MB; uno de más de 4 MB no se lee
 // Prueba con la historia de los cazadores (laboratorio/lab/cazadores.py, cada domingo): la usa el comité de riesgos (v2.13.0).
 const CZ_HIST_URL = 'https://raw.githubusercontent.com/rendir-IEC/radar-laboratorio/main/resultados/cazadores/cazadores.json';
 const CZ_HIST_CADA_H = 6;
@@ -380,7 +382,10 @@ const CZ_HIST_MAX_BYTES = 65536;
 const COMITE = { HORAS_MIN: 24, PIERDE: 0.10, CAIDA: 0.20, LIMITE: 0.50 };
 // Puerta del dinero real (v2.13.0): lo mínimo para que la dirección se plantee usar dinero de verdad con una estrategia.
 // No es una orden ni una recomendación: es la regla interna. AUDITADA: última versión del servidor con auditoría independiente.
-const PUERTA = { DIAS: 90, T: 2, AUDITADA: '2.2.1' };
+const PUERTA = { DIAS: 90, T: 2, ALFA: 0.05, AUDITADA: '2.16.0' }; // v2.16.0: auditoría completa de la v2.15.0 (30-11-2026) con sus arreglos, y revisión de los cambios de la v2.16.0
+// Auditoría v2.15: con muchos candidatos a la vez, una t de 2 sale por suerte casi seguro. Para alumnos y cazadores, la t
+// mínima se corrige por el nº de candidatos (Bonferroni, de una cola): t ≥ Φ⁻¹(1 − ALFA / N), y nunca menos de PUERTA.T.
+const puertaT = (N) => Math.max(PUERTA.T, Math.round(apPhiInv(1 - PUERTA.ALFA / Math.max(1, N)) * 100) / 100);
 // v2.15.0 (Catalina: «súbelo, sé estricto» y «necesito más, sube la exigencia»): un cazador cubierto solo pasa la puerta
 // si gana claramente más que el dinero sin riesgo. Sin riesgo: la más alta de las Letras del Tesoro de EE. UU. a 6 meses
 // y de España a 12 meses (revisar cada mes; con más de SIN_RIESGO_DIAS días sin revisar, el examen de los cubiertos queda
@@ -453,6 +458,12 @@ const AVISO = {
   REPETIR_H: 3,                     // el mismo aviso (moneda y sentido) no se repite en 3 h salvo que el movimiento crezca otro tanto
   PRUEBA_MIN: 10,                   // como mucho un aviso de prueba cada 10 minutos
   MAX_GUARDADOS: 30,
+  // v2.16.0: ntfy.sh a veces rechaza con 429 (demasiadas peticiones desde las IP que Cloudflare comparte): el aviso se guarda y
+  // se reintenta a los 5 minutos (:52) y luego cada hora (:47 y :52), hasta REINTENTOS veces y como mucho REINTENTO_H horas
+  MINUTO_REINTENTO: 52,
+  REINTENTOS: 8,
+  REINTENTO_H: 24,
+  MAX_REINTENTAR: 10,
 };
 // Plan semanal de Bitcoin del laboratorio (laboratorio/plan/plan_core.js): reglas fijadas antes de ver resultados.
 const PLAN_BTC = { CAPITAL: 962, SEMANAS_BASE: 12, MEDIA: 200, TRAMOS: [[0.8, 2], [1.0, 1.5], [1.5, 1], [2.4, 0.5], [Infinity, 0]] };
@@ -977,12 +988,13 @@ function apInforme(E) {
   const ms = srs.reduce((a, b) => a + b, 0) / Math.max(srs.length, 1);
   const V = srs.length > 1 ? srs.reduce((a, b) => a + (b - ms) * (b - ms), 0) / (srs.length - 1) : 0;
   const g = 0.5772156649;
-  const sr0 = Math.sqrt(V) * ((1 - g) * apPhiInv(1 - 1 / N) + g * apPhiInv(1 - 1 / (N * Math.E)));
+  const eMax = (1 - g) * apPhiInv(1 - 1 / N) + g * apPhiInv(1 - 1 / (N * Math.E)), sr0 = Math.sqrt(V) * eMax;
   for (const f of filas) {
     if (!f.horas) { delete f._b; f.dsr = 0; f.estado = f.estado || (compite(f.id) ? 'aprendiendo' : 'referencia'); continue; }
     const { n, sr, sk, ku } = f._b;
     const den = Math.sqrt(Math.max(1e-12, 1 - sk * sr + ((ku - 1) / 4) * sr * sr));
-    f.dsr = n > 24 && compite(f.id) ? apPhi(((sr - sr0) * Math.sqrt(n - 1)) / den) : 0;
+    // como en prGraduar: la dispersión entre expertos parecidos infravalora la de las pruebas; como mínimo, la de un experto sin ventaja (1/n)
+    f.dsr = n > 24 && compite(f.id) ? apPhi(((sr - Math.max(sr0, Math.sqrt(1 / n) * eMax)) * Math.sqrt(n - 1)) / den) : 0;
     f.estado = !compite(f.id) ? 'referencia' : n < AP.HORAS_MIN ? 'aprendiendo' : f.dsr > 0.95 && sr > 0 ? 'ascendida' : sr <= 0 ? 'descartada por ahora' : 'en observación';
     delete f._b;
   }
@@ -1174,7 +1186,7 @@ async function apCiclo(env) {
   apPaso(E, { t: horaActual, px: p, f, carteras, pxTodos: todos, flujo });
   // zona de prácticas: sin peticiones de más; si falla, el sistema sigue
   let P = null, pr = null;
-  try { P = (await prCargar(env)) || prNuevo(horaActual); pr = prPaso(E, P, { t: horaActual, px: p }, antes, prFaltan(P) ? await exLeer(env).catch(() => null) : false); } catch (e) { console.log('prácticas: ' + (e.message || e)); P = null; }
+  try { P = (await prCargar(env)) || prNuevo(horaActual); pr = prPaso(E, P, { t: horaActual, px: p }, antes, prFaltan(P) || prSinSerie(P) ? await exLeer(env).catch(() => null) : false); } catch (e) { console.log('prácticas: ' + (e.message || e)); P = null; }
   curva.push([horaActual, E.sistema.log, E.btcLog, E.sistema.n]);
   await apGuardar(env, E, curva);
   if (P) await prGuardar(env, P).catch((e) => console.log('prácticas: ' + (e.message || e)));
@@ -1519,6 +1531,13 @@ function madrid(ms) {
   return { fecha: p.year + '-' + p.month + '-' + p.day, hora: Number(p.hour), dia: p.weekday, laborable: p.weekday !== 'Sat' && p.weekday !== 'Sun' };
 }
 const deNoche = (hora) => hora >= AVISO.NOCHE[0] || hora < AVISO.NOCHE[1];
+// v2.16.0: hora de Madrid para el texto de un aviso que sale tarde («lunes 30-11, 9:47»)
+function horaMadrid(ms) {
+  if (!Number.isFinite(ms)) return 'antes';
+  const p = {};
+  for (const x of new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(ms))) p[x.type] = x.value;
+  return p.day + '-' + p.month + ', ' + Number(p.hour) + ':' + p.minute;
+}
 const comaFija = (x, d = 1) => x.toFixed(d).replace('.', ',');
 const conSigno = (x, d = 1) => (x > 0 ? '+' : x < 0 ? '−' : '') + comaFija(Math.abs(x), d);
 function fmtPx(x) {
@@ -1544,15 +1563,39 @@ async function avisosCargar(env) {
 async function avisosGuardar(env, A) {
   await env.DB.prepare('INSERT INTO ap_estado (id, json, t) VALUES (?1, ?2, ?3) ON CONFLICT(id) DO UPDATE SET json = excluded.json, t = excluded.t').bind('avisos', JSON.stringify(A), Date.now()).run();
 }
-async function avisoMandar(A, { titulo, texto, prioridad = 3, etiquetas = [] }, ahora) {
+const avisoReintentable = (estado) => estado === 429 || estado === 'sin respuesta' || (typeof estado === 'number' && estado >= 500);
+async function avisoMandar(A, { titulo, texto, prioridad = 3, etiquetas = [] }, ahora, reintento = 0) {
+  const limpio = (x, n) => String(x).replace(/(https?:\/\/|www\.)\S*/gi, '[enlace quitado]').slice(0, n);
+  titulo = limpio(titulo, 200); texto = limpio(texto, 3000);
   let ok = false, estado = null;
   try {
     const r = await fetch(NTFY_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'User-Agent': 'radar-mercados/' + VERSION }, body: JSON.stringify({ topic: A.canal, title: titulo, message: texto, priority: prioridad, tags: etiquetas }) });
     ok = r.ok; estado = r.status;
   } catch (e) { estado = 'sin respuesta'; }
-  A.enviados.unshift({ t: iso(ahora), titulo, texto, prioridad, ok, estado });
+  A.enviados.unshift({ t: iso(ahora), titulo, texto, prioridad, ok, estado, ...(reintento ? { reintento } : {}) });
   if (A.enviados.length > AVISO.MAX_GUARDADOS) A.enviados.length = AVISO.MAX_GUARDADOS;
+  if (!ok && !reintento && avisoReintentable(estado)) { // v2.16.0: se guarda para reintentarlo
+    A.reintentar = Array.isArray(A.reintentar) ? A.reintentar : [];
+    A.reintentar.push({ titulo, texto, prioridad, etiquetas, t: iso(ahora), intentos: 1 });
+    if (A.reintentar.length > AVISO.MAX_REINTENTAR) A.reintentar.splice(0, A.reintentar.length - AVISO.MAX_REINTENTAR);
+  }
   return ok;
+}
+// v2.16.0: reintenta los avisos que ntfy no aceptó. Devuelve si ha cambiado algo (para guardar).
+async function avisosReintentos(A, ahora) {
+  if (!Array.isArray(A.reintentar) || !A.reintentar.length) return false;
+  const quedan = [];
+  for (const x of A.reintentar) {
+    if (!x || !(ahora - Date.parse(x.t) <= AVISO.REINTENTO_H * 3600e3) || !(x.intentos < AVISO.REINTENTOS)) continue; // demasiado viejo o demasiados intentos: se deja
+    const ok = await avisoMandar(A, { titulo: x.titulo, texto: x.texto + '\n(Enviado con retraso: ' + horaMadrid(Date.parse(x.t)) + '.)', prioridad: x.prioridad, etiquetas: x.etiquetas || [] }, ahora, x.intentos + 1);
+    if (!ok) quedan.push({ ...x, intentos: x.intentos + 1 });
+  }
+  A.reintentar = quedan;
+  return true;
+}
+async function avisosReintentar(env, ahora = Date.now()) { // minuto AVISO.MINUTO_REINTENTO: una lectura de D1 y, si hay pendientes, ntfy
+  const A = await avisosCargar(env);
+  if (await avisosReintentos(A, ahora)) await avisosGuardar(env, A);
 }
 
 // Guarda una muestra de precio cada ~5 minutos y devuelve las monedas que se han movido de más en la última hora.
@@ -1594,7 +1637,7 @@ function avisoTextoMovimientos(movs, noche) {
 async function avisosGraduados(env, nombres, ahora) {
   const A = await avisosCargar(env);
   await avisoMandar(A, { titulo: nombres.length > 1 ? 'Se gradúan ' + nombres.length + ' alumnos de la zona de prácticas' : 'Se gradúa un alumno de la zona de prácticas',
-    texto: nombres.join('\n') + '\nGanó un mes en vivo pasando la prueba contra la suerte. Entra a competir en el sistema con poco peso; sigue en papel.', prioridad: deNoche(madrid(ahora).hora) ? 2 : 3, etiquetas: ['mortar_board'] }, ahora);
+    texto: nombres.join('\n') + '\nGanó un mes en vivo con un Sharpe deflactado de más de 0,95 (corrige por todos los alumnos probados). Todo sigue en papel.', prioridad: deNoche(madrid(ahora).hora) ? 2 : 3, etiquetas: ['mortar_board'] }, ahora);
   await avisosGuardar(env, A);
 }
 async function avisosComite(env, salen, ahora) {
@@ -1650,7 +1693,7 @@ async function avisosHora(env, ahora = Date.now()) {
   const S = await semanaLeer();
   const A = await avisosCargar(env);
   const md = madrid(ahora);
-  let cambia = false;
+  let cambia = await avisosReintentos(A, ahora); // v2.16.0: primero, los que no salieron
   if (!S.error && S.generado && S.generado !== A.semanaGenerado) {
     const fuertes = S.mercados.filter((m) => m.fuerza === 'fuerte');
     if (Array.isArray(A.fuertes)) { // la primera lectura solo fija el punto de partida
@@ -1668,11 +1711,15 @@ async function avisosHora(env, ahora = Date.now()) {
     await avisoMandar(A, avisoTextoCambio(A.pendientes), ahora);
     A.pendientes = []; cambia = true;
   }
-  if (md.dia === 'Mon' && md.hora === AVISO.HORA_PLAN && md.fecha >= AVISO.PLAN_DESDE && A.planFecha !== md.fecha) {
-    A.planFecha = md.fecha; cambia = true;
+  // el lunes desde las 9:47 de Madrid; si falla (o ese minuto no llegó a correr), se reintenta cada hora hasta las 12:47
+  if (md.dia === 'Mon' && md.hora >= AVISO.HORA_PLAN && md.hora <= AVISO.HORA_PLAN + 3 && md.fecha >= AVISO.PLAN_DESDE && A.planFecha !== md.fecha) {
     const P = await avisoPlan(ahora).catch(() => null);
-    A.plan = P ? { fecha: P.fecha, mayer: P.mayer, compraEur: P.compraEur } : { error: 'sin datos de Bitstamp' };
-    if (P && P.compraEur > 0) await avisoMandar(A, avisoTextoPlan(P), ahora);
+    const ayer = fechaDe(Date.parse(md.fecha + 'T12:00:00Z') - 86400e3); // el cierre que toca es el del domingo
+    const bueno = P && P.fecha >= ayer;
+    if (bueno || md.hora === AVISO.HORA_PLAN + 3) A.planFecha = md.fecha;
+    A.plan = bueno ? { fecha: P.fecha, mayer: P.mayer, compraEur: P.compraEur } : { error: P ? 'el último cierre es del ' + P.fecha + ', no del domingo' : 'sin datos de Bitstamp' };
+    cambia = true;
+    if (bueno && P.compraEur > 0) await avisoMandar(A, avisoTextoPlan(P), ahora);
   }
   if (cambia) await avisosGuardar(env, A);
   return { ok: true, cambia };
@@ -1692,7 +1739,7 @@ async function avisosVista(env, prueba) {
   }
   return {
     rows: A.enviados, canal: A.canal, servidor: 'ntfy.sh', creado: A.creado, prueba: resultado,
-    vigilando: { tendenciaFuerte: (A.fuertes || []).map((m) => m.simbolo), pendientesParaLaManana: (A.pendientes || []).length, ultimoRanking: A.semanaGenerado || null, ultimoPlan: A.plan || null },
+    vigilando: { tendenciaFuerte: (A.fuertes || []).map((m) => m.simbolo), pendientesParaLaManana: (A.pendientes || []).length, ultimoRanking: A.semanaGenerado || null, ultimoPlan: A.plan || null, porReintentar: (A.reintentar || []).map((x) => ({ titulo: x.titulo, desde: x.t, intentos: x.intentos })) },
     nota: 'Avisos al móvil con la app ntfy (servidor ntfy.sh), solo para actuar o seguir algo importante; los resúmenes están en el panel. 1) Ranking semanal: un mercado entra o sale de la tendencia fuerte. 2) Plan de Bitcoin: los lunes a las ' + AVISO.HORA_PLAN + ':' + AVISO.MINUTO + ' de Madrid, si la regla dice comprar algo esa semana (desde el ' + AVISO.PLAN_DESDE + '). 3) BTC o ETH: un ' + AVISO.MOV_PCT.BTC + ' % o más en una hora. De 23:00 a 8:00 los de precio llegan sin sonido y los del ranking esperan a las ' + AVISO.HORA_MANANA + ':' + AVISO.MINUTO + '. El nombre del canal es la única llave: no lo publiques.',
   };
 }
@@ -1725,6 +1772,10 @@ const PR = {
   SUGERIDAS_MAX: 8,          // plazas del grupo arriesgado para las ideas que sugiere el laboratorio (v2.11.0: 3; v2.12.0: 8)
   INVESTIGACION_MAX: 6,      // v2.14.0: plazas para las propuestas del comité de investigación (en el grupo que toque por su riesgo)
   CURIOSIDAD_MAX: 2,         // v2.14.0: como mucho 2 alumnos vivos nacidos por curiosidad (ideas al azar): menos divagación
+  // v2.16.0 (comité de investigación, propuesta 2 del 29-11-2026, aprobada el 30-11): padres con pruebas y una plaza por apuesta
+  PADRE_H: 168,              // un alumno solo tiene hijos si lleva al menos una semana…
+  PADRE_T: 1,                // …y va con t ≥ 1 (probabilidad de Sharpe de un 84 %)
+  FAMILIA_MAX: 3,            // como mucho 3 vivos por familia (el primero y sus descendientes) en cada grupo
   MAX_RETIRADOS: 80,
   // v2.8.0: trabajo en equipo
   EQUIPO_ETA: 10,            // cuánto se mueve el peso de cada alumno en el equipo según lo que gana o pierde cada hora
@@ -1801,6 +1852,7 @@ function prNace(P, spec, riesgo, t, padre, origen, grupo = 'normal', conc = null
   const sp = prLimpia(spec);
   const A = { id: 'p' + (++P.serie), spec: sp, riesgo, conc, grupo, nace: t, padre: padre ? padre.id : null, padreNombre: padre ? prNombre(padre) : null,
     gen: padre ? (padre.gen || 1) + 1 : 1, origen, st: apStats(), pos: {}, coste: 0, tUlt: null };
+  A.familia = padre ? prFamilia(padre) : A.id; // v2.16.0
   P.alumnos.push(A); P.probadas++;
   const v = prVecindario(sp); P.mapa[v] = (P.mapa[v] || 0) + 1;
   return A;
@@ -1813,13 +1865,36 @@ function prExamen(X, sp, riesgo, conc = null) {
   // v2.10.1: los concentrados tienen su propio examen (ident_c1, ident_c3); con una tabla vieja sin ellos, la idea repartida
   const id = apLabIdent(sp), v = (conc && X.ideas[id + '_c' + conc]) || X.ideas[id], i = (X.riesgos || []).indexOf(riesgo);
   if (!v || i < 0) return { ok: false };
+  if (conc && v === X.ideas[id] && X.conConc) return { ok: false }; // tabla con concentrados: sin su fila, suspende (no vale la repartida)
   return { ok: ((v[0] >> i) & 1) === 1, rentPct: v[1 + i] };
 }
+// v2.16.0: familia (el primero y sus descendientes; los alumnos de antes, la de su padre o la suya) y familia de serie
+// (las ideas cuya serie del examen tiene una correlación de más de 0,95 son la misma apuesta: el laboratorio la pone al
+// final de la fila de cada idea en la tabla del examen; sin ella, null y no se comprueba).
+const prFamilia = (A) => A.familia || A.padre || A.id;
+function prSerieDe(X, sp, conc = null) {
+  if (!X || !X.ideas || !Array.isArray(X.riesgos)) return null;
+  const v = X.ideas[apLabIdent(sp) + (conc ? '_c' + conc : '')], k = 1 + X.riesgos.length;
+  return Array.isArray(v) && Number.isInteger(v[k]) && v[k] > 0 ? v[k] : null;
+}
+function prSeries(P, X) { // pone la familia de serie a los que no la tienen (null si la tabla no la trae)
+  if (!X) return 0;
+  let n = 0;
+  for (const A of P.alumnos) if (A.serie == null) { A.serie = prSerieDe(X, A.spec, A.conc); if (A.serie != null) n++; }
+  return n;
+}
+const prSinSerie = (P) => !!P && Array.isArray(P.alumnos) && P.alumnos.some((A) => A.serie === undefined); // nunca se ha mirado: se lee la tabla una vez
+const prClon = (P, grupo, s) => s != null && P.alumnos.some((A) => prGrupo(A) === grupo && A.serie === s);
+const prFamiliaLlena = (P, grupo, fam) => P.alumnos.filter((A) => prGrupo(A) === grupo && prFamilia(A) === fam).length >= PR.FAMILIA_MAX;
 function prUnoNuevo(P, t, maestros, grupo = 'normal', X = null) {
   const vivas = new Set(P.alumnos.map((A) => prClave(A.spec, A.riesgo, A.conc)));
+  const cuenta = (k) => { P.cuenta[k] = (P.cuenta[k] || 0) + 1; };
   const alto = grupo === 'arriesgado';
   const examina = (sp, r, c) => { const e = prExamen(X, sp, r, c); if (!e.ok) P.cuenta.suspendidos = (P.cuenta.suspendidos || 0) + 1; return e; };
-  const nace = (sp, r, padre, origen, c, e) => { const A = prNace(P, sp, r, t, padre, origen, grupo, c); if (!e.sin) { A.examenPct = e.rentPct; P.cuenta.aprobados = (P.cuenta.aprobados || 0) + 1; } return A; };
+  const nace = (sp, r, padre, origen, c, e) => { const A = prNace(P, sp, r, t, padre, origen, grupo, c); A.serie = prSerieDe(X, sp, c); if (!e.sin) { A.examenPct = e.rentPct; P.cuenta.aprobados = (P.cuenta.aprobados || 0) + 1; } return A; };
+  // v2.16.0: un hijo no nace si su familia ya tiene FAMILIA_MAX vivos en el grupo; nadie nace si su familia de serie ya tiene un vivo en el grupo
+  const clon = (sp, c) => { if (!prClon(P, grupo, prSerieDe(X, sp, c))) return false; cuenta('clones'); return true; };
+  const llena = (padre) => { if (!prFamiliaLlena(P, grupo, prFamilia(padre))) return false; cuenta('familiaLlena'); return true; };
   // v2.14.0: con CURIOSIDAD_MAX alumnos vivos de curiosidad, la primera mitad de los intentos solo prueba hijos de los mejores
   // (o ideas de compañeros); si ninguno aprueba el examen, la segunda mitad vuelve a permitir la curiosidad: nunca se
   // quedan plazas vacías por este tope.
@@ -1832,7 +1907,7 @@ function prUnoNuevo(P, t, maestros, grupo = 'normal', X = null) {
       if (otro.length && (!mios.length || prRng(P) < PR.MENTOR)) { // se pasan ideas: la misma idea, con el riesgo de este grupo
         const padre = prElige(P, otro);
         const [riesgo, conc] = alto ? prRiesgoAlto(P) : [prElige(P, [1, 2]), null];
-        if (!prValido(padre.spec, riesgo, conc, grupo) || vivas.has(prClave(padre.spec, riesgo, conc))) continue;
+        if (!prValido(padre.spec, riesgo, conc, grupo) || vivas.has(prClave(padre.spec, riesgo, conc)) || llena(padre) || clon(padre.spec, conc)) continue;
         const e = examina(padre.spec, riesgo, conc);
         if (!e.ok) continue;
         return nace(padre.spec, riesgo, padre, 'compañero', conc, e);
@@ -1842,7 +1917,7 @@ function prUnoNuevo(P, t, maestros, grupo = 'normal', X = null) {
       if (prRng(P) < 0.25) { if (alto) [riesgo, conc] = prRiesgoAlto(P); else riesgo = prElige(P, PR.RIESGOS.filter((r) => r !== padre.riesgo)); }
       const cambiaRiesgo = riesgo !== padre.riesgo || conc !== (padre.conc == null ? null : padre.conc);
       const sp = cambiaRiesgo && prRng(P) < 0.5 ? padre.spec : prMuta(P, padre.spec);
-      if (!prValido(sp, riesgo, conc, grupo) || vivas.has(prClave(sp, riesgo, conc))) continue;
+      if (!prValido(sp, riesgo, conc, grupo) || vivas.has(prClave(sp, riesgo, conc)) || llena(padre) || clon(sp, conc)) continue;
       const e = examina(sp, riesgo, conc);
       if (!e.ok) continue;
       return nace(sp, riesgo, padre, 'hijo', conc, e);
@@ -1851,7 +1926,7 @@ function prUnoNuevo(P, t, maestros, grupo = 'normal', X = null) {
     for (let k = 0; k < 12; k++) {
       const sp = prAzar(P);
       const [r, c] = alto ? prRiesgoAlto(P) : [prElige(P, PR.RIESGOS), null];
-      if (!prValido(sp, r, c, grupo) || vivas.has(prClave(sp, r, c))) continue;
+      if (!prValido(sp, r, c, grupo) || vivas.has(prClave(sp, r, c)) || clon(sp, c)) continue;
       const e = examina(sp, r, c);
       if (!e.ok) continue;
       const n = (P.mapa[prVecindario(sp)] || 0) + prRng(P) * 0.5;
@@ -1919,12 +1994,12 @@ function prRetira(P, A, t, motivo) {
   const g = (P.cuenta.grupos = P.cuenta.grupos || {})[prGrupo(A)] || (P.cuenta.grupos[prGrupo(A)] = { retirados: 0, quiebras: 0 });
   g.retirados++; if (quiebra) g.quiebras++;
 }
+// v2.16.0: padres con pruebas: solo los que llevan PADRE_H horas y van con t ≥ PADRE_T (antes, la cuarta parte mejor de
+// los juzgados, aunque fuera con t 0,28 en 73 h: casi una moneda al aire). Si no hay ninguno, las plazas van a las
+// sugeridas y a ideas nuevas.
+const prPadreValido = (A) => A.st.n >= PR.PADRE_H && prT(A) >= PR.PADRE_T;
 function prMaestros(P, grupo = 'normal') {
-  const vivos = P.alumnos.filter((A) => prGrupo(A) === grupo);
-  const j = vivos.filter((A) => A.st.n >= PR.JUZGAR_H).sort((a, b) => prT(b) - prT(a));
-  if (!j.length) return vivos;
-  const top = j.slice(0, Math.max(1, Math.ceil(j.length / 4)));
-  return top.some((A) => prT(A) > 0) ? top.filter((A) => prT(A) > 0) : top;
+  return P.alumnos.filter((A) => prGrupo(A) === grupo && prPadreValido(A)).sort((a, b) => prT(b) - prT(a));
 }
 const prFaltan = (P) => !!P && P.alumnos.length < PR.ALUMNOS + PR.ARRIESGADOS;
 // v2.11.0: ideas que sugiere el laboratorio (examen.json, «sugeridas»: las mejores variantes de una línea que aprueban con
@@ -1944,20 +2019,24 @@ function prSugeridas(P, t, X) {
     const sp = prLimpia(s.spec), conc = s.conc == null ? null : s.conc, clave = prClave(sp, s.riesgo, conc), g = prGrupoDe(s.riesgo, conc);
     if (P.alumnos.filter((A) => prGrupo(A) === g).length >= prCupo(g)) continue;
     if (P.sugeridasProbadas.includes(clave) || !prValido(sp, s.riesgo, conc, g) || P.alumnos.some((A) => prClave(A.spec, A.riesgo, A.conc) === clave)) continue;
+    const serie = prSerieDe(X, sp, conc);
+    if (prClon(P, g, serie)) { P.cuenta.clones = (P.cuenta.clones || 0) + 1; continue; } // v2.16.0: ya hay un vivo con su misma apuesta; puede entrar más adelante
     const e = prExamen(X, sp, s.riesgo, conc);
     if (!e.ok) continue;
     const A = prNace(P, sp, s.riesgo, t, null, origen, g, conc);
+    A.serie = serie;
     if (!e.sin) { A.examenPct = e.rentPct; P.cuenta.aprobados = (P.cuenta.aprobados || 0) + 1; }
     P.sugeridasProbadas.push(clave); n++;
   }
   return n;
 }
 function prRellena(P, t, X = null) {
+  prSeries(P, X);
   prSugeridas(P, t, X);
   for (const g of ['normal', 'arriesgado']) {
-    // sus mejores y, como mentores, los dos mejores juzgados del otro grupo que ganan
+    // sus padres válidos y, como mentores, los dos mejores padres válidos del otro grupo (v2.16.0: también con PADRE_H y PADRE_T)
     const otro = g === 'normal' ? 'arriesgado' : 'normal';
-    const mentores = P.alumnos.filter((A) => prGrupo(A) === otro && A.st.n >= PR.JUZGAR_H && prT(A) > 0).sort((a, b) => prT(b) - prT(a)).slice(0, 2);
+    const mentores = P.alumnos.filter((A) => prGrupo(A) === otro && prPadreValido(A)).sort((a, b) => prT(b) - prT(a)).slice(0, 2);
     const maestros = prMaestros(P, g).concat(mentores);
     while (P.alumnos.filter((A) => prGrupo(A) === g).length < prCupo(g)) if (!prUnoNuevo(P, t, maestros, g, X)) break;
   }
@@ -1999,11 +2078,12 @@ function prGraduar(E, P, t) {
     P.graduados.push({ id, alumno: prNombre(A), t: iso(t), dsr, horas: n });
     E.graduados = E.graduados || [];
     const ocupado = AP_EXPERTOS.some((ex) => ex.id === id) || E.graduados.some((x) => x.id === id) || ((E.lab && E.lab.specs) || []).some((x) => x.spec && apLabIdent(x.spec) === apLabIdent(A.spec));
-    if (!ocupado && !A.conc && E.graduados.length < PR.MAX_GRADUADOS) { // el sistema no sabe concentrar: esos se estudian aparte
+    const entra = !ocupado && !A.conc && E.graduados.length < PR.MAX_GRADUADOS;
+    if (entra) { // el sistema no sabe concentrar: esos se estudian aparte
       E.graduados.push({ id, nombre: apLabNombre(A.spec), spec: A.spec, t });
       apAlerta(E, t, 'graduado', id, 'Se gradúa en la zona de prácticas y entra a competir con poco peso: ' + prNombre(A) + ' (Sharpe deflactado ' + dsr.toFixed(2) + ' con ' + n + ' h; ' + P.probadas + ' alumnos probados)');
     }
-    salen.push(prNombre(A));
+    salen.push(prNombre(A) + (entra ? ': entra a competir en el sistema con poco peso' : ': no entra en el sistema (' + (A.conc ? 'concentrado: el sistema no sabe concentrar' : ocupado ? 'su idea ya compite' : 'ya hay ' + PR.MAX_GRADUADOS + ' graduados') + ')'));
   }
   return salen;
 }
@@ -2036,12 +2116,24 @@ function prEquipoAprende(P, r) { // r: {id: resultado de la hora por unidad de r
   const mx = Math.max(...ids.map((id) => Q.lw[id]));
   for (const id of ids) Q.lw[id] -= mx;
 }
+// v2.16.0: los vivos de una misma familia de serie (la misma apuesta, también ×1, ×2 y ×3 de una idea) reparten un solo
+// voto: el peso de cada uno se divide entre los de su familia y luego se vuelve a repartir para que sumen 1.
+function prEquipoVotos(P) {
+  const w = P.equipo ? prEquipoPesos(P.equipo, P.alumnos.map((A) => A.id)) : {};
+  const n = {};
+  for (const A of P.alumnos) if (A.serie != null) n[A.serie] = (n[A.serie] || 0) + 1;
+  const v = {};
+  let s = 0;
+  for (const A of P.alumnos) { const x = (w[A.id] || 0) / (A.serie != null ? n[A.serie] : 1); v[A.id] = x; s += x; }
+  for (const id of Object.keys(v)) v[id] = s > 0 ? v[id] / s : 0;
+  return v;
+}
 function prEquipoVota(P) {
-  const Q = P.equipo, w = prEquipoPesos(Q, P.alumnos.map((A) => A.id));
+  const Q = P.equipo, w = prEquipoVotos(P);
   const pos = {};
   for (const A of P.alumnos) { const k = (w[A.id] || 0) / A.riesgo; if (!k) continue; for (const [m, q] of Object.entries(A.pos)) pos[m] = (pos[m] || 0) + k * q; }
   for (const m of Object.keys(pos)) if (Math.abs(pos[m]) < 1e-6) delete pos[m];
-  Q.coste = apGiro(pos, Q.pos) * AP.COMISION;
+  Q.coste = apGiro(pos, Q.pos) * AP.COSTE_PAPEL;
   Q.pos = pos;
   return w;
 }
@@ -2100,7 +2192,7 @@ function prPaso(E, P, snap, antes, X = null) {
       for (const m of Object.keys(nueva)) { const o = A.pos[m]; if (o && Math.sign(o) === Math.sign(nueva[m]) && Math.abs(nueva[m] - o) < AP.BANDA * Math.abs(o)) nueva[m] = o; }
       if (Object.values(nueva).reduce((a, b) => a + Math.abs(b), 0) > A.riesgo + 1e-9) Object.assign(nueva, objetivo);
     }
-    A.coste = apGiro(nueva, A.pos) * AP.COMISION;
+    A.coste = apGiro(nueva, A.pos) * AP.COSTE_PAPEL;
     A.pos = nueva; A.tUlt = t;
   }
   prEquipoAprende(P, {}); // los que acaban de entrar, con el peso medio
@@ -2110,7 +2202,7 @@ function prPaso(E, P, snap, antes, X = null) {
   P.t = t;
   return out;
 }
-// La tabla del examen vive aparte (unos 200 KB): se lee en la hora en vivo y se refresca cada EX_CADA_H horas en el minuto del laboratorio.
+// La tabla del examen vive aparte (solo las ideas que aprueban: unos 230 KB): se lee en la hora en vivo y se refresca cada EX_CADA_H horas en el minuto del laboratorio.
 async function exLeer(env) {
   const fila = await env.DB.prepare('SELECT json FROM ap_estado WHERE id = ?1').bind('examen').first();
   return fila ? JSON.parse(fila.json) : null;
@@ -2119,16 +2211,26 @@ function exValido(j) {
   return !!(j && j.version === 1 && Array.isArray(j.riesgos) && j.riesgos.length && j.ideas && typeof j.ideas === 'object' && Object.keys(j.ideas).length >= 1000 && j.ventana);
 }
 async function exActualizar(env, ahora) {
-  const fila = await env.DB.prepare('SELECT t FROM ap_estado WHERE id = ?1').bind('examen').first();
+  const fila = await env.DB.prepare("SELECT t, json_extract(json, '$.generado') AS g FROM ap_estado WHERE id = ?1").bind('examen').first();
   if (fila && ahora - fila.t < EX_CADA_H * 3600e3) return false;
   const r = await fetch(EX_URL, { headers: { 'User-Agent': 'radar-mercados/' + VERSION } });
   if (!r.ok) return false;
-  const j = await r.json();
+  if (Number(r.headers && r.headers.get && r.headers.get('content-length')) > EX_MAX_BYTES) return false;
+  const txt = await r.text();
+  if (txt.length > EX_MAX_BYTES) return false;
+  // sin cambios (mismo «generado», que va al principio del archivo): no se analiza ni se reescribe (~1 MB de JSON)
+  const g = (/"generado"\s*:\s*"([^"]{1,64})"/.exec(txt.slice(0, 1024)) || [])[1];
+  if (fila && g && fila.g === g) { await env.DB.prepare('UPDATE ap_estado SET t = ?2 WHERE id = ?1').bind('examen', ahora).run(); return false; }
+  const j = JSON.parse(txt);
   if (!exValido(j)) return false;
+  // solo se guardan las ideas que aprueban con algún riesgo (las demás suspenden igual): de ~910 KB a ~230 KB en D1
+  const ideas = {};
+  let conConc = false;
+  for (const k in j.ideas) { const v = j.ideas[k]; if (!conConc && k.endsWith('_c1')) conConc = true; if (Array.isArray(v) && v[0] | 0) ideas[k] = v; }
   const sugeridas = Array.isArray(j.sugeridas) ? j.sugeridas.filter((x) => x && x.spec && apLabValida(x.spec) && typeof x.riesgo === 'number').slice(0, 16)
     .map((x) => ({ spec: x.spec, riesgo: x.riesgo, conc: x.conc == null ? null : x.conc, motivo: String(x.motivo || '').slice(0, 400),
       origen: x.origen === 'investigacion' ? 'investigacion' : 'laboratorio', dosAnos: x.dos_anos || null, todaLaHistoria: x.toda_la_historia || null })) : [];
-  const X = { generado: j.generado, ventana: j.ventana, riesgos: j.riesgos, resumen: j.resumen, coste: j.coste_por_giro_pct, ideas: j.ideas, sugeridas };
+  const X = { generado: j.generado, ventana: j.ventana, riesgos: j.riesgos, resumen: j.resumen, coste: j.coste_por_giro_pct, ideas, conConc, sugeridas };
   await env.DB.prepare('INSERT INTO ap_estado (id, json, t) VALUES (?1, ?2, ?3) ON CONFLICT(id) DO UPDATE SET json = excluded.json, t = excluded.t').bind('examen', JSON.stringify(X), ahora).run();
   return true;
 }
@@ -2177,10 +2279,10 @@ async function prVista(env, v) {
   const P = await prCargar(env);
   if (!P) return { rows: [], nota: 'La zona de prácticas abre en la próxima hora en vivo.' };
   const X = v === 'practicas' ? await exLeer(env).catch(() => null) : null;
-  const nota = 'Zona de prácticas, en papel: ' + PR.ALUMNOS + ' alumnos normales (variantes de las estrategias del sistema, con riesgo ×1, ×2 o ×3) y ' + PR.ARRIESGADOS + ' arriesgados (×5 o ×10, o todo en 1 o 3 monedas sin ajustar por volatilidad; cada grupo compite por separado) practican cada hora con su propio dinero de prácticas, con comisiones y funding. Cada ' + PR.RONDA_H + ' h se retira la cuarta parte peor de los que llevan ' + PR.JUZGAR_H + ' h (salvo los que van con t ≥ ' + PR.SALVA_T + '); quien pierde la mitad, quiebra. Las plazas libres son para hijos de los mejores (un cambio), para ideas que funcionan en el otro grupo (con el riesgo de este) o para ideas nuevas lejos de lo ya probado. Trabajan en equipo: todos votan una cartera común en la que pesa más quien más acierta por unidad de riesgo; esa cartera compite también en el sistema principal. Se gradúa quien gana un mes en vivo con un Sharpe deflactado de más de ' + PR.GRADUA_DSR + ' contando todos los alumnos que han existido; entonces entra en el sistema con poco peso. tStat: t de su rentabilidad hora a hora (por encima de 2, poco probable que sea suerte). No mueve dinero ni es una recomendación.';
+  const nota = 'Zona de prácticas, en papel: ' + PR.ALUMNOS + ' alumnos normales (variantes de las estrategias del sistema, con riesgo ×1, ×2 o ×3) y ' + PR.ARRIESGADOS + ' arriesgados (×5 o ×10, o todo en 1 o 3 monedas sin ajustar por volatilidad; cada grupo compite por separado) practican cada hora con su propio dinero de prácticas, con comisiones y funding. Cada ' + PR.RONDA_H + ' h se retira la cuarta parte peor de los que llevan ' + PR.JUZGAR_H + ' h (salvo los que van con t ≥ ' + PR.SALVA_T + '); quien pierde la mitad, quiebra. Ojo: en papel solo se miran los cierres de cada hora; con ×5 o ×10 de verdad, un tirón dentro de la hora (un 10 % en contra con ×10) liquida aunque el cierre se recupere, así que los resultados en papel de los arriesgados son optimistas. Las plazas libres son para hijos de los mejores (un cambio), para ideas que funcionan en el otro grupo (con el riesgo de este) o para ideas nuevas lejos de lo ya probado. Trabajan en equipo: todos votan una cartera común en la que pesa más quien más acierta por unidad de riesgo; esa cartera compite también en el sistema principal. Se gradúa quien gana un mes en vivo con un Sharpe deflactado de más de ' + PR.GRADUA_DSR + ' contando todos los alumnos que han existido; entonces entra en el sistema con poco peso. tStat: t de su rentabilidad hora a hora (por encima de 2, poco probable que sea suerte). No mueve dinero ni es una recomendación.';
   if (v === 'practicas_retirados') return { rows: P.retirados.slice().reverse().map((r) => ({ ...r, motivo: PR_MOTIVOS[r.motivo] || r.motivo, spec: undefined })), nota };
   if (v === 'practicas_lecciones') { const L = prLecciones(P); return { rows: L.rows, frases: L.frases, nota: 'Lo que dejan los alumnos juzgados (al menos ' + PR.JUZGAR_H + ' h), vivos y retirados, agrupado por cada decisión. Con pocos alumnos o pocas horas, las diferencias pueden ser suerte.' }; }
-  const wEq = P.equipo ? prEquipoPesos(P.equipo, P.alumnos.map((A) => A.id)) : {};
+  const wEq = prEquipoVotos(P); // v2.16.0: con el voto repartido entre los de una misma apuesta
   const filas = P.alumnos.map((A) => ({ ...prFicha(A, null), estado: prEstado(A), dsr: A.dsr == null ? null : A.dsr, pesoEquipoPct: (wEq[A.id] || 0) * 100, examenPct: A.examenPct == null ? null : A.examenPct })).sort((a, b) => (b.horas >= PR.JUZGAR_H) - (a.horas >= PR.JUZGAR_H) || b.tStat - a.tStat);
   const proxima = P.ronda + PR.RONDA_H * H1;
   const gr = (P.cuenta.grupos || {}).arriesgado || { retirados: 0, quiebras: 0 };
@@ -2193,12 +2295,15 @@ async function prVista(env, v) {
     equipo = { desde: iso(Q.desde), horas: mq.n, rentPct: (Math.exp(Q.st.log) - 1) * 100, tStat: mq.sr * Math.sqrt(mq.n), caidaMaxPct: Q.st.dd * 100, exposicionPct: Object.values(Q.pos).reduce((a, b) => a + Math.abs(b), 0) * 100, mediaAlumnosPorRiesgoPct: mediaAlumnos, quienesPesan: pesan };
   }
   return { rows: filas, equipo, resumen: { alumnos: P.alumnos.length, arriesgados: P.alumnos.filter((A) => prGrupo(A) === 'arriesgado').length, retiradosArriesgados: gr.retirados, quiebrasArriesgados: gr.quiebras, probadas: P.probadas, rondas: P.rondas, proximaRonda: iso(proxima), retirados: P.cuenta.retirados, quiebras: P.cuenta.quiebras, graduados: P.graduados, abierta: iso(P.creado), hasta: P.t ? iso(P.t) : null,
-    suspendidos: P.cuenta.suspendidos || 0, aprobados: P.cuenta.aprobados || 0, examen: X ? { generado: X.generado, desde: X.ventana.desde, hasta: X.ventana.hasta, aprueban: (X.resumen || {}).aprueban || null, pbo: exPbo(X), pboMax: (X.resumen || {}).pbo_max || null } : null,
+    suspendidos: P.cuenta.suspendidos || 0, aprobados: P.cuenta.aprobados || 0,
+    apuestas: new Set(P.alumnos.map((A) => (A.serie != null ? 's' + A.serie : 'a' + A.id))).size, // v2.16.0: apuestas distintas (los de una misma familia de serie cuentan una)
+    familiaMayor: Math.max(0, ...['normal', 'arriesgado'].flatMap((g) => { const n = {}; for (const A of P.alumnos) if (prGrupo(A) === g) n[prFamilia(A)] = (n[prFamilia(A)] || 0) + 1; return Object.values(n); })),
+    padresValidos: P.alumnos.filter(prPadreValido).length, bloqueados: { clones: P.cuenta.clones || 0, familiaLlena: P.cuenta.familiaLlena || 0 }, examen: X ? { generado: X.generado, desde: X.ventana.desde, hasta: X.ventana.hasta, aprueban: (X.resumen || {}).aprueban || null, pbo: exPbo(X), pboMax: (X.resumen || {}).pbo_max || null } : null,
     sugeridas: X && X.sugeridas ? X.sugeridas.map((s) => ({ alumno: apLabNombre(prLimpia(s.spec)) + (s.conc === 1 ? ', todo en 1 moneda' : s.conc ? ', en ' + s.conc + ' monedas' : '') + ' ×' + s.riesgo,
       origen: s.origen === 'investigacion' ? 'investigacion' : 'laboratorio', grupo: prGrupoDe(s.riesgo, s.conc == null ? null : s.conc), motivo: s.motivo || '',
       dosAnosPct: s.dosAnos ? s.dosAnos.rent_pct : null, caidaMaxDosAnosPct: s.dosAnos ? s.dosAnos.caida_max_pct : null, quiebraEnLaHistoria: s.todaLaHistoria ? !!s.todaLaHistoria.quiebra : null,
       viva: P.alumnos.some((A) => prClave(A.spec, A.riesgo, A.conc) === prClave(prLimpia(s.spec), s.riesgo, s.conc == null ? null : s.conc)),
-      probada: (P.sugeridasProbadas || []).includes(prClave(prLimpia(s.spec), s.riesgo, s.conc == null ? null : s.conc)) })) : [] }, nota: nota + ' Examen de entrada (desde la v2.10.0): un alumno nuevo solo nace si su idea, con su riesgo, no perdió dinero ni bajó de la mitad en los últimos 2 años de historia con costes (laboratorio, 20 monedas cripto; los concentrados, con su propio examen: todo en sus 1 o 3 monedas). examenPct: lo que hizo esa idea en esos 2 años; suspendidos: ideas descartadas por no aprobar. Sugeridas (desde la v2.11.0): el laboratorio propone las mejores variantes de una línea que aprueban con su riesgo y entran en el grupo arriesgado cuando hay plaza (como mucho ' + PR.SUGERIDAS_MAX + ' a la vez, cada una una vez); origen «laboratorio». Desde la v2.14.0: las propuestas del comité de investigación (origen «investigacion», como mucho ' + PR.INVESTIGACION_MAX + ' a la vez) entran las primeras, en el grupo que toca por su riesgo; el laboratorio ya no sugiere ideas de una selección con probabilidad de sobreajuste (examen.pbo) de 0,5 o más; y como mucho ' + PR.CURIOSIDAD_MAX + ' alumnos vivos nacen por curiosidad (ideas al azar): las demás plazas son para hijos de los mejores.' };
+      probada: (P.sugeridasProbadas || []).includes(prClave(prLimpia(s.spec), s.riesgo, s.conc == null ? null : s.conc)) })) : [] }, nota: nota + ' Examen de entrada (desde la v2.10.0): un alumno nuevo solo nace si su idea, con su riesgo, no perdió dinero ni bajó de la mitad en los últimos 2 años de historia con costes (laboratorio, 20 monedas cripto; los concentrados, con su propio examen: todo en sus 1 o 3 monedas). examenPct: lo que hizo esa idea en esos 2 años; suspendidos: ideas descartadas por no aprobar. Sugeridas (desde la v2.11.0): el laboratorio propone las mejores variantes de una línea que aprueban con su riesgo y entran en el grupo arriesgado cuando hay plaza (como mucho ' + PR.SUGERIDAS_MAX + ' a la vez, cada una una vez); origen «laboratorio». Desde la v2.14.0: las propuestas del comité de investigación (origen «investigacion», como mucho ' + PR.INVESTIGACION_MAX + ' a la vez) entran las primeras, en el grupo que toca por su riesgo; el laboratorio ya no sugiere ideas de una selección con probabilidad de sobreajuste (examen.pbo) de 0,5 o más; y las plazas son para hijos de los mejores mientras alguno apruebe el examen; si en la mitad de los intentos ninguno lo aprueba, la plaza la ocupa una idea al azar que sí lo apruebe, aunque ya haya ' + PR.CURIOSIDAD_MAX + ' o más alumnos vivos nacidos por curiosidad (hoy: ' + P.alumnos.filter((A) => A.origen === 'curiosidad').length + '). Desde la v2.16.0 (comité de investigación): un alumno solo tiene hijos si lleva al menos ' + PR.PADRE_H + ' h y va con t ≥ ' + PR.PADRE_T + ' (padresValidos); como mucho ' + PR.FAMILIA_MAX + ' vivos por familia en cada grupo; no nace nadie cuya idea es la misma apuesta que la de un vivo de su grupo (familia de serie del laboratorio: correlación de más de 0,95 en los 2 años del examen); los de una misma apuesta reparten un solo voto en el equipo (pesoEquipoPct ya lo descuenta); y si no hay padres válidos, las plazas van a las sugeridas y a ideas nuevas: nunca se quedan vacías. apuestas: cuántas apuestas distintas hay entre los vivos; bloqueados: nacimientos evitados por ser la misma apuesta o por familia llena.' };
 }
 
 // ---------- cazadores de funding (v2.9.0) ----------
@@ -2236,6 +2341,7 @@ function czNuevo(t) {
 }
 // De v1 (v2.9.0) a v2: los cubiertos cambian de regla y empiezan su cuenta de cero; la media de 3 días arranca desde la de 24 h.
 function czMigra(C, t) {
+  if (C && C.cz) for (const c of CZ_CAZADORES) if (!C.cz[c.id]) C.cz[c.id] = { pos: {}, st: apStats(), coste: 0, tUlt: null }; // cazadores añadidos después
   if (!C || (C.v || 1) >= 2) return C;
   C.e72 = { ...(C.e24 || {}) };
   for (const c of CZ_CAZADORES) if (c.modo === 'cubierto' && C.cz[c.id]) C.cz[c.id].st = apStats();
@@ -2357,7 +2463,10 @@ function czPaso(C, M, t) {
     C.e72[m] = C.e72[m] == null ? d.f : C.e72[m] + (1 - Math.pow(1 - CZ.E72, h)) * (d.f - C.e72[m]);
     C.n[m] = (C.n[m] || 0) + 1;
   }
-  for (const m of Object.keys(C.e24)) if (!M[m]) { delete C.e24[m]; delete C.e72[m]; delete C.n[m]; } // mercados que desaparecen
+  // mercados que desaparecen: la memoria se borra si faltan más de 48 h (una hora sin datos no la borra)
+  C.falta = C.falta || {};
+  for (const m of Object.keys(C.e24)) if (!M[m]) { C.falta[m] = (C.falta[m] || 0) + horas; if (C.falta[m] > 48) { delete C.e24[m]; delete C.e72[m]; delete C.n[m]; delete C.falta[m]; } }
+  for (const m of Object.keys(C.falta)) if (M[m] || C.e24[m] == null) delete C.falta[m];
   const retiradosAhora = czComite(C, t); // 4) el comité de riesgos aplica sus reglas
   for (const c of CZ_CAZADORES) { const X = C.cz[c.id]; if (X && X.retirado && X.retirado.t === t && !retiradosAhora.includes(c.id)) retiradosAhora.push(c.id); } // y los de la dirección de esta hora
   const usados = new Set();
@@ -2366,18 +2475,21 @@ function czPaso(C, M, t) {
     if (X.retirado) {
       if (X.tUlt == null) continue;
       const giro = apGiro({}, X.pos);
-      X.coste = c.modo === 'cubierto' ? apCosteCarry(giro) : giro * AP.COMISION;
+      X.coste = c.modo === 'cubierto' ? apCosteCarry(giro) : giro * AP.COSTE_PAPEL;
       X.pos = {}; X.tUlt = giro > 0 ? t : null;
       continue;
     }
     const pos = czElige(C, c, M, X.pos);
+    // sin datos de un mercado que tiene (hasta 6 h): se mantiene como estaba, sin coste
+    for (const m of Object.keys(X.pos)) if (!M[m] && C.falta[m] != null && C.falta[m] <= 6 && Object.keys(pos).length < c.k) pos[m] = X.pos[m];
     const giro = apGiro(pos, X.pos);
-    X.coste = c.modo === 'cubierto' ? apCosteCarry(giro) : giro * AP.COMISION;
+    X.coste = c.modo === 'cubierto' ? apCosteCarry(giro) : giro * AP.COSTE_PAPEL;
     X.pos = pos; X.tUlt = t;
     for (const m of Object.keys(pos)) usados.add(m);
   }
+  const px0 = C.px, f0 = C.f;
   C.px = {}; C.f = {};
-  for (const m of usados) { C.px[m] = M[m].px; C.f[m] = M[m].f; }
+  for (const m of usados) { C.px[m] = M[m] ? M[m].px : px0[m]; C.f[m] = M[m] ? M[m].f : f0[m] || 0; }
   C.t = t;
   return { cazadores: CZ_CAZADORES.length, activos: CZ_CAZADORES.filter((c) => !C.cz[c.id].retirado).length, mercados: Object.keys(M).length, conPosicion: usados.size,
     retirados: retiradosAhora.map((id) => ({ id, nombre: CZ_CAZADORES.find((c) => c.id === id).nombre, motivo: C.cz[id].retirado.motivo })) };
@@ -2437,7 +2549,7 @@ async function czVista(env, v) {
   if (v === 'cazadores_mercado') {
     const quien = {};
     for (const c of CZ_CAZADORES) for (const m of Object.keys(C.cz[c.id].pos)) quien[m] = (quien[m] || 0) + 1;
-    const rows = Object.keys(C.e24).filter((m) => C.n[m] >= 3).map((m) => ({ mercado: m, media24hAnualPct: C.e24[m] * 8760 * 100, cazadores: quien[m] || 0 }))
+    const rows = Object.keys(C.e24).filter((m) => C.n[m] >= 3 && !(C.falta && C.falta[m])).map((m) => ({ mercado: m, media24hAnualPct: C.e24[m] * 8760 * 100, cazadores: quien[m] || 0 }))
       .sort((a, b) => Math.abs(b.media24hAnualPct) - Math.abs(a.media24hAnualPct) || (a.mercado < b.mercado ? -1 : 1)).slice(0, CZ.MAX_MERCADO);
     return { rows, hora: C.t ? iso(C.t) : null, nota: 'Los perpetuos que más funding pagan o cobran, por su media de unas 24 h, en % al año (todos los mercados, también los de poco volumen, que los cazadores no tocan). Positivo: los compradores pagan a los vendedores. cazadores: cuántos de los 8 están dentro. ' + CZ_NOTA };
   }
@@ -2459,8 +2571,8 @@ function comiteReglas() {
     'Cazadores: con una caída del ' + pctC(COMITE.LIMITE) + ' en directo se retira siempre, diga lo que diga la historia.',
     'Alumnos de prácticas: cada ' + PR.RONDA_H + ' h se retira la cuarta parte peor de los que llevan ' + PR.JUZGAR_H + ' h (salvo los que van con t ≥ ' + PR.SALVA_T + '); quien pierde la mitad de su dinero de prácticas, quiebra.',
     'Ideas nuevas de prácticas: solo nacen si aprueban el examen de entrada (2 años de historia con costes, sin perder dinero ni bajar de la mitad), mientras el laboratorio tenga publicada la tabla; sin tabla, nacen sin examen.',
-    'Dinero real: nada pasa la puerta sin examen aprobado (y sin quiebra en toda la historia cuando se sabe), ' + PUERTA.DIAS + ' días en papel ganando con t ≥ ' + PUERTA.T + ' y la auditoría independiente del servidor (vista puerta). Los cazadores cubiertos, más duro: el dinero sin riesgo más ' + PUERTA_CUBIERTO.PRIMA + ' puntos al año (' + conSigno(pcListon(), 1) + ' %) en la historia solo con monedas que tienen contado y en papel, con t ≥ ' + PUERTA_CUBIERTO.T + ', ' + PUERTA_CUBIERTO.DIAS + ' días en papel (contando solo monedas con contado) y sin caer más del ' + PUERTA_CUBIERTO.CAIDA_MAX + ' %.',
-    'Instalaciones del servidor: desde la v2.13.0, pruebas automáticas y revisión de cada cambio por un auditor que no ha escrito el código, antes de instalar. La auditoría completa de las versiones 2.3 en adelante sigue pendiente.',
+    'Dinero real: nada pasa la puerta sin examen aprobado (y sin quiebra en toda la historia cuando se sabe), ' + PUERTA.DIAS + ' días en papel ganando con t ≥ ' + PUERTA.T + ' (alumnos y cazadores, con la t corregida por el nº de candidatos: ver vista puerta) y la auditoría independiente del servidor (vista puerta). Los cazadores cubiertos, más duro: el dinero sin riesgo más ' + PUERTA_CUBIERTO.PRIMA + ' puntos al año (' + conSigno(pcListon(), 1) + ' %) en la historia solo con monedas que tienen contado y en papel, con t ≥ ' + PUERTA_CUBIERTO.T + ', ' + PUERTA_CUBIERTO.DIAS + ' días en papel (contando solo monedas con contado) y sin caer más del ' + PUERTA_CUBIERTO.CAIDA_MAX + ' %.',
+    'Instalaciones del servidor: desde la v2.13.0, pruebas automáticas y revisión de cada cambio por un auditor que no ha escrito el código, antes de instalar. Auditoría completa de la v2.3 a la v2.15.0 hecha el 30-11-2026 (informe en el proyecto: claude/auditoria-servidor-v2.15.md); sus arreglos van en la v2.16.0.',
     'Cada retiro de un cazador avisa al móvil con su motivo, y el cazador no vuelve. Los retiros de alumnos quedan en la lista de retirados (una idea retirada puede volver a nacer si aprueba el examen).',
   ];
 }
@@ -2490,9 +2602,9 @@ async function puertaVista(env) {
   const E = await apCargar(env), C = await czCargar(env), P = await prCargar(env), X = await exLeer(env).catch(() => null);
   const ahora = Date.now(), auditada = PUERTA.AUDITADA === VERSION, H = (C && C.historia && C.historia.cazadores) || {};
   // cub: reglas más duras de los cazadores cubiertos (v2.15.0): { liston, dias, t, caida }
-  const fila = (candidato, tipo, st, examen, examenTexto, cub = null) => {
+  const fila = (candidato, tipo, st, examen, examenTexto, cub = null, tMin = null) => {
     const m = apMomentos(st), tt = m.sr * Math.sqrt(m.n), rent = (Math.exp(st.log) - 1) * 100, dias = m.n / 24;
-    const DIAS = cub ? cub.dias : PUERTA.DIAS, T = cub ? cub.t : PUERTA.T, caida = st.dd * 100;
+    const DIAS = cub ? cub.dias : PUERTA.DIAS, T = Math.max(cub ? cub.t : PUERTA.T, tMin || 0), caida = st.dd * 100;
     const ritmo = dias > 0 ? (Math.exp(st.log * 365 / dias) - 1) * 100 : 0; // al año, al ritmo de lo que lleva en papel
     const okRitmo = !cub || ritmo >= cub.liston, okCaida = !cub || caida <= cub.caida, okContado = !cub || cub.papelContado;
     const okDias = dias >= DIAS, okGana = rent > 0 && tt >= T && okRitmo && okCaida && okContado, falta = [];
@@ -2501,18 +2613,19 @@ async function puertaVista(env) {
     if (!okGana) {
       if (!(rent > 0)) falta.push(rent < 0 ? 'pierde en papel' : 'sin resultado todavía');
       else {
-        if (tt < T) falta.push('gana con t ' + comaFija(tt, 1) + ' (hace falta ' + T + ')');
+        if (tt < T) falta.push('gana con t ' + comaFija(tt, 1) + ' (hace falta ' + (Number.isInteger(T) ? T : comaFija(T, 2)) + (tMin && tMin > PUERTA.T ? ', corregida por el nº de candidatos' : '') + ')');
         if (!okRitmo) falta.push('gana en papel a un ritmo de ' + conSigno(Math.min(ritmo, 9999), 1) + ' % al año (hace falta ' + conSigno(cub.liston, 1) + ' %)');
       }
       if (!okCaida) falta.push('ha caído un ' + comaFija(caida, 1) + ' % en papel (como mucho ' + comaFija(cub.caida, 0) + ' %)');
       if (!okContado) falta.push('en papel también usa monedas sin contado: falta su cuenta en papel solo con monedas que tienen contado');
     }
     if (!auditada) falta.push('auditoría pendiente');
-    return { candidato, tipo, examen: examen === true, examenTexto, diasEnPapel: dias, horas: m.n, rentPct: rent, tStat: tt, caidaMaxPct: st.dd * 100, ganando: okGana, auditoria: auditada,
+    return { candidato, tipo, examen: examen === true, examenTexto, diasEnPapel: dias, horas: m.n, rentPct: rent, tStat: tt, tMinima: T, caidaMaxPct: st.dd * 100, ganando: okGana, auditoria: auditada,
       puerta: falta.length ? 'cerrada' : 'abierta', falta: falta.length ? falta.join('; ') : 'nada', diasMinimosHasta: okDias ? null : iso(ahora + Math.ceil(DIAS * 24 - m.n) * H1),
       ...(cub ? { listonAnualPct: cub.liston, ritmoAnualPct: dias >= PUERTA_CUBIERTO.RITMO_DESDE_DIAS ? Math.round(Math.min(ritmo, 9999) * 100) / 100 : null, diasNecesarios: DIAS, tNecesaria: T, caidaMaxPermitidaPct: cub.caida, papelSoloContado: !!cub.papelContado } : {}) };
   };
   const rows = [];
+  const tCz = puertaT(CZ_CAZADORES.length), nAlumnos = P ? Math.max(P.probadas || 0, AP.PRUEBAS) : AP.PRUEBAS, tAl = puertaT(nAlumnos);
   if (E.vivo && E.vivo.n) rows.push(fila('Sistema principal (todos los expertos juntos)', 'sistema', E.vivo, null, 'Sin examen independiente: el repaso de la historia usa los mismos datos con los que se diseñaron los expertos.'));
   if (C) for (const c of CZ_CAZADORES) {
     const Z = C.cz[c.id], h = H[c.id] || null;
@@ -2523,24 +2636,24 @@ async function puertaVista(env) {
     if (c.modo === 'cubierto') ({ ex, txt } = pcExamen(h, ahora));
     else if (!h) txt = 'Sin prueba con la historia todavía.';
     else txt = conSigno(h.rentAnualPct, 1) + ' % al año en la prueba con la historia (t ' + comaFija(h.t, 1) + ')' + (h.t < PUERTA.T && h.rentAnualPct > 0 ? ', pero con t por debajo de ' + PUERTA.T + ' puede ser suerte.' : '.');
-    rows.push(fila('Cazador: ' + c.nombre, 'cazador', Z.st, ex, txt, c.modo === 'cubierto' ? { liston: pcListon(), dias: PUERTA_CUBIERTO.DIAS, t: PUERTA_CUBIERTO.T, caida: PUERTA_CUBIERTO.CAIDA_MAX, papelContado: PUERTA_CUBIERTO.PAPEL_SOLO_CONTADO } : null));
+    rows.push(fila('Cazador: ' + c.nombre, 'cazador', Z.st, ex, txt, c.modo === 'cubierto' ? { liston: pcListon(), dias: PUERTA_CUBIERTO.DIAS, t: PUERTA_CUBIERTO.T, caida: PUERTA_CUBIERTO.CAIDA_MAX, papelContado: PUERTA_CUBIERTO.PAPEL_SOLO_CONTADO } : null, tCz));
   }
   if (P) {
     if (P.equipo && P.equipo.st && P.equipo.st.n) rows.push(fila('Equipo de la zona de prácticas', 'equipo', P.equipo.st, null, 'Sin examen como equipo.'));
     const sug = new Map(((X && X.sugeridas) || []).map((s) => [prClave(prLimpia(s.spec), s.riesgo, s.conc == null ? null : s.conc), s]));
     const juz = P.alumnos.filter((A) => A.st.n >= PR.JUZGAR_H).sort((a, b) => prT(b) - prT(a)).slice(0, 5);
-    const lista = [...new Set([...P.alumnos.filter((A) => A.origen === 'laboratorio' || A.graduado), ...juz])];
+    const lista = [...new Set([...P.alumnos.filter((A) => A.origen === 'laboratorio' || A.origen === 'investigacion' || A.graduado), ...juz])];
     for (const A of lista) {
       const s = sug.get(prClave(A.spec, A.riesgo, A.conc)), quiebra = !!(s && s.todaLaHistoria && s.todaLaHistoria.quiebra);
       const ex = A.examenPct == null ? null : !quiebra;
       const txt = A.examenPct == null ? 'Nació antes del examen de entrada.' : conSigno(A.examenPct, 0) + ' % en 2 años de historia (examen de entrada)' + (quiebra ? ', pero quiebra en toda la historia (desde 2021)' : s ? '; sin quiebra en toda la historia' : '') + '.';
-      rows.push(fila('Alumno: ' + prNombre(A), A.graduado ? 'graduado' : 'alumno', A.st, ex, txt));
+      rows.push(fila('Alumno: ' + prNombre(A), A.graduado ? 'graduado' : 'alumno', A.st, ex, txt, null, tAl));
     }
   }
   rows.sort((a, b) => (b.puerta === 'abierta') - (a.puerta === 'abierta') || b.tStat - a.tStat);
   return { rows, abiertas: rows.filter((x) => x.puerta === 'abierta').length,
     listonCubiertos: { anualPct: pcListon(), sinRiesgoPct: PUERTA_CUBIERTO.SIN_RIESGO_PCT, primaPuntos: PUERTA_CUBIERTO.PRIMA, t: PUERTA_CUBIERTO.T, diasEnPapel: PUERTA_CUBIERTO.DIAS, caidaMaxPct: PUERTA_CUBIERTO.CAIDA_MAX, horasMinHistoria: PUERTA_CUBIERTO.HORAS_MIN, papelSoloContado: PUERTA_CUBIERTO.PAPEL_SOLO_CONTADO, revisado: PUERTA_CUBIERTO.SIN_RIESGO_FECHA, caducaTrasDias: PUERTA_CUBIERTO.SIN_RIESGO_DIAS, caducado: pcCaducado(ahora), fuente: PUERTA_CUBIERTO.SIN_RIESGO_FUENTE },
-    condiciones: ['Examen aprobado (y sin quiebra en toda la historia cuando se sabe).', 'Al menos ' + PUERTA.DIAS + ' días en papel en directo.', 'Ganando en papel con t ≥ ' + PUERTA.T + ' (poco probable que sea suerte).',
+    condiciones: ['Examen aprobado (y sin quiebra en toda la historia cuando se sabe).', 'Al menos ' + PUERTA.DIAS + ' días en papel en directo.', 'Ganando en papel con t ≥ ' + PUERTA.T + '. Con muchos candidatos a la vez, una t de 2 sale por suerte casi seguro: los alumnos necesitan t ≥ ' + comaFija(tAl, 2) + ' (corregida por los ' + nAlumnos + ' alumnos probados) y los cazadores sin cubrir t ≥ ' + comaFija(tCz, 2) + ' (por los ' + CZ_CAZADORES.length + ' cazadores).',
       'Cazadores cubiertos (desde la v2.15.0), más duro: ganar al menos ' + conSigno(pcListon(), 1) + ' % al año, el dinero sin riesgo (' + comaFija(PUERTA_CUBIERTO.SIN_RIESGO_PCT, 2) + ' %) más ' + PUERTA_CUBIERTO.PRIMA + ' puntos. En la prueba con la historia, solo con monedas que tienen contado, al menos ' + PUERTA_CUBIERTO.HORAS_MIN + ' horas, con t ≥ ' + PUERTA_CUBIERTO.T + ' y la mitad del listón en cada medio año. En papel, solo con monedas que tienen contado, ' + PUERTA_CUBIERTO.DIAS + ' días, t ≥ ' + PUERTA_CUBIERTO.T + ', a ese ritmo y sin caer más del ' + PUERTA_CUBIERTO.CAIDA_MAX + ' %. El dinero sin riesgo se revisa cada mes (con más de ' + PUERTA_CUBIERTO.SIN_RIESGO_DIAS + ' días sin revisar, examen incompleto).', 'Auditoría independiente del servidor al día (última auditada: v' + PUERTA.AUDITADA + '; en marcha: v' + VERSION + ').'],
     nota: 'Puerta del dinero real (desde la v2.13.0): la regla interna de lo mínimo que debe cumplir una estrategia para que la dirección se plantee usar dinero de verdad con ella, empezando con poco. Abierta no es una orden ni una recomendación; cerrada dice qué falta. diasMinimosHasta: cuándo cumpliría los días si sigue sin parar. Los días cuentan desde que esa estrategia empezó en directo con sus reglas de ahora (los cubiertos, desde la v2.9.1). Todo en papel.' };
 }
@@ -2569,7 +2682,7 @@ async function aprendizaje({ vista } = {}, env) {
     return { rows: Object.entries(M.pos).sort((a, b) => b[1] - a[1]).map(([m, w]) => ({ moneda: m, lado: w > 0 ? 'comprar' : 'vender', pesoPct: w * 100 })),
       senal: { cierre: M.fecha, leida: M.leida ? iso(M.leida) : null, caduca: iso(Date.parse(M.fecha + 'T00:00:00Z') + (1 + ML_DIAS_VALIDA) * 86400e3) },
       experto: { pesoPct: r.pesoPct || 0, horasEnVivo: r.horasVivo || 0, rentEnVivoPct: r.rentVivoPct == null ? null : r.rentVivoPct, estado: r.estado || 'esperando datos' },
-      nota: 'Señal diaria del laboratorio: un modelo LightGBM (indicadores de Qlib) ordena las 20 monedas de más volumen y se compran las 5 mejores y se venden las 5 peores entre las del servidor (10 % del dinero cada una). En la prueba de 2022 a 2026: +21 % al año de media, caídas del 37 % y 2026 en negativo. Entra con el ' + Math.round(LAB_PESO_PRUEBA * 100) + ' % del peso medio y solo sube si gana en vivo. En papel; no es una recomendación.' };
+      nota: 'Señal diaria del laboratorio: un modelo LightGBM (indicadores de Qlib) ordena las 20 monedas de más volumen y se compran las 5 mejores y se venden las 5 peores entre las del servidor (10 % del dinero cada una). Su resultado fuera de muestra está en el informe del laboratorio (resultados/ml/informe.md): en el del 29-11-2026, esta regla con las monedas del servidor y costes perdió dinero (−21 % al año de 2023 a 2026, caída máxima del 62 %). Entra con el ' + Math.round(LAB_PESO_PRUEBA * 100) + ' % del peso medio y solo sube si gana en vivo. En papel; no es una recomendación.' };
   }
   const pct = (log) => (Math.exp(log) - 1) * 100;
   if (v === 'expertos') return { rows: apInforme(E), nota: 'Peso: cuánto confía hoy el sistema en cada experto. rentPct, sharpeAnual y caidaMaxPct incluyen el repaso de la historia, una simulación sobre los mismos datos con los que se diseñaron los expertos: no demuestran nada. Las columnas «Vivo» cuentan solo horas en vivo. Sharpe deflactado (solo en vivo): probabilidad estimada de que el Sharpe real sea positivo, corrigiendo por al menos ' + AP.PRUEBAS + ' pruebas; supone horas independientes. Asciende con más de 0,95 y al menos 720 horas en vivo («aprendiendo» hasta entonces). Cobro del funding, comprar y mantener y efectivo son referencias: el cobro del funding se modela sin riesgo de precio.' };
@@ -2860,6 +2973,7 @@ export default {
         // laboratorio: +1 petición como mucho cada 6 h, y la señal del aprendizaje automático +1 cada 3 h, en un minuto sin calentamiento
         // avisos al móvil: ranking semanal y, los lunes a las 9:47 de Madrid, el plan de Bitcoin (+1 petición con caché, +1 a Bitstamp, +2 a ntfy como mucho)
         if (minuto === AVISO.MINUTO) await avisosHora(env).catch((e) => console.log('avisos: ' + (e.message || e)));
+        if (minuto === AVISO.MINUTO_REINTENTO) await avisosReintentar(env).catch((e) => console.log('avisos (reintentos): ' + (e.message || e))); // v2.16.0
         if (minuto === 37) await apLabMinuto(env).catch((e) => console.log('laboratorio: ' + (e.message || e)));
         // bot de pruebas: del minuto :07 al :12 hasta que haga la hora (+2 peticiones); fichas de Kraken a las :27 (+1, una vez al día)
         if (minuto >= BOT.MINUTO && minuto < BOT.MINUTO + 6) await botHora(env).catch((e) => console.log('bot: ' + (e.message || e)));

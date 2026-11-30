@@ -124,15 +124,17 @@ const stmt = (sql, args = []) => ({ bind: (...a) => stmt(sql, a), first: async (
 const ENV = { DB: { prepare: (sql) => stmt(sql), batch: async (ops) => { for (const o of ops) o._run(); return []; } } };
 db.exec('CREATE TABLE ap_estado (id TEXT PRIMARY KEY, json TEXT NOT NULL, t INTEGER)');
 let pedidas = 0;
-globalThis.fetch = async (url) => { pedidas++; if (url !== W.EX_URL) throw new Error('url ' + url); return { ok: true, json: async () => tabla }; };
+globalThis.fetch = async (url) => { pedidas++; if (url !== W.EX_URL) throw new Error('url ' + url); return new Response(JSON.stringify(tabla), { status: 200 }); };
 const ahora = Date.UTC(2026, 10, 28, 12, 37);
 check(await W.exActualizar(ENV, ahora) === true && pedidas === 1, 'primera lectura de la tabla');
 const L = await W.exLeer(ENV);
 check(L && L.generado === tabla.generado && Object.keys(L.ideas).length === 1201 && L.riesgos.length === 5, 'guardada en D1 (' + JSON.stringify(L).length + ' bytes)');
 check(L.sugeridas.length === 1 && L.sugeridas[0].dosAnos.rent_pct === 40, 'guarda las sugeridas válidas (descarta las que no son ideas)');
 check(await W.exActualizar(ENV, ahora + 1 * H1) === false && pedidas === 1, 'a la hora no se vuelve a pedir (cada 2 h)');
-check(await W.exActualizar(ENV, ahora + 3 * H1) === true && pedidas === 2, 'a las 3 h sí');
-globalThis.fetch = async () => ({ ok: true, json: async () => ({ version: 1, riesgos: [], ideas: {} }) });
+check(await W.exActualizar(ENV, ahora + 3 * H1) === false && pedidas === 2, 'a las 3 h se vuelve a pedir, pero si es la misma tabla no se analiza ni se reescribe');
+tabla.generado = '2026-11-28T15:00:00Z';
+check(await W.exActualizar(ENV, ahora + 6 * H1) === true && pedidas === 3, 'una tabla nueva sí se guarda');
+globalThis.fetch = async () => new Response(JSON.stringify({ version: 1, generado: "rota", riesgos: [], ideas: {} }), { status: 200 });
 check(await W.exActualizar(ENV, ahora + 14 * H1) === false && (await W.exLeer(ENV)).generado === tabla.generado, 'una tabla rota no sustituye a la buena');
 // vista
 P.t = T0 + H1;

@@ -135,13 +135,13 @@ check(vc.rows.length === 8 && vc.rows.every((x) => /^cz_/.test(x.id)) && vc.rows
 check(vc.decisiones.length === 2 && vc.decisiones.every((x) => x.tipo === 'cazador' && x.regla === 'direccion') && vc.reglas.length >= 6 && vc.cuenta.cazadoresActivos === 6 && vc.historia && /T/.test(vc.historia.leida), 'vista comite: decisiones, reglas y prueba con la historia leída el ' + vc.historia.leida);
 db.prepare("INSERT INTO ap_estado (id, json, t) VALUES ('practicas', ?, ?)").run(JSON.stringify(W.prNuevo(T0)), T0);
 const vp = await W.aprendizaje({ vista: 'puerta' }, ENV);
-check(vp.rows.length === 6 && vp.rows.every((x) => x.puerta === 'cerrada' && /auditoría pendiente/.test(x.falta) && /días en papel/.test(x.falta)) && vp.abiertas === 0, 'vista puerta: 6 cazadores activos, todas cerradas (faltan días y auditoría): ' + vp.rows[0].falta);
+check(vp.rows.length === 6 && vp.rows.every((x) => x.puerta === 'cerrada' && /días en papel/.test(x.falta) && /auditoría pendiente/.test(x.falta) === (W.PUERTA.AUDITADA !== W.VERSION)) && vp.abiertas === 0, 'vista puerta: 6 cazadores activos, todas cerradas (faltan días; auditoría según la versión): ' + vp.rows[0].falta);
 const cob = vp.rows.find((x) => /las 5 que más pagan/.test(x.candidato));
 check(cob && cob.examen === false && /examen incompleto/.test(cob.falta) && /falta comprobarlo/.test(cob.examenTexto) && /T/.test(cob.diasMinimosHasta), 'el cubierto de 20 % gana en la historia pero su examen queda incompleto hasta comprobar el contado (' + cob.examenTexto + '); días mínimos el ' + cob.diasMinimosHasta);
 check(vp.rows.some((x) => /sin resultado todavía/.test(x.falta)) && !vp.rows.some((x) => x.rentPct === 0 && /pierde en papel/.test(x.falta)), 'quien aún no ha operado sale «sin resultado todavía», no «pierde»');
 const compra = vp.rows.find((x) => /compradores pagan/.test(x.candidato));
 check(compra && compra.examen === false && /suspende el examen/.test(compra.falta), 'contra la compra: +69 % al año pero con t 0,8: no aprueba el examen de la puerta');
-check(vp.condiciones.length === 5 && vp.condiciones.some((x) => /v2\.2\.1/.test(x)), 'la puerta explica sus 5 condiciones (desde la v2.15.0, el listón de los cubiertos)');
+check(vp.condiciones.length === 5 && vp.condiciones.some((x) => /Auditoría independiente del servidor al día \(última auditada: v/.test(x)), 'la puerta explica sus 5 condiciones (desde la v2.15.0, el listón de los cubiertos)');
 // a mitad de hora: la historia nueva ya dice que se retira, pero aún no ha pasado la hora en vivo
 const G2 = JSON.parse(db.prepare("SELECT json FROM ap_estado WHERE id = 'cazadores'").get().json);
 G2.cz.cz_contra_compra.st = { ...G2.cz.cz_contra_compra.st, n: 50, log: Math.log(0.85), dd: 0.15 };

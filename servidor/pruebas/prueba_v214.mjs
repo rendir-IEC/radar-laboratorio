@@ -58,8 +58,10 @@ const muchas = { ...X, sugeridas: [12, 24, 72, 168, 336, 720].flatMap((a) => [1,
 W.prSugeridas(P3, T0, muchas);
 check(P3.alumnos.filter((A) => A.origen === 'investigacion').length === PR.INVESTIGACION_MAX, 'como mucho ' + PR.INVESTIGACION_MAX + ' propuestas del comité a la vez');
 
-// curiosidad: como mucho 2 vivas mientras haya maestros
+// curiosidad: como mucho 2 vivas mientras haya maestros (desde la v2.16.0, un maestro necesita 168 h y t ≥ 1)
+const buenPadre = (A) => { const n = 200; Object.assign(A.st, { n, s1: n * 0.001, s2: n * (0.001 ** 2 + 0.01 ** 2), s3: 0, s4: n * 3 * 0.01 ** 4, log: n * 0.001 }); };
 const P4 = W.prNuevo(T0);
+for (const A of P4.alumnos.filter((A) => A.grupo === 'normal' && A.origen === 'base')) buenPadre(A);
 let c0 = P4.alumnos.filter((A) => A.origen === 'curiosidad').length;
 for (let h = 1; h <= 30; h++) {
   const cand = P4.alumnos.filter((A) => A.grupo === 'normal' && A.origen !== 'base');
@@ -71,7 +73,7 @@ check(nuevasCur === 0 && P4.alumnos.length === total, 'con ' + c0 + ' de curiosi
 // cuando quedan menos de 2, vuelve a poder nacer alguna (no se prohíbe, se limita)
 const P6 = W.prNuevo(T0);
 for (const A of P6.alumnos.filter((A) => A.origen === 'curiosidad')) W.prRetira(P6, A, T0, 'ronda');
-for (const A of P6.alumnos.filter((A) => A.origen !== 'base').slice(0, 6)) { A.st.n = PR.JUZGAR_H + 10; A.st.log = 0.05; }
+for (const A of P6.alumnos.filter((A) => A.origen !== 'base').slice(0, 6)) buenPadre(A);
 let cur6 = 0;
 for (let h = 1; h <= 40 && cur6 < 1; h++) {
   const A = P6.alumnos.find((A) => A.grupo === 'normal' && A.origen !== 'base' && A.st.n === 0);
@@ -113,8 +115,9 @@ const ahora = Date.UTC(2026, 10, 29, 10, 37);
 check(await W.exActualizar(ENV, ahora) === true, 'se guarda la tabla nueva');
 const Xg = JSON.parse(db.prepare("SELECT json FROM ap_estado WHERE id = 'examen'").get().json);
 tabla.sugeridas = [{ spec: { senal: 'nada' }, riesgo: 1 }, null, ...Array.from({ length: 12 }, (_, i) => ({ spec: { ...tsmom, a: [12, 24, 72, 168, 336, 720][i % 6], cada: i < 6 ? 24 : 1 }, riesgo: 1, conc: null, origen: 'investigacion' })), ...tabla.sugeridas];
+tabla.generado = 'g2';
 check(await W.exActualizar(ENV, ahora + 3 * 3600e3) === true && JSON.parse(db.prepare("SELECT json FROM ap_estado WHERE id = 'examen'").get().json).sugeridas.length === 14, 'primero se quitan las inválidas y luego se cortan (14 de 16 posibles)');
-tabla.sugeridas = tabla.sugeridas.slice(14);
+tabla.sugeridas = tabla.sugeridas.slice(14); tabla.generado = 'g3';
 check(await W.exActualizar(ENV, ahora + 6 * 3600e3) === true, 'y vuelve a la tabla de antes');
 const Xg2 = JSON.parse(db.prepare("SELECT json FROM ap_estado WHERE id = 'examen'").get().json);
 check(Xg2.sugeridas[0].origen === 'investigacion' && Xg2.sugeridas[1].origen === 'laboratorio' && Xg2.sugeridas[0].motivo.startsWith('Comité de investigación'), 'guarda el origen de cada sugerida (lo desconocido cuenta como laboratorio)');

@@ -95,7 +95,9 @@ check(JSON.stringify(C).length < 20000, 'estado pequeño: ' + JSON.stringify(C).
 
 // mercado que desaparece: no rompe nada y deja de contar
 W.czPaso(C, hora({ B: [20, 0.6, 2e6], C: [5, 0.25, 8e6] }), (t += H1));
-check(!pos('cz_contra_compra').A && !C.e24.A && !C.e72.A, 'si un mercado desaparece, se sale y se olvida');
+check(C.e24.A != null, 'una hora sin datos de un mercado no borra su memoria (auditoría v2.15)');
+for (let i = 0; i < 48; i++) W.czPaso(C, hora({ B: [20, 0.6, 2e6], C: [5, 0.25, 8e6] }), (t += H1));
+check(!pos('cz_contra_compra').A && !C.e24.A && !C.e72.A, 'si un mercado desaparece más de 48 h, se sale y se olvida');
 
 // migración del estado de la v2.9.0 (v1): los cubiertos empiezan de cero, los sin cubrir siguen; la media de 3 días sale de la de 24 h
 const V = W.czNuevo(T0);

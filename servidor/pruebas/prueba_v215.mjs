@@ -95,7 +95,7 @@ const fila = (c) => vp.rows.find((x) => x.candidato === 'Cazador: ' + c.nombre);
 const f0 = fila(cub[0]), f1 = fila(cub[1]), f2 = fila(cub[2]), fs0 = fila(sin[0]);
 if (tiene) check(f0.examen === false && /Suspende/.test(f0.examenTexto) && /listón/.test(f0.examenTexto), 'con los datos de hoy, el cubierto de las 5 que más pagan suspende: ' + f0.examenTexto);
 check(f0.ganando === false && /a un ritmo de \+3,7 % al año \(hace falta \+12,3 %\)/.test(f0.falta) && /le faltan 80 días/.test(f0.falta) && f0.listonAnualPct === 12.31 && f0.ritmoAnualPct > 3.6 && f0.ritmoAnualPct < 3.8, 'en papel gana con t alta pero a un ritmo de 3,7 % al año: no basta, y le faltan días hasta 180 (' + f0.falta + ')');
-check(f1.examen === true && f1.ganando === false && f1.falta === 'en papel también usa monedas sin contado: falta su cuenta en papel solo con monedas que tienen contado; auditoría pendiente' && f1.ritmoAnualPct > 15 && f1.ritmoAnualPct < 15.3 && f1.papelSoloContado === false, 'aprueba, 200 días y ~15 % al año, pero su papel incluye monedas sin contado: no cuenta (' + f1.falta + ')');
+check(f1.examen === true && f1.ganando === false && f1.falta.startsWith('en papel también usa monedas sin contado: falta su cuenta en papel solo con monedas que tienen contado') && f1.ritmoAnualPct > 15 && f1.ritmoAnualPct < 15.3 && f1.papelSoloContado === false, 'aprueba, 200 días y ~15 % al año, pero su papel incluye monedas sin contado: no cuenta (' + f1.falta + ')');
 check(/ha caído un 3,0 % en papel \(como mucho 2 %\)/.test(f2.falta), 'una caída del 3 % en papel no se permite: ' + f2.falta);
 check(fs0 && fs0.ganando === true && fs0.listonAnualPct === undefined, 'el listón es solo para los cubiertos: el sin cubrir gana con t ≥ 2 como antes');
 if (tiene) {
