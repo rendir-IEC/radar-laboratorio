@@ -85,7 +85,7 @@ export function montecarlo(cReal, lr, { caminos = 5000, semanas = SEMANAS, B = 3
   return { bandas, final: resumen(finales), alHalving: resumen(finales.map((r) => { const x = r.serie[HALVING_SEM]; return { invertido: x.invertido, valor: x.valor, veces: x.invertido ? x.valor / x.invertido : null, peorMomento: r.peorMomento }; })) };
 }
 
-async function bitstamp() {
+export async function bitstamp() {
   const filas = [];
   let desde = Math.floor(Date.UTC(2015, 0, 1) / 1000);
   for (let pag = 0; pag < 10; pag++) {
