@@ -155,7 +155,7 @@ def imagen_compartir(titulo, sub, hoja, destino, w=1200, h=630):
     pg = hoja.copy(); pg = pg.resize((380, int(pg.height * 380 / pg.width)), Image.LANCZOS)
     pg = ImageOps.expand(pg, 3, (215, 204, 235)).convert('RGBA').rotate(-5, expand=True, resample=Image.BICUBIC)
     im.paste(pg, (w - pg.width - 40, 46), pg)
-    im.save(destino, 'JPEG', quality=86, optimize=True, progressive=True)
+    im.save(destino, 'JPEG', quality=72, optimize=True, progressive=True)
 
 def pagina(e):
     slug, corto = e['slug'], e['corto']
