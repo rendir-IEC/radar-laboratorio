@@ -14,6 +14,9 @@ PRECIO = '1,99 €'
 # Productos de Payhip: (enfermedad, fase, estudios) -> código
 TIENDA = {'0|dcl|bas': 'tDAjy', '0|dcl|sup': '8MKX5', '0|leve|bas': 'N4Opi', '0|leve|sup': 'rLoGZ', '0|mod|bas': 'gG6He', '0|mod|sup': 'n57ga', '1|dcl|bas': '9iJkZ', '1|dcl|sup': 'g2oRT', '1|leve|bas': '9r56D', '1|leve|sup': 'Y4cxr', '1|mod|bas': 'd5HZY', '1|mod|sup': 'TGpSd', '2|dcl|bas': '0mVT2', '2|dcl|sup': 'lgE6y', '2|leve|bas': 'ksdiv', '2|leve|sup': 'JtzuP', '2|mod|bas': 'SP8qp', '2|mod|sup': 'Pksp9', '3|dcl|bas': 'Lnz5m', '3|dcl|sup': 'SQ1YM', '3|leve|bas': 'eUKut', '3|leve|sup': 'htAoZ', '3|mod|bas': 'JPOuf', '3|mod|sup': '0N7cf', '4|dcl|bas': 'ONZv5', '4|dcl|sup': 'XAfon', '4|leve|bas': 'kF3lL', '4|leve|sup': '8kQVP', '4|mod|bas': 'dIBNm', '4|mod|sup': 'AP8gz', '5|dcl|bas': 'lgqP0', '5|dcl|sup': 'eEwyW', '5|leve|bas': '1paLl', '5|leve|sup': 'zlS3s', '5|mod|bas': 'J35hU', '5|mod|sup': 'ShA07', '6|dcl|bas': 'hLMDf', '6|dcl|sup': 'zbxcM', '6|leve|bas': 'xgpdr', '6|leve|sup': '56xMQ', '6|mod|bas': 'IwQSz', '6|mod|sup': 'L10cj', '7|dcl|bas': 'OBnIv', '7|dcl|sup': 'Adbqy', '7|leve|bas': 'FPzJA', '7|leve|sup': 'OQsK4', '7|mod|bas': '3RCmq', '7|mod|sup': 'lY0dD', '8|dcl|bas': 'krEVj', '8|dcl|sup': 'o0XZh', '8|leve|bas': 'Re8K2', '8|leve|sup': 'CANxS', '8|mod|bas': 'P9m0c', '8|mod|sup': 'uh9Bb', '9|dcl|bas': 'CwkTS', '9|dcl|sup': 'HRolZ', '9|leve|bas': 'bR5EP', '9|leve|sup': 'vTMrb', '9|mod|bas': 'OqY8F', '9|mod|sup': '1sN6M', '10|dcl|bas': 'T18lM', '10|dcl|sup': 'GfjJb', '10|leve|bas': 'wmEPi', '10|leve|sup': 'ZRIWN', '10|mod|bas': 'yEgOI', '10|mod|sup': 'e5gDi'}
 
+LOTES = {0: '6v7Q3', 1: 'Lv8ox', 2: 'cSvsF', 3: 'ozMj8', 4: 'DpPZy', 5: '9nb2Z', 6: 'TObl8', 7: 'oEYAr', 8: 'Y7nsG', 9: 'qfNSy', 10: 'On9fh'}
+PRECIO_LOTE = '8,99 €'
+
 FASES = [('dcl', 'Deterioro leve', 'Hace casi todo solo, con algunos olvidos o despistes. Las fichas con más reto: textos largos, recordar a la media hora y problemas de varios pasos.'),
          ('leve', 'Demencia leve', 'Empieza a necesitar ayuda con las tareas complicadas. Fichas de dos o tres partes, con pistas para quien acompaña.'),
          ('mod', 'Demencia moderada', 'Necesita ayuda para muchas cosas del día a día. Fichas más cortas, con menos elementos y más apoyos.')]
@@ -175,8 +178,8 @@ def pagina(e):
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Inicio', 'item': URL},
                                                          {'@type': 'ListItem', 'position': 2, 'name': corto, 'item': url}]},
         {'@type': 'Product', 'name': f'Pack de fichas de estimulación cognitiva para {e["para"]}', 'description': e['desc'],
-         'image': URL + f'img/compartir-{slug}.png', 'brand': {'@type': 'Brand', 'name': 'Actividades Neurocognitivas'},
-         'offers': {'@type': 'AggregateOffer', 'priceCurrency': 'EUR', 'lowPrice': '1.99', 'highPrice': '1.99', 'offerCount': 6,
+         'image': URL + f'img/compartir-{slug}.jpg', 'creator': {'@type': 'Person', 'name': '[[AUTORA]]', 'jobTitle': 'Logopeda y neuropsicóloga'}, 'brand': {'@type': 'Brand', 'name': 'Actividades Neurocognitivas'},
+         'offers': {'@type': 'AggregateOffer', 'priceCurrency': 'EUR', 'lowPrice': '1.99', 'highPrice': '8.99', 'offerCount': 7,
                     'availability': 'https://schema.org/InStock', 'url': url}}]}
     adapta = ''.join(f'<li>{H(a)}</li>' for a in e['adapta'])
     doc = f'''<!DOCTYPE html>
@@ -193,7 +196,7 @@ def pagina(e):
 <meta property="og:title" content="{H(titulo)}">
 <meta property="og:description" content="{H(e['desc'])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{URL}img/compartir-{slug}.png">
+<meta property="og:image" content="{URL}img/compartir-{slug}.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -217,7 +220,7 @@ def pagina(e):
       <h1>{H(titulo)}</h1>
       <p class="sub">Fichas para imprimir en casa o en el centro, {H(e['a'])}. Cada pack trae 20 fichas para un mes, la guía para quien acompaña y las soluciones, por {PRECIO}.</p>
       <div class="cta"><a class="btn y" href="/{e['muestra']}" download>Descargar {e['nmuestra']} fichas gratis</a><a class="btn o" href="#packs">Elegir su pack</a></div>
-      <p class="note">La muestra es un PDF, sin registro y sin dejar el correo.</p>
+      <p class="note">La muestra es un PDF, sin registro y sin dejar el correo. Fichas preparadas por [[AUTORA]], logopeda y neuropsicóloga.</p>
     </div>
     <img class="hoja" src="/img/ficha-{slug}.webp" width="{hoja.width}" height="{hoja.height}" alt="Una de las fichas de la muestra gratuita para {H(e['para'])}">
   </div>
@@ -245,6 +248,7 @@ def pagina(e):
       <tbody>
 {filas}      </tbody>
     </table></div>
+    <div class="lote"><div><b>Lote completo: los 6 packs por {PRECIO_LOTE}</b><span>Las tres fases y los dos niveles de estudios, 120 fichas. Sueltos sumarían 11,94 €. Pensado para centros, terapeutas y familias que quieren tener todos los niveles a mano.</span></div><a class="btn y" href="https://payhip.com/b/{LOTES[e['n']]}">Comprar el lote, {PRECIO_LOTE}</a></div>
     <p class="note" style="margin-top:14px">¿Dudas con la fase? La indica su neurólogo o su médico. Si no lo tenéis claro, probad antes la muestra gratis, que es de demencia leve: si le resulta muy fácil, mirad la fila de deterioro leve; si le cuesta mucho, la de demencia moderada.</p>
   </div>
 </section>
@@ -383,6 +387,7 @@ def fichas_gratis():
     <p class="crumbs"><a href="/">Inicio</a> / Fichas gratis</p>
     <h1>{titulo}</h1>
     <p class="sub">Una muestra para cada enfermedad, sacada de nuestros packs: fichas listas para imprimir en A4, con la guía para quien acompaña y las soluciones. Sin registro y sin dejar el correo.</p>
+    <p class="note">Fichas preparadas por [[AUTORA]], logopeda y neuropsicóloga.</p>
   </div>
 </header>
 
@@ -471,6 +476,8 @@ def guia():
         <p>Tienes una <a href="/fichas-gratis/">muestra gratis para cada enfermedad</a>, con la guía para quien acompaña y las soluciones. Si os va bien, cada pack completo trae 20 fichas para un mes por {PRECIO}.</p>
         <ul class="otras">{enlaces}</ul>
       </div>
+      <h2 style="font-size:22px">Más artículos</h2>
+      <ul class="inside">{''.join(f'<li><a href="/{b["slug"]}/">{H(b["titulo"])}</a></li>' for b in ARTICULOS)}</ul>
       <p class="note" style="margin-top:22px">Esta guía es información general para familias y cuidadores. No sustituye la valoración ni el consejo de los profesionales que atienden a la persona.</p>
     </div>
   </div>
@@ -481,6 +488,117 @@ def guia():
 '''
     os.makedirs(os.path.join(WEB, 'guia-estimulacion-cognitiva-en-casa'), exist_ok=True)
     open(os.path.join(WEB, 'guia-estimulacion-cognitiva-en-casa', 'index.html'), 'w', encoding='utf-8').write(doc)
+    return url
+
+ARTICULOS = [
+    dict(slug='actividades-alzheimer-en-casa', titulo='Actividades para personas con Alzheimer en casa, según la fase',
+         desc='Ideas de actividades para hacer en casa con una persona con Alzheimer: qué funciona en el deterioro leve, en la demencia leve, en la moderada y en las fases avanzadas.',
+         sub='Ideas sencillas para acompañar a una persona con Alzheimer en casa, adaptadas a lo que puede hacer en cada momento de la enfermedad.',
+         enlace=('/alzheimer/#muestra', 'Descarga la muestra gratis de 5 fichas para Alzheimer'),
+         secciones=[
+            ('Lo que mejor funciona', [
+                'Las actividades que mejor funcionan tienen sentido para la persona, salen bien la mayoría de las veces y se repiten con cierta rutina. Una tarea que se parece a algo que hacía en su vida (la compra, la cocina, el huerto, su trabajo) se acepta mejor que un ejercicio que parece de colegio.',
+                'La fase marca el tipo de actividad. Lo que a una persona en fase leve le resulta un buen reto, en la fase moderada le frustra, y lo que en la moderada le entretiene, en la leve le aburre.']),
+            ('En el deterioro leve y la demencia leve', [
+                'Todavía hay mucho margen para el reto. Funcionan las fichas de dos o tres partes: un recado para recordar, el calendario del mes con preguntas, cuentas de la compra con céntimos o un texto corto para contar después.',
+                'Fuera del papel: leer juntos una noticia y comentarla, seguir una receta conocida paso a paso, preparar la lista de la compra y calcular cuánto costará, jugar a las cartas o al dominó, o repasar un álbum de fotos poniendo nombres y fechas.']),
+            ('En la demencia moderada', [
+                'Mejor tareas cortas, con pocos elementos y una cosa cada vez. Emparejar, clasificar y reconocer suelen ir mejor que recordar o escribir.',
+                'Algunas ideas: clasificar cubiertos o calcetines, doblar servilletas, regar las plantas, mirar fotos y nombrar lo que se ve, escuchar las canciones de su juventud y cantarlas, o hacer fichas sencillas con más apoyos y respuestas para rodear.']),
+            ('En las fases avanzadas', [
+                'Cuando el lenguaje y la memoria ya fallan mucho, lo que más conecta son los sentidos y la relación: la música de siempre, texturas, olores familiares como el café o una colonia, un paseo, el contacto de la mano.',
+                'Nuestros packs todavía no cubren esta fase; estamos preparando fichas con fotos para reconocer, tocar y recordar.']),
+            ('Cómo plantearlas', [
+                'Elegid el momento del día en que esté más despierto, normalmente por la mañana. Dad las instrucciones de una en una y con frases cortas. Si duda, ofreced dos opciones en lugar de una pregunta abierta.',
+                'No corrijáis como en un examen. Si algo no sale, dad una pista o hacedlo juntos y pasad a otra cosa. Y parad a tiempo: mejor terminar cuando todavía está a gusto que cuando ya está cansado.']),
+            ('Cuándo pedir ayuda', [
+                'Si notáis un cambio brusco en la memoria, la atención o el comportamiento, consultad con su médico: a veces hay una causa que se puede tratar. Las asociaciones de familiares de Alzheimer de vuestra zona suelen ofrecer talleres, orientación y apoyo para quien cuida.']),
+         ]),
+    dict(slug='ejercicios-estimulacion-cognitiva-mayores', titulo='Ejercicios de estimulación cognitiva para personas mayores',
+         desc='Ejemplos de ejercicios de estimulación cognitiva para personas mayores, ordenados por áreas: orientación, memoria, atención, lenguaje, cálculo y planificación.',
+         sub='Ejemplos prácticos para mantener la cabeza en marcha, ordenados por áreas, con ideas para hacerlos en casa con papel y lápiz o con tareas del día a día.',
+         enlace=('/sin-diagnostico/#muestra', 'Descarga una muestra gratis de 3 fichas'),
+         secciones=[
+            ('Para quién son', [
+                'Estos ejercicios sirven para personas mayores que quieren mantener el hábito de usar la cabeza, y también para quien nota algún olvido y aún no tiene diagnóstico. Con la práctica se mejora en este tipo de tareas; lo que no hacen es prevenir ninguna enfermedad.',
+                'Lo ideal es trabajar un poco de todo a lo largo de la semana: un área cada día, con tareas parecidas a las de la vida diaria.']),
+            ('Orientación', [
+                'Escribir la fecha completa cada mañana. Buscar en el calendario qué día cae una cita (el tercer martes del mes, por ejemplo). Seguir un recorrido en el plano del barrio y explicar por dónde se va de un sitio a otro.']),
+            ('Memoria', [
+                'Leer la lista de la compra, taparla y decir qué había. Escuchar un recado y repetirlo a la media hora. Contar lo que se hizo ayer con el mayor detalle posible. Recordar los nombres y las fechas de las fotos de un álbum.']),
+            ('Atención', [
+                'Tachar todas las veces que aparece una letra en un texto. Comparar dos listas de datos (teléfonos, matrículas, citas) y encontrar las diferencias. Continuar series que alternan números y letras: 1, A, 2, B...']),
+            ('Lenguaje', [
+                'Decir en un minuto todas las palabras que empiecen por una letra. Buscar contrarios y sinónimos. Completar refranes. Explicar con palabras qué es un objeto sin decir su nombre.']),
+            ('Cálculo', [
+                'Calcular el cambio de una compra con céntimos. Adaptar las cantidades de una receta para más o menos personas. Leer un horario y calcular cuánto falta para el siguiente autobús.']),
+            ('Razonamiento y planificación', [
+                'Ordenar los pasos de una tarea (hacer un bizcocho, preparar una maleta). Organizar una semana con varias citas que no se pueden pisar. Planificar una excursión con un presupuesto.']),
+            ('Cómo hacerlos', [
+                'Entre 20 y 30 minutos al día suelen bastar. Los ejercicios deben costar un poco: si salen solos, conviene subir el nivel; si frustran, bajarlo. Moverse, quedar con otras personas y aprender cosas nuevas forman parte de una vida activa; las fichas son una pieza más.']),
+         ]),
+    dict(slug='ejercicios-deterioro-cognitivo-leve', titulo='Ejercicios para el deterioro cognitivo leve: fichas con reto',
+         desc='Ejercicios de estimulación cognitiva para el deterioro cognitivo leve: por qué necesitan reto, ejemplos con tareas reales y cómo organizarlos en casa.',
+         sub='Qué tipo de ejercicios encajan cuando hay deterioro cognitivo leve, con ejemplos que exigen de verdad y se parecen a las tareas del día a día.',
+         enlace=('/#buscar', 'Busca su pack de deterioro leve'),
+         secciones=[
+            ('Qué es el deterioro cognitivo leve', [
+                'Se habla de deterioro cognitivo leve cuando hay más dificultades de memoria, atención o lenguaje de lo esperado para la edad y los estudios, pero la persona sigue haciendo su vida con autonomía. Lo diagnostica un profesional, y no todas las personas con deterioro leve empeoran.',
+                'En esta fase la persona suele darse cuenta de sus fallos, y eso cambia cómo hay que plantear los ejercicios.']),
+            ('Por qué hace falta reto', [
+                'Las fichas pensadas para fases más avanzadas aburren y pueden resultar ofensivas a alguien con deterioro leve. Funcionan mejor las tareas exigentes, de varios pasos, que se parecen a lo que la persona hace o hacía en su vida.']),
+            ('Ejemplos de ejercicios con reto', [
+                'Leer un texto de varios párrafos y contarlo a la media hora, sin volver a mirarlo. Resolver un problema de varios pasos, como el presupuesto de una compra con ofertas. Decir palabras que cumplan dos condiciones a la vez (que empiecen por una letra y sean de comida). Alternar dos tareas, como unir números y letras en orden: 1, A, 2, B... Organizar una semana con citas, recados y horarios que no se solapen.']),
+            ('Cómo organizarlo', [
+                'Una ficha al día, a la misma hora, de lunes a viernes, y cada día un área distinta. Apuntad cómo va: si casi todo sale bien y sin ayuda, se puede subir el nivel; si muchas tareas cuestan demasiado, bajarlo un poco.',
+                'Tened en cuenta los estudios de la persona: el mismo ejercicio no supone el mismo reto para quien dejó pronto la escuela que para quien ha leído y escrito toda la vida.']),
+            ('Qué se puede esperar', [
+                'Los ejercicios mantienen la actividad, dan rutina y permiten ver qué cuesta más. No garantizan frenar la evolución y no sustituyen lo que indique el neurólogo o el equipo que le atiende. Si notáis cambios claros, apuntadlos y llevadlos a la consulta.']),
+         ]),
+]
+
+def articulo(a):
+    url = URL + a['slug'] + '/'
+    ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': a['titulo'], 'description': a['desc'], 'inLanguage': 'es', 'url': url,
+          'datePublished': HOY, 'dateModified': HOY, 'image': URL + 'img/compartir.jpg',
+          'author': {'@type': 'Organization', 'name': 'Actividades Neurocognitivas', 'url': URL},
+          'publisher': {'@type': 'Organization', 'name': 'Actividades Neurocognitivas', 'url': URL}}
+    cuerpo = ''.join(f'<h2>{H(t)}</h2>\n' + ''.join(f'<p>{H(p)}</p>\n' for p in ps) for t, ps in a['secciones'])
+    indice = ''.join(f'<li>{H(t)}</li>' for t, _ in a['secciones'])
+    enlaces = ''.join(f'<li><a href="/{e["slug"]}/">{H(e["corto"])}</a></li>' for e in ENF)
+    otros = ''.join(f'<li><a href="/{b["slug"]}/">{H(b["titulo"])}</a></li>' for b in ARTICULOS if b is not a) + '<li><a href="/guia-estimulacion-cognitiva-en-casa/">Estimulación cognitiva en casa: guía para familias</a></li>'
+    eslug, etexto = a['enlace']
+    doc = cabeza(a['titulo'], a['desc'], url, ld, tipo='article') + f'''
+<header class="hero band">
+  <div class="in">
+    <p class="crumbs"><a href="/">Inicio</a> / Artículos</p>
+    <h1>{H(a['titulo'])}</h1>
+    <p class="sub">{H(a['sub'])}</p>
+  </div>
+</header>
+
+<article class="band">
+  <div class="in articulo">
+    <aside class="indice"><p><b>En este artículo</b></p><ol>{indice}</ol></aside>
+    <div class="texto">
+{cuerpo}
+      <div class="cta-box">
+        <h2>Fichas listas para imprimir</h2>
+        <p>Preparamos fichas de estimulación cognitiva adaptadas a cada enfermedad, a su fase y a sus estudios. <a href="{eslug}">{H(etexto)}</a>, o elige la enfermedad:</p>
+        <ul class="otras">{enlaces}</ul>
+      </div>
+      <h2 style="font-size:22px">Más artículos</h2>
+      <ul class="inside">{otros}</ul>
+      <p class="note" style="margin-top:22px">Información general para familias y cuidadores. No sustituye la valoración ni el consejo de los profesionales que atienden a la persona.</p>
+    </div>
+  </div>
+</article>
+{PIE}
+</body>
+</html>
+'''
+    os.makedirs(os.path.join(WEB, a['slug']), exist_ok=True)
+    open(os.path.join(WEB, a['slug'], 'index.html'), 'w', encoding='utf-8').write(doc)
     return url
 
 EXTRA = '''
@@ -512,6 +630,10 @@ table.packs td{vertical-align:middle}
 .cta-box{background:var(--vio2);border-radius:14px;padding:20px 22px;margin-top:30px}
 .cta-box h2{margin-top:0}
 @media (max-width:860px){.articulo{grid-template-columns:minmax(0,1fr)}.indice{position:static}}
+/* lote */
+.lote{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:22px;padding:18px 20px;border-radius:12px;background:var(--bg);border:2px solid var(--pen)}
+.lote b{display:block;font-size:19px}
+.lote span{display:block;font-size:15.5px;color:var(--soft);margin-top:4px;max-width:62ch}
 @media (max-width:800px){.hero2{grid-template-columns:minmax(0,1fr)}.hero2 .hoja{max-width:260px;justify-self:center}}
 @media (max-width:700px){table.packs{min-width:0}table.packs thead{display:none}table.packs tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}table.packs th,table.packs td{display:block;border:0;padding:6px 0;background:none}table.packs td::before{content:attr(data-l);display:block;font-size:14px;color:var(--soft);margin-bottom:4px}table.packs .btn{width:100%}}
 '''
@@ -531,7 +653,7 @@ def mapa(urls):
 
 if __name__ == '__main__':
     estilo()
-    urls = [pagina(e) for e in ENF] + [fichas_gratis(), guia()]
+    urls = [pagina(e) for e in ENF] + [fichas_gratis(), guia()] + [articulo(a) for a in ARTICULOS]
     # Imagen para compartir la portada
     hoja = Image.open(os.path.join(WEB, 'img', 'ficha-parkinson.webp')).convert('RGB')
     imagen_compartir('Fichas de estimulación cognitiva para imprimir', 'Para Alzheimer, Parkinson y otras 9 opciones. Muestras gratis.', hoja, os.path.join(WEB, 'img', 'compartir.jpg'))
