@@ -1,16 +1,16 @@
 {
- "generado": "2026-11-30T15:56:14Z",
+ "generado": "2026-12-01T07:19:14Z",
  "version": 1,
  "pregunta": "¿Hay alguna regla que acierte lo bastante la dirección de los próximos 3 días para que doblar o perder con ×10, ×20 o ×40 salga a cuenta?",
  "aviso": "Investigación en papel con datos pasados; precios de cierre horario (las mechas no se ven: la liquidación real llega antes). No es una recomendación.",
  "periodos": {
   "eleccion": [
    "2021-02-01",
-   "2024-11-27"
+   "2024-11-28"
   ],
   "examen": [
-   "2024-11-27",
-   "2026-11-27"
+   "2024-11-28",
+   "2026-11-28"
   ]
  },
  "reglas_probadas": 138,
@@ -22,13 +22,13 @@
   "eleccion": "BTC",
   "L": 10,
   "eleccion_2021_2024": {
-   "apuestas": 1395,
-   "independientes": 465,
+   "apuestas": 1396,
+   "independientes": 466,
    "dobla_pct": 7.7,
-   "quiebra_pct": 7.5,
+   "quiebra_pct": 7.4,
    "nada_pct": 84.8,
-   "media_por_apuesta_pct": 1.46,
-   "t": 0.85
+   "media_por_apuesta_pct": 1.5,
+   "t": 0.9
   },
   "examen_2_anos": {
    "apuestas": 731,
@@ -36,21 +36,21 @@
    "dobla_pct": 3.0,
    "quiebra_pct": 2.5,
    "nada_pct": 94.5,
-   "media_por_apuesta_pct": 0.58,
-   "t": 0.95
+   "media_por_apuesta_pct": 0.51,
+   "t": 0.3
   }
  },
  "aprueba": false,
  "kelly": {
-  "parte_por_apuesta_pct": 17.5,
-  "crecimiento_por_apuesta_pct": 0.188,
-  "dias_para_duplicar": 1106.0
+  "parte_por_apuesta_pct": 4.8,
+  "crecimiento_por_apuesta_pct": 0.018,
+  "dias_para_duplicar": 11336.0
  },
  "examen_todas": {
   "reglas": 138,
   "ganan_de_media": 11,
   "superan_t_exigida": 0,
-  "mejor_dobla_pct": 41.7
+  "mejor_dobla_pct": 41.9
  },
  "top5_eleccion": [
   {
@@ -60,13 +60,13 @@
    "eleccion": "BTC",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 7.7,
-    "quiebra_pct": 7.5,
+    "quiebra_pct": 7.4,
     "nada_pct": 84.8,
-    "media_por_apuesta_pct": 1.46,
-    "t": 0.85
+    "media_por_apuesta_pct": 1.5,
+    "t": 0.9
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -74,8 +74,8 @@
     "dobla_pct": 3.0,
     "quiebra_pct": 2.5,
     "nada_pct": 94.5,
-    "media_por_apuesta_pct": 0.58,
-    "t": 0.95
+    "media_por_apuesta_pct": 0.51,
+    "t": 0.3
    }
   },
   {
@@ -85,22 +85,22 @@
    "eleccion": "ETH",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 11.5,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 11.6,
     "quiebra_pct": 12.2,
-    "nada_pct": 76.3,
-    "media_por_apuesta_pct": 1.38,
-    "t": 1.42
+    "nada_pct": 76.2,
+    "media_por_apuesta_pct": 1.45,
+    "t": 1.49
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 10.0,
+    "dobla_pct": 9.8,
     "quiebra_pct": 8.2,
-    "nada_pct": 81.8,
-    "media_por_apuesta_pct": 3.8,
-    "t": 1.86
+    "nada_pct": 81.9,
+    "media_por_apuesta_pct": 3.65,
+    "t": 0.21
    }
   },
   {
@@ -110,22 +110,22 @@
    "eleccion": "extrema",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 30.5,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 30.6,
     "quiebra_pct": 30.2,
     "nada_pct": 39.3,
-    "media_por_apuesta_pct": 0.16,
-    "t": -0.3
+    "media_por_apuesta_pct": 0.23,
+    "t": -0.25
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 26.7,
+    "dobla_pct": 26.5,
     "quiebra_pct": 31.9,
-    "nada_pct": 41.5,
-    "media_por_apuesta_pct": -6.71,
-    "t": -1.53
+    "nada_pct": 41.6,
+    "media_por_apuesta_pct": -6.81,
+    "t": -1.24
    }
   },
   {
@@ -135,22 +135,22 @@
    "eleccion": "extrema",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 27.8,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 27.9,
     "quiebra_pct": 28.7,
     "nada_pct": 43.5,
-    "media_por_apuesta_pct": -0.2,
-    "t": 0.1
+    "media_por_apuesta_pct": -0.12,
+    "t": 0.15
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 26.3,
+    "dobla_pct": 26.1,
     "quiebra_pct": 31.5,
-    "nada_pct": 42.3,
-    "media_por_apuesta_pct": -5.54,
-    "t": -0.53
+    "nada_pct": 42.4,
+    "media_por_apuesta_pct": -5.67,
+    "t": -1.84
    }
   },
   {
@@ -160,13 +160,13 @@
    "eleccion": "BTC",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 6.9,
     "quiebra_pct": 8.0,
     "nada_pct": 85.1,
-    "media_por_apuesta_pct": -0.2,
-    "t": -0.31
+    "media_por_apuesta_pct": -0.16,
+    "t": -0.25
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -174,8 +174,8 @@
     "dobla_pct": 1.2,
     "quiebra_pct": 4.9,
     "nada_pct": 93.8,
-    "media_por_apuesta_pct": -3.95,
-    "t": -2.29
+    "media_por_apuesta_pct": -4.04,
+    "t": -1.1
    }
   }
  ],
@@ -187,13 +187,13 @@
    "eleccion": "BTC",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 7.1,
     "quiebra_pct": 7.9,
     "nada_pct": 85.0,
-    "media_por_apuesta_pct": -1.03,
-    "t": 0.34
+    "media_por_apuesta_pct": -1.07,
+    "t": 0.29
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -201,8 +201,8 @@
     "dobla_pct": 2.6,
     "quiebra_pct": 3.0,
     "nada_pct": 94.4,
-    "media_por_apuesta_pct": -3.48,
-    "t": -0.57
+    "media_por_apuesta_pct": -3.39,
+    "t": -2.72
    }
   },
   {
@@ -212,22 +212,22 @@
    "eleccion": "BTC",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 22.7,
     "quiebra_pct": 34.0,
     "nada_pct": 43.3,
-    "media_por_apuesta_pct": -9.68,
-    "t": -2.03
+    "media_por_apuesta_pct": -9.74,
+    "t": -2.08
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 13.8,
-    "quiebra_pct": 26.3,
-    "nada_pct": 59.9,
-    "media_por_apuesta_pct": -12.38,
-    "t": -2.52
+    "quiebra_pct": 26.1,
+    "nada_pct": 60.1,
+    "media_por_apuesta_pct": -12.23,
+    "t": -3.83
    }
   },
   {
@@ -237,13 +237,13 @@
    "eleccion": "BTC",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 28.9,
     "quiebra_pct": 63.4,
     "nada_pct": 7.7,
-    "media_por_apuesta_pct": -33.21,
-    "t": -6.42
+    "media_por_apuesta_pct": -33.26,
+    "t": -6.47
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -252,7 +252,7 @@
     "quiebra_pct": 59.8,
     "nada_pct": 11.9,
     "media_por_apuesta_pct": -29.02,
-    "t": -4.96
+    "t": -4.99
    }
   },
   {
@@ -262,22 +262,22 @@
    "eleccion": "ETH",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 11.0,
-    "quiebra_pct": 13.4,
+    "quiebra_pct": 13.5,
     "nada_pct": 75.6,
-    "media_por_apuesta_pct": -1.06,
-    "t": 0.01
+    "media_por_apuesta_pct": -1.13,
+    "t": -0.06
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 7.9,
-    "quiebra_pct": 10.8,
-    "nada_pct": 81.3,
-    "media_por_apuesta_pct": -3.77,
-    "t": -1.48
+    "quiebra_pct": 10.7,
+    "nada_pct": 81.4,
+    "media_por_apuesta_pct": -3.64,
+    "t": -1.37
    }
   },
   {
@@ -287,22 +287,22 @@
    "eleccion": "ETH",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 26.7,
     "quiebra_pct": 40.6,
     "nada_pct": 32.7,
-    "media_por_apuesta_pct": -12.17,
-    "t": -3.21
+    "media_por_apuesta_pct": -12.23,
+    "t": -3.26
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 25.3,
-    "quiebra_pct": 39.4,
-    "nada_pct": 35.3,
-    "media_por_apuesta_pct": -12.62,
-    "t": -3.1
+    "quiebra_pct": 39.3,
+    "nada_pct": 35.4,
+    "media_por_apuesta_pct": -12.49,
+    "t": -1.79
    }
   },
   {
@@ -312,22 +312,22 @@
    "eleccion": "ETH",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 31.1,
-    "quiebra_pct": 64.4,
+    "quiebra_pct": 64.5,
     "nada_pct": 4.4,
-    "media_por_apuesta_pct": -32.67,
-    "t": -8.05
+    "media_por_apuesta_pct": -32.72,
+    "t": -8.1
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 32.0,
-    "quiebra_pct": 65.0,
+    "dobla_pct": 32.1,
+    "quiebra_pct": 64.8,
     "nada_pct": 3.0,
-    "media_por_apuesta_pct": -32.8,
-    "t": -4.93
+    "media_por_apuesta_pct": -32.52,
+    "t": -5.38
    }
   },
   {
@@ -337,13 +337,13 @@
    "eleccion": "extrema",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 27.5,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 27.4,
     "quiebra_pct": 28.7,
     "nada_pct": 43.8,
-    "media_por_apuesta_pct": -1.29,
-    "t": -0.45
+    "media_por_apuesta_pct": -1.3,
+    "t": -0.46
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -351,8 +351,8 @@
     "dobla_pct": 27.4,
     "quiebra_pct": 29.4,
     "nada_pct": 43.2,
-    "media_por_apuesta_pct": -1.12,
-    "t": -0.79
+    "media_por_apuesta_pct": -1.07,
+    "t": 1.32
    }
   },
   {
@@ -362,13 +362,13 @@
    "eleccion": "extrema",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 38.6,
     "quiebra_pct": 52.9,
     "nada_pct": 8.5,
-    "media_por_apuesta_pct": -13.55,
-    "t": -2.13
+    "media_por_apuesta_pct": -13.61,
+    "t": -2.18
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -377,7 +377,7 @@
     "quiebra_pct": 50.9,
     "nada_pct": 8.2,
     "media_por_apuesta_pct": -9.41,
-    "t": -1.95
+    "t": -0.93
    }
   },
   {
@@ -387,13 +387,13 @@
    "eleccion": "extrema",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 35.7,
-    "quiebra_pct": 63.9,
+    "quiebra_pct": 64.0,
     "nada_pct": 0.4,
-    "media_por_apuesta_pct": -28.14,
-    "t": -5.93
+    "media_por_apuesta_pct": -28.19,
+    "t": -5.97
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -402,7 +402,7 @@
     "quiebra_pct": 63.2,
     "nada_pct": 0.0,
     "media_por_apuesta_pct": -26.4,
-    "t": -3.95
+    "t": -3.81
    }
   },
   {
@@ -412,13 +412,13 @@
    "eleccion": "BTC",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 5.7,
     "quiebra_pct": 9.7,
     "nada_pct": 84.5,
-    "media_por_apuesta_pct": -2.85,
-    "t": -2.03
+    "media_por_apuesta_pct": -2.81,
+    "t": -1.97
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -426,8 +426,8 @@
     "dobla_pct": 1.9,
     "quiebra_pct": 4.2,
     "nada_pct": 93.8,
-    "media_por_apuesta_pct": -0.08,
-    "t": -1.12
+    "media_por_apuesta_pct": -0.17,
+    "t": 1.53
    }
   },
   {
@@ -437,22 +437,22 @@
    "eleccion": "BTC",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 21.6,
     "quiebra_pct": 33.3,
     "nada_pct": 45.1,
-    "media_por_apuesta_pct": -8.06,
-    "t": -2.68
+    "media_por_apuesta_pct": -7.99,
+    "t": -2.61
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 12.4,
+    "dobla_pct": 12.3,
     "quiebra_pct": 23.9,
-    "nada_pct": 63.6,
-    "media_por_apuesta_pct": -4.99,
-    "t": -1.17
+    "nada_pct": 63.7,
+    "media_por_apuesta_pct": -5.15,
+    "t": -0.41
    }
   },
   {
@@ -462,22 +462,22 @@
    "eleccion": "BTC",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 31.0,
-    "quiebra_pct": 60.4,
+    "quiebra_pct": 60.3,
     "nada_pct": 8.7,
-    "media_por_apuesta_pct": -27.49,
-    "t": -8.07
+    "media_por_apuesta_pct": -27.4,
+    "t": -8.0
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 30.2,
-    "quiebra_pct": 57.7,
+    "dobla_pct": 30.1,
+    "quiebra_pct": 57.9,
     "nada_pct": 12.0,
-    "media_por_apuesta_pct": -24.45,
-    "t": -4.43
+    "media_por_apuesta_pct": -24.73,
+    "t": -5.53
    }
   },
   {
@@ -487,22 +487,22 @@
    "eleccion": "ETH",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 9.5,
     "quiebra_pct": 15.1,
     "nada_pct": 75.4,
-    "media_por_apuesta_pct": -4.31,
-    "t": -1.68
+    "media_por_apuesta_pct": -4.23,
+    "t": -1.6
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 7.3,
+    "dobla_pct": 7.1,
     "quiebra_pct": 11.1,
-    "nada_pct": 81.7,
-    "media_por_apuesta_pct": -0.73,
-    "t": 0.06
+    "nada_pct": 81.8,
+    "media_por_apuesta_pct": -0.87,
+    "t": 0.18
    }
   },
   {
@@ -512,22 +512,22 @@
    "eleccion": "ETH",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 26.9,
-    "quiebra_pct": 40.4,
-    "nada_pct": 32.8,
-    "media_por_apuesta_pct": -10.12,
-    "t": -2.52
+    "quiebra_pct": 40.3,
+    "nada_pct": 32.7,
+    "media_por_apuesta_pct": -10.04,
+    "t": -2.46
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 26.3,
+    "dobla_pct": 26.1,
     "quiebra_pct": 38.4,
-    "nada_pct": 35.3,
-    "media_por_apuesta_pct": -7.9,
-    "t": -0.15
+    "nada_pct": 35.4,
+    "media_por_apuesta_pct": -8.04,
+    "t": -2.02
    }
   },
   {
@@ -537,22 +537,22 @@
    "eleccion": "ETH",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 34.8,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 34.9,
     "quiebra_pct": 59.7,
     "nada_pct": 5.4,
-    "media_por_apuesta_pct": -23.98,
-    "t": -5.21
+    "media_por_apuesta_pct": -23.89,
+    "t": -5.15
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 34.3,
-    "quiebra_pct": 61.8,
+    "dobla_pct": 34.2,
+    "quiebra_pct": 62.0,
     "nada_pct": 3.8,
-    "media_por_apuesta_pct": -26.2,
-    "t": -4.52
+    "media_por_apuesta_pct": -26.47,
+    "t": -5.16
    }
   },
   {
@@ -562,12 +562,12 @@
    "eleccion": "extrema",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 23.4,
     "quiebra_pct": 33.2,
     "nada_pct": 43.4,
-    "media_por_apuesta_pct": -7.82,
+    "media_por_apuesta_pct": -7.81,
     "t": -1.94
    },
    "examen_2_anos": {
@@ -576,8 +576,8 @@
     "dobla_pct": 22.6,
     "quiebra_pct": 33.8,
     "nada_pct": 43.6,
-    "media_por_apuesta_pct": -9.53,
-    "t": -0.97
+    "media_por_apuesta_pct": -9.57,
+    "t": -3.32
    }
   },
   {
@@ -587,13 +587,13 @@
    "eleccion": "extrema",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 38.1,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 38.2,
     "quiebra_pct": 53.3,
     "nada_pct": 8.5,
-    "media_por_apuesta_pct": -13.98,
-    "t": -3.32
+    "media_por_apuesta_pct": -13.9,
+    "t": -3.27
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -602,7 +602,7 @@
     "quiebra_pct": 55.4,
     "nada_pct": 7.4,
     "media_por_apuesta_pct": -17.33,
-    "t": -1.56
+    "t": -3.02
    }
   },
   {
@@ -612,13 +612,13 @@
    "eleccion": "extrema",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 36.9,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 37.0,
     "quiebra_pct": 62.2,
     "nada_pct": 0.9,
-    "media_por_apuesta_pct": -24.98,
-    "t": -6.45
+    "media_por_apuesta_pct": -24.89,
+    "t": -6.39
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -627,7 +627,7 @@
     "quiebra_pct": 64.3,
     "nada_pct": 0.3,
     "media_por_apuesta_pct": -28.86,
-    "t": -4.2
+    "t": -4.87
    }
   },
   {
@@ -637,13 +637,13 @@
    "eleccion": "BTC",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 7.0,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 6.9,
     "quiebra_pct": 8.0,
     "nada_pct": 85.1,
-    "media_por_apuesta_pct": -0.74,
-    "t": 0.74
+    "media_por_apuesta_pct": -0.78,
+    "t": 0.69
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -651,8 +651,8 @@
     "dobla_pct": 2.9,
     "quiebra_pct": 2.9,
     "nada_pct": 94.3,
-    "media_por_apuesta_pct": -2.23,
-    "t": 0.5
+    "media_por_apuesta_pct": -2.16,
+    "t": -1.91
    }
   },
   {
@@ -662,22 +662,22 @@
    "eleccion": "BTC",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 24.3,
     "quiebra_pct": 32.5,
     "nada_pct": 43.2,
-    "media_por_apuesta_pct": -6.44,
-    "t": -0.7
+    "media_por_apuesta_pct": -6.51,
+    "t": -0.76
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 13.4,
-    "quiebra_pct": 25.9,
-    "nada_pct": 60.7,
-    "media_por_apuesta_pct": -10.24,
-    "t": -0.4
+    "quiebra_pct": 25.7,
+    "nada_pct": 60.9,
+    "media_por_apuesta_pct": -10.13,
+    "t": -3.66
    }
   },
   {
@@ -687,13 +687,13 @@
    "eleccion": "BTC",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 30.2,
     "quiebra_pct": 62.2,
     "nada_pct": 7.7,
-    "media_por_apuesta_pct": -30.66,
-    "t": -6.73
+    "media_por_apuesta_pct": -30.71,
+    "t": -6.78
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -702,7 +702,7 @@
     "quiebra_pct": 61.3,
     "nada_pct": 10.8,
     "media_por_apuesta_pct": -31.32,
-    "t": -4.22
+    "t": -6.68
    }
   },
   {
@@ -712,22 +712,22 @@
    "eleccion": "ETH",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 11.5,
-    "quiebra_pct": 12.6,
+    "quiebra_pct": 12.7,
     "nada_pct": 75.8,
-    "media_por_apuesta_pct": -1.2,
-    "t": -0.29
+    "media_por_apuesta_pct": -1.27,
+    "t": -0.36
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 7.9,
-    "quiebra_pct": 10.9,
-    "nada_pct": 81.1,
-    "media_por_apuesta_pct": -4.25,
-    "t": -0.02
+    "quiebra_pct": 10.8,
+    "nada_pct": 81.3,
+    "media_por_apuesta_pct": -4.12,
+    "t": -2.5
    }
   },
   {
@@ -737,22 +737,22 @@
    "eleccion": "ETH",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 27.1,
     "quiebra_pct": 40.6,
     "nada_pct": 32.3,
-    "media_por_apuesta_pct": -12.29,
-    "t": -3.2
+    "media_por_apuesta_pct": -12.35,
+    "t": -3.25
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 26.0,
-    "quiebra_pct": 39.4,
-    "nada_pct": 34.6,
-    "media_por_apuesta_pct": -11.95,
-    "t": -0.74
+    "quiebra_pct": 39.3,
+    "nada_pct": 34.7,
+    "media_por_apuesta_pct": -11.82,
+    "t": -2.92
    }
   },
   {
@@ -762,22 +762,22 @@
    "eleccion": "ETH",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 32.0,
-    "quiebra_pct": 62.9,
+    "quiebra_pct": 63.0,
     "nada_pct": 5.0,
-    "media_por_apuesta_pct": -30.07,
-    "t": -6.07
+    "media_por_apuesta_pct": -30.12,
+    "t": -6.11
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 30.6,
-    "quiebra_pct": 66.1,
+    "dobla_pct": 30.8,
+    "quiebra_pct": 65.9,
     "nada_pct": 3.3,
-    "media_por_apuesta_pct": -34.79,
-    "t": -3.83
+    "media_por_apuesta_pct": -34.51,
+    "t": -6.79
    }
   },
   {
@@ -787,22 +787,22 @@
    "eleccion": "extrema",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 29.1,
-    "quiebra_pct": 30.3,
-    "nada_pct": 40.6,
-    "media_por_apuesta_pct": -1.7,
-    "t": -0.44
+    "quiebra_pct": 30.4,
+    "nada_pct": 40.5,
+    "media_por_apuesta_pct": -1.77,
+    "t": -0.5
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 26.0,
-    "quiebra_pct": 31.5,
-    "nada_pct": 42.5,
-    "media_por_apuesta_pct": -5.25,
-    "t": -2.36
+    "quiebra_pct": 31.3,
+    "nada_pct": 42.7,
+    "media_por_apuesta_pct": -5.07,
+    "t": 0.16
    }
   },
   {
@@ -812,13 +812,13 @@
    "eleccion": "extrema",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 41.6,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 41.5,
     "quiebra_pct": 51.0,
-    "nada_pct": 7.5,
-    "media_por_apuesta_pct": -8.33,
-    "t": -0.48
+    "nada_pct": 7.4,
+    "media_por_apuesta_pct": -8.4,
+    "t": -0.53
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -827,7 +827,7 @@
     "quiebra_pct": 54.7,
     "nada_pct": 7.4,
     "media_por_apuesta_pct": -16.59,
-    "t": -3.33
+    "t": -2.8
    }
   },
   {
@@ -837,13 +837,13 @@
    "eleccion": "extrema",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 36.6,
     "quiebra_pct": 63.1,
     "nada_pct": 0.3,
-    "media_por_apuesta_pct": -26.34,
-    "t": -5.33
+    "media_por_apuesta_pct": -26.39,
+    "t": -5.37
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -852,7 +852,7 @@
     "quiebra_pct": 65.4,
     "nada_pct": 0.3,
     "media_por_apuesta_pct": -30.99,
-    "t": -4.86
+    "t": -5.35
    }
   },
   {
@@ -862,13 +862,13 @@
    "eleccion": "BTC",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 5.9,
     "quiebra_pct": 9.7,
-    "nada_pct": 84.4,
-    "media_por_apuesta_pct": -3.14,
-    "t": -2.41
+    "nada_pct": 84.5,
+    "media_por_apuesta_pct": -3.09,
+    "t": -2.36
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -876,8 +876,8 @@
     "dobla_pct": 1.6,
     "quiebra_pct": 4.4,
     "nada_pct": 94.0,
-    "media_por_apuesta_pct": -1.32,
-    "t": -2.2
+    "media_por_apuesta_pct": -1.39,
+    "t": 0.72
    }
   },
   {
@@ -887,22 +887,22 @@
    "eleccion": "BTC",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 20.0,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 20.1,
     "quiebra_pct": 34.8,
-    "nada_pct": 45.2,
-    "media_por_apuesta_pct": -11.3,
-    "t": -4.06
+    "nada_pct": 45.1,
+    "media_por_apuesta_pct": -11.22,
+    "t": -3.99
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 12.9,
+    "dobla_pct": 12.7,
     "quiebra_pct": 24.4,
-    "nada_pct": 62.8,
-    "media_por_apuesta_pct": -7.13,
-    "t": -3.35
+    "nada_pct": 62.9,
+    "media_por_apuesta_pct": -7.25,
+    "t": -0.53
    }
   },
   {
@@ -912,22 +912,22 @@
    "eleccion": "BTC",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 29.7,
-    "quiebra_pct": 61.6,
+    "quiebra_pct": 61.5,
     "nada_pct": 8.7,
-    "media_por_apuesta_pct": -30.04,
-    "t": -7.73
+    "media_por_apuesta_pct": -29.95,
+    "t": -7.66
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 30.6,
-    "quiebra_pct": 56.2,
+    "dobla_pct": 30.5,
+    "quiebra_pct": 56.4,
     "nada_pct": 13.1,
-    "media_por_apuesta_pct": -22.15,
-    "t": -5.19
+    "media_por_apuesta_pct": -22.43,
+    "t": -3.94
    }
   },
   {
@@ -937,22 +937,22 @@
    "eleccion": "ETH",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 8.9,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 9.0,
     "quiebra_pct": 15.9,
-    "nada_pct": 75.2,
-    "media_por_apuesta_pct": -4.17,
-    "t": -1.37
+    "nada_pct": 75.1,
+    "media_por_apuesta_pct": -4.09,
+    "t": -1.29
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 7.3,
+    "dobla_pct": 7.1,
     "quiebra_pct": 10.9,
-    "nada_pct": 81.8,
-    "media_por_apuesta_pct": -0.26,
-    "t": -1.41
+    "nada_pct": 81.9,
+    "media_por_apuesta_pct": -0.39,
+    "t": 1.34
    }
   },
   {
@@ -962,22 +962,22 @@
    "eleccion": "ETH",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 26.5,
-    "quiebra_pct": 40.4,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 26.6,
+    "quiebra_pct": 40.3,
     "nada_pct": 33.1,
-    "media_por_apuesta_pct": -10.0,
-    "t": -2.54
+    "media_por_apuesta_pct": -9.92,
+    "t": -2.48
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 25.6,
+    "dobla_pct": 25.4,
     "quiebra_pct": 38.4,
-    "nada_pct": 36.0,
-    "media_por_apuesta_pct": -8.56,
-    "t": -2.52
+    "nada_pct": 36.1,
+    "media_por_apuesta_pct": -8.7,
+    "t": -0.91
    }
   },
   {
@@ -987,22 +987,22 @@
    "eleccion": "ETH",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 33.9,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 34.0,
     "quiebra_pct": 61.2,
     "nada_pct": 4.9,
-    "media_por_apuesta_pct": -26.58,
-    "t": -7.15
+    "media_por_apuesta_pct": -26.49,
+    "t": -7.08
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 35.7,
-    "quiebra_pct": 60.7,
+    "dobla_pct": 35.6,
+    "quiebra_pct": 60.9,
     "nada_pct": 3.6,
-    "media_por_apuesta_pct": -24.21,
-    "t": -5.66
+    "media_por_apuesta_pct": -24.48,
+    "t": -3.87
    }
   },
   {
@@ -1012,22 +1012,22 @@
    "eleccion": "extrema",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 24.4,
-    "quiebra_pct": 36.6,
-    "nada_pct": 39.1,
-    "media_por_apuesta_pct": -9.0,
-    "t": -2.26
+    "quiebra_pct": 36.5,
+    "nada_pct": 39.0,
+    "media_por_apuesta_pct": -8.92,
+    "t": -2.2
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 25.6,
+    "dobla_pct": 25.4,
     "quiebra_pct": 32.8,
-    "nada_pct": 41.6,
-    "media_por_apuesta_pct": -4.08,
-    "t": 0.37
+    "nada_pct": 41.7,
+    "media_por_apuesta_pct": -4.26,
+    "t": -2.16
    }
   },
   {
@@ -1037,13 +1037,13 @@
    "eleccion": "extrema",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 38.4,
-    "quiebra_pct": 55.1,
+    "quiebra_pct": 55.0,
     "nada_pct": 6.6,
-    "media_por_apuesta_pct": -16.02,
-    "t": -4.85
+    "media_por_apuesta_pct": -15.94,
+    "t": -4.79
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -1052,7 +1052,7 @@
     "quiebra_pct": 50.3,
     "nada_pct": 8.3,
     "media_por_apuesta_pct": -7.76,
-    "t": -0.43
+    "t": -1.3
    }
   },
   {
@@ -1062,22 +1062,22 @@
    "eleccion": "extrema",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 36.6,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 36.5,
     "quiebra_pct": 63.0,
     "nada_pct": 0.4,
-    "media_por_apuesta_pct": -26.21,
-    "t": -7.41
+    "media_por_apuesta_pct": -26.26,
+    "t": -7.45
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 38.0,
-    "quiebra_pct": 61.7,
+    "dobla_pct": 38.2,
+    "quiebra_pct": 61.6,
     "nada_pct": 0.3,
-    "media_por_apuesta_pct": -23.53,
-    "t": -3.57
+    "media_por_apuesta_pct": -23.25,
+    "t": -2.77
    }
   },
   {
@@ -1087,13 +1087,13 @@
    "eleccion": "BTC",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 6.7,
     "quiebra_pct": 8.5,
     "nada_pct": 84.8,
-    "media_por_apuesta_pct": -1.61,
-    "t": 0.44
+    "media_por_apuesta_pct": -1.65,
+    "t": 0.38
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -1101,8 +1101,8 @@
     "dobla_pct": 2.9,
     "quiebra_pct": 2.9,
     "nada_pct": 94.3,
-    "media_por_apuesta_pct": -0.73,
-    "t": 0.36
+    "media_por_apuesta_pct": -0.66,
+    "t": -1.03
    }
   },
   {
@@ -1112,22 +1112,22 @@
    "eleccion": "BTC",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 23.7,
-    "quiebra_pct": 32.8,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 23.6,
+    "quiebra_pct": 32.9,
     "nada_pct": 43.5,
-    "media_por_apuesta_pct": -8.43,
-    "t": -1.42
+    "media_por_apuesta_pct": -8.49,
+    "t": -1.48
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 15.0,
-    "quiebra_pct": 23.9,
-    "nada_pct": 61.0,
-    "media_por_apuesta_pct": -6.66,
-    "t": -0.57
+    "quiebra_pct": 23.8,
+    "nada_pct": 61.1,
+    "media_por_apuesta_pct": -6.54,
+    "t": -2.01
    }
   },
   {
@@ -1137,13 +1137,13 @@
    "eleccion": "BTC",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 29.3,
     "quiebra_pct": 63.5,
     "nada_pct": 7.2,
-    "media_por_apuesta_pct": -33.19,
-    "t": -7.62
+    "media_por_apuesta_pct": -33.24,
+    "t": -7.66
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -1152,7 +1152,7 @@
     "quiebra_pct": 59.0,
     "nada_pct": 11.1,
     "media_por_apuesta_pct": -27.01,
-    "t": -4.72
+    "t": -4.89
    }
   },
   {
@@ -1162,22 +1162,22 @@
    "eleccion": "ETH",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 11.3,
     "quiebra_pct": 12.5,
-    "nada_pct": 76.2,
-    "media_por_apuesta_pct": -0.41,
-    "t": -0.0
+    "nada_pct": 76.1,
+    "media_por_apuesta_pct": -0.34,
+    "t": 0.08
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 8.8,
+    "dobla_pct": 8.6,
     "quiebra_pct": 10.5,
-    "nada_pct": 80.7,
-    "media_por_apuesta_pct": -1.22,
-    "t": 0.24
+    "nada_pct": 80.8,
+    "media_por_apuesta_pct": -1.35,
+    "t": -1.01
    }
   },
   {
@@ -1187,22 +1187,22 @@
    "eleccion": "ETH",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 28.7,
     "quiebra_pct": 39.0,
     "nada_pct": 32.3,
-    "media_por_apuesta_pct": -9.9,
-    "t": -3.04
+    "media_por_apuesta_pct": -9.82,
+    "t": -2.98
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 28.0,
+    "dobla_pct": 27.9,
     "quiebra_pct": 36.4,
-    "nada_pct": 35.6,
-    "media_por_apuesta_pct": -6.99,
-    "t": -0.34
+    "nada_pct": 35.7,
+    "media_por_apuesta_pct": -7.13,
+    "t": -1.66
    }
   },
   {
@@ -1212,22 +1212,22 @@
    "eleccion": "ETH",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 32.3,
-    "quiebra_pct": 63.1,
+    "quiebra_pct": 63.0,
     "nada_pct": 4.7,
-    "media_por_apuesta_pct": -30.12,
-    "t": -7.93
+    "media_por_apuesta_pct": -30.03,
+    "t": -7.86
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 32.7,
-    "quiebra_pct": 64.8,
+    "dobla_pct": 32.6,
+    "quiebra_pct": 65.0,
     "nada_pct": 2.5,
-    "media_por_apuesta_pct": -31.97,
-    "t": -4.41
+    "media_por_apuesta_pct": -32.24,
+    "t": -5.8
    }
   },
   {
@@ -1237,22 +1237,22 @@
    "eleccion": "extrema",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 30.5,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 30.6,
     "quiebra_pct": 30.2,
     "nada_pct": 39.3,
-    "media_por_apuesta_pct": 0.16,
-    "t": -0.3
+    "media_por_apuesta_pct": 0.23,
+    "t": -0.25
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 26.7,
+    "dobla_pct": 26.5,
     "quiebra_pct": 31.9,
-    "nada_pct": 41.5,
-    "media_por_apuesta_pct": -6.71,
-    "t": -1.53
+    "nada_pct": 41.6,
+    "media_por_apuesta_pct": -6.81,
+    "t": -1.24
    }
   },
   {
@@ -1262,22 +1262,22 @@
    "eleccion": "extrema",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 40.3,
     "quiebra_pct": 52.1,
     "nada_pct": 7.6,
-    "media_por_apuesta_pct": -11.21,
-    "t": -2.71
+    "media_por_apuesta_pct": -11.13,
+    "t": -2.66
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 36.0,
-    "quiebra_pct": 57.7,
+    "dobla_pct": 35.8,
+    "quiebra_pct": 57.9,
     "nada_pct": 6.3,
-    "media_por_apuesta_pct": -21.14,
-    "t": -3.72
+    "media_por_apuesta_pct": -21.42,
+    "t": -4.72
    }
   },
   {
@@ -1287,13 +1287,13 @@
    "eleccion": "extrema",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 35.5,
     "quiebra_pct": 64.2,
     "nada_pct": 0.4,
-    "media_por_apuesta_pct": -28.55,
-    "t": -7.35
+    "media_por_apuesta_pct": -28.6,
+    "t": -7.4
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -1302,7 +1302,7 @@
     "quiebra_pct": 64.3,
     "nada_pct": 0.4,
     "media_por_apuesta_pct": -28.83,
-    "t": -3.44
+    "t": -5.79
    }
   },
   {
@@ -1312,13 +1312,13 @@
    "eleccion": "BTC",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 6.2,
     "quiebra_pct": 9.1,
     "nada_pct": 84.7,
-    "media_por_apuesta_pct": -2.27,
-    "t": -2.12
+    "media_por_apuesta_pct": -2.23,
+    "t": -2.06
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -1326,8 +1326,8 @@
     "dobla_pct": 1.6,
     "quiebra_pct": 4.4,
     "nada_pct": 94.0,
-    "media_por_apuesta_pct": -2.83,
-    "t": -2.04
+    "media_por_apuesta_pct": -2.9,
+    "t": -0.16
    }
   },
   {
@@ -1337,22 +1337,22 @@
    "eleccion": "BTC",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 20.6,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 20.7,
     "quiebra_pct": 34.5,
-    "nada_pct": 44.9,
-    "media_por_apuesta_pct": -9.31,
-    "t": -3.31
+    "nada_pct": 44.8,
+    "media_por_apuesta_pct": -9.24,
+    "t": -3.24
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 11.2,
+    "dobla_pct": 11.1,
     "quiebra_pct": 26.3,
-    "nada_pct": 62.5,
-    "media_por_apuesta_pct": -10.72,
-    "t": -3.17
+    "nada_pct": 62.7,
+    "media_por_apuesta_pct": -10.84,
+    "t": -2.16
    }
   },
   {
@@ -1362,22 +1362,22 @@
    "eleccion": "BTC",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 30.5,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 30.6,
     "quiebra_pct": 60.2,
     "nada_pct": 9.2,
-    "media_por_apuesta_pct": -27.51,
-    "t": -6.83
+    "media_por_apuesta_pct": -27.42,
+    "t": -6.77
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 28.6,
-    "quiebra_pct": 58.5,
+    "dobla_pct": 28.5,
+    "quiebra_pct": 58.7,
     "nada_pct": 12.9,
-    "media_por_apuesta_pct": -26.46,
-    "t": -4.68
+    "media_por_apuesta_pct": -26.73,
+    "t": -5.64
    }
   },
   {
@@ -1387,22 +1387,22 @@
    "eleccion": "ETH",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 9.2,
     "quiebra_pct": 16.0,
     "nada_pct": 74.8,
-    "media_por_apuesta_pct": -4.96,
-    "t": -1.65
+    "media_por_apuesta_pct": -5.02,
+    "t": -1.73
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 6.4,
-    "quiebra_pct": 11.4,
-    "nada_pct": 82.2,
-    "media_por_apuesta_pct": -3.29,
-    "t": -1.69
+    "quiebra_pct": 11.2,
+    "nada_pct": 82.4,
+    "media_por_apuesta_pct": -3.16,
+    "t": -0.17
    }
   },
   {
@@ -1412,22 +1412,22 @@
    "eleccion": "ETH",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 24.9,
-    "quiebra_pct": 41.9,
+    "quiebra_pct": 42.0,
     "nada_pct": 33.1,
-    "media_por_apuesta_pct": -12.39,
-    "t": -2.69
+    "media_por_apuesta_pct": -12.46,
+    "t": -2.75
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 23.5,
-    "quiebra_pct": 41.5,
-    "nada_pct": 35.0,
-    "media_por_apuesta_pct": -13.52,
-    "t": -2.91
+    "quiebra_pct": 41.3,
+    "nada_pct": 35.2,
+    "media_por_apuesta_pct": -13.39,
+    "t": -2.15
    }
   },
   {
@@ -1437,22 +1437,22 @@
    "eleccion": "ETH",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 33.7,
     "quiebra_pct": 61.1,
     "nada_pct": 5.2,
-    "media_por_apuesta_pct": -26.53,
-    "t": -5.33
+    "media_por_apuesta_pct": -26.58,
+    "t": -5.38
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 33.7,
-    "quiebra_pct": 62.0,
+    "dobla_pct": 33.8,
+    "quiebra_pct": 61.8,
     "nada_pct": 4.4,
-    "media_por_apuesta_pct": -27.02,
-    "t": -5.05
+    "media_por_apuesta_pct": -26.75,
+    "t": -4.76
    }
   },
   {
@@ -1462,22 +1462,22 @@
    "eleccion": "extrema",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 24.4,
-    "quiebra_pct": 36.9,
+    "quiebra_pct": 37.0,
     "nada_pct": 38.6,
-    "media_por_apuesta_pct": -9.26,
-    "t": -1.71
+    "media_por_apuesta_pct": -9.32,
+    "t": -1.76
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 25.3,
-    "quiebra_pct": 32.6,
-    "nada_pct": 42.1,
-    "media_por_apuesta_pct": -2.59,
-    "t": -0.06
+    "quiebra_pct": 32.4,
+    "nada_pct": 42.3,
+    "media_por_apuesta_pct": -2.5,
+    "t": -0.6
    }
   },
   {
@@ -1487,22 +1487,22 @@
    "eleccion": "extrema",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 38.2,
     "quiebra_pct": 54.0,
     "nada_pct": 7.8,
-    "media_por_apuesta_pct": -15.47,
-    "t": -3.79
+    "media_por_apuesta_pct": -15.53,
+    "t": -3.84
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 41.7,
-    "quiebra_pct": 49.8,
+    "dobla_pct": 41.9,
+    "quiebra_pct": 49.7,
     "nada_pct": 8.5,
-    "media_por_apuesta_pct": -7.52,
-    "t": -0.74
+    "media_por_apuesta_pct": -7.25,
+    "t": -0.44
    }
   },
   {
@@ -1512,22 +1512,22 @@
    "eleccion": "extrema",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 35.9,
     "quiebra_pct": 63.4,
     "nada_pct": 0.7,
-    "media_por_apuesta_pct": -27.15,
-    "t": -6.64
+    "media_por_apuesta_pct": -27.2,
+    "t": -6.69
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 39.7,
-    "quiebra_pct": 60.1,
+    "dobla_pct": 39.8,
+    "quiebra_pct": 59.9,
     "nada_pct": 0.3,
-    "media_por_apuesta_pct": -20.34,
-    "t": -3.02
+    "media_por_apuesta_pct": -20.07,
+    "t": -2.55
    }
   },
   {
@@ -1537,13 +1537,13 @@
    "eleccion": "BTC",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 7.7,
-    "quiebra_pct": 7.5,
+    "quiebra_pct": 7.4,
     "nada_pct": 84.8,
-    "media_por_apuesta_pct": 1.46,
-    "t": 0.85
+    "media_por_apuesta_pct": 1.5,
+    "t": 0.9
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -1551,8 +1551,8 @@
     "dobla_pct": 3.0,
     "quiebra_pct": 2.5,
     "nada_pct": 94.5,
-    "media_por_apuesta_pct": 0.58,
-    "t": 0.95
+    "media_por_apuesta_pct": 0.51,
+    "t": 0.3
    }
   },
   {
@@ -1562,22 +1562,22 @@
    "eleccion": "BTC",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 24.9,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 25.0,
     "quiebra_pct": 31.3,
     "nada_pct": 43.7,
-    "media_por_apuesta_pct": -4.12,
-    "t": -0.46
+    "media_por_apuesta_pct": -4.04,
+    "t": -0.4
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 16.3,
+    "dobla_pct": 16.1,
     "quiebra_pct": 22.6,
-    "nada_pct": 61.1,
-    "media_por_apuesta_pct": -5.59,
-    "t": 0.13
+    "nada_pct": 61.3,
+    "media_por_apuesta_pct": -5.71,
+    "t": -1.41
    }
   },
   {
@@ -1587,22 +1587,22 @@
    "eleccion": "BTC",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 31.5,
     "quiebra_pct": 60.2,
     "nada_pct": 8.3,
-    "media_por_apuesta_pct": -27.14,
-    "t": -5.88
+    "media_por_apuesta_pct": -27.05,
+    "t": -5.82
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 30.6,
-    "quiebra_pct": 57.3,
+    "dobla_pct": 30.5,
+    "quiebra_pct": 57.5,
     "nada_pct": 12.0,
-    "media_por_apuesta_pct": -24.19,
-    "t": -3.96
+    "media_por_apuesta_pct": -24.46,
+    "t": -4.55
    }
   },
   {
@@ -1612,22 +1612,22 @@
    "eleccion": "ETH",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 11.5,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 11.6,
     "quiebra_pct": 12.2,
-    "nada_pct": 76.3,
-    "media_por_apuesta_pct": 1.38,
-    "t": 1.42
+    "nada_pct": 76.2,
+    "media_por_apuesta_pct": 1.45,
+    "t": 1.49
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 10.0,
+    "dobla_pct": 9.8,
     "quiebra_pct": 8.2,
-    "nada_pct": 81.8,
-    "media_por_apuesta_pct": 3.8,
-    "t": 1.86
+    "nada_pct": 81.9,
+    "media_por_apuesta_pct": 3.65,
+    "t": 0.21
    }
   },
   {
@@ -1637,22 +1637,22 @@
    "eleccion": "ETH",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 29.3,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 29.4,
     "quiebra_pct": 38.6,
     "nada_pct": 32.0,
-    "media_por_apuesta_pct": -8.4,
-    "t": -1.3
+    "media_por_apuesta_pct": -8.33,
+    "t": -1.24
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 30.0,
+    "dobla_pct": 29.8,
     "quiebra_pct": 34.5,
-    "nada_pct": 35.6,
-    "media_por_apuesta_pct": -3.03,
-    "t": 1.02
+    "nada_pct": 35.7,
+    "media_por_apuesta_pct": -3.18,
+    "t": -1.23
    }
   },
   {
@@ -1662,13 +1662,13 @@
    "eleccion": "ETH",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 33.8,
     "quiebra_pct": 61.4,
     "nada_pct": 4.8,
-    "media_por_apuesta_pct": -26.84,
-    "t": -6.5
+    "media_por_apuesta_pct": -26.74,
+    "t": -6.44
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -1677,7 +1677,7 @@
     "quiebra_pct": 60.2,
     "nada_pct": 4.1,
     "media_por_apuesta_pct": -23.63,
-    "t": -1.76
+    "t": -4.63
    }
   },
   {
@@ -1687,22 +1687,22 @@
    "eleccion": "extrema",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 27.8,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 27.9,
     "quiebra_pct": 28.7,
     "nada_pct": 43.5,
-    "media_por_apuesta_pct": -0.2,
-    "t": 0.1
+    "media_por_apuesta_pct": -0.12,
+    "t": 0.15
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 26.3,
+    "dobla_pct": 26.1,
     "quiebra_pct": 31.5,
-    "nada_pct": 42.3,
-    "media_por_apuesta_pct": -5.54,
-    "t": -0.53
+    "nada_pct": 42.4,
+    "media_por_apuesta_pct": -5.67,
+    "t": -1.84
    }
   },
   {
@@ -1712,13 +1712,13 @@
    "eleccion": "extrema",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 40.0,
-    "quiebra_pct": 50.3,
+    "quiebra_pct": 50.2,
     "nada_pct": 9.7,
-    "media_por_apuesta_pct": -9.58,
-    "t": -1.88
+    "media_por_apuesta_pct": -9.51,
+    "t": -1.83
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -1727,7 +1727,7 @@
     "quiebra_pct": 53.8,
     "nada_pct": 7.0,
     "media_por_apuesta_pct": -14.05,
-    "t": -1.38
+    "t": -4.44
    }
   },
   {
@@ -1737,22 +1737,22 @@
    "eleccion": "extrema",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 36.7,
     "quiebra_pct": 62.6,
     "nada_pct": 0.7,
-    "media_por_apuesta_pct": -25.69,
-    "t": -7.28
+    "media_por_apuesta_pct": -25.75,
+    "t": -7.32
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 35.3,
-    "quiebra_pct": 64.6,
+    "dobla_pct": 35.4,
+    "quiebra_pct": 64.4,
     "nada_pct": 0.1,
-    "media_por_apuesta_pct": -29.27,
-    "t": -3.89
+    "media_por_apuesta_pct": -28.99,
+    "t": -6.35
    }
   },
   {
@@ -1762,13 +1762,13 @@
    "eleccion": "BTC",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 5.1,
     "quiebra_pct": 10.2,
     "nada_pct": 84.7,
-    "media_por_apuesta_pct": -5.34,
-    "t": -2.53
+    "media_por_apuesta_pct": -5.38,
+    "t": -2.58
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -1776,8 +1776,8 @@
     "dobla_pct": 1.5,
     "quiebra_pct": 4.8,
     "nada_pct": 93.7,
-    "media_por_apuesta_pct": -4.14,
-    "t": -2.62
+    "media_por_apuesta_pct": -4.07,
+    "t": -1.5
    }
   },
   {
@@ -1787,22 +1787,22 @@
    "eleccion": "BTC",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 19.4,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 19.3,
     "quiebra_pct": 36.0,
-    "nada_pct": 44.7,
-    "media_por_apuesta_pct": -13.63,
-    "t": -4.32
+    "nada_pct": 44.6,
+    "media_por_apuesta_pct": -13.69,
+    "t": -4.37
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 10.0,
-    "quiebra_pct": 27.6,
-    "nada_pct": 62.4,
-    "media_por_apuesta_pct": -11.79,
-    "t": -3.9
+    "quiebra_pct": 27.5,
+    "nada_pct": 62.5,
+    "media_por_apuesta_pct": -11.67,
+    "t": -2.78
    }
   },
   {
@@ -1812,13 +1812,13 @@
    "eleccion": "BTC",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 28.4,
     "quiebra_pct": 63.5,
     "nada_pct": 8.1,
-    "media_por_apuesta_pct": -33.57,
-    "t": -8.64
+    "media_por_apuesta_pct": -33.61,
+    "t": -8.68
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -1827,7 +1827,7 @@
     "quiebra_pct": 60.2,
     "nada_pct": 11.9,
     "media_por_apuesta_pct": -29.28,
-    "t": -5.48
+    "t": -5.99
    }
   },
   {
@@ -1837,22 +1837,22 @@
    "eleccion": "ETH",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 8.9,
-    "quiebra_pct": 16.3,
-    "nada_pct": 74.8,
-    "media_por_apuesta_pct": -6.74,
-    "t": -3.05
+    "quiebra_pct": 16.4,
+    "nada_pct": 74.7,
+    "media_por_apuesta_pct": -6.81,
+    "t": -3.12
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 5.2,
-    "quiebra_pct": 13.7,
-    "nada_pct": 81.1,
-    "media_por_apuesta_pct": -8.3,
-    "t": -3.36
+    "quiebra_pct": 13.5,
+    "nada_pct": 81.3,
+    "media_por_apuesta_pct": -8.17,
+    "t": -1.41
    }
   },
   {
@@ -1862,22 +1862,22 @@
    "eleccion": "ETH",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 24.3,
     "quiebra_pct": 42.3,
     "nada_pct": 33.4,
-    "media_por_apuesta_pct": -13.88,
-    "t": -4.47
+    "media_por_apuesta_pct": -13.95,
+    "t": -4.52
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 21.6,
-    "quiebra_pct": 43.4,
-    "nada_pct": 35.0,
-    "media_por_apuesta_pct": -17.48,
-    "t": -4.37
+    "quiebra_pct": 43.2,
+    "nada_pct": 35.2,
+    "media_por_apuesta_pct": -17.34,
+    "t": -2.58
    }
   },
   {
@@ -1887,13 +1887,13 @@
    "eleccion": "ETH",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 32.2,
-    "quiebra_pct": 62.7,
+    "quiebra_pct": 62.8,
     "nada_pct": 5.1,
-    "media_por_apuesta_pct": -29.81,
-    "t": -6.7
+    "media_por_apuesta_pct": -29.86,
+    "t": -6.74
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -1902,7 +1902,7 @@
     "quiebra_pct": 66.6,
     "nada_pct": 2.7,
     "media_por_apuesta_pct": -35.36,
-    "t": -8.19
+    "t": -5.94
    }
   },
   {
@@ -1912,22 +1912,22 @@
    "eleccion": "extrema",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 23.7,
-    "quiebra_pct": 34.1,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 23.6,
+    "quiebra_pct": 34.2,
     "nada_pct": 42.2,
-    "media_por_apuesta_pct": -8.83,
-    "t": -2.2
+    "media_por_apuesta_pct": -8.9,
+    "t": -2.26
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 23.8,
-    "quiebra_pct": 32.7,
-    "nada_pct": 43.5,
-    "media_por_apuesta_pct": -3.61,
-    "t": -0.98
+    "quiebra_pct": 32.6,
+    "nada_pct": 43.6,
+    "media_por_apuesta_pct": -3.48,
+    "t": 0.15
    }
   },
   {
@@ -1937,13 +1937,13 @@
    "eleccion": "extrema",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 36.3,
-    "quiebra_pct": 53.3,
+    "quiebra_pct": 53.4,
     "nada_pct": 10.3,
-    "media_por_apuesta_pct": -16.37,
-    "t": -3.74
+    "media_por_apuesta_pct": -16.43,
+    "t": -3.79
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -1952,7 +1952,7 @@
     "quiebra_pct": 52.3,
     "nada_pct": 7.4,
     "media_por_apuesta_pct": -10.67,
-    "t": -1.72
+    "t": -0.15
    }
   },
   {
@@ -1962,13 +1962,13 @@
    "eleccion": "extrema",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 34.6,
-    "quiebra_pct": 64.7,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 34.5,
+    "quiebra_pct": 64.8,
     "nada_pct": 0.7,
-    "media_por_apuesta_pct": -30.06,
-    "t": -7.41
+    "media_por_apuesta_pct": -30.12,
+    "t": -7.45
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -1977,7 +1977,7 @@
     "quiebra_pct": 65.4,
     "nada_pct": 0.4,
     "media_por_apuesta_pct": -31.18,
-    "t": -6.19
+    "t": -3.82
    }
   },
   {
@@ -1987,13 +1987,13 @@
    "eleccion": "BTC",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 6.7,
     "quiebra_pct": 8.7,
     "nada_pct": 84.7,
-    "media_por_apuesta_pct": -2.11,
-    "t": -0.4
+    "media_por_apuesta_pct": -2.07,
+    "t": -0.34
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -2001,8 +2001,8 @@
     "dobla_pct": 3.3,
     "quiebra_pct": 2.3,
     "nada_pct": 94.4,
-    "media_por_apuesta_pct": 0.36,
-    "t": 0.11
+    "media_por_apuesta_pct": 0.28,
+    "t": 0.38
    }
   },
   {
@@ -2012,22 +2012,22 @@
    "eleccion": "BTC",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 23.4,
     "quiebra_pct": 32.4,
     "nada_pct": 44.2,
-    "media_por_apuesta_pct": -7.08,
-    "t": -1.11
+    "media_por_apuesta_pct": -7.01,
+    "t": -1.05
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 15.9,
+    "dobla_pct": 15.7,
     "quiebra_pct": 22.2,
-    "nada_pct": 62.0,
-    "media_por_apuesta_pct": -4.46,
-    "t": -0.33
+    "nada_pct": 62.1,
+    "media_por_apuesta_pct": -4.58,
+    "t": -0.89
    }
   },
   {
@@ -2037,22 +2037,22 @@
    "eleccion": "BTC",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 29.6,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 29.7,
     "quiebra_pct": 62.5,
     "nada_pct": 7.9,
-    "media_por_apuesta_pct": -31.58,
-    "t": -6.96
+    "media_por_apuesta_pct": -31.49,
+    "t": -6.9
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 30.4,
-    "quiebra_pct": 57.9,
+    "dobla_pct": 30.2,
+    "quiebra_pct": 58.0,
     "nada_pct": 11.8,
-    "media_por_apuesta_pct": -25.16,
-    "t": -4.57
+    "media_por_apuesta_pct": -25.43,
+    "t": -3.75
    }
   },
   {
@@ -2062,22 +2062,22 @@
    "eleccion": "ETH",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 10.7,
     "quiebra_pct": 13.5,
     "nada_pct": 75.8,
-    "media_por_apuesta_pct": -1.47,
-    "t": -0.53
+    "media_por_apuesta_pct": -1.4,
+    "t": -0.45
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 9.0,
+    "dobla_pct": 8.9,
     "quiebra_pct": 10.1,
-    "nada_pct": 80.8,
-    "media_por_apuesta_pct": -2.07,
-    "t": -0.66
+    "nada_pct": 81.0,
+    "media_por_apuesta_pct": -2.21,
+    "t": -1.2
    }
   },
   {
@@ -2087,22 +2087,22 @@
    "eleccion": "ETH",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 28.2,
-    "quiebra_pct": 39.6,
-    "nada_pct": 32.3,
-    "media_por_apuesta_pct": -9.96,
-    "t": -3.05
+    "quiebra_pct": 39.5,
+    "nada_pct": 32.2,
+    "media_por_apuesta_pct": -9.88,
+    "t": -2.99
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 26.3,
+    "dobla_pct": 26.1,
     "quiebra_pct": 38.2,
-    "nada_pct": 35.6,
-    "media_por_apuesta_pct": -10.37,
-    "t": -1.47
+    "nada_pct": 35.7,
+    "media_por_apuesta_pct": -10.51,
+    "t": -2.55
    }
   },
   {
@@ -2112,13 +2112,13 @@
    "eleccion": "ETH",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 32.7,
-    "quiebra_pct": 62.1,
+    "quiebra_pct": 62.0,
     "nada_pct": 5.2,
-    "media_por_apuesta_pct": -28.34,
-    "t": -7.1
+    "media_por_apuesta_pct": -28.25,
+    "t": -7.03
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -2127,7 +2127,7 @@
     "quiebra_pct": 65.1,
     "nada_pct": 3.3,
     "media_por_apuesta_pct": -32.92,
-    "t": -4.78
+    "t": -5.97
    }
   },
   {
@@ -2137,22 +2137,22 @@
    "eleccion": "extrema",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 28.8,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 28.9,
     "quiebra_pct": 32.1,
-    "nada_pct": 39.1,
-    "media_por_apuesta_pct": -4.29,
-    "t": -0.79
+    "nada_pct": 39.0,
+    "media_por_apuesta_pct": -4.22,
+    "t": -0.73
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 26.7,
+    "dobla_pct": 26.5,
     "quiebra_pct": 30.5,
-    "nada_pct": 42.8,
-    "media_por_apuesta_pct": -4.58,
-    "t": -0.85
+    "nada_pct": 43.0,
+    "media_por_apuesta_pct": -4.68,
+    "t": -1.22
    }
   },
   {
@@ -2162,22 +2162,22 @@
    "eleccion": "extrema",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 40.9,
     "quiebra_pct": 53.0,
     "nada_pct": 6.1,
-    "media_por_apuesta_pct": -12.04,
-    "t": -2.37
+    "media_por_apuesta_pct": -11.96,
+    "t": -2.32
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 39.4,
-    "quiebra_pct": 53.9,
+    "dobla_pct": 39.3,
+    "quiebra_pct": 54.0,
     "nada_pct": 6.7,
-    "media_por_apuesta_pct": -13.53,
-    "t": -1.34
+    "media_por_apuesta_pct": -13.81,
+    "t": -4.43
    }
   },
   {
@@ -2187,13 +2187,13 @@
    "eleccion": "extrema",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 37.4,
     "quiebra_pct": 62.2,
     "nada_pct": 0.4,
-    "media_por_apuesta_pct": -24.62,
-    "t": -5.82
+    "media_por_apuesta_pct": -24.68,
+    "t": -5.87
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -2202,7 +2202,7 @@
     "quiebra_pct": 64.7,
     "nada_pct": 0.3,
     "media_por_apuesta_pct": -29.62,
-    "t": -3.95
+    "t": -6.28
    }
   },
   {
@@ -2212,13 +2212,13 @@
    "eleccion": "BTC",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 6.2,
     "quiebra_pct": 9.0,
     "nada_pct": 84.9,
-    "media_por_apuesta_pct": -1.77,
-    "t": -1.28
+    "media_por_apuesta_pct": -1.81,
+    "t": -1.33
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -2226,8 +2226,8 @@
     "dobla_pct": 1.2,
     "quiebra_pct": 4.9,
     "nada_pct": 93.8,
-    "media_por_apuesta_pct": -3.91,
-    "t": -1.81
+    "media_por_apuesta_pct": -3.84,
+    "t": -1.57
    }
   },
   {
@@ -2237,22 +2237,22 @@
    "eleccion": "BTC",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 20.9,
-    "quiebra_pct": 34.9,
-    "nada_pct": 44.2,
-    "media_por_apuesta_pct": -10.66,
-    "t": -3.62
+    "quiebra_pct": 35.0,
+    "nada_pct": 44.1,
+    "media_por_apuesta_pct": -10.72,
+    "t": -3.68
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 10.4,
-    "quiebra_pct": 28.0,
-    "nada_pct": 61.6,
-    "media_por_apuesta_pct": -12.91,
-    "t": -3.42
+    "quiebra_pct": 27.9,
+    "nada_pct": 61.7,
+    "media_por_apuesta_pct": -12.8,
+    "t": -3.28
    }
   },
   {
@@ -2262,13 +2262,13 @@
    "eleccion": "BTC",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 30.3,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 30.2,
     "quiebra_pct": 61.2,
     "nada_pct": 8.5,
-    "media_por_apuesta_pct": -29.12,
-    "t": -7.49
+    "media_por_apuesta_pct": -29.17,
+    "t": -7.53
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -2277,7 +2277,7 @@
     "quiebra_pct": 59.6,
     "nada_pct": 12.2,
     "media_por_apuesta_pct": -28.32,
-    "t": -4.83
+    "t": -6.91
    }
   },
   {
@@ -2287,22 +2287,22 @@
    "eleccion": "ETH",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 9.7,
     "quiebra_pct": 15.1,
-    "nada_pct": 75.2,
-    "media_por_apuesta_pct": -3.9,
-    "t": -1.13
+    "nada_pct": 75.1,
+    "media_por_apuesta_pct": -3.97,
+    "t": -1.2
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 6.2,
-    "quiebra_pct": 11.8,
-    "nada_pct": 82.1,
-    "media_por_apuesta_pct": -2.44,
-    "t": -0.77
+    "quiebra_pct": 11.6,
+    "nada_pct": 82.2,
+    "media_por_apuesta_pct": -2.3,
+    "t": 0.02
    }
   },
   {
@@ -2312,22 +2312,22 @@
    "eleccion": "ETH",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 25.4,
     "quiebra_pct": 41.4,
     "nada_pct": 33.2,
-    "media_por_apuesta_pct": -12.33,
-    "t": -2.68
+    "media_por_apuesta_pct": -12.39,
+    "t": -2.74
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 25.3,
-    "quiebra_pct": 39.7,
-    "nada_pct": 35.0,
-    "media_por_apuesta_pct": -10.15,
-    "t": -1.76
+    "quiebra_pct": 39.5,
+    "nada_pct": 35.2,
+    "media_por_apuesta_pct": -10.01,
+    "t": -1.27
    }
   },
   {
@@ -2337,13 +2337,13 @@
    "eleccion": "ETH",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 33.3,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 33.2,
     "quiebra_pct": 62.1,
     "nada_pct": 4.7,
-    "media_por_apuesta_pct": -28.31,
-    "t": -6.11
+    "media_por_apuesta_pct": -28.36,
+    "t": -6.16
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -2352,7 +2352,7 @@
     "quiebra_pct": 61.7,
     "nada_pct": 3.6,
     "media_por_apuesta_pct": -26.07,
-    "t": -4.67
+    "t": -4.6
    }
   },
   {
@@ -2362,22 +2362,22 @@
    "eleccion": "extrema",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 26.5,
-    "quiebra_pct": 34.4,
-    "nada_pct": 39.1,
-    "media_por_apuesta_pct": -4.62,
-    "t": -0.99
+    "quiebra_pct": 34.5,
+    "nada_pct": 39.0,
+    "media_por_apuesta_pct": -4.69,
+    "t": -1.05
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 24.8,
-    "quiebra_pct": 32.3,
-    "nada_pct": 43.0,
-    "media_por_apuesta_pct": -3.68,
-    "t": -0.47
+    "quiebra_pct": 32.1,
+    "nada_pct": 43.1,
+    "media_por_apuesta_pct": -3.59,
+    "t": -0.44
    }
   },
   {
@@ -2387,22 +2387,22 @@
    "eleccion": "extrema",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 38.5,
-    "quiebra_pct": 54.3,
+    "quiebra_pct": 54.4,
     "nada_pct": 7.2,
-    "media_por_apuesta_pct": -15.19,
-    "t": -4.64
+    "media_por_apuesta_pct": -15.25,
+    "t": -4.68
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 40.2,
-    "quiebra_pct": 51.6,
+    "dobla_pct": 40.4,
+    "quiebra_pct": 51.4,
     "nada_pct": 8.2,
-    "media_por_apuesta_pct": -11.08,
-    "t": -2.09
+    "media_por_apuesta_pct": -10.81,
+    "t": 0.03
    }
   },
   {
@@ -2412,22 +2412,22 @@
    "eleccion": "extrema",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 35.2,
     "quiebra_pct": 64.1,
     "nada_pct": 0.7,
-    "media_por_apuesta_pct": -28.72,
-    "t": -6.92
+    "media_por_apuesta_pct": -28.77,
+    "t": -6.96
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 36.3,
-    "quiebra_pct": 63.5,
+    "dobla_pct": 36.4,
+    "quiebra_pct": 63.3,
     "nada_pct": 0.3,
-    "media_por_apuesta_pct": -27.18,
-    "t": -4.27
+    "media_por_apuesta_pct": -26.9,
+    "t": -3.22
    }
   },
   {
@@ -2437,13 +2437,13 @@
    "eleccion": "BTC",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 6.2,
     "quiebra_pct": 8.8,
-    "nada_pct": 84.9,
-    "media_por_apuesta_pct": -1.88,
-    "t": -0.65
+    "nada_pct": 85.0,
+    "media_por_apuesta_pct": -1.84,
+    "t": -0.6
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -2451,8 +2451,8 @@
     "dobla_pct": 1.5,
     "quiebra_pct": 4.9,
     "nada_pct": 93.6,
-    "media_por_apuesta_pct": -5.02,
-    "t": -2.36
+    "media_por_apuesta_pct": -5.11,
+    "t": -2.1
    }
   },
   {
@@ -2462,22 +2462,22 @@
    "eleccion": "BTC",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 22.7,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 22.8,
     "quiebra_pct": 33.5,
     "nada_pct": 43.8,
-    "media_por_apuesta_pct": -8.9,
-    "t": -2.01
+    "media_por_apuesta_pct": -8.83,
+    "t": -1.94
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 10.4,
+    "dobla_pct": 10.3,
     "quiebra_pct": 28.3,
-    "nada_pct": 61.3,
-    "media_por_apuesta_pct": -15.22,
-    "t": -3.69
+    "nada_pct": 61.4,
+    "media_por_apuesta_pct": -15.38,
+    "t": -4.07
    }
   },
   {
@@ -2487,22 +2487,22 @@
    "eleccion": "BTC",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 30.2,
-    "quiebra_pct": 62.2,
+    "quiebra_pct": 62.1,
     "nada_pct": 7.7,
-    "media_por_apuesta_pct": -30.58,
-    "t": -6.92
+    "media_por_apuesta_pct": -30.49,
+    "t": -6.86
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 26.9,
-    "quiebra_pct": 58.8,
+    "dobla_pct": 26.8,
+    "quiebra_pct": 59.0,
     "nada_pct": 14.2,
-    "media_por_apuesta_pct": -28.43,
-    "t": -5.37
+    "media_por_apuesta_pct": -28.7,
+    "t": -6.14
    }
   },
   {
@@ -2512,22 +2512,22 @@
    "eleccion": "ETH",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 9.7,
     "quiebra_pct": 14.4,
     "nada_pct": 75.9,
-    "media_por_apuesta_pct": -1.68,
-    "t": -1.2
+    "media_por_apuesta_pct": -1.6,
+    "t": -1.12
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 6.2,
+    "dobla_pct": 6.0,
     "quiebra_pct": 13.0,
-    "nada_pct": 80.8,
-    "media_por_apuesta_pct": -6.93,
-    "t": -1.42
+    "nada_pct": 81.0,
+    "media_por_apuesta_pct": -7.06,
+    "t": -1.87
    }
   },
   {
@@ -2537,22 +2537,22 @@
    "eleccion": "ETH",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 27.1,
     "quiebra_pct": 39.1,
-    "nada_pct": 33.8,
-    "media_por_apuesta_pct": -9.45,
-    "t": -2.57
+    "nada_pct": 33.7,
+    "media_por_apuesta_pct": -9.37,
+    "t": -2.51
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 23.9,
+    "dobla_pct": 23.8,
     "quiebra_pct": 41.0,
-    "nada_pct": 35.0,
-    "media_por_apuesta_pct": -15.11,
-    "t": -1.9
+    "nada_pct": 35.2,
+    "media_por_apuesta_pct": -15.25,
+    "t": -2.8
    }
   },
   {
@@ -2562,22 +2562,22 @@
    "eleccion": "ETH",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 33.5,
-    "quiebra_pct": 61.6,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 33.6,
+    "quiebra_pct": 61.5,
     "nada_pct": 4.9,
-    "media_por_apuesta_pct": -27.42,
-    "t": -6.26
+    "media_por_apuesta_pct": -27.33,
+    "t": -6.2
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 32.0,
-    "quiebra_pct": 64.0,
+    "dobla_pct": 31.9,
+    "quiebra_pct": 64.2,
     "nada_pct": 4.0,
-    "media_por_apuesta_pct": -31.14,
-    "t": -5.23
+    "media_por_apuesta_pct": -31.41,
+    "t": -4.81
    }
   },
   {
@@ -2587,22 +2587,22 @@
    "eleccion": "extrema",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 18.6,
     "quiebra_pct": 22.9,
     "nada_pct": 58.5,
-    "media_por_apuesta_pct": -2.43,
-    "t": -0.05
+    "media_por_apuesta_pct": -2.5,
+    "t": -0.11
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 19.4,
-    "quiebra_pct": 23.3,
-    "nada_pct": 57.3,
-    "media_por_apuesta_pct": 0.45,
-    "t": 0.65
+    "quiebra_pct": 23.1,
+    "nada_pct": 57.5,
+    "media_por_apuesta_pct": 0.59,
+    "t": -0.4
    }
   },
   {
@@ -2612,22 +2612,22 @@
    "eleccion": "extrema",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 34.3,
-    "quiebra_pct": 45.2,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 34.2,
+    "quiebra_pct": 45.3,
     "nada_pct": 20.5,
-    "media_por_apuesta_pct": -9.4,
-    "t": -2.73
+    "media_por_apuesta_pct": -9.46,
+    "t": -2.78
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 36.1,
-    "quiebra_pct": 47.1,
+    "dobla_pct": 36.3,
+    "quiebra_pct": 46.9,
     "nada_pct": 16.8,
-    "media_por_apuesta_pct": -8.51,
-    "t": -1.09
+    "media_por_apuesta_pct": -8.23,
+    "t": -1.54
    }
   },
   {
@@ -2637,22 +2637,22 @@
    "eleccion": "extrema",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 34.1,
-    "quiebra_pct": 63.4,
+    "quiebra_pct": 63.5,
     "nada_pct": 2.4,
-    "media_por_apuesta_pct": -28.77,
-    "t": -6.93
+    "media_por_apuesta_pct": -28.82,
+    "t": -6.98
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 36.8,
-    "quiebra_pct": 62.0,
+    "dobla_pct": 36.9,
+    "quiebra_pct": 61.8,
     "nada_pct": 1.2,
-    "media_por_apuesta_pct": -25.09,
-    "t": -4.39
+    "media_por_apuesta_pct": -24.82,
+    "t": -3.24
    }
   },
   {
@@ -2662,13 +2662,13 @@
    "eleccion": "BTC",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 6.6,
     "quiebra_pct": 8.8,
     "nada_pct": 84.6,
-    "media_por_apuesta_pct": -2.0,
-    "t": -1.01
+    "media_por_apuesta_pct": -2.04,
+    "t": -1.06
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -2676,8 +2676,8 @@
     "dobla_pct": 3.0,
     "quiebra_pct": 2.3,
     "nada_pct": 94.7,
-    "media_por_apuesta_pct": 1.47,
-    "t": 0.73
+    "media_por_apuesta_pct": 1.56,
+    "t": 0.9
    }
   },
   {
@@ -2687,22 +2687,22 @@
    "eleccion": "BTC",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 21.6,
-    "quiebra_pct": 33.8,
+    "quiebra_pct": 33.9,
     "nada_pct": 44.6,
-    "media_por_apuesta_pct": -8.84,
-    "t": -2.69
+    "media_por_apuesta_pct": -8.9,
+    "t": -2.75
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 15.9,
-    "quiebra_pct": 21.9,
-    "nada_pct": 62.2,
-    "media_por_apuesta_pct": -2.15,
-    "t": -0.12
+    "quiebra_pct": 21.8,
+    "nada_pct": 62.4,
+    "media_por_apuesta_pct": -2.0,
+    "t": -0.18
    }
   },
   {
@@ -2712,13 +2712,13 @@
    "eleccion": "BTC",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 29.7,
     "quiebra_pct": 61.6,
     "nada_pct": 8.7,
-    "media_por_apuesta_pct": -30.12,
-    "t": -7.53
+    "media_por_apuesta_pct": -30.17,
+    "t": -7.58
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -2727,7 +2727,7 @@
     "quiebra_pct": 58.7,
     "nada_pct": 9.7,
     "media_por_apuesta_pct": -25.04,
-    "t": -4.05
+    "t": -4.44
    }
   },
   {
@@ -2737,22 +2737,22 @@
    "eleccion": "ETH",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 10.8,
-    "quiebra_pct": 14.1,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 10.7,
+    "quiebra_pct": 14.2,
     "nada_pct": 75.1,
-    "media_por_apuesta_pct": -3.69,
-    "t": -0.46
+    "media_por_apuesta_pct": -3.76,
+    "t": -0.54
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 9.0,
-    "quiebra_pct": 8.9,
-    "nada_pct": 82.1,
-    "media_por_apuesta_pct": 2.42,
-    "t": -0.01
+    "quiebra_pct": 8.8,
+    "nada_pct": 82.2,
+    "media_por_apuesta_pct": 2.55,
+    "t": 0.67
    }
   },
   {
@@ -2762,22 +2762,22 @@
    "eleccion": "ETH",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 26.5,
     "quiebra_pct": 41.8,
     "nada_pct": 31.7,
-    "media_por_apuesta_pct": -12.84,
-    "t": -3.16
+    "media_por_apuesta_pct": -12.9,
+    "t": -3.21
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 27.6,
-    "quiebra_pct": 36.8,
-    "nada_pct": 35.6,
-    "media_por_apuesta_pct": -5.4,
-    "t": -1.33
+    "quiebra_pct": 36.7,
+    "nada_pct": 35.7,
+    "media_por_apuesta_pct": -5.27,
+    "t": -1.02
    }
   },
   {
@@ -2787,22 +2787,22 @@
    "eleccion": "ETH",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 32.4,
     "quiebra_pct": 62.6,
     "nada_pct": 5.0,
-    "media_por_apuesta_pct": -29.23,
-    "t": -6.94
+    "media_por_apuesta_pct": -29.28,
+    "t": -6.99
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 34.3,
-    "quiebra_pct": 62.8,
+    "dobla_pct": 34.5,
+    "quiebra_pct": 62.7,
     "nada_pct": 2.9,
-    "media_por_apuesta_pct": -27.85,
-    "t": -4.23
+    "media_por_apuesta_pct": -27.58,
+    "t": -5.74
    }
   },
   {
@@ -2812,22 +2812,22 @@
    "eleccion": "extrema",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 18.4,
     "quiebra_pct": 22.9,
     "nada_pct": 58.7,
-    "media_por_apuesta_pct": -4.47,
-    "t": -1.42
+    "media_por_apuesta_pct": -4.39,
+    "t": -1.35
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 17.4,
+    "dobla_pct": 17.2,
     "quiebra_pct": 25.4,
-    "nada_pct": 57.2,
-    "media_por_apuesta_pct": -9.95,
-    "t": -2.99
+    "nada_pct": 57.3,
+    "media_por_apuesta_pct": -10.09,
+    "t": -2.18
    }
   },
   {
@@ -2837,22 +2837,22 @@
    "eleccion": "extrema",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 31.8,
-    "quiebra_pct": 48.2,
+    "quiebra_pct": 48.1,
     "nada_pct": 20.1,
-    "media_por_apuesta_pct": -14.99,
-    "t": -2.65
+    "media_por_apuesta_pct": -14.9,
+    "t": -2.59
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 32.4,
-    "quiebra_pct": 51.7,
+    "dobla_pct": 32.3,
+    "quiebra_pct": 51.8,
     "nada_pct": 15.9,
-    "media_por_apuesta_pct": -18.3,
-    "t": -2.92
+    "media_por_apuesta_pct": -18.57,
+    "t": -2.64
    }
   },
   {
@@ -2862,22 +2862,22 @@
    "eleccion": "extrema",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 32.8,
-    "quiebra_pct": 64.6,
+    "quiebra_pct": 64.5,
     "nada_pct": 2.7,
-    "media_por_apuesta_pct": -31.24,
-    "t": -7.66
+    "media_por_apuesta_pct": -31.15,
+    "t": -7.6
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 33.0,
-    "quiebra_pct": 65.7,
+    "dobla_pct": 32.8,
+    "quiebra_pct": 65.8,
     "nada_pct": 1.4,
-    "media_por_apuesta_pct": -32.36,
-    "t": -4.69
+    "media_por_apuesta_pct": -32.63,
+    "t": -4.98
    }
   },
   {
@@ -2887,13 +2887,13 @@
    "eleccion": "BTC",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 6.5,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 6.4,
     "quiebra_pct": 8.7,
     "nada_pct": 84.9,
-    "media_por_apuesta_pct": -0.98,
-    "t": -0.38
+    "media_por_apuesta_pct": -0.94,
+    "t": -0.33
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -2901,8 +2901,8 @@
     "dobla_pct": 1.1,
     "quiebra_pct": 5.2,
     "nada_pct": 93.7,
-    "media_por_apuesta_pct": -6.01,
-    "t": -3.01
+    "media_por_apuesta_pct": -6.09,
+    "t": -2.03
    }
   },
   {
@@ -2912,22 +2912,22 @@
    "eleccion": "BTC",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 23.1,
     "quiebra_pct": 33.4,
     "nada_pct": 43.5,
-    "media_por_apuesta_pct": -8.25,
-    "t": -2.01
+    "media_por_apuesta_pct": -8.17,
+    "t": -1.95
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 9.7,
+    "dobla_pct": 9.6,
     "quiebra_pct": 29.0,
-    "nada_pct": 61.3,
-    "media_por_apuesta_pct": -16.9,
-    "t": -4.42
+    "nada_pct": 61.4,
+    "media_por_apuesta_pct": -17.06,
+    "t": -3.88
    }
   },
   {
@@ -2937,22 +2937,22 @@
    "eleccion": "BTC",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 30.7,
     "quiebra_pct": 61.4,
     "nada_pct": 7.9,
-    "media_por_apuesta_pct": -29.23,
-    "t": -6.93
+    "media_por_apuesta_pct": -29.14,
+    "t": -6.86
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 23.9,
-    "quiebra_pct": 62.4,
+    "dobla_pct": 23.8,
+    "quiebra_pct": 62.5,
     "nada_pct": 13.7,
-    "media_por_apuesta_pct": -34.96,
-    "t": -7.08
+    "media_por_apuesta_pct": -35.23,
+    "t": -7.06
    }
   },
   {
@@ -2962,22 +2962,22 @@
    "eleccion": "ETH",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 9.5,
-    "quiebra_pct": 14.6,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 9.6,
+    "quiebra_pct": 14.5,
     "nada_pct": 75.9,
-    "media_por_apuesta_pct": -2.02,
-    "t": -0.45
+    "media_por_apuesta_pct": -1.94,
+    "t": -0.37
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 6.0,
+    "dobla_pct": 5.9,
     "quiebra_pct": 12.2,
-    "nada_pct": 81.8,
-    "media_por_apuesta_pct": -6.43,
-    "t": -2.1
+    "nada_pct": 81.9,
+    "media_por_apuesta_pct": -6.57,
+    "t": -1.39
    }
   },
   {
@@ -2987,22 +2987,22 @@
    "eleccion": "ETH",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 27.2,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 27.3,
     "quiebra_pct": 39.6,
     "nada_pct": 33.1,
-    "media_por_apuesta_pct": -10.1,
-    "t": -3.01
+    "media_por_apuesta_pct": -10.02,
+    "t": -2.95
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 23.9,
+    "dobla_pct": 23.8,
     "quiebra_pct": 40.6,
-    "nada_pct": 35.4,
-    "media_por_apuesta_pct": -14.22,
-    "t": -2.71
+    "nada_pct": 35.6,
+    "media_por_apuesta_pct": -14.36,
+    "t": -2.9
    }
   },
   {
@@ -3012,22 +3012,22 @@
    "eleccion": "ETH",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 33.7,
     "quiebra_pct": 61.1,
     "nada_pct": 5.2,
-    "media_por_apuesta_pct": -26.87,
-    "t": -6.31
+    "media_por_apuesta_pct": -26.78,
+    "t": -6.25
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 32.3,
-    "quiebra_pct": 63.9,
+    "dobla_pct": 32.1,
+    "quiebra_pct": 64.0,
     "nada_pct": 3.8,
-    "media_por_apuesta_pct": -30.82,
-    "t": -5.66
+    "media_por_apuesta_pct": -31.09,
+    "t": -5.88
    }
   },
   {
@@ -3037,13 +3037,13 @@
    "eleccion": "extrema",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 19.5,
     "quiebra_pct": 23.9,
-    "nada_pct": 56.6,
+    "nada_pct": 56.7,
     "media_por_apuesta_pct": -2.86,
-    "t": 0.29
+    "t": 0.28
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -3051,8 +3051,8 @@
     "dobla_pct": 20.8,
     "quiebra_pct": 21.5,
     "nada_pct": 57.7,
-    "media_por_apuesta_pct": 2.34,
-    "t": 0.04
+    "media_por_apuesta_pct": 2.36,
+    "t": -0.14
    }
   },
   {
@@ -3062,22 +3062,22 @@
    "eleccion": "extrema",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 34.2,
     "quiebra_pct": 46.3,
     "nada_pct": 19.5,
-    "media_por_apuesta_pct": -10.09,
-    "t": -2.5
+    "media_por_apuesta_pct": -10.15,
+    "t": -2.54
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 36.7,
-    "quiebra_pct": 46.0,
+    "dobla_pct": 36.8,
+    "quiebra_pct": 45.8,
     "nada_pct": 17.4,
-    "media_por_apuesta_pct": -6.98,
-    "t": -1.09
+    "media_por_apuesta_pct": -6.71,
+    "t": -1.35
    }
   },
   {
@@ -3087,22 +3087,22 @@
    "eleccion": "extrema",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 34.5,
     "quiebra_pct": 62.7,
     "nada_pct": 2.9,
-    "media_por_apuesta_pct": -27.35,
-    "t": -6.29
+    "media_por_apuesta_pct": -27.4,
+    "t": -6.34
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 36.4,
-    "quiebra_pct": 62.7,
+    "dobla_pct": 36.5,
+    "quiebra_pct": 62.5,
     "nada_pct": 1.0,
-    "media_por_apuesta_pct": -26.15,
-    "t": -4.37
+    "media_por_apuesta_pct": -25.87,
+    "t": -3.5
    }
   },
   {
@@ -3112,13 +3112,13 @@
    "eleccion": "BTC",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 6.4,
     "quiebra_pct": 9.0,
     "nada_pct": 84.7,
-    "media_por_apuesta_pct": -2.9,
-    "t": -1.28
+    "media_por_apuesta_pct": -2.94,
+    "t": -1.34
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -3126,8 +3126,8 @@
     "dobla_pct": 3.4,
     "quiebra_pct": 2.1,
     "nada_pct": 94.5,
-    "media_por_apuesta_pct": 2.45,
-    "t": 1.41
+    "media_por_apuesta_pct": 2.54,
+    "t": 0.82
    }
   },
   {
@@ -3137,22 +3137,22 @@
    "eleccion": "BTC",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 21.2,
-    "quiebra_pct": 33.9,
-    "nada_pct": 44.9,
-    "media_por_apuesta_pct": -9.49,
-    "t": -2.69
+    "quiebra_pct": 34.0,
+    "nada_pct": 44.8,
+    "media_por_apuesta_pct": -9.56,
+    "t": -2.74
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 16.6,
-    "quiebra_pct": 21.2,
-    "nada_pct": 62.2,
-    "media_por_apuesta_pct": -0.47,
-    "t": 0.55
+    "quiebra_pct": 21.1,
+    "nada_pct": 62.4,
+    "media_por_apuesta_pct": -0.32,
+    "t": -0.35
    }
   },
   {
@@ -3162,13 +3162,13 @@
    "eleccion": "BTC",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 29.2,
     "quiebra_pct": 62.3,
     "nada_pct": 8.5,
-    "media_por_apuesta_pct": -31.47,
-    "t": -7.52
+    "media_por_apuesta_pct": -31.52,
+    "t": -7.57
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -3177,7 +3177,7 @@
     "quiebra_pct": 55.1,
     "nada_pct": 10.3,
     "media_por_apuesta_pct": -18.51,
-    "t": -2.58
+    "t": -3.64
    }
   },
   {
@@ -3187,22 +3187,22 @@
    "eleccion": "ETH",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 10.9,
     "quiebra_pct": 14.0,
     "nada_pct": 75.1,
-    "media_por_apuesta_pct": -3.35,
-    "t": -1.22
+    "media_por_apuesta_pct": -3.42,
+    "t": -1.29
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 9.2,
-    "quiebra_pct": 9.7,
-    "nada_pct": 81.1,
-    "media_por_apuesta_pct": 1.92,
-    "t": 0.67
+    "quiebra_pct": 9.6,
+    "nada_pct": 81.3,
+    "media_por_apuesta_pct": 2.06,
+    "t": 0.18
    }
   },
   {
@@ -3212,22 +3212,22 @@
    "eleccion": "ETH",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 26.4,
     "quiebra_pct": 41.3,
     "nada_pct": 32.3,
-    "media_por_apuesta_pct": -12.19,
-    "t": -2.72
+    "media_por_apuesta_pct": -12.25,
+    "t": -2.78
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 27.6,
-    "quiebra_pct": 37.2,
-    "nada_pct": 35.2,
-    "media_por_apuesta_pct": -6.29,
-    "t": -0.55
+    "quiebra_pct": 37.1,
+    "nada_pct": 35.3,
+    "media_por_apuesta_pct": -6.17,
+    "t": -0.92
    }
   },
   {
@@ -3237,22 +3237,22 @@
    "eleccion": "ETH",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 32.3,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 32.2,
     "quiebra_pct": 63.0,
     "nada_pct": 4.7,
-    "media_por_apuesta_pct": -29.77,
-    "t": -6.89
+    "media_por_apuesta_pct": -29.82,
+    "t": -6.94
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 34.1,
-    "quiebra_pct": 62.9,
+    "dobla_pct": 34.2,
+    "quiebra_pct": 62.8,
     "nada_pct": 3.0,
-    "media_por_apuesta_pct": -28.18,
-    "t": -3.83
+    "media_por_apuesta_pct": -27.9,
+    "t": -4.68
    }
   },
   {
@@ -3262,12 +3262,12 @@
    "eleccion": "extrema",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 19.3,
     "quiebra_pct": 23.7,
     "nada_pct": 57.0,
-    "media_por_apuesta_pct": -4.22,
+    "media_por_apuesta_pct": -4.21,
     "t": -1.96
    },
    "examen_2_anos": {
@@ -3276,8 +3276,8 @@
     "dobla_pct": 17.4,
     "quiebra_pct": 26.3,
     "nada_pct": 56.4,
-    "media_por_apuesta_pct": -10.39,
-    "t": -1.68
+    "media_por_apuesta_pct": -10.4,
+    "t": -1.9
    }
   },
   {
@@ -3287,22 +3287,22 @@
    "eleccion": "extrema",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 31.8,
-    "quiebra_pct": 48.2,
-    "nada_pct": 20.0,
-    "media_por_apuesta_pct": -14.83,
-    "t": -2.64
+    "quiebra_pct": 48.1,
+    "nada_pct": 20.1,
+    "media_por_apuesta_pct": -14.81,
+    "t": -2.63
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 30.1,
-    "quiebra_pct": 53.8,
-    "nada_pct": 16.1,
-    "media_por_apuesta_pct": -22.52,
-    "t": -2.63
+    "quiebra_pct": 53.9,
+    "nada_pct": 16.0,
+    "media_por_apuesta_pct": -22.68,
+    "t": -4.22
    }
   },
   {
@@ -3312,22 +3312,22 @@
    "eleccion": "extrema",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 32.6,
-    "quiebra_pct": 65.4,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 32.7,
+    "quiebra_pct": 65.3,
     "nada_pct": 2.0,
-    "media_por_apuesta_pct": -32.46,
-    "t": -8.07
+    "media_por_apuesta_pct": -32.37,
+    "t": -8.0
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 30.6,
-    "quiebra_pct": 68.5,
+    "dobla_pct": 30.5,
+    "quiebra_pct": 68.7,
     "nada_pct": 0.8,
-    "media_por_apuesta_pct": -37.54,
-    "t": -4.62
+    "media_por_apuesta_pct": -37.81,
+    "t": -6.07
    }
   },
   {
@@ -3337,13 +3337,13 @@
    "eleccion": "BTC",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 6.9,
     "quiebra_pct": 8.0,
     "nada_pct": 85.1,
-    "media_por_apuesta_pct": -0.2,
-    "t": -0.31
+    "media_por_apuesta_pct": -0.16,
+    "t": -0.25
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -3351,8 +3351,8 @@
     "dobla_pct": 1.2,
     "quiebra_pct": 4.9,
     "nada_pct": 93.8,
-    "media_por_apuesta_pct": -3.95,
-    "t": -2.29
+    "media_por_apuesta_pct": -4.04,
+    "t": -1.1
    }
   },
   {
@@ -3362,22 +3362,22 @@
    "eleccion": "BTC",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 23.3,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 23.4,
     "quiebra_pct": 32.9,
     "nada_pct": 43.8,
-    "media_por_apuesta_pct": -8.0,
-    "t": -2.23
+    "media_por_apuesta_pct": -7.92,
+    "t": -2.17
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 10.7,
+    "dobla_pct": 10.5,
     "quiebra_pct": 26.0,
-    "nada_pct": 63.3,
-    "media_por_apuesta_pct": -11.89,
-    "t": -3.21
+    "nada_pct": 63.5,
+    "media_por_apuesta_pct": -12.05,
+    "t": -2.68
    }
   },
   {
@@ -3387,22 +3387,22 @@
    "eleccion": "BTC",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 30.5,
     "quiebra_pct": 62.0,
     "nada_pct": 7.5,
-    "media_por_apuesta_pct": -30.2,
-    "t": -6.83
+    "media_por_apuesta_pct": -30.1,
+    "t": -6.76
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 26.8,
-    "quiebra_pct": 59.1,
+    "dobla_pct": 26.7,
+    "quiebra_pct": 59.2,
     "nada_pct": 14.1,
-    "media_por_apuesta_pct": -28.69,
-    "t": -5.4
+    "media_por_apuesta_pct": -28.96,
+    "t": -6.02
    }
   },
   {
@@ -3412,22 +3412,22 @@
    "eleccion": "ETH",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 9.7,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 9.8,
     "quiebra_pct": 13.9,
     "nada_pct": 76.3,
-    "media_por_apuesta_pct": -0.53,
-    "t": -0.49
+    "media_por_apuesta_pct": -0.46,
+    "t": -0.41
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 6.4,
+    "dobla_pct": 6.3,
     "quiebra_pct": 11.8,
-    "nada_pct": 81.8,
-    "media_por_apuesta_pct": -5.1,
-    "t": -1.76
+    "nada_pct": 81.9,
+    "media_por_apuesta_pct": -5.23,
+    "t": -0.92
    }
   },
   {
@@ -3437,22 +3437,22 @@
    "eleccion": "ETH",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 28.1,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 28.2,
     "quiebra_pct": 38.9,
     "nada_pct": 33.0,
-    "media_por_apuesta_pct": -8.77,
-    "t": -2.81
+    "media_por_apuesta_pct": -8.69,
+    "t": -2.75
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 24.8,
+    "dobla_pct": 24.6,
     "quiebra_pct": 39.7,
-    "nada_pct": 35.6,
-    "media_por_apuesta_pct": -12.41,
-    "t": -2.21
+    "nada_pct": 35.7,
+    "media_por_apuesta_pct": -12.54,
+    "t": -2.29
    }
   },
   {
@@ -3462,22 +3462,22 @@
    "eleccion": "ETH",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 33.7,
-    "quiebra_pct": 61.4,
+    "quiebra_pct": 61.3,
     "nada_pct": 4.9,
-    "media_por_apuesta_pct": -27.13,
-    "t": -6.25
+    "media_por_apuesta_pct": -27.04,
+    "t": -6.18
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 33.5,
-    "quiebra_pct": 62.4,
+    "dobla_pct": 33.4,
+    "quiebra_pct": 62.5,
     "nada_pct": 4.1,
-    "media_por_apuesta_pct": -27.98,
-    "t": -4.41
+    "media_por_apuesta_pct": -28.25,
+    "t": -5.26
    }
   },
   {
@@ -3487,13 +3487,13 @@
    "eleccion": "BTC",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 5.9,
     "quiebra_pct": 9.6,
-    "nada_pct": 84.4,
-    "media_por_apuesta_pct": -3.68,
-    "t": -1.36
+    "nada_pct": 84.5,
+    "media_por_apuesta_pct": -3.72,
+    "t": -1.41
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -3501,8 +3501,8 @@
     "dobla_pct": 3.3,
     "quiebra_pct": 2.3,
     "nada_pct": 94.4,
-    "media_por_apuesta_pct": 0.4,
-    "t": 0.66
+    "media_por_apuesta_pct": 0.49,
+    "t": -0.1
    }
   },
   {
@@ -3512,22 +3512,22 @@
    "eleccion": "BTC",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 21.0,
-    "quiebra_pct": 34.4,
+    "quiebra_pct": 34.5,
     "nada_pct": 44.6,
-    "media_por_apuesta_pct": -9.74,
-    "t": -2.47
+    "media_por_apuesta_pct": -9.81,
+    "t": -2.52
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 15.6,
-    "quiebra_pct": 24.2,
-    "nada_pct": 60.2,
-    "media_por_apuesta_pct": -5.48,
-    "t": -0.59
+    "quiebra_pct": 24.1,
+    "nada_pct": 60.3,
+    "media_por_apuesta_pct": -5.33,
+    "t": -1.53
    }
   },
   {
@@ -3537,13 +3537,13 @@
    "eleccion": "BTC",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 29.4,
     "quiebra_pct": 61.7,
     "nada_pct": 8.9,
-    "media_por_apuesta_pct": -30.51,
-    "t": -7.63
+    "media_por_apuesta_pct": -30.56,
+    "t": -7.67
    },
    "examen_2_anos": {
     "apuestas": 731,
@@ -3552,7 +3552,7 @@
     "quiebra_pct": 58.4,
     "nada_pct": 9.8,
     "media_por_apuesta_pct": -24.78,
-    "t": -4.03
+    "t": -4.54
    }
   },
   {
@@ -3562,22 +3562,22 @@
    "eleccion": "ETH",
    "L": 10,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 10.7,
-    "quiebra_pct": 14.6,
-    "nada_pct": 74.7,
-    "media_por_apuesta_pct": -4.83,
-    "t": -1.18
+    "quiebra_pct": 14.7,
+    "nada_pct": 74.6,
+    "media_por_apuesta_pct": -4.9,
+    "t": -1.25
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 8.8,
-    "quiebra_pct": 10.1,
-    "nada_pct": 81.1,
-    "media_por_apuesta_pct": 0.59,
-    "t": 0.31
+    "quiebra_pct": 10.0,
+    "nada_pct": 81.3,
+    "media_por_apuesta_pct": 0.72,
+    "t": -0.27
    }
   },
   {
@@ -3587,22 +3587,22 @@
    "eleccion": "ETH",
    "L": 20,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
+    "apuestas": 1396,
+    "independientes": 466,
     "dobla_pct": 25.5,
     "quiebra_pct": 42.0,
-    "nada_pct": 32.5,
-    "media_por_apuesta_pct": -13.52,
-    "t": -2.92
+    "nada_pct": 32.4,
+    "media_por_apuesta_pct": -13.58,
+    "t": -2.97
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 26.8,
-    "quiebra_pct": 38.2,
-    "nada_pct": 35.0,
-    "media_por_apuesta_pct": -8.11,
-    "t": -1.04
+    "quiebra_pct": 38.0,
+    "nada_pct": 35.2,
+    "media_por_apuesta_pct": -7.98,
+    "t": -1.52
    }
   },
   {
@@ -3612,22 +3612,22 @@
    "eleccion": "ETH",
    "L": 40,
    "eleccion_2021_2024": {
-    "apuestas": 1395,
-    "independientes": 465,
-    "dobla_pct": 32.3,
+    "apuestas": 1396,
+    "independientes": 466,
+    "dobla_pct": 32.2,
     "quiebra_pct": 62.8,
     "nada_pct": 4.9,
-    "media_por_apuesta_pct": -29.51,
-    "t": -6.96
+    "media_por_apuesta_pct": -29.56,
+    "t": -7.0
    },
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 32.8,
-    "quiebra_pct": 64.4,
+    "dobla_pct": 33.0,
+    "quiebra_pct": 64.3,
     "nada_pct": 2.7,
-    "media_por_apuesta_pct": -31.02,
-    "t": -5.04
+    "media_por_apuesta_pct": -30.74,
+    "t": -5.28
    }
   }
  ]
