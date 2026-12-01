@@ -33,7 +33,8 @@ a{color:inherit}'''
 
 PIE = '<footer><a href="./">Inicio</a> | <a href="aviso-legal.html">Aviso legal</a> | <a href="condiciones.html">Condiciones de venta</a> | <a href="desistimiento.html">Desistimiento</a> | <a href="privacidad.html">Privacidad</a></footer>'
 
-def pagina(nombre, titulo, descripcion, cuerpo):
+def pagina(nombre, titulo, descripcion, cuerpo, fecha=None):
+    fecha = fecha or FECHA
     doc = f'''<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -48,7 +49,7 @@ def pagina(nombre, titulo, descripcion, cuerpo):
 <nav><a href="./">Actividades Neurocognitivas</a></nav>
 <main>
 <h1>{titulo}</h1>
-<p class="nota">Última actualización: {FECHA}.</p>
+<p class="nota">Última actualización: {fecha}.</p>
 {cuerpo}
 </main>
 {PIE}
@@ -121,14 +122,14 @@ pagina('desistimiento.html', 'Desistimiento', 'Cómo desistir de una compra de A
 
 pagina('privacidad.html', 'Privacidad', 'Cómo trata Actividades Neurocognitivas los datos personales.', f'''
 <h2>La web</h2>
-<p>Esta web no usa cookies, no tiene formularios y no recoge datos personales. Las fuentes están alojadas en la propia web. El alojamiento lo presta Cloudflare, que puede registrar datos técnicos de las visitas (como la dirección IP) por seguridad.</p>
+<p>Esta web no usa cookies, no tiene formularios y no recoge datos personales. Las fuentes están alojadas en la propia web. El alojamiento lo presta Cloudflare, que puede registrar datos técnicos de las visitas (como la dirección IP) por seguridad. Para saber cuántas visitas recibe la web usamos Cloudflare Web Analytics, que no usa cookies ni identifica a nadie: solo da cifras de conjunto, como páginas vistas, país y desde dónde se llega.</p>
 <h2>Las compras</h2>
 <p><b>Responsable:</b> {D["titular"]}, NIF {D["nif"]}, {D["domicilio"]}. Contacto: <a href="mailto:{D["email"]}">{D["email"]}</a>.</p>
 <p><b>Qué datos:</b> al comprar en la tienda de Payhip, recibimos tu nombre, tu correo electrónico, el producto comprado, su importe y tu país (por los impuestos). Los datos de pago los tratan Stripe o PayPal; nosotros no los vemos.</p>
 <p><b>Para qué:</b> para entregarte el pack, emitir la documentación de la venta, atender tus consultas y reclamaciones, y gestionar un posible desistimiento. No los usamos para enviarte publicidad.</p>
 <p><b>Con qué base:</b> la compra que has hecho (artículo 6.1.b del Reglamento General de Protección de Datos) y las obligaciones legales de facturación y contabilidad (artículo 6.1.c).</p>
 <p><b>Cuánto tiempo:</b> mientras sea necesario para atender la compra y, después, el tiempo que exigen las normas fiscales y mercantiles (por regla general, hasta 6 años).</p>
-<p><b>Quién más los trata:</b> Payhip, que gestiona la tienda y el cobro (Reino Unido, país con decisión de adecuación de la Unión Europea); Stripe y PayPal, para el pago; y Cloudflare, para el alojamiento de la web. No vendemos ni cedemos tus datos a nadie más.</p>
+<p><b>Quién más los trata:</b> Payhip, que gestiona la tienda y el cobro (Reino Unido, país con decisión de adecuación de la Unión Europea); Stripe y PayPal, para el pago; y Cloudflare, para el alojamiento de la web y el recuento de visitas. No vendemos ni cedemos tus datos a nadie más.</p>
 <p><b>Tus derechos:</b> puedes pedir el acceso, la rectificación, la supresión, la limitación o la portabilidad de tus datos y oponerte a su tratamiento, escribiendo a <a href="mailto:{D["email"]}">{D["email"]}</a>. Si no te atendemos bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
-''')
+''', fecha='1 de diciembre de 2026')
 print('Páginas generadas en', SALIDA, '| datos de titular:', 'completos' if '[' not in ''.join(D.values()) else 'PENDIENTES')
