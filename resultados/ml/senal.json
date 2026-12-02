@@ -1,8 +1,8 @@
 {
  "version": 1,
- "generado": "2026-11-30T19:56:07Z",
- "fecha": "2026-11-29",
- "valida_hasta": "2026-12-02",
+ "generado": "2026-12-02T03:46:10Z",
+ "fecha": "2026-11-30",
+ "valida_hasta": "2026-12-03",
  "modelo": "LightGBM, 101 indicadores (Alpha158 de Qlib + funding, compras agresivas y beta con BTC)",
  "regla": "lenta largo-corto: compra las 5 mejores y vende las 5 peores entre las monedas del servidor; se mantienen mientras sigan entre las 15 mejores (o peores); 10 % del dinero en cada una",
  "universo_mes": "2026-11",
@@ -28,135 +28,135 @@
   "BTWUSDT",
   "ADAUSDT"
  ],
- "dias_de_entrenamiento": 2464,
- "filas_de_entrenamiento": 46791,
+ "dias_de_entrenamiento": 2465,
+ "filas_de_entrenamiento": 46811,
  "ranking": [
-  {
-   "simbolo": "BNBUSDT",
-   "moneda": "BNB",
-   "operable": true,
-   "puntuacion": 0.08841
-  },
-  {
-   "simbolo": "BTCUSDT",
-   "moneda": "BTC",
-   "operable": true,
-   "puntuacion": 0.08696
-  },
-  {
-   "simbolo": "ADAUSDT",
-   "moneda": "ADA",
-   "operable": true,
-   "puntuacion": 0.07332
-  },
   {
    "simbolo": "BTWUSDT",
    "moneda": "BTW",
    "operable": false,
-   "puntuacion": 0.06927
-  },
-  {
-   "simbolo": "ETHUSDT",
-   "moneda": "ETH",
-   "operable": true,
-   "puntuacion": 0.06574
+   "puntuacion": 0.08701
   },
   {
    "simbolo": "XRPUSDT",
    "moneda": "XRP",
    "operable": true,
-   "puntuacion": 0.06404
+   "puntuacion": 0.07707
+  },
+  {
+   "simbolo": "ADAUSDT",
+   "moneda": "ADA",
+   "operable": true,
+   "puntuacion": 0.0767
+  },
+  {
+   "simbolo": "ETHUSDT",
+   "moneda": "ETH",
+   "operable": true,
+   "puntuacion": 0.07085
   },
   {
    "simbolo": "SOLUSDT",
    "moneda": "SOL",
    "operable": true,
-   "puntuacion": 0.06308
+   "puntuacion": 0.06833
   },
   {
-   "simbolo": "WLDUSDT",
-   "moneda": "WLD",
+   "simbolo": "BTCUSDT",
+   "moneda": "BTC",
    "operable": true,
-   "puntuacion": 0.05635
+   "puntuacion": 0.06193
   },
   {
-   "simbolo": "STRKUSDT",
-   "moneda": "STRK",
-   "operable": false,
-   "puntuacion": 0.05489
+   "simbolo": "BNBUSDT",
+   "moneda": "BNB",
+   "operable": true,
+   "puntuacion": 0.05564
   },
   {
    "simbolo": "QNTUSDT",
    "moneda": "QNT",
    "operable": false,
-   "puntuacion": 0.04214
+   "puntuacion": 0.05029
+  },
+  {
+   "simbolo": "STRKUSDT",
+   "moneda": "STRK",
+   "operable": false,
+   "puntuacion": 0.0481
   },
   {
    "simbolo": "DOGEUSDT",
    "moneda": "DOGE",
    "operable": true,
-   "puntuacion": 0.03398
+   "puntuacion": 0.03626
   },
   {
-   "simbolo": "UNIUSDT",
-   "moneda": "UNI",
+   "simbolo": "WLDUSDT",
+   "moneda": "WLD",
    "operable": true,
-   "puntuacion": 0.02842
-  },
-  {
-   "simbolo": "QUSDT",
-   "moneda": "Q",
-   "operable": false,
-   "puntuacion": 0.02409
-  },
-  {
-   "simbolo": "PUMPUSDT",
-   "moneda": "PUMP",
-   "operable": false,
-   "puntuacion": 0.01553
+   "puntuacion": 0.03181
   },
   {
    "simbolo": "SUIUSDT",
    "moneda": "SUI",
    "operable": true,
-   "puntuacion": 0.01392
+   "puntuacion": 0.02859
   },
   {
-   "simbolo": "NEARUSDT",
-   "moneda": "NEAR",
-   "operable": true,
-   "puntuacion": -0.00019
+   "simbolo": "QUSDT",
+   "moneda": "Q",
+   "operable": false,
+   "puntuacion": 0.00498
   },
   {
-   "simbolo": "ENAUSDT",
-   "moneda": "ENA",
+   "simbolo": "UNIUSDT",
+   "moneda": "UNI",
    "operable": true,
-   "puntuacion": -0.00048
+   "puntuacion": 0.00434
   },
   {
    "simbolo": "HYPEUSDT",
    "moneda": "HYPE",
    "operable": true,
-   "puntuacion": -0.01117
+   "puntuacion": 0.00147
+  },
+  {
+   "simbolo": "NEARUSDT",
+   "moneda": "NEAR",
+   "operable": true,
+   "puntuacion": -0.00535
+  },
+  {
+   "simbolo": "ENAUSDT",
+   "moneda": "ENA",
+   "operable": true,
+   "puntuacion": -0.00983
   },
   {
    "simbolo": "1000PEPEUSDT",
    "moneda": "kPEPE",
    "operable": true,
-   "puntuacion": -0.03194
+   "puntuacion": -0.01424
+  },
+  {
+   "simbolo": "PUMPUSDT",
+   "moneda": "PUMP",
+   "operable": false,
+   "puntuacion": -0.0144
   },
   {
    "simbolo": "ZECUSDT",
    "moneda": "ZEC",
    "operable": true,
-   "puntuacion": -0.09104
+   "puntuacion": -0.03438
   }
  ],
  "cartera": {
-  "BNB": 0.1,
-  "BTC": 0.1,
   "ADA": 0.1,
   "ETH": 0.1,
+  "BTC": 0.1,
+  "BNB": 0.1,
   "ENA": 0.1,
   "ZEC": -0.1,
   "kPEPE": -0.1,
@@ -166,13 +166,13 @@
  },
  "anterior": {
   "BNB": 0.1,
-  "ADA": 0.1,
   "BTC": 0.1,
+  "ADA": 0.1,
   "ETH": 0.1,
   "ENA": 0.1,
   "ZEC": -0.1,
-  "NEAR": -0.1,
   "kPEPE": -0.1,
+  "NEAR": -0.1,
   "UNI": -0.1,
   "WLD": -0.1
  },
@@ -180,44 +180,21 @@
  "aviso": "Investigación en papel. En la prueba de 2022 a 2026: +21 % al año de media con caídas del 37 %, y 2026 en negativo. No es una recomendación.",
  "registro": {
   "simbolos": 918,
-  "listado_s": 4.9,
-  "descargas_pendientes": 72,
+  "listado_s": 47.9,
+  "descargas_pendientes": 831,
   "descargas": {
-   "0": 72
+   "200": 754,
+   "0": 77
   },
-  "descarga_s": 100.0,
-  "ultimo_mes": "2026-10",
+  "descarga_s": 109.6,
+  "ultimo_mes": "2026-11",
   "diarios": {
-   "pedidos": 30,
+   "pedidos": 60,
    "estados": {
-    "200": 30
+    "200": 30,
+    "404": 30
    }
-  },
-  "funding_hyperliquid": [
-   "AAVE",
-   "ADA",
-   "AVAX",
-   "BNB",
-   "BTC",
-   "DOGE",
-   "ENA",
-   "ETH",
-   "FIL",
-   "HYPE",
-   "LINK",
-   "NEAR",
-   "PUMP",
-   "SAND",
-   "SOL",
-   "STRK",
-   "SUI",
-   "TAO",
-   "UNI",
-   "WLD",
-   "XRP",
-   "ZEC",
-   "kPEPE"
-  ]
+  }
  },
- "segundos": 702.3
+ "segundos": 639.8
 }
