@@ -115,6 +115,13 @@ for e in ENF:
 
 H = lambda s: html.escape(s, quote=True)
 
+# Páginas con versión en inglés (hacer_paginas_en.py): enlaces hreflang en las dos direcciones.
+ALT_EN = {'': 'en/', 'alzheimer': 'en/alzheimers/', 'parkinson': 'en/parkinsons/', 'fichas-gratis': 'en/free-samples/'}
+def alternas(url_es, clave):
+    if clave not in ALT_EN: return ''
+    return (f'<link rel="alternate" hreflang="es" href="{url_es}">\n<link rel="alternate" hreflang="en" href="{URL}{ALT_EN[clave]}">\n'
+            f'<link rel="alternate" hreflang="x-default" href="{url_es}">\n')
+
 def fichas_muestra(pdf):
     t = subprocess.run(['pdftotext', '-raw', os.path.join(WEB, pdf), '-'], capture_output=True, text=True, check=True).stdout
     vistos, out = set(), []
@@ -190,7 +197,7 @@ def pagina(e):
 <title>{H(titulo)}, PDF para imprimir | Actividades Neurocognitivas</title>
 <meta name="description" content="{H(e['desc'])}">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="website">
+{alternas(url, slug)}<meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Actividades Neurocognitivas">
 <meta property="og:title" content="{H(titulo)}">
@@ -335,7 +342,7 @@ PIE = '''<footer class="band">
   </div>
 </footer>'''
 
-def cabeza(titulo, desc, url, ld, img='img/compartir.jpg', tipo='website'):
+def cabeza(titulo, desc, url, ld, img='img/compartir.jpg', tipo='website', alt=''):
     return f'''<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -344,7 +351,7 @@ def cabeza(titulo, desc, url, ld, img='img/compartir.jpg', tipo='website'):
 <title>{H(titulo)} | Actividades Neurocognitivas</title>
 <meta name="description" content="{H(desc)}">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="{tipo}">
+{alt}<meta property="og:type" content="{tipo}">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Actividades Neurocognitivas">
 <meta property="og:title" content="{H(titulo)}">
@@ -381,7 +388,7 @@ def fichas_gratis():
   </div>
 </article>
 '''
-    doc = cabeza(titulo, desc, url, ld) + f'''
+    doc = cabeza(titulo, desc, url, ld, alt=alternas(url, 'fichas-gratis')) + f'''
 <header class="hero band">
   <div class="in">
     <p class="crumbs"><a href="/">Inicio</a> / Fichas gratis</p>
@@ -646,7 +653,10 @@ def estilo():
 
 def mapa(urls):
     pdfs = sorted(f for f in os.listdir(WEB) if f.startswith('muestra-gratis-') and f.endswith('.pdf'))
-    todas = [URL] + urls + [URL + p for p in pdfs] + [URL + p for p in ('aviso-legal', 'condiciones', 'desistimiento', 'privacidad')]
+    en = os.path.join(WEB, 'en')
+    ingles = ([URL + 'en/'] + [URL + f'en/{d}/' for d in sorted(os.listdir(en)) if os.path.isfile(os.path.join(en, d, 'index.html'))]
+              + [URL + 'en/' + f for f in sorted(os.listdir(en)) if f.endswith('.pdf')]) if os.path.isdir(en) else []
+    todas = [URL] + urls + [URL + p for p in pdfs] + ingles + [URL + p for p in ('aviso-legal', 'condiciones', 'desistimiento', 'privacidad')]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     xml += ''.join(f'  <url><loc>{u}</loc><lastmod>{HOY}</lastmod></url>\n' for u in todas) + '</urlset>\n'
     open(os.path.join(WEB, 'sitemap.xml'), 'w', encoding='utf-8').write(xml)
