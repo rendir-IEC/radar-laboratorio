@@ -95,6 +95,12 @@ th{color:var(--soft);font-weight:500;font-size:13px}
 .orden{margin:12px 0;padding:0;list-style:none;counter-reset:o}
 .orden li{background:var(--okbg);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:21px}
 .orden li::before{counter-increment:o;content:counter(o) ". ";font-weight:700;color:var(--ok)}
+.cal{max-width:430px;margin:12px 0 4px}.cal-mes{font-weight:700;color:var(--vio);font-size:18px;margin-bottom:4px}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:17px}
+.cal-g b{color:var(--soft);font-size:14px}.cal-g span{border:1px solid var(--line);border-radius:6px;padding:3px 0;background:#fff}
+.precios{max-width:460px;margin:8px 0}.precios td{padding:5px 8px}
+.lista-compra{columns:2;gap:24px;font-size:24px;margin:14px 0;padding-left:26px}.lista-compra li{margin:4px 0}
+.secuencia{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}.secuencia .celda{font-size:24px;font-weight:700}
 .foto{display:block;width:auto;max-width:100%;max-height:300px;border-radius:14px;margin:10px 0 4px;object-fit:cover}
 .pie{font-size:13px;color:var(--soft)}
 .siguiente{margin-top:20px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
@@ -173,21 +179,21 @@ const EJEMPLO = [
     familia: [{nombre: 'Rosa', relacion: 'hija'}, {nombre: 'Carla', relacion: 'nieta'}, {nombre: 'Teresa', relacion: 'hermana'}],
     aficiones: ['coser', 'escuchar la radio', 'cuidar las plantas del balcón'], comidas: ['paella', 'buñuelos', 'horchata'], mercado: 'Mercado de Ruzafa',
     rutina: [{dia: 'lunes', que: 'ir al centro de día'}, {dia: 'jueves', que: 'ir al centro de día'}, {dia: 'domingo', que: 'comer con Rosa'}],
-    receta: {nombre: 'una paella', pasos: ['Sofreír el pollo y el conejo', 'Añadir las verduras', 'Echar el agua y el azafrán', 'Añadir el arroz', 'Dejarla reposar antes de comer']},
+    receta: {nombre: 'una paella', pasos: ['Calentar el aceite en la paella', 'Sofreír el pollo y el conejo', 'Añadir las judías y el garrofó', 'Echar el tomate y el pimentón', 'Echar el agua y el azafrán', 'Añadir el arroz', 'Dejarla reposar antes de comer']},
     foto: 'mercado', fotoTexto: 'El Mercado Central, donde compraba los sábados con su madre.', dias: [1, 4]},
   {id: 'lucia', nombre: 'Lucía', genero: 'f', edad: 51, diag: 'em', fase: 'dcl', estudios: 'sup', escritura: 'cuesta',
     nacimiento: 'Castellón', ciudad: 'Valencia', barrio: 'Benimaclet', oficio: 'maestra', set: 'escuela',
     familia: [{nombre: 'Andrés', relacion: 'marido'}, {nombre: 'Pau', relacion: 'hijo'}, {nombre: 'Elena', relacion: 'amiga'}],
     aficiones: ['leer novelas', 'el huerto urbano', 'pasear por el cauce del río'], comidas: ['arroz al horno', 'ensalada valenciana', 'naranjas'], mercado: 'Mercado de Benimaclet',
     rutina: [{dia: 'martes', que: 'ir a fisioterapia'}, {dia: 'viernes', que: 'ir al cine con Andrés'}],
-    receta: {nombre: 'un arroz al horno', pasos: ['Dorar las costillas y la morcilla', 'Sofreír el tomate y el ajo', 'Añadir el arroz y los garbanzos', 'Echar el caldo caliente', 'Hornearlo unos veinte minutos']},
+    receta: {nombre: 'un arroz al horno', pasos: ['Encender el horno', 'Dorar las costillas y la morcilla', 'Sofreír el tomate y el ajo', 'Añadir el arroz y los garbanzos', 'Pasarlo todo a la cazuela de barro', 'Echar el caldo caliente', 'Hornearlo unos veinte minutos']},
     foto: 'paella', fotoTexto: 'La paella de los domingos en casa de sus padres.', dias: [2, 5]},
   {id: 'josep', nombre: 'Josep', genero: 'm', edad: 67, diag: 'ela', fase: 'dcl', estudios: 'sup', escritura: 'no',
     nacimiento: 'Alboraia', ciudad: 'Alboraia', barrio: 'la huerta', oficio: 'ingeniero agrónomo', set: 'campo',
     familia: [{nombre: 'Maria', relacion: 'mujer'}, {nombre: 'Neus', relacion: 'hija'}, {nombre: 'Vicent', relacion: 'amigo'}],
     aficiones: ['la pilota valenciana', 'la huerta', 'el fútbol'], comidas: ['horchata con fartons', 'all i pebre', 'paella'], mercado: 'Mercado de Alboraia',
     rutina: [{dia: 'miércoles', que: 'ir a la logopeda'}, {dia: 'sábado', que: 'ver la pilota con Vicent'}],
-    receta: {nombre: 'la horchata', pasos: ['Lavar bien las chufas', 'Dejarlas un día en remojo', 'Triturarlas con agua', 'Colar la mezcla', 'Añadir azúcar y enfriarla']},
+    receta: {nombre: 'la horchata', pasos: ['Lavar bien las chufas', 'Dejarlas un día en remojo', 'Escurrir el agua del remojo', 'Triturarlas con agua limpia', 'Colar la mezcla', 'Añadir azúcar', 'Enfriarla en la nevera']},
     foto: 'radio', fotoTexto: 'La radio con la que escuchaba las partidas de pilota.', dias: [3, 6]}];
 
 // ---------------------------------------------------------------- Utilidades
@@ -250,98 +256,296 @@ function historialFalso(p) {
   return h;
 }
 
-// ---------------------------------------------------------------- Adaptaciones según la persona
-function nOpciones(p) { return {mod: 2, leve: 3, dcl: 4}[p.fase] || 3; }
+// ---------------------------------------------------------------- Nivel y adaptaciones según la persona
+// Nivel de 0 a 3, como en los packs: fase (moderada 0, leve 1, deterioro leve 2) y uno más con estudios medios o superiores.
+// Huntington y parálisis supranuclear, uno menos. Un mal día, uno menos.
+const PARKINSONIANOS = ['park', 'lewy', 'psp', 'hunt', 'vasc', 'dft', 'em'];
+function nivel(p, animo) {
+  let L = ({mod: 0, leve: 1, dcl: 2}[p.fase] ?? 1) + (p.estudios === 'sup' ? 1 : 0);
+  if (['hunt', 'psp'].includes(p.diag)) L--;
+  if (animo === 'mal') L--;
+  return Math.max(0, Math.min(3, L));
+}
+const nOps = L => L === 0 ? 3 : 4;
+const NIVEL_TXT = [
+  'Nivel 1 de 4: 3 opciones, preguntas sobre su propia vida, cuentas con euros redondos y recetas de 4 pasos.',
+  'Nivel 2 de 4: 4 opciones parecidas entre sí, el calendario del mes, una historia nueva de 6 frases con 6 preguntas, una lista de la compra de 6 cosas para recordar al final, cuentas con céntimos, refranes y una receta de 6 pasos con uno que sobra.',
+  'Nivel 3 de 4: lo del nivel 2 con una historia de 8 preguntas, una lista de 8 cosas, números y letras alternados hasta la F, descuentos y una agenda con citas que se pisan.',
+  'Nivel 4 de 4: lo del nivel 3 con una lista de 10 cosas, alternar hasta la H, precios por unidad y fechas a seis semanas vista.'];
 function adaptaciones(p) {
-  const L = {alz: ['Orientación y recuerdos de su propia vida en cada sesión.', 'Si se equivoca, primero una pista y después la respuesta: no se queda con el error.'],
-    park: ['Nada cronometrado y todo se contesta tocando, sin escribir.', 'Mejor a la hora en que la medicación hace efecto.'],
-    lewy: ['Pantallas limpias, sin figuras ambiguas.', 'Al empezar pregunta cómo es el día: si es malo, la sesión se acorta.'],
-    dft: ['Antes de comprobar, unos segundos para pensar.', 'Situaciones de trato con los demás y pasos de la vida diaria.'],
+  const L = {alz: ['Orientación con el calendario y recuerdos de su vida en cada sesión.', 'Si se equivoca, primero una pista y después la respuesta: no se queda con el error.'],
+    park: ['Más peso en atención y en planificar (alternar números y letras, el horario de la medicación), que es lo que más cuesta en el Parkinson. En memoria, opciones muy parecidas entre sí.', 'Nada cronometrado y todo se contesta tocando, sin escribir.'],
+    lewy: ['Pantallas limpias, sin figuras ambiguas.', 'Al empezar pregunta cómo es el día: si es malo, baja un nivel y la sesión se acorta.', 'Atención y planificación con más peso, como en el Parkinson.'],
+    dft: ['Antes de comprobar, unos segundos para pensar.', 'Situaciones de trato con los demás en las que ninguna opción es absurda: hay que elegir la más adecuada.', 'Refranes y números y letras alternados para frenar la respuesta automática.'],
     app: ['Siempre elige entre opciones, con la primera letra como pista.'],
-    vasc: ['Instrucciones cortas, una cosa cada vez.'],
-    hunt: ['Sesiones cortas y nada cronometrado.'],
-    em: ['Sesión en dos partes, con un descanso en medio.', 'Al empezar pregunta por el cansancio: si es mucho, la sesión se acorta.'],
+    vasc: ['Instrucciones cortas, una cosa cada vez. Atención y planificación con más peso.'],
+    hunt: ['Un nivel por debajo del que le tocaría y sesiones más cortas; nada cronometrado.'],
+    em: ['Sesión en dos partes, con un descanso en medio.', 'Al empezar pregunta por el cansancio: si es mucho, baja un nivel y la sesión se acorta.', 'Números y letras alternados: atención y velocidad, lo que más suele costar.'],
     ela: ['Se contesta tocando la pantalla; quien acompaña puede tocar por la persona.', 'Nada de escribir ni de arrastrar.'],
-    psp: ['Pocas cosas en cada pantalla y botones grandes.'],
+    psp: ['Un nivel por debajo del que le tocaría, pocas cosas en cada pantalla y botones grandes.'],
     sin: ['Mantenimiento con algo de reto.']}[p.diag] || [];
   const out = L.slice();
-  out.push({mod: '2 opciones por pregunta y sesiones de 4 actividades.', leve: '3 opciones por pregunta.', dcl: '4 opciones por pregunta y recuerdo al final de lo leído al principio.'}[p.fase]);
-  out.push(p.estudios === 'sup' ? 'Cuentas con céntimos y textos más largos.' : 'Cuentas con euros redondos y textos cortos.');
+  out.push(NIVEL_TXT[nivel(p)]);
+  out.push('El nivel sale de la fase y sube uno con estudios medios o superiores. Un mal día baja uno.');
   if (p.escritura !== 'si') out.push('Ninguna actividad pide escribir.');
-  out.push('Todo sale de su historia de vida: su pueblo, su barrio, su oficio, su familia y sus comidas.');
+  out.push('Todo sale de su historia de vida: su barrio, su mercado, su familia, su semana y su receta.');
   return out;
 }
 
-// ---------------------------------------------------------------- Generador de la sesión
+// ---------------------------------------------------------------- Piezas para el generador
 function preguntaOpciones(area, q, correcta, pool, n, r, pista) { return {area, q, ops: opciones(correcta, pool, n, r), c: correcta, pista}; }
+const HORAS = ['doce', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once'];
+function horaTxt(h, m) {
+  let hh = h, suf = '';
+  if (m === 15) suf = ' y cuarto'; else if (m === 30) suf = ' y media'; else if (m === 45) { suf = ' menos cuarto'; hh = h + 1; }
+  const n = HORAS[hh % 12]; return (n === 'una' ? 'a la ' : 'a las ') + n + suf;
+}
+const masDias = (d, n) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12); return x; };
+const fechaDM = d => 'el ' + d.getDate() + ' de ' + MESES[d.getMonth()];
+const plural = d => /s$/.test(d) ? d : d + 's';
+const listaY = xs => xs.length === 1 ? xs[0] : xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1];
+const alSitio = m => /^(el|la|los|las) /i.test(m) ? 'a ' + m : 'al ' + m;
+function calendarioHTML(d) {
+  const y = d.getFullYear(), m = d.getMonth(), dias = new Date(y, m + 1, 0).getDate(), off = (new Date(y, m, 1).getDay() + 6) % 7;
+  let h = `<div class="cal"><div class="cal-mes">${MESES[m]} de ${y}</div><div class="cal-g">` + 'LMXJVSD'.split('').map(x => `<b>${x}</b>`).join('');
+  for (let i = 0; i < off; i++) h += '<i></i>';
+  for (let n = 1; n <= dias; n++) h += `<span>${n}</span>`;
+  return h + '</div></div>';
+}
 
-function generar(p, animo) {
-  const r = rng(p.id + '|' + hoyISO() + '|' + animo);
-  const n = animo === 'mal' ? Math.max(2, nOpciones(p) - 1) : nOpciones(p);
-  const hoy = new Date(); const fam = p.familia[0] || {nombre: 'Rosa', relacion: 'hija'};
-  const acts = [];
-  // Orientación
-  const items = [Object.assign(preguntaOpciones('Orientación', '¿Qué día de la semana es hoy?', DIAS[hoy.getDay()], [DIAS[(hoy.getDay() + 1) % 7], DIAS[(hoy.getDay() + 6) % 7], DIAS[(hoy.getDay() + 3) % 7]], n, r, 'Ayer fue ' + DIAS[(hoy.getDay() + 6) % 7] + '.'), {tras: 'Hoy es ' + fechaLarga(hoy) + '.'}),
-    preguntaOpciones('Orientación', '¿En qué ciudad vives?', p.ciudad, CIUDADES, n, r, 'Es donde está ' + (p.barrio || 'tu casa') + '.')];
-  if (p.rutina && p.rutina.length && p.fase !== 'mod') { const ru = elige(p.rutina, r); const mismos = p.rutina.filter(x => x.que === ru.que).map(x => x.dia);
-    items.push(preguntaOpciones('Orientación', '¿Qué día de estos vas a ' + ru.que + '?', ru.dia, DIAS.filter(d => !mismos.includes(d)), n, r, 'Piensa en tu semana: ' + (mismos.length > 1 ? 'vas más de un día, y uno de ellos está aquí.' : 'es el día en que ' + (ru.que.startsWith('ir ') ? 'sales para ' : 'sueles ') + ru.que + '.'))); }
-  acts.push({tipo: 'preguntas', area: 'Orientación', titulo: 'El día de hoy', intro: 'Contesta tocando la respuesta.', items, por: 'Orientación con su ciudad y su propia rutina de la semana. Al acertar se repite la fecha completa.'});
-  // Memoria: lectura de su historia
-  const af = (p.aficiones || [])[0] || 'pasear';
-  const texto = p.nombre + ' nació en ' + p.nacimiento + '. Trabajó muchos años de ' + p.oficio + '. Ahora vive en ' + p.barrio + ' y le gusta mucho ' + af + '. ' +
-    (p.rutina && p.rutina.length ? losDias(p.rutina[p.rutina.length - 1].dia) + ' suele ' + p.rutina[p.rutina.length - 1].que + '.' : 'Los domingos come con ' + fam.nombre + ', su ' + fam.relacion + '.');
-  const mq = [preguntaOpciones('Memoria', '¿Dónde nació ' + p.nombre + '?', p.nacimiento, PUEBLOS, n, r, 'Es un pueblo o ciudad que empieza por "' + p.nacimiento[0] + '".'),
-    preguntaOpciones('Memoria', '¿De qué trabajó?', p.oficio, a(p, OFICIOS_F, OFICIOS_M), n, r, 'Piensa en lo que hacía cada día en el trabajo.'),
-    preguntaOpciones('Memoria', '¿Qué le gusta mucho?', af, ['jugar a las cartas', 'ir al baile', 'hacer crucigramas', 'ver el fútbol', 'cocinar', 'ir de excursión', 'pintar', 'hacer punto'].filter(x => !(p.aficiones || []).includes(x)), n, r, 'Es algo que hace en su tiempo libre.')];
-  if (p.fase === 'dcl') mq.push(preguntaOpciones('Memoria', '¿En qué barrio vive ahora?', p.barrio, ['el Carmen', 'Campanar', 'Patraix', 'el Cabanyal', 'Benimaclet', 'Ruzafa', 'la huerta'], n, r, 'Es el barrio de su casa.'));
-  const nmq = p.fase === 'mod' || animo === 'mal' ? 2 : mq.length;
-  acts.push({tipo: 'lectura', area: 'Memoria', titulo: 'Tu historia', texto, items: mq.slice(0, nmq), por: 'Recuerdo de un texto hecho con su propia vida: le resulta familiar y le motiva.'});
-  // Foto de su vida
-  if (p.foto && FOTOS[p.foto]) { const F = FOTOS[p.foto]; acts.push({tipo: 'preguntas', area: 'Memoria', titulo: 'Una foto de tu vida', foto: p.foto, pieFoto: p.fotoTexto, items: [{area: 'Memoria', q: F.q, ops: opciones(F.ok, F.otras, n, r), c: F.ok, pista: 'Mira bien la foto: ' + (p.fotoTexto || '').toLowerCase()}], conversa: '¿Qué te recuerda? Cuéntaselo a quien te acompaña.', por: 'Reminiscencia con una foto que aporta la familia. En la demo son fotos libres.'}); }
-  // Atención
-  const set = SETS[p.set] || SETS.casa; const obj = set[0]; const tam = {mod: 12, leve: 16, dcl: 20}[p.fase] || 16; const nobj = {mod: 3, leve: 4, dcl: 5}[p.fase] || 4;
-  const celdas = baraja([...Array(nobj).fill(obj), ...Array.from({length: tam - nobj}, () => elige(set.slice(1), r))], r);
-  if (p.diag === 'em') acts.push({tipo: 'descanso'});
-  acts.push({tipo: 'buscar', area: 'Atención', titulo: 'Busca la palabra', objetivo: obj, celdas, por: 'Atención con palabras de su oficio (' + (SET_NOMBRE[p.set] || 'Casa').toLowerCase() + '), sin tiempo.'});
-  // Lenguaje
-  const comida = (p.comidas || ['paella'])[0];
-  const lq = [{area: 'Lenguaje', q: '¿Cuál no tiene que ver con el oficio de ' + p.oficio + '?', ops: baraja([comida, ...baraja(set, r).slice(0, n - 1)], r), c: comida, pista: 'Una de ellas se come.'}];
-  const contr = p.estudios === 'sup' ? [ ['generoso', 'tacaño', ['amable', 'alegre', 'rico']], ['ancho', 'estrecho', ['largo', 'alto', 'grande']]] : [ ['caliente', 'frío', ['templado', 'rojo', 'grande']], ['abrir', 'cerrar', ['entrar', 'subir', 'mirar']]];
-  contr.forEach(([w, o, ot]) => lq.push({area: 'Lenguaje', q: '¿Qué palabra es lo contrario de "' + w + '"?', ops: opciones(o, ot, n, r), c: o, pista: 'Empieza por "' + o[0] + '".'}));
-  if (p.diag === 'app') lq.forEach(it => it.pista = 'Empieza por "' + it.c[0] + '".');
-  acts.push({tipo: 'preguntas', area: 'Lenguaje', titulo: 'Palabras', items: p.fase === 'mod' || animo === 'mal' ? lq.slice(0, 2) : lq, por: p.diag === 'app' ? 'Siempre elige entre opciones, con la primera letra como pista.' : 'Vocabulario de su oficio y contrarios según sus estudios.'});
-  // Cálculo en su mercado
-  const sup = p.estudios === 'sup';
-  const pr = sup ? {nar: 1.8, pan: 1.15, tom: 2.6} : {nar: 2, pan: 1, tom: 3};
-  const cq = []; const num = (v, d) => opciones(euros(v), d.map(euros), n, r);
-  cq.push({area: 'Cálculo', q: '¿Cuánto cuestan 2 kilos de naranjas?', ops: num(2 * pr.nar, [2 * pr.nar + 1, 2 * pr.nar - .5, pr.nar, 2 * pr.nar + .5]), c: euros(2 * pr.nar), pista: 'Suma el precio de un kilo dos veces.'});
-  cq.push({area: 'Cálculo', q: 'Compras 1 kilo de tomates y una barra de pan. ¿Cuánto pagas?', ops: num(pr.tom + pr.pan, [pr.tom + pr.pan + 1, pr.tom, pr.tom + 2 * pr.pan, pr.tom + pr.pan - .5]), c: euros(pr.tom + pr.pan), pista: 'Suma los dos precios.'});
-  if (p.fase !== 'mod' && animo !== 'mal') { const pago = sup ? 5 : 10; const t = pr.tom + pr.pan; cq.push({area: 'Cálculo', q: 'Pagas eso con un billete de ' + pago + ' €. ¿Cuánto te devuelven?', ops: num(pago - t, [pago - t + 1, pago - t - .5, t, pago - t + .5]), c: euros(pago - t), pista: 'Cuenta desde lo que cuesta hasta ' + pago + ' €.'}); }
-  if (p.fase === 'dcl' && sup) cq.push({area: 'Cálculo', q: 'Las naranjas tienen un 10 % de descuento. ¿Cuánto cuesta ahora el kilo?', ops: num(pr.nar * .9, [pr.nar - .1, pr.nar * .8, pr.nar + .18]), c: euros(pr.nar * .9), pista: 'El 10 % de ' + euros(pr.nar) + ' son ' + euros(pr.nar / 10) + '.'});
-  acts.push({tipo: 'preguntas', area: 'Cálculo', titulo: 'De compras en el ' + p.mercado, tabla: [ ['Naranjas', euros(pr.nar) + ' el kilo'], ['Barra de pan', euros(pr.pan)], ['Tomates', euros(pr.tom) + ' el kilo']], items: cq, por: sup ? 'Cuentas con céntimos, como las de su compra.' : 'Cuentas con euros redondos.'});
-  // Vida diaria o trato con los demás
-  if (p.diag === 'dft') {
-    const vec = elige(NOMBRES, r); const S = [
-      {q: vec + ', tu vecina, te cuenta que su perro ha muerto. ¿Qué haces?', ops: ['Le digo que lo siento y la escucho', 'Le cuento lo que me pasó a mí ayer', 'Me río para quitarle importancia'], pista: 'Piensa en cómo se siente ella.'},
-      {q: 'En la cola del ' + p.mercado + ' alguien se te cuela. ¿Qué haces?', ops: ['Le digo con calma que estaba yo antes', 'Le grito delante de todos', 'Me voy sin comprar'], pista: '¿Qué haría que todo acabara bien?'},
-      {q: fam.nombre + ' llega tarde a comer. ¿Qué le dices?', ops: ['¿Ha pasado algo? Te estábamos esperando', 'Ya no te espero nunca más', 'No le digo nada y me enfado'], pista: 'Puede que haya tenido un problema.'}];
-    acts.push({tipo: 'preguntas', area: 'Vida diaria', titulo: '¿Qué harías?', items: S.slice(0, n === 2 ? 2 : 3).map(s => ({area: 'Vida diaria', q: s.q, ops: opciones(s.ops[0], s.ops.slice(1), Math.min(3, n), r), c: s.ops[0], pista: s.pista})), por: 'Situaciones de trato con los demás, con pausa antes de comprobar.'});
+const VECINOS = [['Pilar', 'vecina'], ['Vicente', 'vecino'], ['Carmen', 'vecina'], ['Paco', 'vecino'], ['Lola', 'vecina'], ['Manolo', 'vecino']];
+const COMPRAS = ['un kilo de naranjas', 'dos barras de pan', 'un cuarto de queso', 'media docena de huevos', 'un pollo', 'unas alcachofas', 'medio kilo de gambas', 'un manojo de acelgas'];
+const NOTICIAS = ['que su nieta se casa en junio', 'que su nieto se casa en julio', 'que su nieta se va a vivir a Madrid', 'que su nieto ha empezado a trabajar en un banco'];
+const LLAMADAS = ['para decir que el domingo vendría a comer', 'para decir que el domingo no podía venir', 'para quedar a comer el sábado', 'para preguntar qué hacía falta comprar'];
+const SALIDAS = [[10, 15], [9, 30], [10, 45], [11, 15]];
+const OLVIDOS = ['el paraguas', 'el monedero', 'la bolsa de la compra', 'las gafas'];
+const PARES = [['naranjas', 'mandarinas'], ['pan', 'magdalenas'], ['queso', 'jamón'], ['tomates', 'pimientos'], ['leche', 'yogures'], ['arroz', 'lentejas'], ['huevos', 'harina'], ['pollo', 'conejo'], ['aceite', 'vinagre'], ['café', 'azúcar'], ['lechuga', 'cebollas'], ['sardinas', 'merluza']];
+const PASOS_AJENOS = ['Batir los huevos', 'Rebozar el pescado', 'Hervir la leche', 'Pelar las patatas', 'Montar la nata'];
+
+const ODD = [['¿Cuál no es una fruta?', 'alcachofa', ['naranja', 'níspero', 'caqui', 'granada']], ['¿Cuál no es un mueble?', 'alfombra', ['armario', 'cómoda', 'aparador', 'mesilla']],
+  ['¿Cuál no es una herramienta?', 'barreño', ['martillo', 'alicates', 'destornillador', 'serrucho']], ['¿Cuál no es un pescado?', 'calamar', ['merluza', 'sardina', 'lenguado', 'dorada']]];
+const ANT = [[['optimista', 'pesimista', ['alegre', 'positivo', 'tranquilo']], ['aumentar', 'disminuir', ['crecer', 'subir', 'añadir']], ['permitir', 'prohibir', ['dejar', 'perdonar', 'pedir']], ['valiente', 'cobarde', ['fuerte', 'atrevido', 'alegre']]],
+  [['escaso', 'abundante', ['pequeño', 'poco', 'raro']], ['generoso', 'tacaño', ['amable', 'rico', 'alegre']], ['sencillo', 'complicado', ['humilde', 'fácil', 'corto']], ['antiguo', 'moderno', ['viejo', 'famoso', 'caro']]]];
+const DEF = [[['¿Cómo se llama quien vende pescado?', 'pescadero', ['pescador', 'pesquero', 'pescadería']], ['¿Cómo se llama la tienda donde se vende el pan?', 'panadería', ['panadero', 'pastelería', 'panera']],
+    ['¿Cómo se llama quien arregla los grifos y las tuberías?', 'fontanero', ['electricista', 'albañil', 'carpintero']], ['¿Cómo se llama el sitio donde se venden las medicinas?', 'farmacia', ['farmacéutico', 'consulta', 'droguería']]],
+  [['¿Qué palabra quiere decir "que dura poco tiempo"?', 'pasajero', ['lento', 'antiguo', 'frecuente']], ['¿Qué palabra quiere decir "que se puede ver a través"?', 'transparente', ['brillante', 'opaco', 'oscuro']],
+    ['¿Qué palabra quiere decir "que no tiene fin"?', 'infinito', ['inmenso', 'inmóvil', 'invisible']], ['¿Qué palabra quiere decir "que se hace sin querer"?', 'involuntario', ['inútil', 'obligatorio', 'improvisado']]]];
+const REF = [[['A quien madruga, Dios le ayuda', 'Quien empieza pronto y se esfuerza consigue más', ['Hay que levantarse temprano para rezar', 'Dios ayuda a todo el mundo', 'Es mejor dormir poco']],
+    ['Más vale tarde que nunca', 'Es mejor hacer algo tarde que no hacerlo', ['Hay que llegar siempre tarde', 'Por la tarde se hacen mejor las cosas', 'Nunca hay que esperar']]],
+  [['No hay mal que por bien no venga', 'De algo malo también puede salir algo bueno', ['Todo lo malo acaba bien siempre', 'Hay que alejarse del mal', 'Los males nunca vienen solos']],
+    ['Más vale pájaro en mano que ciento volando', 'Mejor algo seguro que mucho que no es seguro', ['Hay que cuidar a los pájaros', 'Es mejor tener muchos pájaros', 'Los pájaros no se pueden cazar']],
+    ['En casa del herrero, cuchillo de palo', 'A veces falta en casa lo que uno hace para los demás', ['Los herreros usan cuchillos de madera', 'Hay que tener cuidado con los cuchillos', 'La madera es mejor que el hierro']]]];
+
+// ---------------------------------------------------------------- Actividades
+function orientacion(p, L, n, r, hoy) {
+  const por = 'Orientación con el calendario del mes y su propia semana.';
+  if (L === 0) {
+    const items = [Object.assign(preguntaOpciones('Orientación', '¿Qué día de la semana es hoy?', DIAS[hoy.getDay()], [DIAS[(hoy.getDay() + 1) % 7], DIAS[(hoy.getDay() + 6) % 7], DIAS[(hoy.getDay() + 3) % 7]], n, r, 'Ayer fue ' + DIAS[(hoy.getDay() + 6) % 7] + '.'), {tras: 'Hoy es ' + fechaLarga(hoy) + '.'}),
+      preguntaOpciones('Orientación', '¿En qué ciudad vives?', p.ciudad, CIUDADES, n, r, 'Es donde está ' + (p.barrio || 'tu casa') + '.')];
+    if (p.rutina && p.rutina.length) { const ru = p.rutina[0]; const mismos = p.rutina.filter(x => x.que === ru.que).map(x => x.dia);
+      items.push(preguntaOpciones('Orientación', '¿Qué día de estos te toca ' + ru.que + '?', ru.dia, DIAS.filter(d => !mismos.includes(d)), n, r, 'Piensa en tu semana.')); }
+    return {tipo: 'preguntas', clave: 'orient', area: 'Orientación', titulo: 'El día de hoy', intro: 'Contesta tocando la respuesta.', items, por: 'Orientación con su ciudad y su propia semana. Al acertar se repite la fecha completa.'};
+  }
+  const dsem = hoy.getDay(), dia = hoy.getDate(), mes = hoy.getMonth(), ultimo = new Date(hoy.getFullYear(), mes + 1, 0).getDate();
+  const otroDia = dia < ultimo ? dia + 1 : dia - 1;
+  const items = [{area: 'Orientación', q: '¿Qué fecha es hoy?', c: fechaLarga(hoy), ops: baraja([fechaLarga(hoy), DIAS[(dsem + 6) % 7] + ' ' + dia + ' de ' + MESES[mes], DIAS[dsem] + ' ' + otroDia + ' de ' + MESES[mes], DIAS[dsem] + ' ' + dia + ' de ' + MESES[(mes + 11) % 12]], r),
+    pista: 'Hoy es ' + DIAS[dsem] + '. Fíjate en el número y en el mes.'}];
+  const hoyTxt = 'Hoy es ' + fechaLarga(hoy) + '. ';
+  const ru = (p.rutina || []).find(x => x.dia !== DIAS[dsem]) || (p.rutina || [])[0];
+  if (ru) { const k = ((DIAS.indexOf(ru.dia) - dsem + 7) % 7) || 7; const f = masDias(hoy, k);
+    items.push({area: 'Orientación', q: hoyTxt + 'El próximo ' + ru.dia + ' te toca ' + ru.que + '. ¿Qué fecha es?', c: fechaDM(f), ops: baraja([fechaDM(f), fechaDM(masDias(f, -1)), fechaDM(masDias(f, 1)), fechaDM(masDias(f, 7))], r), pista: 'Busca hoy en el calendario y avanza hasta el ' + ru.dia + '.'}); }
+  const quien = (p.rutina && p.rutina[0] && p.rutina[0].dia) || 'domingo'; let cuenta = 0; for (let d = 1; d <= ultimo; d++) if (new Date(hoy.getFullYear(), mes, d).getDay() === DIAS.indexOf(quien)) cuenta++;
+  const qCuenta = {area: 'Orientación', q: '¿Cuántos ' + plural(quien) + ' tiene ' + MESES[mes] + '?', c: String(cuenta), ops: baraja([String(cuenta), String(cuenta - 1), String(cuenta + 1), String(cuenta + 2)], r), pista: 'Cuenta en el calendario la columna del ' + quien + '.'};
+  const h0 = new Date(hoy.getFullYear(), mes, dia, 12); const meta = ultimo - dia >= 3 ? new Date(hoy.getFullYear(), mes, ultimo, 12) : new Date(hoy.getFullYear(), mes + 1, 15, 12);
+  const quedan = Math.round((meta - h0) / 864e5);
+  const qQuedan = {area: 'Orientación', q: hoyTxt + '¿Cuántos días quedan para ' + fechaDM(meta) + '?', c: String(quedan), ops: baraja([quedan, quedan + 2, quedan - 2, quedan + 7].map(String), r), pista: 'Cuenta en el calendario desde mañana hasta ' + fechaDM(meta) + '.'};
+  if (L === 1) {
+    const f7 = masDias(hoy, 7);
+    items.push({area: 'Orientación', q: hoyTxt + '¿Qué fecha será dentro de una semana?', c: fechaDM(f7), ops: baraja([fechaDM(f7), fechaDM(masDias(hoy, 6)), fechaDM(masDias(hoy, 8)), fechaDM(masDias(hoy, 14))], r), pista: 'Una semana son siete días. Busca el mismo día de la semana que viene.'});
+    items.push(qCuenta);
   } else {
-    const pasos = ((p.receta && p.receta.pasos) || ['Llenar la cafetera de agua', 'Poner el café', 'Calentarla en el fuego', 'Servir el café']).slice(0, {mod: 3, leve: 4, dcl: 5}[p.fase] || 4);
-    acts.push({tipo: 'ordenar', area: 'Vida diaria', titulo: 'Cómo se hace ' + ((p.receta && p.receta.nombre) || 'un café'), pasos, mezcla: baraja(pasos, r), por: 'Una receta de su casa: secuencia de pasos tocando en orden' + (p.diag === 'ela' ? ', sin arrastrar.' : '.')});
+    const dj = []; for (let d = 1; d <= ultimo; d++) if (new Date(hoy.getFullYear(), mes, d).getDay() === 4) dj.push(d);
+    items.push({area: 'Orientación', q: 'La revisión es el penúltimo jueves de ' + MESES[mes] + '. ¿Qué día es?', c: 'el ' + dj[dj.length - 2], ops: baraja(['el ' + dj[dj.length - 2], 'el ' + dj[dj.length - 1], 'el ' + dj[dj.length - 3], 'el ' + (dj[dj.length - 2] + 1)], r), pista: 'Busca el último jueves y vuelve una semana atrás.'});
+    items.push(qQuedan);
+    if (L === 3) { const f = masDias(hoy, 42); items.push({area: 'Orientación', q: hoyTxt + '¿Qué fecha será dentro de seis semanas?', c: fechaDM(f), ops: baraja([fechaDM(f), fechaDM(masDias(hoy, 41)), fechaDM(masDias(hoy, 43)), fechaDM(masDias(hoy, 35))], r), pista: 'Seis semanas son 42 días.'}); }
   }
-  // Recuerdo de lo leído
-  const lect = acts.find(x => x.tipo === 'lectura');
-  if (p.fase !== 'mod' && animo !== 'mal') acts.push({tipo: 'preguntas', area: 'Memoria', titulo: '¿Te acuerdas?', intro: 'Al empezar leímos tu historia. Sin volver a leerla:', items: baraja(lect.items, r).slice(0, 2).map(it => ({area: it.area, q: it.q, c: it.c, pista: it.pista, ops: baraja(it.ops, r)})), por: 'Recuerdo diferido: lo leído al principio, al final de la sesión.'});
-  // Acortar en días malos y en fases avanzadas
-  let lista = acts;
-  const maxAct = animo === 'mal' ? 3 : (p.fase === 'mod' || ['hunt', 'psp'].includes(p.diag) ? 4 : 99);
-  if (lista.filter(x => x.tipo !== 'descanso').length > maxAct) {
-    const prio = ['Orientación', 'Memoria', 'Vida diaria', 'Cálculo', 'Lenguaje', 'Atención']; let k = 0; const quedan = new Set();
-    for (const ar of prio) { const x = lista.find(y => y.area === ar && !quedan.has(y)); if (x && k < maxAct) { quedan.add(x); k++; } }
-    lista = lista.filter(x => quedan.has(x) || (x.tipo === 'descanso' && animo !== 'mal'));
+  return {tipo: 'preguntas', clave: 'orient', area: 'Orientación', titulo: 'El día de hoy', intro: 'Contesta tocando la respuesta. Después tendrás el calendario del mes.', calendario: 1, items, por};
+}
+
+function historia(p, L, n, r) {
+  if (L === 0) {
+    const af = (p.aficiones || [])[0] || 'pasear';
+    const texto = p.nombre + ' nació en ' + p.nacimiento + '. Trabajó muchos años de ' + p.oficio + '. Ahora vive en ' + p.barrio + ' y le gusta mucho ' + af + '.';
+    const items = [preguntaOpciones('Memoria', '¿Dónde nació ' + p.nombre + '?', p.nacimiento, PUEBLOS, n, r, 'Empieza por "' + p.nacimiento[0] + '".'),
+      preguntaOpciones('Memoria', '¿De qué trabajó?', p.oficio, a(p, OFICIOS_F, OFICIOS_M), n, r, 'Piensa en lo que hacía cada día en el trabajo.'),
+      preguntaOpciones('Memoria', '¿Qué le gusta mucho?', af, ['jugar a las cartas', 'ir al baile', 'hacer crucigramas', 'ver el fútbol', 'pintar', 'hacer punto'].filter(x => !(p.aficiones || []).includes(x)), n, r, 'Es algo que hace en su tiempo libre.')];
+    return {tipo: 'lectura', clave: 'historia', area: 'Memoria', titulo: 'Tu historia', texto, items, por: 'Recuerdo de un texto corto hecho con su propia vida.'};
   }
-  return lista;
+  const fam = p.familia && p.familia.length ? p.familia : [{nombre: 'Rosa', relacion: 'hija'}];
+  const F1 = fam[0], F2 = fam[1] || fam[0], nombresFam = fam.map(x => x.nombre);
+  const vec = elige(VECINOS.filter(v => !nombresFam.includes(v[0])), r);
+  const dia = elige(['sábado', 'viernes', 'jueves'], r), sal = elige(SALIDAS, r);
+  const comp = baraja(COMPRAS, r).slice(0, L >= 2 ? 4 : 3), noticia = elige(NOTICIAS, r), llamada = elige(LLAMADAS, r), olvido = elige(OLVIDOS, r);
+  const pagoV = L >= 2 ? [12.4, 14.35, 16.8][Math.floor(r() * 3)] : 0;
+  let texto = 'El ' + dia + ' pasado, ' + p.nombre + ' fue ' + alSitio(p.mercado || 'mercado') + ' con ' + F1.nombre + ', su ' + F1.relacion + '. Salieron de casa ' + horaTxt(...sal) + '. Compraron ' + listaY(comp) + (pagoV ? ', y pagaron ' + euros(pagoV) + '.' : '.') +
+    ' En la puerta se encontraron con ' + vec[0] + ', ' + (vec[1] === 'vecina' ? 'una vecina' : 'un vecino') + ' del barrio, que les contó ' + noticia + '. Por la tarde, a las siete, llamó ' + F2.nombre + ', su ' + F2.relacion + ', ' + llamada + '.';
+  if (L >= 2) texto += ' Antes de cenar empezó a llover, y ' + p.nombre + ' se dio cuenta de que se había dejado ' + olvido + ' en el mercado.';
+  const gente = [...new Set([...nombresFam, vec[0], ...NOMBRES.filter(x => !nombresFam.includes(x)).slice(0, 3)])];
+  const variantes = COMPRAS.filter(x => !comp.includes(x));
+  const compOps = [listaY(comp), ...[0, 1, 2].map(i => { const v = comp.slice(); v[i % comp.length] = variantes[i]; return listaY(v); })];
+  const items = [
+    {area: 'Memoria', q: '¿Qué día fue ' + alSitio(p.mercado || 'mercado') + '?', c: 'el ' + dia, ops: opciones('el ' + dia, ['el viernes', 'el sábado', 'el jueves', 'el domingo', 'el lunes'], n, r), pista: 'Fue un día de la semana pasada, antes del domingo.'},
+    {area: 'Memoria', q: '¿Con quién fue?', c: F1.nombre, ops: opciones(F1.nombre, gente, n, r), pista: 'Es de su familia: su ' + F1.relacion + '.'},
+    {area: 'Memoria', q: '¿A qué hora salieron de casa?', c: horaTxt(...sal), ops: opciones(horaTxt(...sal), SALIDAS.map(x => horaTxt(...x)), n, r), pista: 'Fíjate en los minutos: ' + horaTxt(...sal).split(' ').slice(3).join(' ') + '.'},
+    {area: 'Memoria', q: '¿Qué compraron?', c: compOps[0], ops: baraja(compOps.slice(0, n), r), pista: 'Compraron ' + comp[comp.length - 1] + '.'},
+    {area: 'Memoria', q: '¿Qué les contó ' + vec[0] + '?', c: noticia, ops: opciones(noticia, NOTICIAS, n, r), pista: 'Era sobre ' + (noticia.includes('nieta') ? 'su nieta' : 'su nieto') + '.'},
+    {area: 'Memoria', q: '¿Quién llamó por la tarde?', c: F2.nombre, ops: opciones(F2.nombre, gente, n, r), pista: 'Es su ' + F2.relacion + '.'}];
+  if (L >= 2) {
+    items.push({area: 'Memoria', q: '¿Cuánto pagaron en el mercado?', c: euros(pagoV), ops: baraja([pagoV, pagoV + 2, pagoV - 1.1, pagoV + 0.45].map(euros), r), pista: 'Pagaron entre ' + Math.floor(pagoV) + ' y ' + (Math.floor(pagoV) + 1) + ' euros.'});
+    items.push({area: 'Memoria', q: '¿Qué se había dejado en el mercado?', c: olvido, ops: opciones(olvido, OLVIDOS, n, r), pista: 'Se dio cuenta porque empezó a llover.'});
+  }
+  if (L >= 3) items.push({area: 'Memoria', q: '¿Para qué llamó ' + F2.nombre + '?', c: llamada, ops: opciones(llamada, LLAMADAS, n, r), pista: 'Tenía que ver con el fin de semana.'});
+  return {tipo: 'lectura', clave: 'historia', area: 'Memoria', titulo: 'Una semana de ' + p.nombre, texto, items,
+    por: 'Una historia nueva con su gente y su mercado: hay que guardar detalles (día, hora, nombres, compras) y las opciones se parecen entre sí, para que no baste con reconocer lo familiar.'};
+}
+
+function listaCompra(L, r) {
+  const k = {1: 6, 2: 8, 3: 10}[L]; const pares = baraja(PARES, r).slice(0, k);
+  const objetivos = [], distr = []; pares.forEach(par => { const i = r() < .5 ? 0 : 1; objetivos.push(par[i]); distr.push(par[1 - i]); });
+  return [{tipo: 'lista', clave: 'lista', area: 'Memoria', titulo: 'La lista de la compra', lista: objetivos,
+    por: 'Aprender una lista y reconocerla al final de la sesión, después de otras tareas, entre cosas parecidas que no estaban.'},
+    {tipo: 'buscar', clave: 'reclista', area: 'Memoria', titulo: '¿Qué había en la lista de la compra?', instr: 'Toca las ' + k + ' cosas que estaban en la lista. Hay otras parecidas que no estaban.', instrPapel: 'Rodea las ' + k + ' cosas que estaban en la lista. Hay otras parecidas que no estaban.',
+      objetivos, celdas: baraja(objetivos.concat(distr), r), por: 'Recuerdo diferido de la lista del principio, con distractores de la misma categoría.'}];
+}
+
+function atencion(p, L, r) {
+  const set = SETS[p.set] || SETS.casa;
+  if (L >= 2 || (L === 1 && PARKINSONIANOS.includes(p.diag))) {
+    const np = {1: 5, 2: 6, 3: 8}[L]; const pasos = []; for (let i = 0; i < np; i++) pasos.push(String(i + 1), 'ABCDEFGH'[i]);
+    return {tipo: 'ordenar', estilo: 'celdas', clave: 'atencion', area: 'Atención', titulo: 'Números y letras', instr: 'Toca alternando un número y una letra, en orden: 1, A, 2, B, 3, C... hasta el final. Sin prisa.', instrPapel: 'Une con una línea, en orden y alternando: 1, A, 2, B, 3, C... hasta el final.',
+      pasos, mezcla: baraja(pasos, r), por: 'Alternar dos series: atención y cambio de tarea' + (PARKINSONIANOS.includes(p.diag) ? ', que es lo que más cuesta en su enfermedad.' : '.')};
+  }
+  if (L === 0) {
+    const obj = set[0]; const celdas = baraja([...Array(3).fill(obj), ...Array.from({length: 9}, () => elige(set.slice(1), r))], r);
+    return {tipo: 'buscar', clave: 'atencion', area: 'Atención', titulo: 'Busca la palabra', instr: 'Toca todas las veces que aparece la palabra "' + obj + '". Sin prisa.', instrPapel: 'Rodea todas las veces que aparece la palabra "' + obj + '".', objetivos: [obj], celdas, por: 'Atención con palabras de su oficio, sin tiempo.'};
+  }
+  const o1 = set[0], o2 = set[1]; const celdas = baraja([...Array(4).fill(o1), ...Array(4).fill(o2), ...Array.from({length: 22}, () => elige(set.slice(2), r))], r);
+  return {tipo: 'buscar', clave: 'atencion', area: 'Atención', titulo: 'Busca dos palabras', instr: 'Toca todas las veces que aparecen "' + o1 + '" y "' + o2 + '". Las dos a la vez, sin prisa.', instrPapel: 'Rodea todas las veces que aparecen "' + o1 + '" y "' + o2 + '".',
+    objetivos: [o1, o2], celdas, por: 'Atención a dos cosas a la vez, con palabras de su oficio y sin tiempo.'};
+}
+
+function lenguaje(p, L, n, r) {
+  const set = SETS[p.set] || SETS.casa;
+  const pl = w => 'Empieza por "' + w[0] + '".';
+  if (L === 0) {
+    const comida = (p.comidas || ['paella'])[0];
+    const items = [{area: 'Lenguaje', q: '¿Cuál no tiene que ver con el oficio de ' + p.oficio + '?', ops: baraja([comida, ...baraja(set, r).slice(0, n - 1)], r), c: comida, pista: 'Una de ellas se come.'},
+      ...[['caliente', 'frío', ['templado', 'rojo', 'grande']], ['abrir', 'cerrar', ['entrar', 'subir', 'mirar']]].map(([w, o, ot]) => ({area: 'Lenguaje', q: '¿Qué palabra es lo contrario de "' + w + '"?', ops: opciones(o, ot, n, r), c: o, pista: pl(o)}))];
+    return {tipo: 'preguntas', clave: 'lenguaje', area: 'Lenguaje', titulo: 'Palabras', items, por: p.diag === 'app' ? 'Siempre elige entre opciones, con la primera letra como pista.' : 'Vocabulario de su oficio y contrarios sencillos.'};
+  }
+  const j = L === 1 ? 0 : 1; const items = [];
+  const odd = elige(ODD, r); if (L !== 2) items.push({area: 'Lenguaje', q: odd[0], c: odd[1], ops: baraja([odd[1], ...baraja(odd[2], r).slice(0, n - 1)], r), pista: 'Piensa a qué grupo pertenecen las demás.'});
+  const ant = baraja(ANT[j], r); items.push(...ant.slice(0, L === 2 ? 2 : 1).map(([w, o, ot]) => ({area: 'Lenguaje', q: '¿Qué palabra es lo contrario de "' + w + '"?', c: o, ops: opciones(o, ot, n, r), pista: pl(o)})));
+  const def = elige(DEF[j], r); items.push({area: 'Lenguaje', q: def[0], c: def[1], ops: opciones(def[1], def[2], n, r), pista: pl(def[1])});
+  const ref = baraja(REF[j], r).slice(0, L === 3 ? 2 : 1); items.push(...ref.map(([t, c, ot]) => ({area: 'Lenguaje', q: '¿Qué quiere decir "' + t + '"?', c, ops: opciones(c, ot, n, r), pista: 'No se entiende al pie de la letra: piensa qué consejo da.'})));
+  return {tipo: 'preguntas', clave: 'lenguaje', area: 'Lenguaje', titulo: 'Palabras y refranes', items,
+    por: (p.diag === 'app' ? 'Siempre elige entre opciones, con la primera letra como pista. ' : '') + 'Opciones parecidas (pescador y pescadero) y refranes que no se pueden entender al pie de la letra.'};
+}
+
+function calculo(p, L, n, r) {
+  const sitio = 'De compras en el ' + (p.mercado || 'mercado').replace(/^(el|la) /i, '');
+  const num = (v, d) => opciones(euros(v), d.map(euros), n, r);
+  if (L === 0) {
+    const pr = {nar: 2, pan: 1, tom: 3}; const t = pr.tom + pr.pan;
+    return {tipo: 'preguntas', clave: 'calculo', area: 'Cálculo', titulo: sitio, tabla: [['Naranjas', '2 € el kilo'], ['Barra de pan', '1 €'], ['Tomates', '3 € el kilo']], items: [
+      {area: 'Cálculo', q: '¿Cuánto cuestan 2 kilos de naranjas?', ops: num(4, [5, 3.5, 2, 4.5]), c: euros(4), pista: 'Suma el precio de un kilo dos veces.'},
+      {area: 'Cálculo', q: 'Compras 1 kilo de tomates y una barra de pan. ¿Cuánto pagas?', ops: num(t, [t + 1, pr.tom, t - .5]), c: euros(t), pista: 'Suma los dos precios.'},
+      {area: 'Cálculo', q: 'Pagas eso con un billete de 10 €. ¿Cuánto te devuelven?', ops: num(10 - t, [10 - t + 1, 10 - t - .5, t]), c: euros(10 - t), pista: 'Cuenta desde lo que cuesta hasta 10 €.'}], por: 'Cuentas con euros redondos.'};
+  }
+  if (L === 1) {
+    return {tipo: 'preguntas', clave: 'calculo', area: 'Cálculo', titulo: sitio, tabla: [['Naranjas', '1,80 € el kilo'], ['Barra de pan', '1,10 €'], ['Huevos', '2,35 € la docena'], ['Queso', '12 € el kilo']], items: [
+      {area: 'Cálculo', q: '¿Cuánto cuestan 2 kilos de naranjas y una barra de pan?', c: euros(4.7), ops: num(4.7, [4.6, 3.9, 5.7]), pista: 'Primero las naranjas: 1,80 € dos veces.'},
+      {area: 'Cálculo', q: 'Pagas eso con un billete de 10 €. ¿Cuánto te devuelven?', c: euros(5.3), ops: num(5.3, [6.3, 5.7, 4.3]), pista: 'Cuenta desde 4,70 € hasta 10 €.'},
+      {area: 'Cálculo', q: '¿Cuánto cuesta un cuarto de kilo de queso?', c: euros(3), ops: num(3, [4, 2.5, 3.5]), pista: 'Un cuarto es dividir entre cuatro.'},
+      {area: 'Cálculo', q: 'Tienes 5 €. ¿Cuántas barras de pan puedes comprar como mucho?', c: '4 barras', ops: opciones('4 barras', ['3 barras', '5 barras', '6 barras'], n, r), pista: 'Ve sumando 1,10 € hasta que pase de 5 €.'}],
+      por: 'Cuentas con céntimos y de varios pasos, como las de su compra.'};
+  }
+  const items = [
+    {area: 'Cálculo', q: '¿Cuánto cuestan 2 kilos de naranjas, 2 barras de pan y una docena de huevos?', c: euros(8.4), ops: num(8.4, [8.3, 7.4, 9.4]), pista: 'Naranjas 3,70 €; pan 2,30 €; después suma los huevos.'},
+    {area: 'Cálculo', q: 'Pagas eso con un billete de 20 €. ¿Cuánto te devuelven?', c: euros(11.6), ops: num(11.6, [12.6, 11.4, 10.6]), pista: 'Cuenta desde 8,40 € hasta 20 €.'},
+    {area: 'Cálculo', q: '¿Cuánto cuesta un cuarto de kilo de queso?', c: euros(3.4), ops: num(3.4, [3.6, 3.25, 4.4]), pista: 'Divide 13,60 € entre cuatro: primero la mitad y luego otra vez la mitad.'},
+    {area: 'Cálculo', q: 'La botella de aceite tiene un 10 % de descuento. ¿Cuánto cuesta ahora?', c: euros(8.1), ops: num(8.1, [8.9, 8, 7.1]), pista: 'El 10 % de 9 € son 0,90 €.'}];
+  if (L === 3) items.push({area: 'Cálculo', q: 'Yogures: 4 por 2,20 € o 6 por 3 €. ¿Qué paquete sale más barato por yogur?', c: 'El de 6: 0,50 € cada uno', ops: opciones('El de 6: 0,50 € cada uno', ['El de 4: 0,55 € cada uno', 'Salen igual', 'El de 4: 0,50 € cada uno'], n, r), pista: 'Divide el precio entre los yogures de cada paquete.'});
+  return {tipo: 'preguntas', clave: 'calculo', area: 'Cálculo', titulo: sitio, tabla: [['Naranjas', '1,85 € el kilo'], ['Barra de pan', '1,15 €'], ['Huevos', '2,40 € la docena'], ['Queso', '13,60 € el kilo'], ['Aceite', '9 € la botella']], items,
+    por: 'Cuentas de varios pasos con céntimos, cambio de 20 € y descuentos.'};
+}
+
+function vidaDiaria(p, L, n, r) {
+  const fam = p.familia && p.familia.length ? p.familia : [{nombre: 'Rosa', relacion: 'hija'}];
+  if (p.diag === 'dft') {
+    const vec = elige(VECINOS.filter(v => v[1] === 'vecina'), r)[0];
+    const S0 = [[vec + ', tu vecina, te cuenta que su perro ha muerto. ¿Qué haces?', ['Le digo que lo siento y la escucho', 'Le cuento lo que me pasó a mí ayer', 'Me río para quitarle importancia']],
+      ['En la cola del mercado alguien se te cuela. ¿Qué haces?', ['Le digo con calma que estaba yo antes', 'Le grito delante de todos', 'Me voy sin comprar']],
+      [fam[0].nombre + ' llega tarde a comer. ¿Qué le dices?', ['¿Ha pasado algo? Te estábamos esperando', 'Ya no te espero nunca más', 'No le digo nada y me enfado']]];
+    const S1 = [[vec + ', tu vecina, te cuenta que su perro ha muerto. ¿Qué haces?', ['Le digo que lo siento y la escucho', 'Le digo que se compre otro perro pronto', 'Le cambio de tema enseguida para animarla', 'Le digo que ya se le pasará']],
+      ['En la cola del mercado alguien se te cuela. ¿Qué haces?', ['Le digo con calma que estaba yo antes', 'Le pido a la dependienta que no le atienda', 'Me quejo en voz alta a los de la cola', 'Me cuelo yo también delante de otro']],
+      [fam[0].nombre + ' llega tarde a comer y la comida se ha enfriado. ¿Qué haces?', ['Le pregunto si ha pasado algo y caliento la comida', 'Le digo que la próxima vez no le espero', 'Empiezo a comer sin esperar a nadie', 'Le sirvo la comida fría para que aprenda']],
+      ['En una comida familiar, alguien cuenta algo triste. ¿Qué haces?', ['Escucho y espero para hablar', 'Cuento un chiste para cambiar de tema', 'Me levanto de la mesa', 'Pongo la televisión']]];
+    const S_ = L === 0 ? S0 : S1.slice(0, L === 1 ? 3 : 4);
+    return [{tipo: 'preguntas', clave: 'vida', area: 'Vida diaria', titulo: '¿Qué harías?', items: S_.map(([q, ops]) => ({area: 'Vida diaria', q, c: ops[0], ops: baraja(ops.slice(0, n), r), pista: 'Piensa en cómo se siente la otra persona y en qué haría que todo acabara bien.'})),
+      por: 'Situaciones de trato con los demás' + (L ? ' en las que ninguna opción es absurda' : '') + ', con una pausa antes de comprobar.'}];
+  }
+  const todos = (p.receta && p.receta.pasos && p.receta.pasos.length >= 3) ? p.receta.pasos : ['Llenar la cafetera de agua', 'Poner el café', 'Calentarla en el fuego', 'Servir el café'];
+  const pasos = todos.slice(-(L === 0 ? 4 : L === 1 ? 6 : 8));
+  const sobra = L === 0 ? null : elige(PASOS_AJENOS.filter(x => !todos.includes(x)), r);
+  const nombre = (p.receta && p.receta.nombre) || 'un café';
+  return [{tipo: 'ordenar', clave: 'vida', area: 'Vida diaria', titulo: 'Cómo se hace ' + nombre, instr: sobra ? 'Toca los pasos en el orden en que se hacen. Hay uno que no es de esta receta: déjalo.' : 'Toca los pasos en el orden en que se hacen.',
+    instrPapel: sobra ? 'Numera los pasos en orden y tacha el que no es de esta receta.' : 'Numera los pasos en el orden en que se hacen.',
+    pasos, sobra, mezcla: baraja(sobra ? pasos.concat(sobra) : pasos, r), por: 'Una receta de su casa: secuencia de pasos' + (sobra ? ' con uno que sobra' : '') + (p.diag === 'ela' ? ', tocando, sin arrastrar.' : '.')}];
+}
+
+function organizar(p, L, n, r) {
+  const fam = p.familia && p.familia.length ? p.familia : [{nombre: 'Rosa', relacion: 'hija'}];
+  const F2 = fam[1] || fam[0];
+  const items = [{area: 'Vida diaria', q: F2.nombre + ' viene a comer el domingo a las dos. Preparar la comida lleva una hora y diez minutos. ¿A qué hora tienes que empezar como muy tarde?', c: 'a las 12:50', ops: opciones('a las 12:50', ['a las 13:10', 'a las 13:50', 'a las 12:10'], n, r), pista: 'Cuenta hacia atrás desde las dos: primero una hora y después diez minutos.'}];
+  if (p.diag === 'park') {
+    items.push(L === 1 ? {area: 'Vida diaria', q: 'Tomas las pastillas del Parkinson a las 8, a las 12, a las 16 y a las 20. Ahora son las 13:30. ¿Cuál es la próxima?', c: 'la de las 16', ops: opciones('la de las 16', ['la de las 12', 'la de las 20', 'la de las 14'], n, r), pista: 'La de las 12 ya ha pasado.'}
+      : {area: 'Vida diaria', q: 'Tomas las pastillas del Parkinson cada 4 horas, de las 8 a las 20. Ahora son las 13:30. ¿Cuántas te quedan hoy?', c: '2', ops: opciones('2', ['1', '3', '4'], n, r), pista: 'Las tomas son a las 8, 12, 16 y 20. ¿Cuáles faltan?'});
+  } else {
+    items.push(L === 1 ? {area: 'Vida diaria', q: 'Tomas una pastilla a las 9 de la mañana y otra 12 horas después. ¿A qué hora es la segunda?', c: 'a las 21:00', ops: opciones('a las 21:00', ['a las 20:00', 'a las 12:00', 'a las 19:00'], n, r), pista: 'Cuenta 12 horas desde las 9 de la mañana.'}
+      : {area: 'Vida diaria', q: 'Tomas una pastilla cada 8 horas y la primera es a las 7 de la mañana. ¿A qué hora es la tercera?', c: 'a las 23:00', ops: opciones('a las 23:00', ['a las 15:00', 'a las 21:00', 'a las 22:00'], n, r), pista: 'La segunda es a las 15:00.'});
+  }
+  const ru = (p.rutina || []).find(x => /^ir /.test(x.que));
+  if (L >= 2 && ru) items.push({area: 'Vida diaria', q: 'El ' + ru.dia + ' tienes que ' + ru.que + ' a las 10, y el médico te da cita ese mismo día a las 10:30. ¿Qué haces?', c: 'Llamo para cambiar una de las dos citas',
+    ops: opciones('Llamo para cambiar una de las dos citas', ['Voy a las dos y llego tarde a la segunda', 'No voy a ninguna de las dos', 'Voy al médico sin avisar a nadie'], n, r), pista: 'Piensa en lo que haría que no se pierda ninguna.'});
+  return {tipo: 'preguntas', clave: 'organizar', area: 'Vida diaria', titulo: 'Organizar el día', items, por: 'Planificar con su propia semana: horas, medicación y citas.' + (p.diag === 'park' ? ' En el Parkinson, el horario de las tomas es una tarea de todos los días.' : '')};
+}
+
+// ---------------------------------------------------------------- Generador de la sesión
+function generar(p, animo) {
+  const r = rng(p.id + '|' + hoyISO() + '|' + animo + '|' + p.fase + p.estudios + p.diag);
+  const L = nivel(p, animo), n = nOps(L), hoy = new Date();
+  const acts = [orientacion(p, L, n, r, hoy)];
+  const lista = L >= 1 ? listaCompra(L, r) : null;
+  if (lista) acts.push(lista[0]);
+  const hist = historia(p, L, n, r); acts.push(hist);
+  if (p.foto && FOTOS[p.foto]) {
+    const F = FOTOS[p.foto];
+    if (L === 0) acts.push({tipo: 'preguntas', clave: 'foto', area: 'Memoria', titulo: 'Una foto de tu vida', foto: p.foto, pieFoto: p.fotoTexto, items: [{area: 'Memoria', q: F.q, ops: opciones(F.ok, F.otras, n, r), c: F.ok, pista: 'Mira bien la foto.'}], conversa: '¿Qué te recuerda? Cuéntaselo a quien te acompaña.', por: 'Reminiscencia con una foto que aporta la familia. En la demo son fotos libres.'});
+    else acts.push({tipo: 'foto', clave: 'foto', area: 'Memoria', titulo: 'Una foto de tu vida', foto: p.foto, pieFoto: p.fotoTexto, conversa: 'Cuéntale a quien te acompaña qué es, dónde está, con quién ibas y qué recuerdas de ese tiempo.', por: 'Reminiscencia para hablar, sin puntuar. En la demo son fotos libres; en la real, las aporta la familia.'});
+  }
+  if (p.diag === 'em' && animo !== 'mal') acts.push({tipo: 'descanso', clave: 'descanso'});
+  acts.push(atencion(p, L, r), lenguaje(p, L, n, r), calculo(p, L, n, r), ...vidaDiaria(p, L, n, r));
+  if (L >= 1) acts.push(organizar(p, L, n, r));
+  if (L >= 1) acts.push({tipo: 'preguntas', clave: 'recuerdo', area: 'Memoria', titulo: '¿Te acuerdas?', intro: 'Al principio leíste lo que hizo ' + p.nombre + ' la semana pasada. Sin volver a leerlo:',
+    items: baraja(hist.items, r).slice(0, 2).map(it => ({area: it.area, q: it.q, c: it.c, pista: it.pista, ops: baraja(it.ops, r)})), por: 'Recuerdo diferido de la historia, al final de la sesión.'});
+  if (lista) acts.push(lista[1]);
+  // Sesiones más cortas: mal día, nivel 1 de 4, Huntington y parálisis supranuclear
+  const maxAct = animo === 'mal' ? 4 : (L === 0 || ['hunt', 'psp'].includes(p.diag) ? 5 : 99);
+  if (maxAct === 99) return acts;
+  const prio = ['orient', 'historia', 'vida', 'calculo', 'atencion', 'lenguaje', 'organizar', 'foto'];
+  const quedan = new Set(prio.filter(k => acts.some(x => x.clave === k)).slice(0, maxAct));
+  return acts.filter(x => quedan.has(x.clave) || (x.clave === 'descanso'));
 }
 
 // ---------------------------------------------------------------- Sesión en curso
@@ -361,7 +565,7 @@ function vistaSesion(id) {
     const q = p.diag === 'em' ? ['¿Cuánto cansancio notas ahora?', ['Poco', 'Algo', 'Mucho']] : p.diag === 'lewy' ? ['¿Cómo es hoy el día?', ['Bueno', 'Regular', 'Malo']] : ['¿Cómo te encuentras hoy?', ['Bien', 'Regular', a(p, 'Cansada', 'Cansado')]];
     return marco(`<div class="panel"><h2>Hola, ${esc(p.nombre)}</h2><p>${q[0]}</p>
       <div class="ops">${q[1].map((o, k) => `<button class="op" data-animo="${['bien', 'regular', 'mal'][k]}">${o}</button>`).join('')}</div>
-      <p class="por">${p.diag === 'em' ? 'Con mucho cansancio la sesión se acorta y se hace con menos opciones.' : p.diag === 'lewy' ? 'En los días malos la sesión se acorta: los síntomas fluctúan.' : 'Si está muy cansada o cansado, la sesión se acorta y se hace más fácil.'}</p></div>`);
+      <p class="por">${p.diag === 'em' ? 'Con mucho cansancio la sesión baja un nivel y se acorta.' : p.diag === 'lewy' ? 'En los días malos la sesión baja un nivel y se acorta: los síntomas fluctúan.' : 'Si está muy cansada o cansado, la sesión baja un nivel y se acorta.'}</p></div>`);
   }
   if (S.i >= S.acts.length) return marco(vistaFinSesion(p));
   const A = S.acts[S.i];
@@ -370,16 +574,20 @@ function vistaSesion(id) {
 
 function pintarActividad(p, A) {
   const cab = (A.area ? `<div class="area">${esc(A.area)}</div>` : '') + `<h2>${esc(A.titulo || '')}</h2>` + (A.por ? `<p class="por">Por qué así: ${esc(A.por)}</p>` : '');
+  const fotoHTML = () => `<img class="foto" src="${FOTOS[A.foto].src}" alt=""><p class="pie">${esc(A.pieFoto || '')}<br>Foto de la demo: ${esc(FOTOS[A.foto].cred)}, Wikimedia Commons.</p>`;
   if (A.tipo === 'descanso') return `<div class="area">Descanso</div><h2>Un descanso de cinco minutos</h2><p>Bebe un poco de agua y estira las piernas. Seguimos cuando quieras.</p>
     <p class="por">Por qué así: en la esclerosis múltiple la fatiga cognitiva es frecuente; la sesión se hace en dos partes.</p><div class="siguiente"><button class="btn grande" data-sig>Seguir</button></div>`;
-  if (A.tipo === 'lectura' && !A.leido) return cab + `<p>Lee despacio, dos veces. Después te haré unas preguntas.</p><div class="lectura">${esc(A.texto)}</div>
+  if (A.tipo === 'lista') return cab + `<p>Lee la lista despacio, dos veces. Al final de la sesión te preguntaré qué había.</p><ul class="lista-compra">${A.lista.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <div class="siguiente"><button class="btn grande" data-sig>Ya la he leído</button></div>`;
+  if (A.tipo === 'foto') return cab + fotoHTML() + `<p class="msg ver">${esc(A.conversa)}</p><div class="siguiente"><button class="btn grande" data-sig>Seguir</button></div>`;
+  if (A.tipo === 'lectura' && !A.leido) return cab + `<p>Lee despacio, dos veces. Después te haré unas preguntas y ya no verás el texto.</p><div class="lectura">${esc(A.texto)}</div>
     <div class="siguiente"><button class="btn grande" data-leido>Ya lo he leído</button></div>`;
   if (A.tipo === 'preguntas' || A.tipo === 'lectura') {
     A.k = A.k || 0; const it = A.items[A.k]; it.estado = it.estado || {ayudas: 0, fin: false, sel: null};
     let h = cab;
-    if (A.foto) h += `<img class="foto" src="${FOTOS[A.foto].src}" alt=""><p class="pie">${esc(A.pieFoto || '')}<br>Foto de la demo: ${esc(FOTOS[A.foto].cred)}, Wikimedia Commons.</p>`;
-    if (A.tabla && A.k === 0) h += `<table class="resumen" style="max-width:460px;margin:8px 0"><tbody>${A.tabla.map(([x, y]) => `<tr><td>${esc(x)}</td><td><b>${esc(y)}</b></td></tr>`).join('')}</tbody></table>`;
-    else if (A.tabla) h += `<p class="muted">${A.tabla.map(([x, y]) => esc(x) + ': ' + esc(y)).join('; ')}</p>`;
+    if (A.foto) h += fotoHTML();
+    if (A.tabla) h += `<table class="resumen precios"><tbody>${A.tabla.map(([x, y]) => `<tr><td>${esc(x)}</td><td><b>${esc(y)}</b></td></tr>`).join('')}</tbody></table>`;
+    if (A.calendario && A.k >= A.calendario) h += calendarioHTML(new Date());
     if (A.intro && A.k === 0) h += `<p>${esc(A.intro)}</p>`;
     h += `<p class="pregunta">${A.items.length > 1 ? (A.k + 1) + ' de ' + A.items.length + '. ' : ''}${esc(it.q)}</p><div class="ops">`;
     h += it.ops.map(o => { let c = ''; if (it.estado.fin && o === it.c) c = 'ok'; else if (it.estado.malas && it.estado.malas.includes(o)) c = 'mal'; else if (it.estado.sel === o) c = 'sel';
@@ -393,8 +601,9 @@ function pintarActividad(p, A) {
   }
   if (A.tipo === 'buscar') {
     A.marca = A.marca || A.celdas.map(() => false); A.est = A.est || {ayudas: 0, fin: false, rev: false};
-    let h = cab + `<p>Toca todas las veces que aparece la palabra <b>"${esc(A.objetivo)}"</b>. Sin prisa.</p><div class="rejilla">`;
-    h += A.celdas.map((w, k) => { let c = A.marca[k] ? 'marca' : ''; if (A.est.rev) c = A.marca[k] && w === A.objetivo ? 'bien' : !A.marca[k] && w === A.objetivo ? 'falta' : A.marca[k] ? 'sobra' : '';
+    const es = w => A.objetivos.includes(w);
+    let h = cab + `<p>${esc(A.instr)}</p><div class="rejilla">`;
+    h += A.celdas.map((w, k) => { let c = A.marca[k] ? 'marca' : ''; if (A.est.rev) c = A.marca[k] && es(w) ? 'bien' : !A.marca[k] && es(w) ? 'falta' : A.marca[k] ? 'sobra' : '';
       return `<button class="celda ${c}" data-celda="${k}" ${A.est.fin ? 'disabled' : ''}>${esc(w)}</button>`; }).join('') + '</div>';
     if (A.est.msg) h += `<div class="msg ${A.est.msgc}">${esc(A.est.msg)}</div>`;
     h += `<div class="siguiente">${A.est.fin ? '<button class="btn grande" data-sig>Siguiente</button>' : '<button class="btn grande" id="terminar">He terminado</button>'}</div>`;
@@ -402,13 +611,26 @@ function pintarActividad(p, A) {
   }
   if (A.tipo === 'ordenar') {
     A.hechos = A.hechos || []; A.est = A.est || {ayudas: 0, errores: 0, fallosPaso: 0, fin: false};
-    let h = cab + `<p>Toca los pasos en el orden en que se hacen.</p><ol class="orden">${A.hechos.map(x => `<li>${esc(x)}</li>`).join('')}</ol><div class="ops">`;
-    h += A.mezcla.filter(x => !A.hechos.includes(x)).map(x => `<button class="op ${A.est.malo === x ? 'mal' : ''}" data-paso="${esc(x)}">${esc(x)}</button>`).join('') + '</div>';
+    let h = cab + `<p>${esc(A.instr || 'Toca los pasos en el orden en que se hacen.')}</p>`;
+    if (A.estilo === 'celdas') {
+      h += `<p class="muted">Llevas: ${A.hechos.length ? A.hechos.map(esc).join(' - ') : 'ninguno'}</p><div class="rejilla secuencia">`;
+      h += A.mezcla.map(x => { const hecho = A.hechos.includes(x); return `<button class="celda ${hecho ? 'bien' : A.est.malo === x ? 'sobra' : ''}" data-paso="${esc(x)}" ${hecho || A.est.fin ? 'disabled' : ''}>${esc(x)}</button>`; }).join('') + '</div>';
+    } else {
+      h += `<ol class="orden">${A.hechos.map(x => `<li>${esc(x)}</li>`).join('')}</ol><div class="ops">`;
+      h += A.mezcla.filter(x => !A.hechos.includes(x)).map(x => `<button class="op ${A.est.malo === x || (A.est.fin && x === A.sobra) ? 'mal' : ''}" data-paso="${esc(x)}" ${A.est.fin ? 'disabled' : ''}>${esc(x)}</button>`).join('') + '</div>';
+    }
     if (A.est.msg) h += `<div class="msg ${A.est.msgc}">${esc(A.est.msg)}</div>`;
     if (A.est.fin) h += `<div class="siguiente"><button class="btn grande" data-sig>Siguiente</button></div>`;
     return h;
   }
   return cab;
+}
+
+function pistaOrden(A, x) {
+  if (A.sobra && x === A.sobra) return 'Ese paso no es de esta receta.';
+  const ult = A.hechos[A.hechos.length - 1], toca = A.pasos[A.hechos.length];
+  if (A.estilo === 'celdas') return (ult ? 'Vas por ' + (/\d/.test(ult) ? 'el ' : 'la ') + ult + '. ' : '') + (/\d/.test(toca) ? 'Ahora toca un número.' : 'Ahora toca una letra.');
+  return ult ? 'Piensa qué se hace justo después de "' + ult + '".' : 'Piensa qué se hace lo primero de todo.';
 }
 
 function vistaFinSesion(p) {
@@ -535,15 +757,20 @@ function vistaPapel(id) {
   const hojas = acts.filter(A => A.tipo !== 'descanso').map(A => { n++;
     let h = `<div class="area">${esc(A.area)}</div><h2>${n}. ${esc(A.titulo)}</h2>`;
     if (A.foto) h += `<img class="foto" style="max-width:300px" src="${FOTOS[A.foto].src}" alt=""><p class="pie">${esc(A.pieFoto || '')} Foto: ${esc(FOTOS[A.foto].cred)}, Wikimedia Commons.</p>`;
+    if (A.tipo === 'foto') h += `<p>${esc(A.conversa)}</p>`;
+    if (A.tipo === 'lista') h += `<p><i>Lee la lista dos veces y tápala. Al final de la sesión hay que reconocerla.</i></p><ul class="lista-compra">${A.lista.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
     if (A.tipo === 'lectura') h += `<p><i>Lee despacio, dos veces, y tapa el texto antes de contestar.</i></p><div class="lectura" style="font-size:18px">${esc(A.texto)}</div>`;
     if (A.tabla) h += `<p>${A.tabla.map(([x, y]) => esc(x) + ': <b>' + esc(y) + '</b>').join('; ')}</p>`;
+    if (A.calendario) h += calendarioHTML(hoy);
+    if (A.intro && A.clave !== 'orient') h += `<p>${esc(A.intro)}</p>`;
     if (A.items) h += A.items.map((it, k) => `<p class="pregunta">${k + 1}. ${esc(it.q)}</p><div class="papel-ops">${it.ops.map(caja).join('')}</div>`).join('');
-    if (A.tipo === 'buscar') h += `<p>Rodea todas las veces que aparece "${esc(A.objetivo)}".</p><p style="font-size:20px;letter-spacing:.04em;line-height:2">${A.celdas.map(esc).join('&nbsp;&nbsp;&nbsp; ')}</p>`;
-    if (A.tipo === 'ordenar') h += `<p>Numera los pasos en el orden en que se hacen.</p>${A.mezcla.map(x => `<p><span class="casilla" style="width:28px"></span>${esc(x)}</p>`).join('')}`;
+    if (A.tipo === 'buscar') h += `<p>${esc(A.instrPapel || A.instr)}</p><p style="font-size:20px;letter-spacing:.04em;line-height:2">${A.celdas.map(esc).join('&nbsp;&nbsp;&nbsp; ')}</p>`;
+    if (A.tipo === 'ordenar' && A.estilo === 'celdas') h += `<p>${esc(A.instrPapel)}</p><p style="font-size:24px;letter-spacing:.1em;line-height:2.4">${A.mezcla.map(esc).join('&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ')}</p>`;
+    else if (A.tipo === 'ordenar') h += `<p>${esc(A.instrPapel || 'Numera los pasos en el orden en que se hacen.')}</p>${A.mezcla.map(x => `<p><span class="casilla" style="width:28px"></span>${esc(x)}</p>`).join('')}`;
     return h; });
   return `<div class="fila no-print" style="margin-bottom:14px"><a class="btn o s" href="#/persona/${p.id}">Volver</a>${botonImprimir('Imprimir', 's')}
     <span class="muted">La misma sesión de hoy, para hacerla en papel. ${p.escritura !== 'si' ? 'Quien acompaña marca lo que la persona señale.' : ''}</span></div>
-  <div class="papel-hoja"><h1 style="margin-top:0">Sesión de ${esc(p.nombre)}</h1><p class="muted">${fechaLarga(hoy)}. ${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}.</p>${hojas.join('<hr style="border:0;border-top:1px solid #ddd5e8;margin:18px 0">')}</div>`;
+  <div class="papel-hoja"><h1 style="margin-top:0">Sesión de ${esc(p.nombre)}</h1><p class="muted">${fechaLarga(hoy)}. ${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}. ${esc(NIVEL_TXT[nivel(p)].split(':')[0])}.</p>${hojas.join('<hr style="border:0;border-top:1px solid #ddd5e8;margin:18px 0">')}</div>`;
 }
 
 function vistaComo() {
@@ -555,13 +782,15 @@ function vistaComo() {
   </div>
   <div class="grid g2" style="margin-top:16px">
     <div class="card"><h2>Adaptado a cada enfermedad</h2><ul class="lista">
-      <li><b>Alzheimer:</b> orientación y recuerdos de su vida en cada sesión; pista antes de la respuesta.</li>
+      <li><b>Alzheimer:</b> orientación con el calendario y recuerdos de su vida en cada sesión; pista antes de la respuesta.</li>
+      <li><b>Parkinson:</b> más atención y planificación (números y letras alternados, el horario de la medicación) y, en memoria, opciones muy parecidas entre sí.</li>
       <li><b>Esclerosis múltiple:</b> sesión en dos partes y pregunta por el cansancio al empezar.</li>
       <li><b>ELA:</b> todo se contesta tocando, sin escribir ni arrastrar.</li>
       <li><b>Demencia frontotemporal:</b> situaciones de trato con los demás y una pausa antes de comprobar.</li>
       <li><b>Cuerpos de Lewy:</b> pantallas limpias y sesiones más cortas en los días malos.</li>
       <li><b>Afasia progresiva primaria:</b> siempre opciones, con la primera letra como pista.</li></ul></div>
-    <div class="card"><h2>Lo que no hace</h2><p>No diagnostica, no valora la evolución clínica y no sustituye a los profesionales que atienden a la persona. Es material de estimulación cognitiva.</p>
+    <div class="card"><h2>Cuatro niveles</h2><p>El nivel sale de la fase (demencia moderada, demencia leve, deterioro cognitivo leve) y sube uno con estudios medios o superiores. Un mal día baja uno. En el nivel de demencia leve: calendario del mes, una historia nueva de seis frases con preguntas de detalle, una lista de la compra que se reconoce al final, cuentas con céntimos, refranes y recetas con un paso que sobra.</p>
+      <h2 style="margin-top:16px">Lo que no hace</h2><p>No diagnostica, no valora la evolución clínica y no sustituye a los profesionales que atienden a la persona. Es material de estimulación cognitiva.</p>
       <h2 style="margin-top:16px">Datos</h2><p>En esta demo todo es inventado y se queda en tu navegador. En la versión real, los datos se guardarían en servidores de la Unión Europea, con el consentimiento de la persona o de quien la representa y un contrato con cada centro.</p>
       <p class="muted">Fotos de la demo, de Wikimedia Commons: ${Object.values(FOTOS).map(f => esc(f.cred)).join('; ')}.</p></div></div>
   <p style="margin-top:20px"><a class="btn y" href="#/personas">Probar con las personas de ejemplo</a></p>`;
@@ -600,19 +829,21 @@ document.addEventListener('click', ev => {
   if (t.id === 'comprobar') { const A = S.acts[S.i]; const it = A.items[A.k]; if (it.estado.sel != null) { it.estado.confirmar = true; evaluar(A, it, it.estado.sel); } return; }
   if (t.dataset.celda !== undefined) { const A = S.acts[S.i]; A.marca[+t.dataset.celda] = !A.marca[+t.dataset.celda]; render(); return; }
   if (t.id === 'terminar') {
-    const A = S.acts[S.i]; const tot = A.celdas.filter(w => w === A.objetivo).length; const bien = A.celdas.filter((w, k) => A.marca[k] && w === A.objetivo).length; const sobra = A.celdas.filter((w, k) => A.marca[k] && w !== A.objetivo).length;
-    if (bien === tot && sobra === 0) { A.est.fin = true; A.est.rev = true; A.est.msg = A.est.ayudas ? 'Eso es. Con ayuda también vale.' : '¡Muy bien! Las has encontrado todas.'; A.est.msgc = 'ok'; registrar('Atención', A.est.ayudas === 0, A.est.ayudas); }
-    else if (A.est.ayudas === 0) { A.est.ayudas = 1; A.est.msg = (tot - bien > 0 ? 'Te ' + (tot - bien === 1 ? 'falta 1' : 'faltan ' + (tot - bien)) + '. ' : '') + (sobra ? 'Hay ' + sobra + ' que no ' + (sobra === 1 ? 'es' : 'son') + ' "' + A.objetivo + '". ' : '') + 'Mira otra vez, fila a fila.'; A.est.msgc = 'pista'; }
-    else { A.est.ayudas = 2; A.est.fin = true; A.est.rev = true; A.est.msg = 'En amarillo, las que faltaban. Lo hacemos juntos la próxima vez.'; A.est.msgc = 'ver'; registrar('Atención', false, 2); }
+    const A = S.acts[S.i]; const es = w => A.objetivos.includes(w);
+    const tot = A.celdas.filter(es).length, bien = A.celdas.filter((w, k) => A.marca[k] && es(w)).length, sobra = A.celdas.filter((w, k) => A.marca[k] && !es(w)).length;
+    if (bien === tot && sobra === 0) { A.est.fin = true; A.est.rev = true; A.est.msg = A.est.ayudas ? 'Eso es. Con ayuda también vale.' : '¡Muy bien! Las has encontrado todas.'; A.est.msgc = 'ok'; registrar(A.area, A.est.ayudas === 0, A.est.ayudas); }
+    else if (A.est.ayudas === 0) { A.est.ayudas = 1; A.est.msg = (tot - bien > 0 ? 'Te ' + (tot - bien === 1 ? 'falta 1' : 'faltan ' + (tot - bien)) + '. ' : '') + (sobra ? (sobra === 1 ? 'Hay 1 marcada que no va. ' : 'Hay ' + sobra + ' marcadas que no van. ') : '') + (A.clave === 'reclista' ? 'Piensa en la lista del principio.' : 'Mira otra vez, fila a fila.'); A.est.msgc = 'pista'; }
+    else { A.est.ayudas = 2; A.est.fin = true; A.est.rev = true; A.est.msg = 'En verde, las que estaban bien; en amarillo, las que faltaban; en rojo, las que no iban.'; A.est.msgc = 'ver'; registrar(A.area, false, 2); }
     render(); return;
   }
   if (t.dataset.paso !== undefined) {
-    const A = S.acts[S.i]; const x = t.dataset.paso; const toca = A.pasos[A.hechos.length];
+    const A = S.acts[S.i]; if (A.est.fin) return; const x = t.dataset.paso; const toca = A.pasos[A.hechos.length];
+    if (A.hechos.includes(x)) return;
     if (x === toca) { A.hechos.push(x); A.est.malo = null; A.est.fallosPaso = 0; A.est.msg = ''; }
     else { A.est.errores++; A.est.fallosPaso++; A.est.ayudas++; A.est.malo = x;
-      if (A.est.fallosPaso >= 2) { A.hechos.push(toca); A.est.fallosPaso = 0; A.est.malo = null; A.est.msg = 'El paso que tocaba era: "' + toca + '".'; A.est.msgc = 'ver'; }
-      else { A.est.msg = A.hechos.length ? 'Piensa qué se hace justo después de "' + A.hechos[A.hechos.length - 1] + '".' : 'Piensa qué se hace lo primero de todo.'; A.est.msgc = 'pista'; } }
-    if (A.hechos.length === A.pasos.length) { A.est.fin = true; A.est.msg = A.est.errores ? 'Ya está. Con ayuda también vale.' : '¡Muy bien! Todo en orden.'; A.est.msgc = 'ok'; registrar('Vida diaria', A.est.errores === 0, A.est.ayudas); }
+      if (A.est.fallosPaso >= 2) { A.hechos.push(toca); A.est.fallosPaso = 0; A.est.malo = null; A.est.msg = 'Tocaba: "' + toca + '".'; A.est.msgc = 'ver'; }
+      else { A.est.msg = pistaOrden(A, x); A.est.msgc = 'pista'; } }
+    if (A.hechos.length === A.pasos.length) { A.est.fin = true; A.est.msg = (A.est.errores ? 'Ya está. Con ayuda también vale.' : '¡Muy bien! Todo en orden.') + (A.sobra ? ' El paso que sobraba era "' + A.sobra + '".' : ''); A.est.msgc = 'ok'; registrar(A.area, A.est.errores === 0, A.est.ayudas); }
     render(); return;
   }
   if (t.id === 'guardarSesion') { const p = persona(S.id); const r_ = S.resumen; r_.nota = ($('#nota') || {}).value || ''; p.historial.push(r_); guardar(); const id = S.id; S = null; ir('#/registro/' + id); return; }
