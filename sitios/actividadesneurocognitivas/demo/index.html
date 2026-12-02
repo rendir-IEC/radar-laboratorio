@@ -346,7 +346,7 @@ function generar(p, animo) {
 
 // ---------------------------------------------------------------- Sesión en curso
 let S = null; // {p, acts, i, sub, res:[], inicio, animo, prof}
-function iniciarSesion(id) { S = {id, i: -1, res: [], inicio: Date.now(), animo: null, prof: false, nota: ''}; location.hash = '#/sesion/' + id; }
+function iniciarSesion(id) { S = {id, i: -1, res: [], inicio: Date.now(), animo: null, prof: false, nota: ''}; ir('#/sesion/' + id); }
 function registrar(area, ok, ayudas) { S.res.push({area, ok, ayudas}); }
 
 function vistaSesion(id) {
@@ -455,6 +455,7 @@ function vistaPersonas() {
   <p class="muted" style="margin-top:22px"><button class="btn o s" id="reiniciar">Volver a los datos de ejemplo</button></p>`;
 }
 
+const botonImprimir = (txt, cls) => ARRIBA ? `<button class="btn ${cls}" data-imprimir>${txt}</button>` : `<span class="muted">${txt}: desde esta vista no se puede imprimir; en la web sí.</span>`;
 function campo(etq, nombre, valor, tipo = 'text', extra = '') { return `<label class="campo">${etq}<input type="${tipo}" data-f="${nombre}" value="${esc(valor)}" ${extra}></label>`; }
 function sel(etq, nombre, valor, mapa) { return `<label class="campo">${etq}<select data-f="${nombre}">${Object.entries(mapa).map(([k, v]) => `<option value="${k}" ${k === valor ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>`; }
 function area(etq, nombre, valor, ph) { const filas = Math.max(3, String(valor || '').split('\n').length + 1); return `<label class="campo">${etq}<textarea rows="${filas}" data-f="${nombre}" placeholder="${esc(ph || '')}">${esc(valor)}</textarea></label>`; }
@@ -521,7 +522,7 @@ function vistaRegistro(id) {
   const pct = x => { let ok = 0, t = 0; Object.values(x.areas).forEach(v => { ok += v[0]; t += v[1]; }); return t ? Math.round(100 * ok / t) + '%' : '-'; };
   return `<p class="muted no-print"><a href="#/personas">Personas</a> / <a href="#/persona/${p.id}">${esc(p.nombre)}</a> / Registro</p>
   <h1>Registro de ${esc(p.nombre)}</h1><p class="sub">${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}. ${h.length} sesiones. Es un registro de lo que hace en cada sesión, no una valoración clínica: los cambios se comentan con su equipo.</p>
-  <div class="fila no-print" style="margin-bottom:16px"><button class="btn" data-empezar="${p.id}">Empezar sesión</button><button class="btn o" onclick="window.print()">Imprimir informe para la familia</button></div>
+  <div class="fila no-print" style="margin-bottom:16px"><button class="btn" data-empezar="${p.id}">Empezar sesión</button>${botonImprimir('Imprimir informe para la familia', 'o')}</div>
   <div class="card"><h2>Respuestas sin ayuda, por semana</h2>${grafica(h)}</div>
   <div class="card" style="margin-top:16px"><h2>Sesiones</h2><div class="tabla"><table><thead><tr><th>Fecha</th><th>Cómo llegó</th><th>Minutos</th><th>Sin ayuda</th><th>Ayudas</th><th>Observación</th></tr></thead><tbody>
     ${h.slice().reverse().map(x => `<tr><td>${fechaCorta(x.fecha)}</td><td>${esc(x.animo)}</td><td>${x.duracion}</td><td>${pct(x)}</td><td>${x.ayudas}</td><td>${esc(x.nota || '')}</td></tr>`).join('')}</tbody></table></div></div>`;
@@ -540,7 +541,7 @@ function vistaPapel(id) {
     if (A.tipo === 'buscar') h += `<p>Rodea todas las veces que aparece "${esc(A.objetivo)}".</p><p style="font-size:20px;letter-spacing:.04em;line-height:2">${A.celdas.map(esc).join('&nbsp;&nbsp;&nbsp; ')}</p>`;
     if (A.tipo === 'ordenar') h += `<p>Numera los pasos en el orden en que se hacen.</p>${A.mezcla.map(x => `<p><span class="casilla" style="width:28px"></span>${esc(x)}</p>`).join('')}`;
     return h; });
-  return `<div class="fila no-print" style="margin-bottom:14px"><a class="btn o s" href="#/persona/${p.id}">Volver</a><button class="btn s" onclick="window.print()">Imprimir</button>
+  return `<div class="fila no-print" style="margin-bottom:14px"><a class="btn o s" href="#/persona/${p.id}">Volver</a>${botonImprimir('Imprimir', 's')}
     <span class="muted">La misma sesión de hoy, para hacerla en papel. ${p.escritura !== 'si' ? 'Quien acompaña marca lo que la persona señale.' : ''}</span></div>
   <div class="papel-hoja"><h1 style="margin-top:0">Sesión de ${esc(p.nombre)}</h1><p class="muted">${fechaLarga(hoy)}. ${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}.</p>${hojas.join('<hr style="border:0;border-top:1px solid #ddd5e8;margin:18px 0">')}</div>`;
 }
@@ -567,7 +568,10 @@ function vistaComo() {
 }
 
 // ---------------------------------------------------------------- Rutas y eventos
-function ruta() { const h = location.hash.replace(/^#\/?/, '').split('/'); return {v: h[0] || 'personas', id: h[1]}; }
+const ARRIBA = (() => { try { return window.top === window; } catch (e) { return false; } })();
+let RUTA = (ARRIBA && location.hash) || '#/personas';
+function ir(h) { RUTA = h; if (ARRIBA) { try { if (location.hash !== h) { location.hash = h; return; } } catch (e) {} } render(); window.scrollTo(0, 0); }
+function ruta() { const h = RUTA.replace(/^#\/?/, '').split('/'); return {v: h[0] || 'personas', id: h[1]}; }
 function render() {
   const {v, id} = ruta(); let html;
   if (v === 'persona') html = vistaPersona(id); else if (v === 'sesion') html = vistaSesion(id); else if (v === 'registro') html = vistaRegistro(id);
@@ -579,9 +583,15 @@ function render() {
 
 document.addEventListener('click', ev => {
   const t = ev.target.closest('button, a'); if (!t) return;
+  if (t.tagName === 'A' && (t.getAttribute('href') || '').startsWith('#/')) { ev.preventDefault(); ir(t.getAttribute('href')); return; }
+  if (t.dataset.imprimir !== undefined) { try { window.print(); } catch (e) {} return; }
   if (t.dataset.empezar) { iniciarSesion(t.dataset.empezar); S.forzar = true; render(); return; }
-  if (t.id === 'reiniciar') { if (confirmar('¿Volver a los datos de ejemplo? Se pierden los cambios de esta demo.')) { reiniciar(); S = null; render(); } return; }
-  if (t.id === 'nueva') { const id = 'p' + Date.now().toString(36); ESTADO.personas.push({id, nombre: 'Nueva persona', genero: 'f', edad: 75, diag: 'alz', fase: 'leve', estudios: 'bas', escritura: 'si', nacimiento: 'Valencia', ciudad: 'Valencia', barrio: 'el Carmen', oficio: 'dependienta', set: 'comercio', familia: [{nombre: 'Pilar', relacion: 'hija'}], aficiones: ['pasear'], comidas: ['paella'], mercado: 'Mercado Central', rutina: [{dia: 'lunes', que: 'ir al centro de día'}], receta: {nombre: 'un café', pasos: ['Llenar la cafetera de agua', 'Poner el café', 'Calentarla en el fuego', 'Servir el café']}, foto: '', fotoTexto: '', historial: [], dias: [1, 4]}); guardar(); location.hash = '#/persona/' + id; return; }
+  if (t.id === 'reiniciar') {
+    if (t.dataset.seguro) { reiniciar(); S = null; render(); return; }
+    t.dataset.seguro = '1'; t.textContent = 'Se pierden los cambios. Pulsa otra vez para confirmar';
+    setTimeout(() => { if (t.isConnected) { delete t.dataset.seguro; t.textContent = 'Volver a los datos de ejemplo'; } }, 5000); return;
+  }
+  if (t.id === 'nueva') { const id = 'p' + Date.now().toString(36); ESTADO.personas.push({id, nombre: 'Nueva persona', genero: 'f', edad: 75, diag: 'alz', fase: 'leve', estudios: 'bas', escritura: 'si', nacimiento: 'Valencia', ciudad: 'Valencia', barrio: 'el Carmen', oficio: 'dependienta', set: 'comercio', familia: [{nombre: 'Pilar', relacion: 'hija'}], aficiones: ['pasear'], comidas: ['paella'], mercado: 'Mercado Central', rutina: [{dia: 'lunes', que: 'ir al centro de día'}], receta: {nombre: 'un café', pasos: ['Llenar la cafetera de agua', 'Poner el café', 'Calentarla en el fuego', 'Servir el café']}, foto: '', fotoTexto: '', historial: [], dias: [1, 4]}); guardar(); ir('#/persona/' + id); return; }
   if (!S) return;
   if (t.dataset.animo) { S.animo = t.dataset.animo; S.acts = generar(persona(S.id), S.animo); S.i = 0; render(); return; }
   if (t.dataset.leido !== undefined) { S.acts[S.i].leido = true; render(); return; }
@@ -605,7 +615,7 @@ document.addEventListener('click', ev => {
     if (A.hechos.length === A.pasos.length) { A.est.fin = true; A.est.msg = A.est.errores ? 'Ya está. Con ayuda también vale.' : '¡Muy bien! Todo en orden.'; A.est.msgc = 'ok'; registrar('Vida diaria', A.est.errores === 0, A.est.ayudas); }
     render(); return;
   }
-  if (t.id === 'guardarSesion') { const p = persona(S.id); const r_ = S.resumen; r_.nota = ($('#nota') || {}).value || ''; p.historial.push(r_); guardar(); const id = S.id; S = null; location.hash = '#/registro/' + id; return; }
+  if (t.id === 'guardarSesion') { const p = persona(S.id); const r_ = S.resumen; r_.nota = ($('#nota') || {}).value || ''; p.historial.push(r_); guardar(); const id = S.id; S = null; ir('#/registro/' + id); return; }
 });
 document.addEventListener('change', ev => {
   const t = ev.target;
@@ -613,8 +623,7 @@ document.addEventListener('change', ev => {
   if (t.dataset && t.dataset.f) { const {id} = ruta(); actualizarCampo(id, t.dataset.f, t.value); if (['diag', 'fase', 'estudios', 'escritura', 'nombre', 'edad'].includes(t.dataset.f)) render(); }
 });
 document.addEventListener('input', ev => { const t = ev.target; if (t.dataset && t.dataset.f && t.tagName !== 'SELECT') { const {id} = ruta(); actualizarCampo(id, t.dataset.f, t.value); } });
-function confirmar(msg) { try { return window.confirm(msg); } catch (e) { return true; } }
-window.addEventListener('hashchange', () => { const {v, id} = ruta(); if (v === 'sesion' && (!S || S.id !== id)) S = null; render(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', () => { if (!ARRIBA) return; RUTA = location.hash || '#/personas'; const {v, id} = ruta(); if (v === 'sesion' && (!S || S.id !== id)) S = null; render(); window.scrollTo(0, 0); });
 cargar(); render();
 </script>
 </body>
