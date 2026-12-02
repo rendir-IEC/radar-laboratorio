@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demo: estimulación cognitiva a medida | Actividades Neurocognitivas</title>
+<meta name="description" content="Demostración con datos inventados de una plataforma de estimulación cognitiva hecha con la historia de vida de cada persona.">
+<meta name="theme-color" content="#3d2466">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Lexend;font-weight:400;font-display:swap;src:url(/fonts/Lexend-Regular.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:500;font-display:swap;src:url(/fonts/Lexend-Medium.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:700;font-display:swap;src:url(/fonts/Lexend-Bold.woff2) format("woff2")}
+:root{color-scheme:light;--vio:#3d2466;--vio2:#efe8fa;--ink:#1d1a24;--soft:#5c5468;--line:#ddd5e8;--pen:#f2c230;--ok:#1f7a63;--okbg:#e3f4ee;--mal:#b3402a;--malbg:#fbe9e5;--pista:#fff4cc}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Lexend,system-ui,sans-serif;color:var(--ink);background:#faf8fd;font-size:17px;line-height:1.5}
+a{color:var(--vio)}
+button,select,input,textarea{font:inherit;color:inherit}
+.top{background:var(--vio);color:#fff;position:sticky;top:0;z-index:5}
+.top .in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;color:#fff;text-decoration:none;font-size:17px}
+.logo svg{width:26px;height:26px}
+.tag{background:var(--pen);color:#1d1a24;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700;letter-spacing:.04em}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav a{color:#e9e1f6;text-decoration:none;padding:6px 11px;border-radius:8px;font-size:15px}
+.nav a.on,.nav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.aviso{background:#fff4cc;color:#4a3b00;font-size:14px;text-align:center;padding:7px 14px}
+main{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:28px;line-height:1.2;margin:4px 0 6px;color:var(--vio)}
+h2{font-size:21px;margin:0 0 10px;color:var(--vio)}
+h3{font-size:17px;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.g2{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+@media(max-width:860px){.g2{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;text-decoration:none;background:var(--vio);color:#fff;font-size:15px}
+.btn.y{background:var(--pen);color:#1d1a24}
+.btn.o{background:#fff;color:var(--vio);border:1.5px solid var(--vio)}
+.btn.s{padding:7px 12px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:default}
+.fila{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-block;background:var(--vio2);color:var(--vio);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:500;margin:2px 4px 2px 0}
+.muted{color:var(--soft);font-size:14px}
+.lista{margin:6px 0 0;padding-left:20px}
+.lista li{margin:4px 0}
+.persona-card h3{font-size:20px;margin-bottom:2px}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--vio2);color:var(--vio);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;flex:none}
+label.campo{display:block;margin:0 0 10px;font-size:14px;color:var(--soft);font-weight:500}
+label.campo input,label.campo select,label.campo textarea{display:block;width:100%;margin-top:3px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink);font-size:15px}
+label.campo textarea{min-height:74px;resize:vertical}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:520px){.dos{grid-template-columns:1fr}}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px 4px;margin:0 0 14px}
+legend{font-weight:700;color:var(--vio);padding:0 6px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:500;font-size:13px}
+.tabla{overflow-x:auto}
+/* Sesión: lo que ve la persona */
+.ses{max-width:880px;margin:0 auto}
+.ses-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.puntos{display:flex;gap:6px;flex-wrap:wrap}
+.puntos span{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.puntos span.hecho{background:var(--ok)}
+.puntos span.ahora{background:var(--vio)}
+.panel{background:#fff;border:2px solid var(--line);border-radius:18px;padding:26px 24px;font-size:23px;line-height:1.45}
+@media(max-width:560px){.panel{padding:18px 14px;font-size:20px}}
+.panel h2{font-size:27px;color:var(--ink);margin-bottom:6px}
+.area{font-size:15px;font-weight:700;color:var(--vio);text-transform:uppercase;letter-spacing:.06em}
+.por{font-size:14px;line-height:1.4;background:var(--vio2);color:var(--vio);border-radius:10px;padding:8px 12px;margin:12px 0 0}
+.prof-off .por{display:none}
+.lectura{background:var(--vio2);border-radius:14px;padding:20px 22px;margin:14px 0}
+.pregunta{margin:18px 0 6px;font-weight:500}
+.ops{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin:10px 0}
+.op{min-height:66px;border:2.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 16px;font-size:22px;cursor:pointer;text-align:left;line-height:1.25}
+.op:hover{border-color:var(--vio)}
+.op.sel{border-color:var(--vio);background:var(--vio2)}
+.op.ok{border-color:var(--ok);background:var(--okbg)}
+.op.mal{border-color:var(--mal);background:var(--malbg)}
+.op:disabled{cursor:default}
+.msg{border-radius:12px;padding:10px 16px;margin:10px 0;font-size:20px}
+.msg.ok{background:var(--okbg);color:var(--ok)}
+.msg.pista{background:var(--pista);color:#4a3b00}
+.msg.ver{background:#f1eef6;color:var(--ink)}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0}
+.celda{min-height:62px;border:2.5px solid var(--line);border-radius:12px;background:#fff;font-size:21px;cursor:pointer}
+.celda.marca{border-color:var(--vio);background:var(--vio2);font-weight:700}
+.celda.bien{border-color:var(--ok);background:var(--okbg)}
+.celda.falta{border-color:var(--pen);background:var(--pista)}
+.celda.sobra{border-color:var(--mal);background:var(--malbg)}
+.orden{margin:12px 0;padding:0;list-style:none;counter-reset:o}
+.orden li{background:var(--okbg);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:21px}
+.orden li::before{counter-increment:o;content:counter(o) ". ";font-weight:700;color:var(--ok)}
+.foto{display:block;width:auto;max-width:100%;max-height:300px;border-radius:14px;margin:10px 0 4px;object-fit:cover}
+.pie{font-size:13px;color:var(--soft)}
+.siguiente{margin-top:20px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.siguiente .btn{font-size:20px;padding:14px 26px;border-radius:14px}
+.grande{font-size:20px;padding:14px 26px;border-radius:14px}
+.resumen td,.resumen th{font-size:17px}
+.multiples{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.mult{border:1px solid var(--line);border-radius:10px;padding:8px 10px 4px}
+.mult-cab{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
+.mult-cab b{font-size:18px;color:var(--ink)}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:8px}
+.leyenda i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+svg.grafica text{font-family:Lexend,system-ui,sans-serif}
+footer{max-width:1180px;margin:0 auto;padding:18px;color:var(--soft);font-size:13px;border-top:1px solid var(--line)}
+.papel-hoja{background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px;max-width:800px;margin:0 auto 18px;font-size:16px}
+.papel-hoja h2{margin-top:18px}
+.casilla{display:inline-block;width:16px;height:16px;border:1.5px solid var(--ink);border-radius:3px;margin-right:8px;vertical-align:-2px}
+.papel-ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px 14px;margin:6px 0 12px}
+@media print{
+  .top,.aviso,footer,.no-print{display:none!important}
+  body{background:#fff;font-size:12pt}
+  main{padding:0;max-width:none}
+  .papel-hoja,.card{border:0;padding:0;margin:0 0 10mm;page-break-after:always}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <a class="logo" href="#/personas"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="3" width="20" height="25" rx="3" fill="#fff"/><path d="M9 10h10M9 15h10M9 20h6" stroke="#3d2466" stroke-width="2.2" stroke-linecap="round"/><path d="M20 26l7-12 2.5 1.4-7 12-3 1z" fill="#f2c230"/></svg>Estimulación a medida <span class="tag">DEMO</span></a>
+    <nav class="nav" id="nav">
+      <a href="#/personas" data-r="personas">Personas</a>
+      <a href="#/como" data-r="como">Cómo funciona</a>
+      <a href="/">Actividades Neurocognitivas</a>
+    </nav>
+  </div>
+</header>
+<div class="aviso">Demostración con personas y datos inventados. No escribas datos reales: lo que cambies se queda solo en este navegador.</div>
+<main id="app"></main>
+<footer>Actividades Neurocognitivas. Material de estimulación cognitiva: no es un producto sanitario, no diagnostica y no sustituye a los profesionales que atienden a la persona. Demostración sin datos reales.</footer>
+
+<script>
+'use strict';
+// ---------------------------------------------------------------- Datos de la demo (todos inventados)
+const DIAG = {alz: 'Alzheimer', park: 'Parkinson', lewy: 'Cuerpos de Lewy', dft: 'Demencia frontotemporal', app: 'Afasia progresiva primaria', vasc: 'Demencia vascular o mixta',
+  hunt: 'Huntington', em: 'Esclerosis múltiple', ela: 'ELA', psp: 'Parálisis supranuclear', sin: 'Aún sin diagnóstico'};
+const FASE = {dcl: 'Deterioro cognitivo leve', leve: 'Demencia leve', mod: 'Demencia moderada'};
+const ESTUD = {bas: 'Básicos', sup: 'Medios o superiores'};
+const ESCRIT = {si: 'Escribe sin problema', cuesta: 'Le cuesta escribir', no: 'No puede escribir'};
+const SETS = {costura: ['aguja', 'hilo', 'dedal', 'botón', 'tijeras', 'cremallera', 'alfiler', 'tela'],
+  escuela: ['tiza', 'pizarra', 'cuaderno', 'lápiz', 'goma', 'mochila', 'regla', 'libro'],
+  campo: ['chufa', 'tractor', 'acequia', 'semilla', 'azada', 'cosecha', 'huerta', 'riego'],
+  cocina: ['olla', 'cuchillo', 'delantal', 'horno', 'receta', 'sartén', 'cucharón', 'fogón'],
+  comercio: ['caja', 'báscula', 'ticket', 'bolsa', 'monedas', 'escaparate', 'etiqueta', 'mostrador'],
+  oficina: ['carpeta', 'sello', 'grapadora', 'bolígrafo', 'sobre', 'folio', 'agenda', 'teléfono'],
+  casa: ['llave', 'taza', 'cuchara', 'plato', 'vaso', 'mantel', 'cazo', 'escoba']};
+const SET_NOMBRE = {costura: 'Costura', escuela: 'Escuela', campo: 'Campo', cocina: 'Cocina', comercio: 'Comercio', oficina: 'Oficina', casa: 'Casa'};
+const FOTOS = {
+  mercado: {src: 'img/mercado-central.jpg', q: '¿Qué lugar es este?', ok: 'El Mercado Central', otras: ['La estación del Norte', 'La Lonja', 'El Ayuntamiento'], cred: 'Mercado Central de Valencia: Diego Delso, CC BY-SA 3.0'},
+  paella: {src: 'img/paella.jpg', q: '¿Qué comida es esta?', ok: 'Una paella', otras: ['Un arroz al horno', 'Una fideuà', 'Un all i pebre'], cred: 'Paella: Wilfredor, CC0'},
+  radio: {src: 'img/radio.jpg', q: '¿Qué es esto?', ok: 'Una radio', otras: ['Un tocadiscos', 'Un televisor', 'Un teléfono'], cred: 'Radio antigua: Amitbalani, CC0'},
+  coser: {src: 'img/maquina-coser.jpg', q: '¿Qué es esto?', ok: 'Una máquina de coser', otras: ['Una plancha', 'Una máquina de escribir', 'Una radio'], cred: 'Máquina de coser: Annie Spratt, CC0'}};
+const PUEBLOS = ['Alzira', 'Gandia', 'Xàtiva', 'Sueca', 'Castellón', 'Alboraia', 'Requena', 'Elche', 'Teruel', 'Cuenca', 'Albacete'];
+const CIUDADES = ['Valencia', 'Castellón', 'Alicante', 'Madrid', 'Murcia', 'Zaragoza', 'Alboraia'];
+const OFICIOS_F = ['costurera', 'maestra', 'enfermera', 'administrativa', 'dependienta', 'cocinera', 'peluquera'];
+const OFICIOS_M = ['ingeniero agrónomo', 'panadero', 'carpintero', 'conductor de autobús', 'administrativo', 'mecánico', 'agricultor'];
+const NOMBRES = ['Pilar', 'Vicente', 'Carmen', 'José', 'Lola', 'Manolo', 'Inma', 'Toni', 'Elena', 'Paco', 'Mari', 'Rafa'];
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const AREAS = ['Orientación', 'Memoria', 'Atención', 'Lenguaje', 'Cálculo', 'Vida diaria'];
+const COLORES = ['#3d2466', '#b07d00', '#1f7a63', '#c2452d', '#2f6db3', '#8a5aa8'];
+
+const EJEMPLO = [
+  {id: 'amparo', nombre: 'Amparo', genero: 'f', edad: 79, diag: 'alz', fase: 'leve', estudios: 'bas', escritura: 'si',
+    nacimiento: 'Alzira', ciudad: 'Valencia', barrio: 'Ruzafa', oficio: 'costurera', set: 'costura',
+    familia: [{nombre: 'Rosa', relacion: 'hija'}, {nombre: 'Carla', relacion: 'nieta'}, {nombre: 'Teresa', relacion: 'hermana'}],
+    aficiones: ['coser', 'escuchar la radio', 'cuidar las plantas del balcón'], comidas: ['paella', 'buñuelos', 'horchata'], mercado: 'Mercado de Ruzafa',
+    rutina: [{dia: 'lunes', que: 'ir al centro de día'}, {dia: 'jueves', que: 'ir al centro de día'}, {dia: 'domingo', que: 'comer con Rosa'}],
+    receta: {nombre: 'una paella', pasos: ['Sofreír el pollo y el conejo', 'Añadir las verduras', 'Echar el agua y el azafrán', 'Añadir el arroz', 'Dejarla reposar antes de comer']},
+    foto: 'mercado', fotoTexto: 'El Mercado Central, donde compraba los sábados con su madre.', dias: [1, 4]},
+  {id: 'lucia', nombre: 'Lucía', genero: 'f', edad: 51, diag: 'em', fase: 'dcl', estudios: 'sup', escritura: 'cuesta',
+    nacimiento: 'Castellón', ciudad: 'Valencia', barrio: 'Benimaclet', oficio: 'maestra', set: 'escuela',
+    familia: [{nombre: 'Andrés', relacion: 'marido'}, {nombre: 'Pau', relacion: 'hijo'}, {nombre: 'Elena', relacion: 'amiga'}],
+    aficiones: ['leer novelas', 'el huerto urbano', 'pasear por el cauce del río'], comidas: ['arroz al horno', 'ensalada valenciana', 'naranjas'], mercado: 'Mercado de Benimaclet',
+    rutina: [{dia: 'martes', que: 'ir a fisioterapia'}, {dia: 'viernes', que: 'ir al cine con Andrés'}],
+    receta: {nombre: 'un arroz al horno', pasos: ['Dorar las costillas y la morcilla', 'Sofreír el tomate y el ajo', 'Añadir el arroz y los garbanzos', 'Echar el caldo caliente', 'Hornearlo unos veinte minutos']},
+    foto: 'paella', fotoTexto: 'La paella de los domingos en casa de sus padres.', dias: [2, 5]},
+  {id: 'josep', nombre: 'Josep', genero: 'm', edad: 67, diag: 'ela', fase: 'dcl', estudios: 'sup', escritura: 'no',
+    nacimiento: 'Alboraia', ciudad: 'Alboraia', barrio: 'la huerta', oficio: 'ingeniero agrónomo', set: 'campo',
+    familia: [{nombre: 'Maria', relacion: 'mujer'}, {nombre: 'Neus', relacion: 'hija'}, {nombre: 'Vicent', relacion: 'amigo'}],
+    aficiones: ['la pilota valenciana', 'la huerta', 'el fútbol'], comidas: ['horchata con fartons', 'all i pebre', 'paella'], mercado: 'Mercado de Alboraia',
+    rutina: [{dia: 'miércoles', que: 'ir a la logopeda'}, {dia: 'sábado', que: 'ver la pilota con Vicent'}],
+    receta: {nombre: 'la horchata', pasos: ['Lavar bien las chufas', 'Dejarlas un día en remojo', 'Triturarlas con agua', 'Colar la mezcla', 'Añadir azúcar y enfriarla']},
+    foto: 'radio', fotoTexto: 'La radio con la que escuchaba las partidas de pilota.', dias: [3, 6]}];
+
+// ---------------------------------------------------------------- Utilidades
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+function hash(s) { let h = 1779033703 ^ s.length; for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return h >>> 0; }
+function rng(semilla) { let a = hash(String(semilla)); return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const baraja = (arr, r) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const elige = (arr, r) => arr[Math.floor(r() * arr.length)];
+const euros = v => v.toFixed(2).replace('.', ',').replace(',00', '') + ' €';
+const hoyISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const fechaLarga = d => DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()];
+const fechaCorta = iso => { const [y, m, d] = iso.split('-').map(Number); return d + '/' + m + '/' + String(y).slice(2); };
+const a = (p, f, m) => p.genero === 'm' ? m : f;
+function opciones(correcta, pool, n, r) { const otras = baraja([...new Set(pool)].filter(x => x !== correcta), r).slice(0, n - 1); return baraja([correcta, ...otras], r); }
+const losDias = d => 'Los ' + (/s$/.test(d) ? d : d + 's');
+
+// ---------------------------------------------------------------- Estado (solo en este navegador)
+const CLAVE = 'an_demo_plataforma_v1';
+let ESTADO;
+function cargar() {
+  try { const s = localStorage.getItem(CLAVE); if (s) { ESTADO = JSON.parse(s); return; } } catch (e) {}
+  reiniciar(false);
+}
+function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(ESTADO)); } catch (e) {} }
+function reiniciar(g = true) {
+  ESTADO = {personas: JSON.parse(JSON.stringify(EJEMPLO))};
+  ESTADO.personas.forEach(p => p.historial = historialFalso(p));
+  if (g) guardar();
+}
+const persona = id => ESTADO.personas.find(p => p.id === id);
+
+function historialFalso(p) {
+  const r = rng('historial-' + p.id);
+  const base = {amparo: {Orientación: .64, Memoria: .55, Atención: .74, Lenguaje: .8, Cálculo: .7, 'Vida diaria': .76},
+    lucia: {Orientación: .96, Memoria: .82, Atención: .64, Lenguaje: .9, Cálculo: .78, 'Vida diaria': .9},
+    josep: {Orientación: .95, Memoria: .86, Atención: .84, Lenguaje: .76, Cálculo: .88, 'Vida diaria': .92}}[p.id] || {};
+  const NOTAS = {amparo: {Bien: ['Muy animada: habló de las Fallas y de su taller.', 'Recordó el nombre de su nieta Carla sin ayuda.', 'Le gustó la foto del mercado; contó que iba con su madre.', '', ''],
+      Regular: ['Le costó arrancar; mejor a partir de la lectura.', ''], Cansancio: ['Se cansó en el cálculo; lo terminamos juntas.', 'Sesión más corta: había dormido mal.']},
+    lucia: {Bien: ['Bien concentrada; pidió más lectura.', 'Hizo la sesión entera sin pedir el descanso.', '', ''], Regular: ['Le costó la búsqueda de palabras.', ''],
+      Cansancio: ['Cansada después de fisioterapia: hicimos la sesión en dos ratos.', 'Mucho cansancio: sesión corta.']},
+    josep: {Bien: ['Contestó todo tocando la pantalla, sin ayuda para seleccionar.', 'Le gustó la actividad de la horchata.', '', ''], Regular: ['Más lento que otros días al tocar.', ''],
+      Cansancio: ['Más lento al final: fatiga en el brazo.', 'Neus tocó por él las últimas respuestas.']}};
+  const usadas = {};
+  const nota = animo => { const l = (NOTAS[p.id] || {})[animo] || ['']; usadas[animo] = (usadas[animo] || 0) + 1; return l[(usadas[animo] - 1) % l.length]; };
+  const h = []; const hoy = new Date(); hoy.setHours(12, 0, 0, 0);
+  for (let d = 36; d >= 1; d--) {
+    const f = new Date(hoy); f.setDate(f.getDate() - d);
+    if (!(p.dias || [1, 4]).includes(f.getDay())) continue;
+    const animo = elige(['Bien', 'Bien', 'Bien', 'Regular', 'Cansancio'], r);
+    const areas = {}; let ayudas = 0;
+    AREAS.forEach(ar => {
+      const total = 4 + Math.floor(r() * 3);
+      const prob = Math.min(.97, Math.max(.2, (base[ar] || .75) + (r() - .5) * .1 + (36 - d) * .0015 - (animo === 'Cansancio' ? .1 : 0)));
+      let ok = 0; for (let i = 0; i < total; i++) if (r() < prob) ok++;
+      areas[ar] = [ok, total]; ayudas += total - ok;
+    });
+    h.push({fecha: f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2, '0') + '-' + String(f.getDate()).padStart(2, '0'), duracion: (animo === 'Cansancio' ? 14 : 22) + Math.floor(r() * 10), animo, areas, ayudas, nota: nota(animo)});
+  }
+  return h;
+}
+
+// ---------------------------------------------------------------- Adaptaciones según la persona
+function nOpciones(p) { return {mod: 2, leve: 3, dcl: 4}[p.fase] || 3; }
+function adaptaciones(p) {
+  const L = {alz: ['Orientación y recuerdos de su propia vida en cada sesión.', 'Si se equivoca, primero una pista y después la respuesta: no se queda con el error.'],
+    park: ['Nada cronometrado y todo se contesta tocando, sin escribir.', 'Mejor a la hora en que la medicación hace efecto.'],
+    lewy: ['Pantallas limpias, sin figuras ambiguas.', 'Al empezar pregunta cómo es el día: si es malo, la sesión se acorta.'],
+    dft: ['Antes de comprobar, unos segundos para pensar.', 'Situaciones de trato con los demás y pasos de la vida diaria.'],
+    app: ['Siempre elige entre opciones, con la primera letra como pista.'],
+    vasc: ['Instrucciones cortas, una cosa cada vez.'],
+    hunt: ['Sesiones cortas y nada cronometrado.'],
+    em: ['Sesión en dos partes, con un descanso en medio.', 'Al empezar pregunta por el cansancio: si es mucho, la sesión se acorta.'],
+    ela: ['Se contesta tocando la pantalla; quien acompaña puede tocar por la persona.', 'Nada de escribir ni de arrastrar.'],
+    psp: ['Pocas cosas en cada pantalla y botones grandes.'],
+    sin: ['Mantenimiento con algo de reto.']}[p.diag] || [];
+  const out = L.slice();
+  out.push({mod: '2 opciones por pregunta y sesiones de 4 actividades.', leve: '3 opciones por pregunta.', dcl: '4 opciones por pregunta y recuerdo al final de lo leído al principio.'}[p.fase]);
+  out.push(p.estudios === 'sup' ? 'Cuentas con céntimos y textos más largos.' : 'Cuentas con euros redondos y textos cortos.');
+  if (p.escritura !== 'si') out.push('Ninguna actividad pide escribir.');
+  out.push('Todo sale de su historia de vida: su pueblo, su barrio, su oficio, su familia y sus comidas.');
+  return out;
+}
+
+// ---------------------------------------------------------------- Generador de la sesión
+function preguntaOpciones(area, q, correcta, pool, n, r, pista) { return {area, q, ops: opciones(correcta, pool, n, r), c: correcta, pista}; }
+
+function generar(p, animo) {
+  const r = rng(p.id + '|' + hoyISO() + '|' + animo);
+  const n = animo === 'mal' ? Math.max(2, nOpciones(p) - 1) : nOpciones(p);
+  const hoy = new Date(); const fam = p.familia[0] || {nombre: 'Rosa', relacion: 'hija'};
+  const acts = [];
+  // Orientación
+  const items = [Object.assign(preguntaOpciones('Orientación', '¿Qué día de la semana es hoy?', DIAS[hoy.getDay()], [DIAS[(hoy.getDay() + 1) % 7], DIAS[(hoy.getDay() + 6) % 7], DIAS[(hoy.getDay() + 3) % 7]], n, r, 'Ayer fue ' + DIAS[(hoy.getDay() + 6) % 7] + '.'), {tras: 'Hoy es ' + fechaLarga(hoy) + '.'}),
+    preguntaOpciones('Orientación', '¿En qué ciudad vives?', p.ciudad, CIUDADES, n, r, 'Es donde está ' + (p.barrio || 'tu casa') + '.')];
+  if (p.rutina && p.rutina.length && p.fase !== 'mod') { const ru = elige(p.rutina, r); const mismos = p.rutina.filter(x => x.que === ru.que).map(x => x.dia);
+    items.push(preguntaOpciones('Orientación', '¿Qué día de estos vas a ' + ru.que + '?', ru.dia, DIAS.filter(d => !mismos.includes(d)), n, r, 'Piensa en tu semana: ' + (mismos.length > 1 ? 'vas más de un día, y uno de ellos está aquí.' : 'es el día en que ' + (ru.que.startsWith('ir ') ? 'sales para ' : 'sueles ') + ru.que + '.'))); }
+  acts.push({tipo: 'preguntas', area: 'Orientación', titulo: 'El día de hoy', intro: 'Contesta tocando la respuesta.', items, por: 'Orientación con su ciudad y su propia rutina de la semana. Al acertar se repite la fecha completa.'});
+  // Memoria: lectura de su historia
+  const af = (p.aficiones || [])[0] || 'pasear';
+  const texto = p.nombre + ' nació en ' + p.nacimiento + '. Trabajó muchos años de ' + p.oficio + '. Ahora vive en ' + p.barrio + ' y le gusta mucho ' + af + '. ' +
+    (p.rutina && p.rutina.length ? losDias(p.rutina[p.rutina.length - 1].dia) + ' suele ' + p.rutina[p.rutina.length - 1].que + '.' : 'Los domingos come con ' + fam.nombre + ', su ' + fam.relacion + '.');
+  const mq = [preguntaOpciones('Memoria', '¿Dónde nació ' + p.nombre + '?', p.nacimiento, PUEBLOS, n, r, 'Es un pueblo o ciudad que empieza por "' + p.nacimiento[0] + '".'),
+    preguntaOpciones('Memoria', '¿De qué trabajó?', p.oficio, a(p, OFICIOS_F, OFICIOS_M), n, r, 'Piensa en lo que hacía cada día en el trabajo.'),
+    preguntaOpciones('Memoria', '¿Qué le gusta mucho?', af, ['jugar a las cartas', 'ir al baile', 'hacer crucigramas', 'ver el fútbol', 'cocinar', 'ir de excursión', 'pintar', 'hacer punto'].filter(x => !(p.aficiones || []).includes(x)), n, r, 'Es algo que hace en su tiempo libre.')];
+  if (p.fase === 'dcl') mq.push(preguntaOpciones('Memoria', '¿En qué barrio vive ahora?', p.barrio, ['el Carmen', 'Campanar', 'Patraix', 'el Cabanyal', 'Benimaclet', 'Ruzafa', 'la huerta'], n, r, 'Es el barrio de su casa.'));
+  const nmq = p.fase === 'mod' || animo === 'mal' ? 2 : mq.length;
+  acts.push({tipo: 'lectura', area: 'Memoria', titulo: 'Tu historia', texto, items: mq.slice(0, nmq), por: 'Recuerdo de un texto hecho con su propia vida: le resulta familiar y le motiva.'});
+  // Foto de su vida
+  if (p.foto && FOTOS[p.foto]) { const F = FOTOS[p.foto]; acts.push({tipo: 'preguntas', area: 'Memoria', titulo: 'Una foto de tu vida', foto: p.foto, pieFoto: p.fotoTexto, items: [{area: 'Memoria', q: F.q, ops: opciones(F.ok, F.otras, n, r), c: F.ok, pista: 'Mira bien la foto: ' + (p.fotoTexto || '').toLowerCase()}], conversa: '¿Qué te recuerda? Cuéntaselo a quien te acompaña.', por: 'Reminiscencia con una foto que aporta la familia. En la demo son fotos libres.'}); }
+  // Atención
+  const set = SETS[p.set] || SETS.casa; const obj = set[0]; const tam = {mod: 12, leve: 16, dcl: 20}[p.fase] || 16; const nobj = {mod: 3, leve: 4, dcl: 5}[p.fase] || 4;
+  const celdas = baraja([...Array(nobj).fill(obj), ...Array.from({length: tam - nobj}, () => elige(set.slice(1), r))], r);
+  if (p.diag === 'em') acts.push({tipo: 'descanso'});
+  acts.push({tipo: 'buscar', area: 'Atención', titulo: 'Busca la palabra', objetivo: obj, celdas, por: 'Atención con palabras de su oficio (' + (SET_NOMBRE[p.set] || 'Casa').toLowerCase() + '), sin tiempo.'});
+  // Lenguaje
+  const comida = (p.comidas || ['paella'])[0];
+  const lq = [{area: 'Lenguaje', q: '¿Cuál no tiene que ver con el oficio de ' + p.oficio + '?', ops: baraja([comida, ...baraja(set, r).slice(0, n - 1)], r), c: comida, pista: 'Una de ellas se come.'}];
+  const contr = p.estudios === 'sup' ? [ ['generoso', 'tacaño', ['amable', 'alegre', 'rico']], ['ancho', 'estrecho', ['largo', 'alto', 'grande']]] : [ ['caliente', 'frío', ['templado', 'rojo', 'grande']], ['abrir', 'cerrar', ['entrar', 'subir', 'mirar']]];
+  contr.forEach(([w, o, ot]) => lq.push({area: 'Lenguaje', q: '¿Qué palabra es lo contrario de "' + w + '"?', ops: opciones(o, ot, n, r), c: o, pista: 'Empieza por "' + o[0] + '".'}));
+  if (p.diag === 'app') lq.forEach(it => it.pista = 'Empieza por "' + it.c[0] + '".');
+  acts.push({tipo: 'preguntas', area: 'Lenguaje', titulo: 'Palabras', items: p.fase === 'mod' || animo === 'mal' ? lq.slice(0, 2) : lq, por: p.diag === 'app' ? 'Siempre elige entre opciones, con la primera letra como pista.' : 'Vocabulario de su oficio y contrarios según sus estudios.'});
+  // Cálculo en su mercado
+  const sup = p.estudios === 'sup';
+  const pr = sup ? {nar: 1.8, pan: 1.15, tom: 2.6} : {nar: 2, pan: 1, tom: 3};
+  const cq = []; const num = (v, d) => opciones(euros(v), d.map(euros), n, r);
+  cq.push({area: 'Cálculo', q: '¿Cuánto cuestan 2 kilos de naranjas?', ops: num(2 * pr.nar, [2 * pr.nar + 1, 2 * pr.nar - .5, pr.nar, 2 * pr.nar + .5]), c: euros(2 * pr.nar), pista: 'Suma el precio de un kilo dos veces.'});
+  cq.push({area: 'Cálculo', q: 'Compras 1 kilo de tomates y una barra de pan. ¿Cuánto pagas?', ops: num(pr.tom + pr.pan, [pr.tom + pr.pan + 1, pr.tom, pr.tom + 2 * pr.pan, pr.tom + pr.pan - .5]), c: euros(pr.tom + pr.pan), pista: 'Suma los dos precios.'});
+  if (p.fase !== 'mod' && animo !== 'mal') { const pago = sup ? 5 : 10; const t = pr.tom + pr.pan; cq.push({area: 'Cálculo', q: 'Pagas eso con un billete de ' + pago + ' €. ¿Cuánto te devuelven?', ops: num(pago - t, [pago - t + 1, pago - t - .5, t, pago - t + .5]), c: euros(pago - t), pista: 'Cuenta desde lo que cuesta hasta ' + pago + ' €.'}); }
+  if (p.fase === 'dcl' && sup) cq.push({area: 'Cálculo', q: 'Las naranjas tienen un 10 % de descuento. ¿Cuánto cuesta ahora el kilo?', ops: num(pr.nar * .9, [pr.nar - .1, pr.nar * .8, pr.nar + .18]), c: euros(pr.nar * .9), pista: 'El 10 % de ' + euros(pr.nar) + ' son ' + euros(pr.nar / 10) + '.'});
+  acts.push({tipo: 'preguntas', area: 'Cálculo', titulo: 'De compras en el ' + p.mercado, tabla: [ ['Naranjas', euros(pr.nar) + ' el kilo'], ['Barra de pan', euros(pr.pan)], ['Tomates', euros(pr.tom) + ' el kilo']], items: cq, por: sup ? 'Cuentas con céntimos, como las de su compra.' : 'Cuentas con euros redondos.'});
+  // Vida diaria o trato con los demás
+  if (p.diag === 'dft') {
+    const vec = elige(NOMBRES, r); const S = [
+      {q: vec + ', tu vecina, te cuenta que su perro ha muerto. ¿Qué haces?', ops: ['Le digo que lo siento y la escucho', 'Le cuento lo que me pasó a mí ayer', 'Me río para quitarle importancia'], pista: 'Piensa en cómo se siente ella.'},
+      {q: 'En la cola del ' + p.mercado + ' alguien se te cuela. ¿Qué haces?', ops: ['Le digo con calma que estaba yo antes', 'Le grito delante de todos', 'Me voy sin comprar'], pista: '¿Qué haría que todo acabara bien?'},
+      {q: fam.nombre + ' llega tarde a comer. ¿Qué le dices?', ops: ['¿Ha pasado algo? Te estábamos esperando', 'Ya no te espero nunca más', 'No le digo nada y me enfado'], pista: 'Puede que haya tenido un problema.'}];
+    acts.push({tipo: 'preguntas', area: 'Vida diaria', titulo: '¿Qué harías?', items: S.slice(0, n === 2 ? 2 : 3).map(s => ({area: 'Vida diaria', q: s.q, ops: opciones(s.ops[0], s.ops.slice(1), Math.min(3, n), r), c: s.ops[0], pista: s.pista})), por: 'Situaciones de trato con los demás, con pausa antes de comprobar.'});
+  } else {
+    const pasos = ((p.receta && p.receta.pasos) || ['Llenar la cafetera de agua', 'Poner el café', 'Calentarla en el fuego', 'Servir el café']).slice(0, {mod: 3, leve: 4, dcl: 5}[p.fase] || 4);
+    acts.push({tipo: 'ordenar', area: 'Vida diaria', titulo: 'Cómo se hace ' + ((p.receta && p.receta.nombre) || 'un café'), pasos, mezcla: baraja(pasos, r), por: 'Una receta de su casa: secuencia de pasos tocando en orden' + (p.diag === 'ela' ? ', sin arrastrar.' : '.')});
+  }
+  // Recuerdo de lo leído
+  const lect = acts.find(x => x.tipo === 'lectura');
+  if (p.fase !== 'mod' && animo !== 'mal') acts.push({tipo: 'preguntas', area: 'Memoria', titulo: '¿Te acuerdas?', intro: 'Al empezar leímos tu historia. Sin volver a leerla:', items: baraja(lect.items, r).slice(0, 2).map(it => ({area: it.area, q: it.q, c: it.c, pista: it.pista, ops: baraja(it.ops, r)})), por: 'Recuerdo diferido: lo leído al principio, al final de la sesión.'});
+  // Acortar en días malos y en fases avanzadas
+  let lista = acts;
+  const maxAct = animo === 'mal' ? 3 : (p.fase === 'mod' || ['hunt', 'psp'].includes(p.diag) ? 4 : 99);
+  if (lista.filter(x => x.tipo !== 'descanso').length > maxAct) {
+    const prio = ['Orientación', 'Memoria', 'Vida diaria', 'Cálculo', 'Lenguaje', 'Atención']; let k = 0; const quedan = new Set();
+    for (const ar of prio) { const x = lista.find(y => y.area === ar && !quedan.has(y)); if (x && k < maxAct) { quedan.add(x); k++; } }
+    lista = lista.filter(x => quedan.has(x) || (x.tipo === 'descanso' && animo !== 'mal'));
+  }
+  return lista;
+}
+
+// ---------------------------------------------------------------- Sesión en curso
+let S = null; // {p, acts, i, sub, res:[], inicio, animo, prof}
+function iniciarSesion(id) { S = {id, i: -1, res: [], inicio: Date.now(), animo: null, prof: false, nota: ''}; location.hash = '#/sesion/' + id; }
+function registrar(area, ok, ayudas) { S.res.push({area, ok, ayudas}); }
+
+function vistaSesion(id) {
+  const p = persona(id); if (!p) return vistaPersonas();
+  if (!S || S.id !== id) S = {id, i: -1, res: [], inicio: Date.now(), animo: null, prof: false, nota: ''};
+  const marco = c => `<div class="ses ${S.prof ? '' : 'prof-off'}">
+    <div class="ses-top no-print"><a class="btn o s" href="#/persona/${p.id}">Salir</a>
+      <div class="puntos">${S.acts ? S.acts.map((x, k) => `<span class="${k < S.i ? 'hecho' : k === S.i ? 'ahora' : ''}"></span>`).join('') : ''}</div>
+      <label class="muted" style="margin-left:auto;display:flex;align-items:center;gap:6px"><input type="checkbox" id="prof" ${S.prof ? 'checked' : ''}> Ver por qué está adaptado así</label></div>
+    ${c}</div>`;
+  if (S.i === -1) {
+    const q = p.diag === 'em' ? ['¿Cuánto cansancio notas ahora?', ['Poco', 'Algo', 'Mucho']] : p.diag === 'lewy' ? ['¿Cómo es hoy el día?', ['Bueno', 'Regular', 'Malo']] : ['¿Cómo te encuentras hoy?', ['Bien', 'Regular', a(p, 'Cansada', 'Cansado')]];
+    return marco(`<div class="panel"><h2>Hola, ${esc(p.nombre)}</h2><p>${q[0]}</p>
+      <div class="ops">${q[1].map((o, k) => `<button class="op" data-animo="${['bien', 'regular', 'mal'][k]}">${o}</button>`).join('')}</div>
+      <p class="por">${p.diag === 'em' ? 'Con mucho cansancio la sesión se acorta y se hace con menos opciones.' : p.diag === 'lewy' ? 'En los días malos la sesión se acorta: los síntomas fluctúan.' : 'Si está muy cansada o cansado, la sesión se acorta y se hace más fácil.'}</p></div>`);
+  }
+  if (S.i >= S.acts.length) return marco(vistaFinSesion(p));
+  const A = S.acts[S.i];
+  return marco(`<div class="panel" id="panel">${pintarActividad(p, A)}</div>`);
+}
+
+function pintarActividad(p, A) {
+  const cab = (A.area ? `<div class="area">${esc(A.area)}</div>` : '') + `<h2>${esc(A.titulo || '')}</h2>` + (A.por ? `<p class="por">Por qué así: ${esc(A.por)}</p>` : '');
+  if (A.tipo === 'descanso') return `<div class="area">Descanso</div><h2>Un descanso de cinco minutos</h2><p>Bebe un poco de agua y estira las piernas. Seguimos cuando quieras.</p>
+    <p class="por">Por qué así: en la esclerosis múltiple la fatiga cognitiva es frecuente; la sesión se hace en dos partes.</p><div class="siguiente"><button class="btn grande" data-sig>Seguir</button></div>`;
+  if (A.tipo === 'lectura' && !A.leido) return cab + `<p>Lee despacio, dos veces. Después te haré unas preguntas.</p><div class="lectura">${esc(A.texto)}</div>
+    <div class="siguiente"><button class="btn grande" data-leido>Ya lo he leído</button></div>`;
+  if (A.tipo === 'preguntas' || A.tipo === 'lectura') {
+    A.k = A.k || 0; const it = A.items[A.k]; it.estado = it.estado || {ayudas: 0, fin: false, sel: null};
+    let h = cab;
+    if (A.foto) h += `<img class="foto" src="${FOTOS[A.foto].src}" alt=""><p class="pie">${esc(A.pieFoto || '')}<br>Foto de la demo: ${esc(FOTOS[A.foto].cred)}, Wikimedia Commons.</p>`;
+    if (A.tabla && A.k === 0) h += `<table class="resumen" style="max-width:460px;margin:8px 0"><tbody>${A.tabla.map(([x, y]) => `<tr><td>${esc(x)}</td><td><b>${esc(y)}</b></td></tr>`).join('')}</tbody></table>`;
+    else if (A.tabla) h += `<p class="muted">${A.tabla.map(([x, y]) => esc(x) + ': ' + esc(y)).join('; ')}</p>`;
+    if (A.intro && A.k === 0) h += `<p>${esc(A.intro)}</p>`;
+    h += `<p class="pregunta">${A.items.length > 1 ? (A.k + 1) + ' de ' + A.items.length + '. ' : ''}${esc(it.q)}</p><div class="ops">`;
+    h += it.ops.map(o => { let c = ''; if (it.estado.fin && o === it.c) c = 'ok'; else if (it.estado.malas && it.estado.malas.includes(o)) c = 'mal'; else if (it.estado.sel === o) c = 'sel';
+      return `<button class="op ${c}" data-op="${esc(o)}" ${it.estado.fin ? 'disabled' : ''}>${esc(o)}</button>`; }).join('') + '</div>';
+    if (persona(S.id).diag === 'dft' && !it.estado.fin) h += `<div class="fila"><button class="btn grande" id="comprobar" disabled>${it.estado.sel == null ? 'Elige una respuesta' : 'Piénsalo un momento...'}</button></div>`;
+    if (it.estado.msg) h += `<div class="msg ${it.estado.msgc}">${esc(it.estado.msg)}</div>`;
+    if (it.estado.fin && it.tras) h += `<p class="msg ver"><b>${esc(it.tras)}</b></p>`;
+    if (it.estado.fin && A.conversa) h += `<p class="msg ver">${esc(A.conversa)}</p>`;
+    if (it.estado.fin) h += `<div class="siguiente"><button class="btn grande" data-sig>Siguiente</button></div>`;
+    return h;
+  }
+  if (A.tipo === 'buscar') {
+    A.marca = A.marca || A.celdas.map(() => false); A.est = A.est || {ayudas: 0, fin: false, rev: false};
+    let h = cab + `<p>Toca todas las veces que aparece la palabra <b>"${esc(A.objetivo)}"</b>. Sin prisa.</p><div class="rejilla">`;
+    h += A.celdas.map((w, k) => { let c = A.marca[k] ? 'marca' : ''; if (A.est.rev) c = A.marca[k] && w === A.objetivo ? 'bien' : !A.marca[k] && w === A.objetivo ? 'falta' : A.marca[k] ? 'sobra' : '';
+      return `<button class="celda ${c}" data-celda="${k}" ${A.est.fin ? 'disabled' : ''}>${esc(w)}</button>`; }).join('') + '</div>';
+    if (A.est.msg) h += `<div class="msg ${A.est.msgc}">${esc(A.est.msg)}</div>`;
+    h += `<div class="siguiente">${A.est.fin ? '<button class="btn grande" data-sig>Siguiente</button>' : '<button class="btn grande" id="terminar">He terminado</button>'}</div>`;
+    return h;
+  }
+  if (A.tipo === 'ordenar') {
+    A.hechos = A.hechos || []; A.est = A.est || {ayudas: 0, errores: 0, fallosPaso: 0, fin: false};
+    let h = cab + `<p>Toca los pasos en el orden en que se hacen.</p><ol class="orden">${A.hechos.map(x => `<li>${esc(x)}</li>`).join('')}</ol><div class="ops">`;
+    h += A.mezcla.filter(x => !A.hechos.includes(x)).map(x => `<button class="op ${A.est.malo === x ? 'mal' : ''}" data-paso="${esc(x)}">${esc(x)}</button>`).join('') + '</div>';
+    if (A.est.msg) h += `<div class="msg ${A.est.msgc}">${esc(A.est.msg)}</div>`;
+    if (A.est.fin) h += `<div class="siguiente"><button class="btn grande" data-sig>Siguiente</button></div>`;
+    return h;
+  }
+  return cab;
+}
+
+function vistaFinSesion(p) {
+  const por = {}; let ay = 0; S.res.forEach(x => { por[x.area] = por[x.area] || [0, 0]; por[x.area][1]++; if (x.ok) por[x.area][0]++; ay += x.ayudas; });
+  const min = Math.max(1, Math.round((Date.now() - S.inicio) / 60000));
+  S.resumen = {fecha: hoyISO(), duracion: min, animo: {bien: 'Bien', regular: 'Regular', mal: 'Cansancio'}[S.animo] || 'Bien', areas: por, ayudas: ay};
+  return `<div class="panel"><h2>Sesión terminada. ¡Muy bien, ${esc(p.nombre)}!</h2><p>Has hecho ${S.acts.filter(x => x.tipo !== 'descanso').length} actividades en ${min} ${min === 1 ? 'minuto' : 'minutos'}.</p>
+    <div class="tabla"><table class="resumen"><thead><tr><th>Área</th><th>Sin ayuda</th></tr></thead><tbody>${Object.entries(por).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v[0]} de ${v[1]}</td></tr>`).join('')}</tbody></table></div>
+    <p class="muted" style="margin-top:10px">Ayudas usadas: ${ay}. Esto es un registro de la sesión, no una valoración clínica.</p>
+    <label class="campo">Observación de quien acompaña (opcional)<textarea id="nota" placeholder="Por ejemplo: muy animada, habló de su taller."></textarea></label>
+    <div class="siguiente"><button class="btn y grande" id="guardarSesion">Guardar en el registro</button></div></div>`;
+}
+
+function siguiente() { const A = S.acts[S.i]; if (A && A.tipo === 'preguntas' || A && A.tipo === 'lectura') { if (A.k < A.items.length - 1) { A.k++; render(); return; } } S.i++; render(); window.scrollTo(0, 0); }
+
+function responder(o) {
+  const A = S.acts[S.i]; const it = A.items[A.k]; const e = it.estado; if (e.fin) return;
+  if (persona(S.id).diag === 'dft' && !e.confirmar) { e.sel = o; render(); retrasoComprobar(); return; }
+  evaluar(A, it, o);
+}
+function evaluar(A, it, o) {
+  const e = it.estado; e.confirmar = false;
+  if (o === it.c) { e.fin = true; e.msg = e.ayudas ? 'Eso es. Con ayuda también vale.' : '¡Muy bien!'; e.msgc = 'ok'; registrar(it.area, e.ayudas === 0, e.ayudas); }
+  else if (e.ayudas === 0) { e.ayudas = 1; e.malas = [o]; e.msg = 'Casi. Te ayudo: ' + it.pista; e.msgc = 'pista'; e.sel = null; }
+  else { e.ayudas = 2; e.fin = true; e.malas = (e.malas || []).concat(o); e.msg = 'Era "' + it.c + '". Lo recordamos juntos.'; e.msgc = 'ver'; registrar(it.area, false, 2); }
+  render();
+}
+let tempo = null;
+function retrasoComprobar() {
+  clearTimeout(tempo); const b = $('#comprobar'); if (!b) return;
+  b.disabled = true; b.textContent = 'Piénsalo un momento...';
+  tempo = setTimeout(() => { const bb = $('#comprobar'); if (bb) { bb.disabled = false; bb.textContent = 'Comprobar'; } }, 3000);
+}
+
+// ---------------------------------------------------------------- Vistas de gestión
+function vistaPersonas() {
+  return `<h1>Personas</h1><p class="sub">Cada persona tiene su historia de vida. Con ella, la plataforma prepara cada sesión adaptada a su enfermedad, su fase y lo que puede hacer con las manos.</p>
+  <div class="grid g3">${ESTADO.personas.map(p => { const u = p.historial[p.historial.length - 1];
+    return `<div class="card persona-card"><div class="fila" style="flex-wrap:nowrap"><div class="avatar">${esc(p.nombre[0] || '?')}</div><div><h3>${esc(p.nombre)}, ${esc(p.edad)}</h3>
+      <div class="muted">${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}</div></div></div>
+      <p class="muted" style="margin:10px 0">${esc(p.oficio ? a(p, 'Fue ', 'Fue ') + p.oficio : '')}${p.barrio ? '. Vive en ' + esc(p.barrio) : ''}.<br>${u ? 'Última sesión: ' + fechaCorta(u.fecha) + '.' : 'Sin sesiones todavía.'}</p>
+      <div class="fila"><button class="btn s" data-empezar="${p.id}">Empezar sesión</button><a class="btn o s" href="#/persona/${p.id}">Historia de vida</a><a class="btn o s" href="#/registro/${p.id}">Registro</a></div></div>`; }).join('')}
+    <div class="card" style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;border-style:dashed"><h3>Añadir una persona</h3><p class="muted" style="margin:0">En la demo, con datos inventados.</p><button class="btn y s" id="nueva">Añadir</button></div></div>
+  <p class="muted" style="margin-top:22px"><button class="btn o s" id="reiniciar">Volver a los datos de ejemplo</button></p>`;
+}
+
+function campo(etq, nombre, valor, tipo = 'text', extra = '') { return `<label class="campo">${etq}<input type="${tipo}" data-f="${nombre}" value="${esc(valor)}" ${extra}></label>`; }
+function sel(etq, nombre, valor, mapa) { return `<label class="campo">${etq}<select data-f="${nombre}">${Object.entries(mapa).map(([k, v]) => `<option value="${k}" ${k === valor ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>`; }
+function area(etq, nombre, valor, ph) { const filas = Math.max(3, String(valor || '').split('\n').length + 1); return `<label class="campo">${etq}<textarea rows="${filas}" data-f="${nombre}" placeholder="${esc(ph || '')}">${esc(valor)}</textarea></label>`; }
+
+function vistaPersona(id) {
+  const p = persona(id); if (!p) return vistaPersonas();
+  const fam = (p.familia || []).map(x => x.nombre + ': ' + x.relacion).join('\n');
+  const rut = (p.rutina || []).map(x => x.dia + ': ' + x.que).join('\n');
+  const pasos = ((p.receta && p.receta.pasos) || []).join('\n');
+  return `<p class="muted"><a href="#/personas">Personas</a> / ${esc(p.nombre)}</p>
+  <div class="grid g2">
+    <div>
+      <div class="card"><div class="fila" style="flex-wrap:nowrap"><div class="avatar">${esc(p.nombre[0] || '?')}</div><div><h1 style="margin:0">${esc(p.nombre)}, ${esc(p.edad)}</h1><div class="muted">${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}</div></div></div>
+        <h2 style="margin-top:16px">Cómo se adaptan sus sesiones</h2><ul class="lista">${adaptaciones(p).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        <div class="fila" style="margin-top:16px"><button class="btn" data-empezar="${p.id}">Empezar la sesión de hoy</button><a class="btn o" href="#/papel/${p.id}">Sesión en papel</a><a class="btn o" href="#/registro/${p.id}">Registro</a></div></div>
+      <p class="muted" style="margin-top:12px">Los cambios se guardan solos y se ven en la siguiente sesión. Prueba a cambiar la enfermedad o la fase y mira cómo cambian las adaptaciones.</p>
+    </div>
+    <div class="card"><h2>Historia de vida</h2><p class="muted">La rellena la familia o el centro. Cuanto más se parezca a su vida, más le dirá cada sesión.</p>
+      <fieldset><legend>Datos básicos</legend><div class="dos">${campo('Nombre', 'nombre', p.nombre)}${campo('Edad', 'edad', p.edad, 'number', 'min="30" max="105"')}
+        ${sel('Enfermedad', 'diag', p.diag, DIAG)}${sel('Fase', 'fase', p.fase, FASE)}${sel('Estudios', 'estudios', p.estudios, ESTUD)}${sel('Escritura', 'escritura', p.escritura, ESCRIT)}${sel('Género para los textos', 'genero', p.genero, {f: 'Femenino', m: 'Masculino'})}</div></fieldset>
+      <fieldset><legend>Dónde ha vivido</legend><div class="dos">${campo('Pueblo o ciudad donde nació', 'nacimiento', p.nacimiento)}${campo('Ciudad donde vive', 'ciudad', p.ciudad)}${campo('Barrio', 'barrio', p.barrio)}${campo('Mercado o tienda donde compra', 'mercado', p.mercado)}</div></fieldset>
+      <fieldset><legend>Su vida</legend><div class="dos">${campo('Oficio', 'oficio', p.oficio)}${sel('Palabras de su oficio', 'set', p.set, SET_NOMBRE)}</div>
+        ${area('Familia y amigos (una persona por línea: nombre: relación)', 'familia', fam, 'Rosa: hija')}
+        ${campo('Aficiones (separadas por comas)', 'aficiones', (p.aficiones || []).join(', '))}${campo('Comidas favoritas (separadas por comas)', 'comidas', (p.comidas || []).join(', '))}
+        ${area('Su semana (un día por línea: día: qué hace)', 'rutina', rut, 'lunes: ir al centro de día')}</fieldset>
+      <fieldset><legend>Una receta de su casa</legend>${campo('Nombre', 'recetaNombre', (p.receta || {}).nombre || '')}${area('Pasos en orden (uno por línea)', 'recetaPasos', pasos)}</fieldset>
+      <fieldset><legend>Una foto de su vida</legend>${sel('Foto (en la demo, fotos libres)', 'foto', p.foto || '', {'': 'Sin foto', mercado: 'Mercado Central', paella: 'Una paella', radio: 'Una radio antigua', coser: 'Una máquina de coser'})}${campo('Qué es para la persona', 'fotoTexto', p.fotoTexto || '')}</fieldset>
+    </div></div>`;
+}
+
+function actualizarCampo(id, f, v) {
+  const p = persona(id); if (!p) return;
+  const lineas = t => t.split('\n').map(x => x.trim()).filter(Boolean);
+  const par = l => { const i = l.indexOf(':'); return i < 0 ? [l.trim(), ''] : [l.slice(0, i).trim(), l.slice(i + 1).trim()]; };
+  if (f === 'familia') p.familia = lineas(v).map(l => { const [n, r_] = par(l); return {nombre: n, relacion: r_ || 'familiar'}; });
+  else if (f === 'rutina') p.rutina = lineas(v).map(l => { const [d, q] = par(l); return {dia: d.toLowerCase(), que: q || 'salir'}; }).filter(x => DIAS.includes(x.dia));
+  else if (f === 'aficiones' || f === 'comidas') p[f] = v.split(',').map(x => x.trim()).filter(Boolean);
+  else if (f === 'recetaNombre') { p.receta = p.receta || {pasos: []}; p.receta.nombre = v; }
+  else if (f === 'recetaPasos') { p.receta = p.receta || {nombre: ''}; p.receta.pasos = lineas(v); }
+  else if (f === 'edad') p.edad = parseInt(v, 10) || p.edad;
+  else p[f] = v;
+  guardar();
+}
+
+function grafica(h) {
+  if (!h.length) return '<p class="muted">Todavía no hay sesiones.</p>';
+  const ini = new Date(h[0].fecha + 'T12:00:00'); const sem = x => Math.floor((new Date(x.fecha + 'T12:00:00') - ini) / (7 * 864e5));
+  const ns = sem(h[h.length - 1]) + 1; const W = 240, H = 100, L = 8, R = 8, T = 10, B = 28;
+  const X = i => L + (ns === 1 ? (W - L - R) / 2 : i * (W - L - R) / (ns - 1)); const Y = v => T + (1 - v) * (H - T - B);
+  return '<div class="multiples">' + AREAS.map((ar, k) => {
+    const pts = []; for (let i = 0; i < ns; i++) { let ok = 0, tot = 0; h.filter(x => sem(x) === i).forEach(x => { const v = x.areas[ar]; if (v) { ok += v[0]; tot += v[1]; } }); if (tot) pts.push([X(i), Y(ok / tot), ok / tot]); }
+    const ult = pts.length ? Math.round(pts[pts.length - 1][2] * 100) + '%' : '-';
+    let s = `<div class="mult"><div class="mult-cab"><span>${ar}</span><b>${ult}</b></div><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${ar}: respuestas sin ayuda por semana">`;
+    [0, .5, 1].forEach(v => s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e6dff0" stroke-width="1" ${v === .5 ? 'stroke-dasharray="3 3"' : ''}/>`);
+    if (pts.length) s += `<polyline fill="none" stroke="${COLORES[k]}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}"/>` + pts.map((p, i) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i === pts.length - 1 ? 4 : 2.6}" fill="${COLORES[k]}"/>`).join('');
+    s += `<text x="${L}" y="${H - 5}" font-size="17" fill="#5c5468">Sem. 1</text><text x="${W - R}" y="${H - 5}" font-size="17" fill="#5c5468" text-anchor="end">Sem. ${ns}</text>`;
+    return s + '</svg></div>';
+  }).join('') + '</div><p class="muted" style="margin:8px 0 0">Porcentaje de respuestas acertadas sin ayuda cada semana. La línea discontinua marca el 50 %; la cifra es la última semana.</p>';
+}
+
+function vistaRegistro(id) {
+  const p = persona(id); if (!p) return vistaPersonas();
+  const h = p.historial || [];
+  const pct = x => { let ok = 0, t = 0; Object.values(x.areas).forEach(v => { ok += v[0]; t += v[1]; }); return t ? Math.round(100 * ok / t) + '%' : '-'; };
+  return `<p class="muted no-print"><a href="#/personas">Personas</a> / <a href="#/persona/${p.id}">${esc(p.nombre)}</a> / Registro</p>
+  <h1>Registro de ${esc(p.nombre)}</h1><p class="sub">${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}. ${h.length} sesiones. Es un registro de lo que hace en cada sesión, no una valoración clínica: los cambios se comentan con su equipo.</p>
+  <div class="fila no-print" style="margin-bottom:16px"><button class="btn" data-empezar="${p.id}">Empezar sesión</button><button class="btn o" onclick="window.print()">Imprimir informe para la familia</button></div>
+  <div class="card"><h2>Respuestas sin ayuda, por semana</h2>${grafica(h)}</div>
+  <div class="card" style="margin-top:16px"><h2>Sesiones</h2><div class="tabla"><table><thead><tr><th>Fecha</th><th>Cómo llegó</th><th>Minutos</th><th>Sin ayuda</th><th>Ayudas</th><th>Observación</th></tr></thead><tbody>
+    ${h.slice().reverse().map(x => `<tr><td>${fechaCorta(x.fecha)}</td><td>${esc(x.animo)}</td><td>${x.duracion}</td><td>${pct(x)}</td><td>${x.ayudas}</td><td>${esc(x.nota || '')}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+function vistaPapel(id) {
+  const p = persona(id); if (!p) return vistaPersonas();
+  const acts = generar(p, 'bien'); const hoy = new Date(); let n = 0;
+  const caja = o => `<div><span class="casilla"></span>${esc(o)}</div>`;
+  const hojas = acts.filter(A => A.tipo !== 'descanso').map(A => { n++;
+    let h = `<div class="area">${esc(A.area)}</div><h2>${n}. ${esc(A.titulo)}</h2>`;
+    if (A.foto) h += `<img class="foto" style="max-width:300px" src="${FOTOS[A.foto].src}" alt=""><p class="pie">${esc(A.pieFoto || '')} Foto: ${esc(FOTOS[A.foto].cred)}, Wikimedia Commons.</p>`;
+    if (A.tipo === 'lectura') h += `<p><i>Lee despacio, dos veces, y tapa el texto antes de contestar.</i></p><div class="lectura" style="font-size:18px">${esc(A.texto)}</div>`;
+    if (A.tabla) h += `<p>${A.tabla.map(([x, y]) => esc(x) + ': <b>' + esc(y) + '</b>').join('; ')}</p>`;
+    if (A.items) h += A.items.map((it, k) => `<p class="pregunta">${k + 1}. ${esc(it.q)}</p><div class="papel-ops">${it.ops.map(caja).join('')}</div>`).join('');
+    if (A.tipo === 'buscar') h += `<p>Rodea todas las veces que aparece "${esc(A.objetivo)}".</p><p style="font-size:20px;letter-spacing:.04em;line-height:2">${A.celdas.map(esc).join('&nbsp;&nbsp;&nbsp; ')}</p>`;
+    if (A.tipo === 'ordenar') h += `<p>Numera los pasos en el orden en que se hacen.</p>${A.mezcla.map(x => `<p><span class="casilla" style="width:28px"></span>${esc(x)}</p>`).join('')}`;
+    return h; });
+  return `<div class="fila no-print" style="margin-bottom:14px"><a class="btn o s" href="#/persona/${p.id}">Volver</a><button class="btn s" onclick="window.print()">Imprimir</button>
+    <span class="muted">La misma sesión de hoy, para hacerla en papel. ${p.escritura !== 'si' ? 'Quien acompaña marca lo que la persona señale.' : ''}</span></div>
+  <div class="papel-hoja"><h1 style="margin-top:0">Sesión de ${esc(p.nombre)}</h1><p class="muted">${fechaLarga(hoy)}. ${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}.</p>${hojas.join('<hr style="border:0;border-top:1px solid #ddd5e8;margin:18px 0">')}</div>`;
+}
+
+function vistaComo() {
+  return `<h1>Cómo funciona</h1><p class="sub">Estimulación cognitiva hecha con la vida de cada persona, para centros, terapeutas y familias.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+    <div class="card"><h2>1. Su historia de vida</h2><p>La familia o el centro rellena una ficha: dónde nació y vivió, su oficio, su familia, sus aficiones, sus comidas, su semana y alguna foto.</p></div>
+    <div class="card"><h2>2. Sesiones a su medida</h2><p>Cada sesión sale de esa historia y se adapta a su enfermedad, su fase, sus estudios y lo que puede hacer con las manos. En pantalla o en papel.</p></div>
+    <div class="card"><h2>3. Un registro claro</h2><p>Qué hace en cada sesión, cuántas ayudas necesita y cómo llega cada día, con las observaciones de quien acompaña. Para comentarlo con el equipo.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h2>Adaptado a cada enfermedad</h2><ul class="lista">
+      <li><b>Alzheimer:</b> orientación y recuerdos de su vida en cada sesión; pista antes de la respuesta.</li>
+      <li><b>Esclerosis múltiple:</b> sesión en dos partes y pregunta por el cansancio al empezar.</li>
+      <li><b>ELA:</b> todo se contesta tocando, sin escribir ni arrastrar.</li>
+      <li><b>Demencia frontotemporal:</b> situaciones de trato con los demás y una pausa antes de comprobar.</li>
+      <li><b>Cuerpos de Lewy:</b> pantallas limpias y sesiones más cortas en los días malos.</li>
+      <li><b>Afasia progresiva primaria:</b> siempre opciones, con la primera letra como pista.</li></ul></div>
+    <div class="card"><h2>Lo que no hace</h2><p>No diagnostica, no valora la evolución clínica y no sustituye a los profesionales que atienden a la persona. Es material de estimulación cognitiva.</p>
+      <h2 style="margin-top:16px">Datos</h2><p>En esta demo todo es inventado y se queda en tu navegador. En la versión real, los datos se guardarían en servidores de la Unión Europea, con el consentimiento de la persona o de quien la representa y un contrato con cada centro.</p>
+      <p class="muted">Fotos de la demo, de Wikimedia Commons: ${Object.values(FOTOS).map(f => esc(f.cred)).join('; ')}.</p></div></div>
+  <p style="margin-top:20px"><a class="btn y" href="#/personas">Probar con las personas de ejemplo</a></p>`;
+}
+
+// ---------------------------------------------------------------- Rutas y eventos
+function ruta() { const h = location.hash.replace(/^#\/?/, '').split('/'); return {v: h[0] || 'personas', id: h[1]}; }
+function render() {
+  const {v, id} = ruta(); let html;
+  if (v === 'persona') html = vistaPersona(id); else if (v === 'sesion') html = vistaSesion(id); else if (v === 'registro') html = vistaRegistro(id);
+  else if (v === 'papel') html = vistaPapel(id); else if (v === 'como') html = vistaComo(); else html = vistaPersonas();
+  $('#app').innerHTML = html;
+  document.querySelectorAll('#nav a[data-r]').forEach(x => x.classList.toggle('on', x.dataset.r === (v === 'como' ? 'como' : 'personas')));
+  if (v === 'sesion' && S && S.acts && S.acts[S.i] && persona(S.id) && persona(S.id).diag === 'dft') { const A = S.acts[S.i]; const it = A.items && A.items[A.k]; if (it && it.estado && it.estado.sel && !it.estado.fin) retrasoComprobar(); }
+}
+
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('button, a'); if (!t) return;
+  if (t.dataset.empezar) { iniciarSesion(t.dataset.empezar); S.forzar = true; render(); return; }
+  if (t.id === 'reiniciar') { if (confirmar('¿Volver a los datos de ejemplo? Se pierden los cambios de esta demo.')) { reiniciar(); S = null; render(); } return; }
+  if (t.id === 'nueva') { const id = 'p' + Date.now().toString(36); ESTADO.personas.push({id, nombre: 'Nueva persona', genero: 'f', edad: 75, diag: 'alz', fase: 'leve', estudios: 'bas', escritura: 'si', nacimiento: 'Valencia', ciudad: 'Valencia', barrio: 'el Carmen', oficio: 'dependienta', set: 'comercio', familia: [{nombre: 'Pilar', relacion: 'hija'}], aficiones: ['pasear'], comidas: ['paella'], mercado: 'Mercado Central', rutina: [{dia: 'lunes', que: 'ir al centro de día'}], receta: {nombre: 'un café', pasos: ['Llenar la cafetera de agua', 'Poner el café', 'Calentarla en el fuego', 'Servir el café']}, foto: '', fotoTexto: '', historial: [], dias: [1, 4]}); guardar(); location.hash = '#/persona/' + id; return; }
+  if (!S) return;
+  if (t.dataset.animo) { S.animo = t.dataset.animo; S.acts = generar(persona(S.id), S.animo); S.i = 0; render(); return; }
+  if (t.dataset.leido !== undefined) { S.acts[S.i].leido = true; render(); return; }
+  if (t.dataset.sig !== undefined) { siguiente(); return; }
+  if (t.dataset.op !== undefined) { responder(t.dataset.op); return; }
+  if (t.id === 'comprobar') { const A = S.acts[S.i]; const it = A.items[A.k]; if (it.estado.sel != null) { it.estado.confirmar = true; evaluar(A, it, it.estado.sel); } return; }
+  if (t.dataset.celda !== undefined) { const A = S.acts[S.i]; A.marca[+t.dataset.celda] = !A.marca[+t.dataset.celda]; render(); return; }
+  if (t.id === 'terminar') {
+    const A = S.acts[S.i]; const tot = A.celdas.filter(w => w === A.objetivo).length; const bien = A.celdas.filter((w, k) => A.marca[k] && w === A.objetivo).length; const sobra = A.celdas.filter((w, k) => A.marca[k] && w !== A.objetivo).length;
+    if (bien === tot && sobra === 0) { A.est.fin = true; A.est.rev = true; A.est.msg = A.est.ayudas ? 'Eso es. Con ayuda también vale.' : '¡Muy bien! Las has encontrado todas.'; A.est.msgc = 'ok'; registrar('Atención', A.est.ayudas === 0, A.est.ayudas); }
+    else if (A.est.ayudas === 0) { A.est.ayudas = 1; A.est.msg = (tot - bien > 0 ? 'Te ' + (tot - bien === 1 ? 'falta 1' : 'faltan ' + (tot - bien)) + '. ' : '') + (sobra ? 'Hay ' + sobra + ' que no ' + (sobra === 1 ? 'es' : 'son') + ' "' + A.objetivo + '". ' : '') + 'Mira otra vez, fila a fila.'; A.est.msgc = 'pista'; }
+    else { A.est.ayudas = 2; A.est.fin = true; A.est.rev = true; A.est.msg = 'En amarillo, las que faltaban. Lo hacemos juntos la próxima vez.'; A.est.msgc = 'ver'; registrar('Atención', false, 2); }
+    render(); return;
+  }
+  if (t.dataset.paso !== undefined) {
+    const A = S.acts[S.i]; const x = t.dataset.paso; const toca = A.pasos[A.hechos.length];
+    if (x === toca) { A.hechos.push(x); A.est.malo = null; A.est.fallosPaso = 0; A.est.msg = ''; }
+    else { A.est.errores++; A.est.fallosPaso++; A.est.ayudas++; A.est.malo = x;
+      if (A.est.fallosPaso >= 2) { A.hechos.push(toca); A.est.fallosPaso = 0; A.est.malo = null; A.est.msg = 'El paso que tocaba era: "' + toca + '".'; A.est.msgc = 'ver'; }
+      else { A.est.msg = A.hechos.length ? 'Piensa qué se hace justo después de "' + A.hechos[A.hechos.length - 1] + '".' : 'Piensa qué se hace lo primero de todo.'; A.est.msgc = 'pista'; } }
+    if (A.hechos.length === A.pasos.length) { A.est.fin = true; A.est.msg = A.est.errores ? 'Ya está. Con ayuda también vale.' : '¡Muy bien! Todo en orden.'; A.est.msgc = 'ok'; registrar('Vida diaria', A.est.errores === 0, A.est.ayudas); }
+    render(); return;
+  }
+  if (t.id === 'guardarSesion') { const p = persona(S.id); const r_ = S.resumen; r_.nota = ($('#nota') || {}).value || ''; p.historial.push(r_); guardar(); const id = S.id; S = null; location.hash = '#/registro/' + id; return; }
+});
+document.addEventListener('change', ev => {
+  const t = ev.target;
+  if (t.id === 'prof' && S) { S.prof = t.checked; render(); return; }
+  if (t.dataset && t.dataset.f) { const {id} = ruta(); actualizarCampo(id, t.dataset.f, t.value); if (['diag', 'fase', 'estudios', 'escritura', 'nombre', 'edad'].includes(t.dataset.f)) render(); }
+});
+document.addEventListener('input', ev => { const t = ev.target; if (t.dataset && t.dataset.f && t.tagName !== 'SELECT') { const {id} = ruta(); actualizarCampo(id, t.dataset.f, t.value); } });
+function confirmar(msg) { try { return window.confirm(msg); } catch (e) { return true; } }
+window.addEventListener('hashchange', () => { const {v, id} = ruta(); if (v === 'sesion' && (!S || S.id !== id)) S = null; render(); window.scrollTo(0, 0); });
+cargar(); render();
+</script>
+</body>
+</html>
