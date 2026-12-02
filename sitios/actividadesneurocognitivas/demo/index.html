@@ -313,26 +313,26 @@ function calendarioHTML(d) {
   return h + '</div></div>';
 }
 
-const VECINOS = [['Pilar', 'vecina'], ['Vicente', 'vecino'], ['Carmen', 'vecina'], ['Paco', 'vecino'], ['Lola', 'vecina'], ['Manolo', 'vecino']];
+const VECINOS = [ ['Pilar', 'vecina'], ['Vicente', 'vecino'], ['Carmen', 'vecina'], ['Paco', 'vecino'], ['Lola', 'vecina'], ['Manolo', 'vecino']];
 const COMPRAS = ['un kilo de naranjas', 'dos barras de pan', 'un cuarto de queso', 'media docena de huevos', 'un pollo', 'unas alcachofas', 'medio kilo de gambas', 'un manojo de acelgas'];
 const NOTICIAS = ['que su nieta se casa en junio', 'que su nieto se casa en julio', 'que su nieta se va a vivir a Madrid', 'que su nieto ha empezado a trabajar en un banco'];
 const LLAMADAS = ['para decir que el domingo vendría a comer', 'para decir que el domingo no podía venir', 'para quedar a comer el sábado', 'para preguntar qué hacía falta comprar'];
-const SALIDAS = [[10, 15], [9, 30], [10, 45], [11, 15]];
+const SALIDAS = [ [10, 15], [9, 30], [10, 45], [11, 15]];
 const OLVIDOS = ['el paraguas', 'el monedero', 'la bolsa de la compra', 'las gafas'];
-const PARES = [['naranjas', 'mandarinas'], ['pan', 'magdalenas'], ['queso', 'jamón'], ['tomates', 'pimientos'], ['leche', 'yogures'], ['arroz', 'lentejas'], ['huevos', 'harina'], ['pollo', 'conejo'], ['aceite', 'vinagre'], ['café', 'azúcar'], ['lechuga', 'cebollas'], ['sardinas', 'merluza']];
+const PARES = [ ['naranjas', 'mandarinas'], ['pan', 'magdalenas'], ['queso', 'jamón'], ['tomates', 'pimientos'], ['leche', 'yogures'], ['arroz', 'lentejas'], ['huevos', 'harina'], ['pollo', 'conejo'], ['aceite', 'vinagre'], ['café', 'azúcar'], ['lechuga', 'cebollas'], ['sardinas', 'merluza']];
 const PASOS_AJENOS = ['Batir los huevos', 'Rebozar el pescado', 'Hervir la leche', 'Pelar las patatas', 'Montar la nata'];
 
-const ODD = [['¿Cuál no es una fruta?', 'alcachofa', ['naranja', 'níspero', 'caqui', 'granada']], ['¿Cuál no es un mueble?', 'alfombra', ['armario', 'cómoda', 'aparador', 'mesilla']],
+const ODD = [ ['¿Cuál no es una fruta?', 'alcachofa', ['naranja', 'níspero', 'caqui', 'granada']], ['¿Cuál no es un mueble?', 'alfombra', ['armario', 'cómoda', 'aparador', 'mesilla']],
   ['¿Cuál no es una herramienta?', 'barreño', ['martillo', 'alicates', 'destornillador', 'serrucho']], ['¿Cuál no es un pescado?', 'calamar', ['merluza', 'sardina', 'lenguado', 'dorada']]];
-const ANT = [[['optimista', 'pesimista', ['alegre', 'positivo', 'tranquilo']], ['aumentar', 'disminuir', ['crecer', 'subir', 'añadir']], ['permitir', 'prohibir', ['dejar', 'perdonar', 'pedir']], ['valiente', 'cobarde', ['fuerte', 'atrevido', 'alegre']]],
-  [['escaso', 'abundante', ['pequeño', 'poco', 'raro']], ['generoso', 'tacaño', ['amable', 'rico', 'alegre']], ['sencillo', 'complicado', ['humilde', 'fácil', 'corto']], ['antiguo', 'moderno', ['viejo', 'famoso', 'caro']]]];
-const DEF = [[['¿Cómo se llama quien vende pescado?', 'pescadero', ['pescador', 'pesquero', 'pescadería']], ['¿Cómo se llama la tienda donde se vende el pan?', 'panadería', ['panadero', 'pastelería', 'panera']],
+const ANT = [ [ ['optimista', 'pesimista', ['alegre', 'positivo', 'tranquilo']], ['aumentar', 'disminuir', ['crecer', 'subir', 'añadir']], ['permitir', 'prohibir', ['dejar', 'perdonar', 'pedir']], ['valiente', 'cobarde', ['fuerte', 'atrevido', 'alegre']]],
+  [ ['escaso', 'abundante', ['pequeño', 'poco', 'raro']], ['generoso', 'tacaño', ['amable', 'rico', 'alegre']], ['sencillo', 'complicado', ['humilde', 'fácil', 'corto']], ['antiguo', 'moderno', ['viejo', 'famoso', 'caro']]]];
+const DEF = [ [ ['¿Cómo se llama quien vende pescado?', 'pescadero', ['pescador', 'pesquero', 'pescadería']], ['¿Cómo se llama la tienda donde se vende el pan?', 'panadería', ['panadero', 'pastelería', 'panera']],
     ['¿Cómo se llama quien arregla los grifos y las tuberías?', 'fontanero', ['electricista', 'albañil', 'carpintero']], ['¿Cómo se llama el sitio donde se venden las medicinas?', 'farmacia', ['farmacéutico', 'consulta', 'droguería']]],
-  [['¿Qué palabra quiere decir "que dura poco tiempo"?', 'pasajero', ['lento', 'antiguo', 'frecuente']], ['¿Qué palabra quiere decir "que se puede ver a través"?', 'transparente', ['brillante', 'opaco', 'oscuro']],
+  [ ['¿Qué palabra quiere decir "que dura poco tiempo"?', 'pasajero', ['lento', 'antiguo', 'frecuente']], ['¿Qué palabra quiere decir "que se puede ver a través"?', 'transparente', ['brillante', 'opaco', 'oscuro']],
     ['¿Qué palabra quiere decir "que no tiene fin"?', 'infinito', ['inmenso', 'inmóvil', 'invisible']], ['¿Qué palabra quiere decir "que se hace sin querer"?', 'involuntario', ['inútil', 'obligatorio', 'improvisado']]]];
-const REF = [[['A quien madruga, Dios le ayuda', 'Quien empieza pronto y se esfuerza consigue más', ['Hay que levantarse temprano para rezar', 'Dios ayuda a todo el mundo', 'Es mejor dormir poco']],
+const REF = [ [ ['A quien madruga, Dios le ayuda', 'Quien empieza pronto y se esfuerza consigue más', ['Hay que levantarse temprano para rezar', 'Dios ayuda a todo el mundo', 'Es mejor dormir poco']],
     ['Más vale tarde que nunca', 'Es mejor hacer algo tarde que no hacerlo', ['Hay que llegar siempre tarde', 'Por la tarde se hacen mejor las cosas', 'Nunca hay que esperar']]],
-  [['No hay mal que por bien no venga', 'De algo malo también puede salir algo bueno', ['Todo lo malo acaba bien siempre', 'Hay que alejarse del mal', 'Los males nunca vienen solos']],
+  [ ['No hay mal que por bien no venga', 'De algo malo también puede salir algo bueno', ['Todo lo malo acaba bien siempre', 'Hay que alejarse del mal', 'Los males nunca vienen solos']],
     ['Más vale pájaro en mano que ciento volando', 'Mejor algo seguro que mucho que no es seguro', ['Hay que cuidar a los pájaros', 'Es mejor tener muchos pájaros', 'Los pájaros no se pueden cazar']],
     ['En casa del herrero, cuchillo de palo', 'A veces falta en casa lo que uno hace para los demás', ['Los herreros usan cuchillos de madera', 'Hay que tener cuidado con los cuchillos', 'La madera es mejor que el hierro']]]];
 
@@ -440,7 +440,7 @@ function lenguaje(p, L, n, r) {
   if (L === 0) {
     const comida = (p.comidas || ['paella'])[0];
     const items = [{area: 'Lenguaje', q: '¿Cuál no tiene que ver con el oficio de ' + p.oficio + '?', ops: baraja([comida, ...baraja(set, r).slice(0, n - 1)], r), c: comida, pista: 'Una de ellas se come.'},
-      ...[['caliente', 'frío', ['templado', 'rojo', 'grande']], ['abrir', 'cerrar', ['entrar', 'subir', 'mirar']]].map(([w, o, ot]) => ({area: 'Lenguaje', q: '¿Qué palabra es lo contrario de "' + w + '"?', ops: opciones(o, ot, n, r), c: o, pista: pl(o)}))];
+      ...[ ['caliente', 'frío', ['templado', 'rojo', 'grande']], ['abrir', 'cerrar', ['entrar', 'subir', 'mirar']]].map(([w, o, ot]) => ({area: 'Lenguaje', q: '¿Qué palabra es lo contrario de "' + w + '"?', ops: opciones(o, ot, n, r), c: o, pista: pl(o)}))];
     return {tipo: 'preguntas', clave: 'lenguaje', area: 'Lenguaje', titulo: 'Palabras', items, por: p.diag === 'app' ? 'Siempre elige entre opciones, con la primera letra como pista.' : 'Vocabulario de su oficio y contrarios sencillos.'};
   }
   const j = L === 1 ? 0 : 1; const items = [];
@@ -457,13 +457,13 @@ function calculo(p, L, n, r) {
   const num = (v, d) => opciones(euros(v), d.map(euros), n, r);
   if (L === 0) {
     const pr = {nar: 2, pan: 1, tom: 3}; const t = pr.tom + pr.pan;
-    return {tipo: 'preguntas', clave: 'calculo', area: 'Cálculo', titulo: sitio, tabla: [['Naranjas', '2 € el kilo'], ['Barra de pan', '1 €'], ['Tomates', '3 € el kilo']], items: [
+    return {tipo: 'preguntas', clave: 'calculo', area: 'Cálculo', titulo: sitio, tabla: [ ['Naranjas', '2 € el kilo'], ['Barra de pan', '1 €'], ['Tomates', '3 € el kilo']], items: [
       {area: 'Cálculo', q: '¿Cuánto cuestan 2 kilos de naranjas?', ops: num(4, [5, 3.5, 2, 4.5]), c: euros(4), pista: 'Suma el precio de un kilo dos veces.'},
       {area: 'Cálculo', q: 'Compras 1 kilo de tomates y una barra de pan. ¿Cuánto pagas?', ops: num(t, [t + 1, pr.tom, t - .5]), c: euros(t), pista: 'Suma los dos precios.'},
       {area: 'Cálculo', q: 'Pagas eso con un billete de 10 €. ¿Cuánto te devuelven?', ops: num(10 - t, [10 - t + 1, 10 - t - .5, t]), c: euros(10 - t), pista: 'Cuenta desde lo que cuesta hasta 10 €.'}], por: 'Cuentas con euros redondos.'};
   }
   if (L === 1) {
-    return {tipo: 'preguntas', clave: 'calculo', area: 'Cálculo', titulo: sitio, tabla: [['Naranjas', '1,80 € el kilo'], ['Barra de pan', '1,10 €'], ['Huevos', '2,35 € la docena'], ['Queso', '12 € el kilo']], items: [
+    return {tipo: 'preguntas', clave: 'calculo', area: 'Cálculo', titulo: sitio, tabla: [ ['Naranjas', '1,80 € el kilo'], ['Barra de pan', '1,10 €'], ['Huevos', '2,35 € la docena'], ['Queso', '12 € el kilo']], items: [
       {area: 'Cálculo', q: '¿Cuánto cuestan 2 kilos de naranjas y una barra de pan?', c: euros(4.7), ops: num(4.7, [4.6, 3.9, 5.7]), pista: 'Primero las naranjas: 1,80 € dos veces.'},
       {area: 'Cálculo', q: 'Pagas eso con un billete de 10 €. ¿Cuánto te devuelven?', c: euros(5.3), ops: num(5.3, [6.3, 5.7, 4.3]), pista: 'Cuenta desde 4,70 € hasta 10 €.'},
       {area: 'Cálculo', q: '¿Cuánto cuesta un cuarto de kilo de queso?', c: euros(3), ops: num(3, [4, 2.5, 3.5]), pista: 'Un cuarto es dividir entre cuatro.'},
@@ -476,7 +476,7 @@ function calculo(p, L, n, r) {
     {area: 'Cálculo', q: '¿Cuánto cuesta un cuarto de kilo de queso?', c: euros(3.4), ops: num(3.4, [3.6, 3.25, 4.4]), pista: 'Divide 13,60 € entre cuatro: primero la mitad y luego otra vez la mitad.'},
     {area: 'Cálculo', q: 'La botella de aceite tiene un 10 % de descuento. ¿Cuánto cuesta ahora?', c: euros(8.1), ops: num(8.1, [8.9, 8, 7.1]), pista: 'El 10 % de 9 € son 0,90 €.'}];
   if (L === 3) items.push({area: 'Cálculo', q: 'Yogures: 4 por 2,20 € o 6 por 3 €. ¿Qué paquete sale más barato por yogur?', c: 'El de 6: 0,50 € cada uno', ops: opciones('El de 6: 0,50 € cada uno', ['El de 4: 0,55 € cada uno', 'Salen igual', 'El de 4: 0,50 € cada uno'], n, r), pista: 'Divide el precio entre los yogures de cada paquete.'});
-  return {tipo: 'preguntas', clave: 'calculo', area: 'Cálculo', titulo: sitio, tabla: [['Naranjas', '1,85 € el kilo'], ['Barra de pan', '1,15 €'], ['Huevos', '2,40 € la docena'], ['Queso', '13,60 € el kilo'], ['Aceite', '9 € la botella']], items,
+  return {tipo: 'preguntas', clave: 'calculo', area: 'Cálculo', titulo: sitio, tabla: [ ['Naranjas', '1,85 € el kilo'], ['Barra de pan', '1,15 €'], ['Huevos', '2,40 € la docena'], ['Queso', '13,60 € el kilo'], ['Aceite', '9 € la botella']], items,
     por: 'Cuentas de varios pasos con céntimos, cambio de 20 € y descuentos.'};
 }
 
@@ -484,10 +484,10 @@ function vidaDiaria(p, L, n, r) {
   const fam = p.familia && p.familia.length ? p.familia : [{nombre: 'Rosa', relacion: 'hija'}];
   if (p.diag === 'dft') {
     const vec = elige(VECINOS.filter(v => v[1] === 'vecina'), r)[0];
-    const S0 = [[vec + ', tu vecina, te cuenta que su perro ha muerto. ¿Qué haces?', ['Le digo que lo siento y la escucho', 'Le cuento lo que me pasó a mí ayer', 'Me río para quitarle importancia']],
+    const S0 = [ [vec + ', tu vecina, te cuenta que su perro ha muerto. ¿Qué haces?', ['Le digo que lo siento y la escucho', 'Le cuento lo que me pasó a mí ayer', 'Me río para quitarle importancia']],
       ['En la cola del mercado alguien se te cuela. ¿Qué haces?', ['Le digo con calma que estaba yo antes', 'Le grito delante de todos', 'Me voy sin comprar']],
       [fam[0].nombre + ' llega tarde a comer. ¿Qué le dices?', ['¿Ha pasado algo? Te estábamos esperando', 'Ya no te espero nunca más', 'No le digo nada y me enfado']]];
-    const S1 = [[vec + ', tu vecina, te cuenta que su perro ha muerto. ¿Qué haces?', ['Le digo que lo siento y la escucho', 'Le digo que se compre otro perro pronto', 'Le cambio de tema enseguida para animarla', 'Le digo que ya se le pasará']],
+    const S1 = [ [vec + ', tu vecina, te cuenta que su perro ha muerto. ¿Qué haces?', ['Le digo que lo siento y la escucho', 'Le digo que se compre otro perro pronto', 'Le cambio de tema enseguida para animarla', 'Le digo que ya se le pasará']],
       ['En la cola del mercado alguien se te cuela. ¿Qué haces?', ['Le digo con calma que estaba yo antes', 'Le pido a la dependienta que no le atienda', 'Me quejo en voz alta a los de la cola', 'Me cuelo yo también delante de otro']],
       [fam[0].nombre + ' llega tarde a comer y la comida se ha enfriado. ¿Qué haces?', ['Le pregunto si ha pasado algo y caliento la comida', 'Le digo que la próxima vez no le espero', 'Empiezo a comer sin esperar a nadie', 'Le sirvo la comida fría para que aprenda']],
       ['En una comida familiar, alguien cuenta algo triste. ¿Qué haces?', ['Escucho y espero para hablar', 'Cuento un chiste para cambiar de tema', 'Me levanto de la mesa', 'Pongo la televisión']]];
