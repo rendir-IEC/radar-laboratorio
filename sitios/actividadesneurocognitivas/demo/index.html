@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>RENDIR | Estimulación a medida (demo)</title>
-<meta name="description" content="RENDIR para centros: demostración con datos inventados de estimulación cognitiva hecha con la historia de vida de cada persona y medida frente a ella misma.">
+<title>Demo: estimulación a medida para centros | Actividades Neurocognitivas</title>
+<meta name="description" content="Demostración con datos inventados: estimulación cognitiva hecha con la historia de vida de cada persona, adaptada a su enfermedad y medida frente a ella misma.">
 <meta name="theme-color" content="#3d2466">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
@@ -21,7 +21,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 .top{background:var(--vio);color:#fff;position:sticky;top:0;z-index:5}
 .top .in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:9px;font-weight:700;color:#fff;text-decoration:none;font-size:17px}
-.wordmark{font-weight:700;letter-spacing:.08em;font-size:19px}.linea{font-weight:400;color:#e9e1f6;font-size:15px;padding-left:10px;border-left:1px solid rgba(255,255,255,.35)}
+.logo svg{width:26px;height:26px;flex:none}.wordmark{font-weight:700;font-size:17px}.linea{font-weight:400;color:#e9e1f6;font-size:15px;padding-left:10px;border-left:1px solid rgba(255,255,255,.35)}
 @media(max-width:520px){.linea{display:none}}
 .tag{background:var(--pen);color:#1d1a24;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700;letter-spacing:.04em}
 .nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
@@ -103,7 +103,7 @@ th{color:var(--soft);font-weight:500;font-size:13px}
 .lista-compra{columns:2;gap:24px;font-size:24px;margin:14px 0;padding-left:26px}.lista-compra li{margin:4px 0}
 .secuencia{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}.secuencia .celda{font-size:24px;font-weight:700}
 .informe{max-width:980px}.inf-cab{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
-.marca-txt{font-weight:700;letter-spacing:.08em;color:var(--vio);font-size:15px}.marca-txt span{font-weight:400;letter-spacing:0;color:var(--soft);margin-left:6px}
+.marca-txt{font-weight:700;color:var(--vio);font-size:15px}.marca-txt span{font-weight:400;letter-spacing:0;color:var(--soft);margin-left:6px}
 .aviso-inf{background:var(--vio2);color:var(--vio);border-radius:10px;padding:10px 14px;font-size:15px;margin:12px 0 22px}
 .informe h2{margin-top:26px}
 .claves{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
@@ -145,17 +145,17 @@ footer{max-width:1180px;margin:0 auto;padding:18px;color:var(--soft);font-size:1
 <body>
 <header class="top">
   <div class="in">
-    <a class="logo" href="#/personas"><span class="wordmark">RENDIR</span><span class="linea">Estimulación a medida</span> <span class="tag">DEMO</span></a>
+    <a class="logo" href="#/personas"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="3" width="20" height="25" rx="3" fill="#fff"/><path d="M9 10h10M9 15h10M9 20h6" stroke="#3d2466" stroke-width="2.2" stroke-linecap="round"/><path d="M20 26l7-12 2.5 1.4-7 12-3 1z" fill="#f2c230"/></svg><span class="wordmark">Actividades Neurocognitivas</span><span class="linea">Estimulación a medida</span> <span class="tag">DEMO</span></a>
     <nav class="nav" id="nav">
       <a href="#/personas" data-r="personas">Personas</a>
       <a href="#/como" data-r="como">Cómo funciona</a>
-      <a href="https://www.rendir-altorendimiento.com/">rendir-altorendimiento.com</a>
+      <a href="/centros/">Para centros</a>
     </nav>
   </div>
 </header>
 <div class="aviso">Demostración con personas y datos inventados. No escribas datos reales: lo que cambies se queda solo en este navegador.</div>
 <main id="app"></main>
-<footer>RENDIR, estimulación cognitiva a medida para centros. Se mide, no se promete. Material de estimulación cognitiva: no es un producto sanitario, no diagnostica y no sustituye a los profesionales que atienden a la persona. Demostración sin datos reales. <a href="https://www.rendir-altorendimiento.com/">rendir-altorendimiento.com</a></footer>
+<footer>Actividades Neurocognitivas. Estimulación cognitiva a medida para centros, con el método de medición de RENDIR. Material de estimulación cognitiva: no es un producto sanitario, no diagnostica y no sustituye a los profesionales que atienden a la persona. Demostración sin datos reales.</footer>
 
 <script>
 'use strict';
@@ -399,7 +399,7 @@ function vistaInforme(id) {
   if (X.nSonda >= 3 && X.s2 / X.s1 >= 1.15) equipo.push(p.diag === 'em' ? 'Al final va más lenta en la misma tarea aunque descanse a mitad: probar una segunda parte más corta.' : 'Al final de la sesión va más despacio en la misma tarea: sesiones de unos ' + Math.round(X.dur / 2) + ' minutos o con una pausa.');
   if (props.length) equipo.push('Propuestas de nivel: ' + props.map(ar => ar + ' ' + (X.A[ar].prop > 0 ? 'sube' : 'baja')).join(', ') + '. Decide el profesional.');
   return cab + `<div class="informe">
-  <div class="inf-cab"><div><div class="marca-txt">RENDIR <span>Estimulación a medida</span></div><h1>Informe de ${esc(p.nombre)}</h1>
+  <div class="inf-cab"><div><div class="marca-txt">Actividades Neurocognitivas <span>Estimulación a medida</span></div><h1>Informe de ${esc(p.nombre)}</h1>
     <p class="sub">${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}. ${X.h.length} sesiones en ${X.ns} semanas, del ${desde} al ${hasta}. ${esc(NIVEL_TXT[nivel(p)].split(':')[0])}.</p></div>
     <div class="fila no-print">${botonImprimir('Imprimir el informe', 'o')}<a class="btn o" href="#/registro/${p.id}">Ver el registro</a></div></div>
   <p class="aviso-inf">Se compara con ${misma}, no con otras personas. Es un registro de la estimulación para ajustar las sesiones: no es una valoración clínica ni un diagnóstico, y se comenta con su equipo.</p>
@@ -409,7 +409,7 @@ function vistaInforme(id) {
     <div><h3>Sesiones</h3><p>${esc(diasTxt.charAt(0).toUpperCase() + diasTxt.slice(1))}, ${mejorMom}, unos ${Math.round(X.dur)} minutos${p.diag === 'em' ? ', con el descanso a mitad' : ''}.</p></div>
     <div><h3>En casa</h3><ul class="lista">${peores.map(ar => `<li>${esc(textoArea(p, ar, X.A[ar].ahora)[1])}</li>`).join('')}<li>${esc(textoArea(p, X.orden[0], X.A[X.orden[0]].ahora)[1])}</li></ul></div>
     <div><h3>Para el equipo</h3>${equipo.length ? `<ul class="lista">${equipo.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p>Sin avisos: seguir igual y volver a mirar en dos semanas.</p>'}</div></div>
-  <p class="muted" style="margin-top:18px">Datos de demostración, inventados. RENDIR. Se mide, no se promete.</p></div>`;
+  <p class="muted" style="margin-top:18px">Datos de demostración, inventados. Medición con el método de RENDIR.</p></div>`;
 }
 
 function vistaRegistro(id) {
@@ -436,7 +436,7 @@ function resumenSesion(p) {
 function vistaCalibracion(p) {
   return `<div class="panel"><div class="area">Para terminar</div><h2>¿Cómo crees que te ha ido hoy?</h2>
     <div class="ops">${CALIB.slice().reverse().map(o => `<button class="op" data-calib="${o}">${o}</button>`).join('')}</div>
-    <p class="por">Por qué así: como en RENDIR, se compara lo que la persona cree con lo que ha hecho. No se le corrige: es un dato para el equipo.</p></div>`;
+    <p class="por">Por qué así: se compara lo que la persona cree con lo que ha hecho. No se le corrige: es un dato para el equipo.</p></div>`;
 }
 function vistaFinSesion(p) {
   S.resumen = resumenSesion(p); const R = S.resumen, tot = totalSesion(R);
@@ -728,7 +728,7 @@ function sonda(L, r, k) {
   const n = L === 0 ? 6 : 9, pasos = Array.from({length: n}, (_, i) => String(i + 1));
   return {tipo: 'ordenar', estilo: 'celdas', sonda: k, clave: 'sonda' + k, area: '', titulo: k === 1 ? 'Para empezar: del 1 al ' + n : 'Para terminar: la misma tarea del principio',
     instr: 'Toca los números del 1 al ' + n + ', en orden. Sin prisa.', instrPapel: 'Une con una línea los números del 1 al ' + n + ', en orden.', pasos, mezcla: baraja(pasos, r),
-    por: 'La misma tarea al principio y al final, como en RENDIR: si al final tarda más, es cansancio. No hay ningún reloj a la vista.'};
+    por: 'La misma tarea al principio y al final: si al final tarda más, es cansancio. No hay ningún reloj a la vista.'};
 }
 function generar(p, animo) {
   const r = rng(p.id + '|' + hoyISO() + '|' + animo + '|' + p.fase + p.estudios + p.diag);
@@ -800,7 +800,7 @@ function pintarActividad(p, A) {
     A.k = A.k || 0; const it = A.items[A.k]; it.estado = it.estado || {ayudas: 0, fin: false, sel: null};
     if (it.interrumpe && !it.intHecha) return `<div class="area">Una interrupción</div><h2>Suena el teléfono</h2><p>${esc(it.interrumpe.texto)}</p>
       <div class="ops">${it.interrumpe.ops.map(o => `<button class="op" data-int="${esc(o)}">${esc(o)}</button>`).join('')}</div>
-      <p class="por">Por qué así: en la vida diaria nos interrumpen. Se mira si después retoma la cuenta que estaba haciendo, como en RENDIR.</p>`;
+      <p class="por">Por qué así: en la vida diaria nos interrumpen. Se mira si después retoma la cuenta que estaba haciendo.</p>`;
     if (it.estado.t0 == null && !it.estado.fin) it.estado.t0 = ahora();
     let h = cab;
     if (A.foto) h += fotoHTML();
@@ -865,7 +865,7 @@ function evaluar(A, it, o) {
   const e = it.estado; e.confirmar = false;
   const extra = {tipo: 'p', t: e.t1 != null && e.t0 != null ? +((e.t1 - e.t0) / 1000).toFixed(1) : null, trasInt: !!it.interrumpe, cambio: !!it.cambio};
   if (o === it.c) { e.fin = true; e.msg = e.ayudas ? 'Eso es. Con ayuda también vale.' : '¡Muy bien!'; e.msgc = 'ok'; registrar(it.area, e.ayudas === 0, e.ayudas, extra); }
-  else if (e.ayudas === 0) { e.ayudas = 1; e.malas = [o]; e.msg = 'Casi. Te ayudo: ' + it.pista; e.msgc = 'pista'; e.sel = null; }
+  else if (e.ayudas === 0) { e.ayudas = 1; e.malas = [o]; e.msg = 'Casi. Te ayudo: ' + it.pista.charAt(0).toLowerCase() + it.pista.slice(1); e.msgc = 'pista'; e.sel = null; }
   else { e.ayudas = 2; e.fin = true; e.malas = (e.malas || []).concat(o); e.msg = 'Era "' + it.c + '". Lo recordamos juntos.'; e.msgc = 'ver'; registrar(it.area, false, 2, extra); }
   render();
 }
@@ -975,7 +975,7 @@ function vistaPapel(id) {
 }
 
 function vistaComo() {
-  return `<h1>Estimulación a medida, con datos</h1><p class="sub">RENDIR para centros que atienden enfermedades neurodegenerativas. Se mide, no se promete.</p>
+  return `<h1>Estimulación a medida, con datos</h1><p class="sub">Para centros que atienden enfermedades neurodegenerativas.</p>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
     <div class="card"><h2>1. Su vida</h2><p>La familia o el centro rellena su historia: barrio, mercado, oficio, familia, comidas, su semana, una receta y alguna foto. De ahí sale cada sesión.</p></div>
     <div class="card"><h2>2. Su nivel</h2><p>Cuatro niveles según la fase y los estudios, y adaptaciones según la enfermedad. Cada área puede subir o bajar con sus resultados; lo decide el profesional.</p></div>
@@ -993,7 +993,7 @@ function vistaComo() {
       <li><b>Afasia progresiva primaria:</b> siempre opciones, con la primera letra como pista.</li></ul></div>
     <div class="card"><h2>Lo que no hace</h2><p>No diagnostica, no mide la enfermedad ni su evolución clínica y no es un producto sanitario. Compara a cada persona consigo misma para ajustar la estimulación, y el equipo que la atiende decide.</p>
       <h2 style="margin-top:16px">Datos</h2><p>En esta demo todo es inventado y se queda en tu navegador. En la versión real: servidores en la Unión Europea, consentimiento de la persona o de quien la representa y contrato con cada centro. Cada familia ve solo los datos de su familiar.</p>
-      <h2 style="margin-top:16px">RENDIR</h2><p>RENDIR mide el rendimiento cognitivo en el trabajo con una simulación de la jornada. Esta es su línea para centros: el mismo método (medir, comparar con uno mismo y explicar qué hacer) aplicado a la estimulación. <a href="https://www.rendir-altorendimiento.com/">rendir-altorendimiento.com</a></p>
+      <h2 style="margin-top:16px">Cómo se mide</h2><p>Con el método de medición de RENDIR: cada persona se compara consigo misma y cada dato viene con lo que significa y lo que se puede hacer.</p>
       <p class="muted">Fotos de la demo, de Wikimedia Commons: ${Object.values(FOTOS).map(f => esc(f.cred)).join('; ')}.</p></div></div>
   <p style="margin-top:20px"><a class="btn y" href="#/personas">Probar con las personas de ejemplo</a> <a class="btn o" href="#/informe/amparo">Ver un informe</a></p>`;
 }
