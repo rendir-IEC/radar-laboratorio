@@ -209,6 +209,46 @@ footer{max-width:1180px;margin:0 auto;padding:18px;color:var(--soft);font-size:1
 .cifras b{display:block;font-size:28px;color:var(--vio);line-height:1.1}
 .sel-bib{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff;font-size:15px}
 .funciones{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+/* Vida diaria, fotos reales y pausas */
+.foto-op{display:block;width:100%;max-width:170px;height:118px;object-fit:cover;border-radius:10px}
+.foto-mini{width:120px;height:90px;object-fit:cover;border-radius:10px;flex:none}
+.precios-f{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:10px 0 14px}
+.precios-f>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;font-size:17px;line-height:1.3}
+.precios-f .prod{display:block;width:100%;height:92px;object-fit:cover;border-radius:8px;margin-bottom:6px}
+.precios-f .prod.sin{background:var(--vio2)}
+.precios-f b{display:block}.precios-f span{color:var(--vio);font-weight:700}
+.tique{font-family:"Courier New",ui-monospace,monospace;background:#fff;border:1px dashed #b9b1c6;max-width:340px;margin:10px auto 14px;padding:14px 16px;font-size:17px;line-height:1.5;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tq-cab{text-align:center;border-bottom:1px dashed #b9b1c6;padding-bottom:8px;margin-bottom:8px;font-size:14px}
+.tq-l,.tq-tot{display:flex;justify-content:space-between;gap:10px}
+.tq-tot{border-top:1px dashed #b9b1c6;margin-top:8px;padding-top:8px;font-weight:700}
+.tq-pie{text-align:center;font-size:13px;margin-top:8px;color:var(--soft)}
+.chat{background:#ece5dd;border-radius:14px;padding:14px;margin:10px 0 14px;display:flex;flex-direction:column;gap:10px}
+.burbuja{background:#fff;border-radius:4px 14px 14px 14px;padding:10px 14px 20px;max-width:560px;position:relative;font-size:20px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.burbuja b{display:block;color:var(--ok);font-size:15px}
+.burbuja span{position:absolute;right:10px;bottom:3px;font-size:12px;color:var(--soft)}
+.mapa{width:100%;max-width:640px;height:auto;display:block}
+.mapa .halo{paint-order:stroke;stroke:#f3efe6;stroke-width:5px;stroke-linejoin:round}
+.mapa .parada{cursor:pointer}
+.mapa-peq .mapa{max-width:430px}
+.pasti-cab{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.receta{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:17px;flex:1;min-width:240px}
+.receta b{display:block;color:var(--vio);margin-bottom:4px}
+.receta div{display:flex;gap:8px;align-items:center;margin:4px 0}
+.pastillero{display:grid;gap:5px;margin:12px 0;align-items:center;max-width:780px}
+.pastillero>b{font-size:14px;text-align:center;color:var(--soft)}
+.pastillero>b.mom{text-align:right;padding-right:6px}
+.pastillero .caja{min-height:52px;border:2px solid var(--line);border-radius:10px;background:#fdfcff;display:flex;flex-wrap:wrap;gap:2px;align-items:center;justify-content:center;padding:4px;cursor:pointer}
+.pastillero .caja:disabled{cursor:default}
+.pastillero .caja.bien{border-color:var(--ok);background:var(--okbg)}.pastillero .caja.falla{border-color:var(--mal);background:var(--malbg)}
+.pausas{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end;margin:0 0 12px}
+.pausas.sugiere{background:var(--pista);border-radius:12px;padding:8px 10px}
+.pausas span{margin-right:auto;font-size:15px;color:#4a3b00}
+.barra-pausa{height:14px;background:var(--vio2);border-radius:8px;overflow:hidden;margin:18px 0 8px}
+.barra-pausa i{display:block;height:100%;width:0;background:var(--ok);animation-name:llena;animation-timing-function:linear;animation-fill-mode:forwards}
+@keyframes llena{to{width:100%}}
+.plan-hoy{background:var(--vio2);color:var(--vio);border-radius:10px;padding:8px 12px;font-size:16px;margin:12px 0 0}
+details.creditos{margin-top:10px;font-size:13px;color:var(--soft)}details.creditos summary{cursor:pointer}details.creditos li{margin:2px 0}
+.papel-hoja .mapa{max-width:520px}.papel-hoja .foto-op{height:90px}
 @media print{
   .top,.aviso,footer,.no-print{display:none!important}
   body{background:#fff;font-size:12pt}
@@ -250,10 +290,12 @@ const SETS = {costura: ['aguja', 'hilo', 'dedal', 'botón', 'tijeras', 'cremalle
   casa: ['llave', 'taza', 'cuchara', 'plato', 'vaso', 'mantel', 'cazo', 'escoba']};
 const SET_NOMBRE = {costura: 'Costura', escuela: 'Escuela', campo: 'Campo', cocina: 'Cocina', comercio: 'Comercio', oficina: 'Oficina', casa: 'Casa'};
 const FOTOS = {
-  mercado: {src: 'img/mercado-central.jpg', q: '¿Qué lugar es este?', ok: 'El Mercado Central', otras: ['La estación del Norte', 'La Lonja', 'El Ayuntamiento'], cred: 'Mercado Central de Valencia: Diego Delso, CC BY-SA 3.0'},
-  paella: {src: 'img/paella.jpg', q: '¿Qué comida es esta?', ok: 'Una paella', otras: ['Un arroz al horno', 'Una fideuà', 'Un all i pebre'], cred: 'Paella: Wilfredor, CC0'},
-  radio: {src: 'img/radio.jpg', q: '¿Qué es esto?', ok: 'Una radio', otras: ['Un tocadiscos', 'Un televisor', 'Un teléfono'], cred: 'Radio antigua: Amitbalani, CC0'},
-  coser: {src: 'img/maquina-coser.jpg', q: '¿Qué es esto?', ok: 'Una máquina de coser', otras: ['Una plancha', 'Una máquina de escribir', 'Una radio'], cred: 'Máquina de coser: Annie Spratt, CC0'}};
+  mercado: {src: 'img/f/mercado-central.webp', q: '¿Qué lugar es este?', ok: 'El Mercado Central', otras: ['La estación del Norte', 'La Lonja', 'El Ayuntamiento'], cred: 'Mercado Central de Valencia: Diego Delso, CC BY-SA 3.0'},
+  paella: {src: 'img/f/paella.webp', q: '¿Qué comida es esta?', ok: 'Una paella', otras: ['Un arroz al horno', 'Una fideuà', 'Un all i pebre'], cred: 'Paella: Wilfredor, CC0'},
+  radio: {src: 'img/f/radio.webp', q: '¿Qué es esto?', ok: 'Una radio', otras: ['Un tocadiscos', 'Un televisor', 'Un teléfono'], cred: 'Radio antigua: Amitbalani, CC0'},
+  coser: {src: 'img/f/maquina-coser.webp', q: '¿Qué es esto?', ok: 'Una máquina de coser', otras: ['Una plancha', 'Una máquina de escribir', 'Una radio'], cred: 'Máquina de coser: Annie Spratt, CC0'},
+  falla: {src: 'img/f/falla.webp', q: '¿Qué fiesta es esta?', ok: 'Las Fallas', otras: ['La Tomatina', 'Moros y Cristianos', 'La Semana Santa Marinera'], cred: 'Falla del Ayuntamiento: Chosovi, CC BY-SA 2.5'},
+  horchata: {src: 'img/f/horchata.webp', q: '¿Qué es esto?', ok: 'Horchata con fartons', otras: ['Chocolate con churros', 'Café con ensaimada', 'Leche merengada con rosquillas'], cred: 'Horchata y fartons: Nacho Pintos, CC BY 2.0'}};
 const PUEBLOS = ['Alzira', 'Gandia', 'Xàtiva', 'Sueca', 'Castellón', 'Alboraia', 'Requena', 'Elche', 'Teruel', 'Cuenca', 'Albacete'];
 const CIUDADES = ['Valencia', 'Castellón', 'Alicante', 'Madrid', 'Murcia', 'Zaragoza', 'Alboraia'];
 const OFICIOS_F = ['costurera', 'maestra', 'enfermera', 'administrativa', 'dependienta', 'cocinera', 'peluquera'];
@@ -271,21 +313,24 @@ const EJEMPLO = [
     aficiones: ['coser', 'escuchar la radio', 'cuidar las plantas del balcón'], comidas: ['paella', 'buñuelos', 'horchata'], mercado: 'Mercado de Ruzafa',
     rutina: [{dia: 'lunes', que: 'ir al centro de día'}, {dia: 'jueves', que: 'ir al centro de día'}, {dia: 'domingo', que: 'comer con Rosa'}],
     receta: {nombre: 'una paella', pasos: ['Calentar el aceite en la paella', 'Sofreír el pollo y el conejo', 'Añadir las judías y el garrofó', 'Echar el tomate y el pimentón', 'Echar el agua y el azafrán', 'Añadir el arroz', 'Dejarla reposar antes de comer']},
-    foto: 'mercado', fotoTexto: 'El Mercado Central, donde compraba los sábados con su madre.', dias: [1, 4]},
+    foto: 'mercado', fotoTexto: 'El Mercado Central, donde compraba los sábados con su madre.', dias: [1, 4],
+    camino: {destino: 'el centro de día', calle: 'la calle de Sueca', modo: 'autobús', linea: '7', direccion: 'Mercat Central', vuelta: 'Fonteta de Sant Lluís', sube: 'Sueca - Puerto Rico', paradas: ['Sueca - G.V. Germanies', 'Russafa - Ciril Amorós', 'Xàtiva'], aPie1: 4, minutos: 10, aPie2: 3, llegada: '10:00', foto: 'estacion-norte', fotoEs: 'baja'}},
   {id: 'lucia', nombre: 'Lucía', genero: 'f', edad: 51, diag: 'em', fase: 'dcl', estudios: 'sup', escritura: 'cuesta',
     nacimiento: 'Castellón', ciudad: 'Valencia', barrio: 'Benimaclet', oficio: 'maestra', set: 'escuela',
     familia: [{nombre: 'Andrés', relacion: 'marido'}, {nombre: 'Pau', relacion: 'hijo'}, {nombre: 'Elena', relacion: 'amiga'}],
     aficiones: ['leer novelas', 'el huerto urbano', 'pasear por el cauce del río'], comidas: ['arroz al horno', 'ensalada valenciana', 'naranjas'], mercado: 'Mercado de Benimaclet',
     rutina: [{dia: 'martes', que: 'ir a fisioterapia'}, {dia: 'viernes', que: 'ir al cine con Andrés'}],
     receta: {nombre: 'un arroz al horno', pasos: ['Encender el horno', 'Dorar las costillas y la morcilla', 'Sofreír el tomate y el ajo', 'Añadir el arroz y los garbanzos', 'Pasarlo todo a la cazuela de barro', 'Echar el caldo caliente', 'Hornearlo unos veinte minutos']},
-    foto: 'paella', fotoTexto: 'La paella de los domingos en casa de sus padres.', dias: [2, 5]},
+    foto: 'paella', fotoTexto: 'La paella de los domingos en casa de sus padres.', dias: [2, 5],
+    camino: {destino: 'fisioterapia', calle: 'la calle de Emilio Baró', modo: 'metro', linea: '3', direccion: 'Aeroport', vuelta: 'Rafelbunyol', sube: 'Benimaclet', paradas: ['Facultats', 'Alameda', 'Colón'], aPie1: 6, minutos: 8, aPie2: 5, llegada: '17:00', foto: 'metro-benimaclet', fotoEs: 'sube'}},
   {id: 'josep', nombre: 'Josep', genero: 'm', edad: 67, diag: 'ela', fase: 'dcl', estudios: 'sup', escritura: 'no',
     nacimiento: 'Alboraia', ciudad: 'Alboraia', barrio: 'la huerta', oficio: 'ingeniero agrónomo', set: 'campo',
     familia: [{nombre: 'Maria', relacion: 'mujer'}, {nombre: 'Neus', relacion: 'hija'}, {nombre: 'Vicent', relacion: 'amigo'}],
     aficiones: ['la pilota valenciana', 'la huerta', 'el fútbol'], comidas: ['horchata con fartons', 'all i pebre', 'paella'], mercado: 'Mercado de Alboraia',
     rutina: [{dia: 'miércoles', que: 'ir a la logopeda'}, {dia: 'sábado', que: 'ver la pilota con Vicent'}],
     receta: {nombre: 'la horchata', pasos: ['Lavar bien las chufas', 'Dejarlas un día en remojo', 'Escurrir el agua del remojo', 'Triturarlas con agua limpia', 'Colar la mezcla', 'Añadir azúcar', 'Enfriarla en la nevera']},
-    foto: 'radio', fotoTexto: 'La radio con la que escuchaba las partidas de pilota.', dias: [3, 6]}];
+    foto: 'radio', fotoTexto: 'La radio con la que escuchaba las partidas de pilota.', dias: [3, 6],
+    camino: {destino: 'la logopeda', calle: 'la calle Mayor', modo: 'metro', linea: '3', direccion: 'Aeroport', vuelta: 'Rafelbunyol', sube: 'Alboraia Peris Aragó', paradas: ['Alboraia Palmaret', 'Machado', 'Benimaclet'], aPie1: 7, minutos: 8, aPie2: 4, llegada: '11:00', foto: 'metro-benimaclet', fotoEs: 'baja', nota: 'Va con Maria; las estaciones de su trayecto tienen ascensor.'}}];
 
 // ---------------------------------------------------------------- Utilidades
 const $ = s => document.querySelector(s);
@@ -327,9 +372,9 @@ const PERFILES = {
   lucia: {base: {Orientación: .95, Atención: .6, Memoria: .82, 'Funciones ejecutivas': .76, Lenguaje: .9, Visoespacial: .86, Cálculo: .78, 'Vida diaria': .88}, horas: [10, 10, 17, 17], manana: .03, tarde: -.05, fatiga: .14, interr: .1, calib: -1, pcalib: .5, t: 5.6, tdia: -.012, toque: 1.2, cansa: .24},
   josep: {base: {Orientación: .94, Atención: .83, Memoria: .86, 'Funciones ejecutivas': .7, Lenguaje: .74, Visoespacial: .9, Cálculo: .88, 'Vida diaria': .9}, horas: [11, 18, 11, 11], manana: 0, tarde: -.01, fatiga: .02, interr: .05, calib: 0, pcalib: .15, t: 9.8, tdia: .005, toque: 2.9, cansa: .05}};
 const NOTAS = {amparo: {Bien: ['Muy animada: habló de las Fallas y de su taller.', 'Recordó el nombre de su nieta Carla sin ayuda.', 'Le gustó la foto del mercado; contó que iba con su madre.', '', ''],
-    Regular: ['Le costó arrancar; mejor a partir de la lectura.', ''], Cansancio: ['Se cansó en el cálculo; lo terminamos juntas.', 'Sesión más corta: había dormido mal.']},
-  lucia: {Bien: ['Bien concentrada; pidió más lectura.', 'Hizo la sesión entera sin pedir alargar el descanso.', '', ''], Regular: ['Le costó la búsqueda de palabras.', ''],
-    Cansancio: ['Cansada después de fisioterapia: la segunda parte le costó mucho más.', 'Mucho cansancio: sesión corta.']},
+    Regular: ['Le costó arrancar; mejor a partir de la lectura.', ''], Cansancio: ['Se cansó en el cálculo; lo terminamos juntas.', 'Le costó más que otros días: había dormido mal.']},
+  lucia: {Bien: ['Bien concentrada; pidió más lectura.', 'Hizo la sesión entera con una sola pausa.', '', ''], Regular: ['Le costó la búsqueda de palabras.', ''],
+    Cansancio: ['Cansada después de fisioterapia: la segunda parte le costó mucho más.', 'Mucho cansancio: le costó seguir el ritmo.']},
   josep: {Bien: ['Contestó todo tocando la pantalla, sin ayuda para seleccionar.', 'Le gustó la actividad de la horchata.', '', ''], Regular: ['Más lento que otros días al tocar.', ''],
     Cansancio: ['Más lento al final: fatiga en el brazo.', 'Neus tocó por él las últimas respuestas.']}};
 function historialFalso(p) {
@@ -362,9 +407,15 @@ function historialFalso(p) {
     const areas = {}, tiempos = {}; AREAS.forEach(ar => { const xs = seq.filter(x => x.area === ar); areas[ar] = cuenta(xs); tiempos[ar] = +mediana(xs.map(x => x.t)).toFixed(1); });
     const pct = Math.round(100 * seq.filter(x => x.ok).length / N), cb = seq.find(x => x.cambio);
     let cal = catDe(pct); if (r() < P.pcalib) cal += P.calib || (r() < .5 ? 1 : -1); cal = Math.max(0, Math.min(3, cal));
-    h.push({fecha: f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2, '0') + '-' + String(f.getDate()).padStart(2, '0'), hora, duracion: (animo === 'Cansancio' ? 16 : 24) + Math.floor(r() * 9), animo, nivel: nivel(p),
+    h.push({fecha: f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2, '0') + '-' + String(f.getDate()).padStart(2, '0'), hora, duracion: (animo === 'Cansancio' ? 38 : 40) + Math.floor(r() * 5), animo, nivel: nivel(p),
       areas, ayudas, sonda: (() => { const s1 = P.toque * (1 + (r() - .5) * .16); return [+s1.toFixed(2), +(s1 * (1 + P.cansa * (animo === 'Cansancio' ? 1.6 : 1) + (r() - .5) * .08)).toFixed(2)]; })(), cambio: cb ? {int: cb.trasInt, ok: cb.ok} : null,
       tMed: +mediana(seq.map(x => x.t)).toFixed(1), tiempos, calib: CALIB[cal], nota: nota(animo)});
+    // Pausas y finales antes de tiempo: van aparte, para no tocar el resto de datos
+    const rp = rng('pausas-' + p.id + '-' + k), ult = h[h.length - 1]; ult.pausas = [];
+    if (p.id === 'amparo' && rp() < .4) ult.pausas.push({tipo: 'corta', min: 24 + Math.floor(rp() * 8)});
+    if (p.id === 'lucia') { if (rp() < .8) ult.pausas.push({tipo: 'media', min: 17 + Math.floor(rp() * 6)}); if (animo === 'Cansancio' && rp() < .2) ult.fin = {min: 29 + Math.floor(rp() * 5), hechas: 8 + Math.floor(rp() * 2)}; }
+    if (p.id === 'josep') { ult.pausas.push({tipo: 'corta', min: 14 + Math.floor(rp() * 5)}); if (rp() < .5) ult.pausas.push({tipo: 'corta', min: 30 + Math.floor(rp() * 5)}); }
+    ult.duracion = ult.fin ? Math.round(ult.fin.min + 1) : ult.duracion + ult.pausas.reduce((s_, q) => s_ + (q.tipo === 'media' ? 5 : 1), 0);
   }
   return h;
 }
@@ -399,7 +450,8 @@ function analisis(p) {
     calMejor: cal.filter(x => x > 0).length, calIgual: cal.filter(x => x === 0).length, calPeor: cal.filter(x => x < 0).length, nCal: cal.length,
     ayB: resp(prim) ? Math.round(10 * sumar(prim, x => [x.ayudas, 0])[0] / resp(prim) * 10) / 10 : null, ayA: resp(ult) ? Math.round(10 * sumar(ult, x => [x.ayudas, 0])[0] / resp(ult) * 10) / 10 : null,
     cans: h.filter(x => x.animo === 'Cansancio').length >= 2 ? pcOf(sumar(h.filter(x => x.animo === 'Cansancio'), totalSesion)) : null, noCans: pcOf(sumar(h.filter(x => x.animo !== 'Cansancio'), totalSesion)), nCans: h.filter(x => x.animo === 'Cansancio').length,
-    dur: mediana(h.map(x => x.duracion))};
+    dur: mediana(h.map(x => x.duracion)),
+    pausas: (() => { const con = h.filter(x => x.pausas && x.pausas.length), fins = h.filter(x => x.fin); return {n: con.length, primera: mediana(con.map(x => x.pausas[0].min)), fins: fins.length, finDias: [...new Set(fins.map(x => DIAS[new Date(x.fecha + 'T12:00:00').getDay()]))]}; })()};
 }
 const sg = s => s == null ? '-' : String(Math.round(s * 10) / 10).replace('.', ',');
 
@@ -456,7 +508,8 @@ function puntosClave(p, X) {
     out.push(['Su mejor momento', Math.abs(dm) < 5 ? 'Rinde igual por la mañana (' + X.man + ' %) que por la tarde (' + X.tar + ' %).' : 'Por la ' + (dm > 0 ? 'mañana' : 'tarde') + ': ' + Math.max(X.man, X.tar) + ' % sin ayuda, frente a ' + Math.min(X.man, X.tar) + ' % por la ' + (dm > 0 ? 'tarde' : 'mañana') + '.']);
   } else out.push(['Su mejor momento', 'Casi todas sus sesiones han sido por la ' + (X.nMan >= X.nTar ? 'mañana' : 'tarde') + ': falta probar a otra hora para saberlo.']);
   if (X.nSonda >= 3) { const sube = Math.round(100 * (X.s2 / X.s1 - 1));
-    out.push(['Su bloque útil', 'En la misma tarea de toque, al final de la sesión tarda ' + sg(X.s2) + ' s por toque, frente a ' + sg(X.s1) + ' s al principio' + (sube >= 15 ? ' (un ' + sube + ' % más): se cansa' + (p.diag === 'em' ? ' aunque haga el descanso' : '') + ', y su bloque útil ronda los ' + Math.round(X.dur / 2) + ' minutos.' : ': mantiene el ritmo hasta el final.')]); }
+    out.push(['Su bloque útil', 'En la misma tarea de toque, al final de la sesión tarda ' + sg(X.s2) + ' s por toque, frente a ' + sg(X.s1) + ' s al principio' + (sube >= 15 ? ' (un ' + sube + ' % más): se cansa' + (p.diag === 'em' ? ' aunque haga una pausa' : '') + (X.pausas.primera ? ', y pide la primera pausa hacia el minuto ' + Math.round(X.pausas.primera) + '.' : '.') : ': mantiene el ritmo hasta el final.')]); }
+  out.push(['Pausas', (X.pausas.n ? 'Pide pausa en ' + X.pausas.n + ' de ' + X.h.length + ' sesiones; la primera, hacia el minuto ' + Math.round(X.pausas.primera) + '.' : 'No ha pedido pausas: aguanta los 45 minutos.') + (X.pausas.fins ? ' Terminó antes en ' + X.pausas.fins + (X.pausas.fins === 1 ? ' sesión' : ' sesiones') + ' (' + listaY(X.pausas.finDias.map(plural)) + ').' : ' Siempre ha terminado la sesión.')]);
   if (X.cInt[1] >= 3 && X.cSin[1] >= 3) { const rs = X.cSin[0] / X.cSin[1], di = rs - X.cInt[0] / X.cInt[1];
     out.push(['Después de una interrupción', 'Calcula bien el cambio justo después de una llamada en ' + X.cInt[0] + ' de ' + X.cInt[1] + ' sesiones; sin llamada, en ' + X.cSin[0] + ' de ' + X.cSin[1] + (di >= .25 ? ': le cuesta volver a lo que estaba haciendo.' : rs < .5 ? ': el cambio le cuesta haya llamada o no.' : ': retoma bien la tarea.')]); }
   if (X.tA != null) out.push(['Velocidad', 'Tarda una mediana de ' + sg(X.tA) + ' s por respuesta (al principio, ' + sg(X.tB) + ' s). Nunca ve un reloj.' + (p.diag === 'ela' ? ' En la ELA este tiempo incluye el movimiento: se mira su tendencia, no la cifra.' : PARKINSONIANOS.includes(p.diag) && p.diag !== 'dft' ? ' Se mira su tendencia, no la cifra.' : '')]);
@@ -487,7 +540,8 @@ function vistaInforme(id) {
   const equipo = [];
   if (X.nCal >= 3 && (X.calMejor > X.nCal / 2 || X.calPeor > X.nCal / 2)) equipo.push('Cómo cree que le va no coincide con lo que hace: ' + (X.calMejor > X.calPeor ? 'se ve mejor' : 'se ve peor') + '. Conviene comentarlo.');
   if (X.cInt[1] >= 3 && X.cSin[1] >= 3 && X.cSin[0] / X.cSin[1] - X.cInt[0] / X.cInt[1] >= .25) equipo.push('Las interrupciones le hacen perder el hilo: mejor sin llamadas ni visitas a mitad de sesión, y en casa, una cosa cada vez.');
-  if (X.nSonda >= 3 && X.s2 / X.s1 >= 1.15) equipo.push(p.diag === 'em' ? 'Al final va más lenta en la misma tarea aunque descanse a mitad: probar una segunda parte más corta.' : 'Al final de la sesión va más despacio en la misma tarea: sesiones de unos ' + Math.round(X.dur / 2) + ' minutos o con una pausa.');
+  if (X.nSonda >= 3 && X.s2 / X.s1 >= 1.15) equipo.push(p.diag === 'em' ? 'Al final va más lenta en la misma tarea aunque haga una pausa: dejar lo más exigente para la primera media hora.' : 'Al final de la sesión va más despacio en la misma tarea: ofrecerle una pausa hacia el minuto ' + Math.round(X.pausas.primera || 20) + '.');
+  if (X.pausas.fins >= 2) equipo.push('Terminó antes en ' + X.pausas.fins + ' sesiones, ' + listaY(X.pausas.finDias.map(plural)) + ': esos días, empezar por lo más ligero.');
   if (props.length) equipo.push('Propuestas de nivel: ' + props.map(ar => ar + ' ' + (X.A[ar].prop > 0 ? 'sube' : 'baja')).join(', ') + '. Decide el profesional.');
   return cab + `<div class="informe">
   <div class="inf-cab"><div><div class="marca-txt">Actividades Neurocognitivas <span>Estimulación a medida</span></div><h1>Informe de ${esc(p.nombre)}</h1>
@@ -497,7 +551,7 @@ function vistaInforme(id) {
   <h2>Lo que sabemos de ${esc(p.nombre)}</h2><div class="claves">${pts.map(([t, d]) => `<div class="clave"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div>
   <h2>Función por función</h2><div class="caps">${caps}</div>
   <h2>Plan para la semana</h2><div class="plan">
-    <div><h3>Sesiones</h3><p>${esc(diasTxt.charAt(0).toUpperCase() + diasTxt.slice(1))}, ${mejorMom}, unos ${Math.round(X.dur)} minutos${p.diag === 'em' ? ', con el descanso a mitad' : ''}.</p></div>
+    <div><h3>Sesiones</h3><p>${esc(diasTxt.charAt(0).toUpperCase() + diasTxt.slice(1))}, ${mejorMom}, de 45 minutos${X.pausas.primera ? '; suele pedir la primera pausa hacia el minuto ' + Math.round(X.pausas.primera) : ''}.</p></div>
     <div><h3>En casa</h3><ul class="lista">${peores.map(ar => `<li>${esc(textoArea(p, ar, X.A[ar].ahora)[1])}</li>`).join('')}<li>${esc(textoArea(p, X.orden[0], X.A[X.orden[0]].ahora)[1])}</li></ul></div>
     <div><h3>Para el equipo</h3>${equipo.length ? `<ul class="lista">${equipo.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p>Sin avisos: seguir igual y volver a mirar en dos semanas.</p>'}</div></div>
   <p class="muted" style="margin-top:18px">Datos de demostración, inventados. Medición con el método de RENDIR.</p></div>`;
@@ -511,8 +565,8 @@ function vistaRegistro(id) {
   <h1>Registro de ${esc(p.nombre)}</h1><p class="sub">${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}. ${h.length} sesiones. Lo que hace en cada sesión, comparado con ${a(p, 'ella misma', 'él mismo')}: no es una valoración clínica.</p>
   <div class="fila no-print" style="margin-bottom:16px"><button class="btn" data-empezar="${p.id}">Empezar sesión</button><a class="btn y" href="#/informe/${p.id}">Ver el informe</a></div>
   <div class="card"><h2>Respuestas sin ayuda, por semana</h2>${grafica(h)}</div>
-  <div class="card" style="margin-top:16px"><h2>Sesiones</h2><div class="tabla"><table><thead><tr><th>Fecha</th><th>Hora</th><th>Cómo llegó</th><th>Minutos</th><th>Sin ayuda</th><th>Ayudas</th><th>Tiempo por respuesta</th><th>Dijo que le fue</th><th>Observación</th></tr></thead><tbody>
-    ${h.slice().reverse().map(x => `<tr><td>${fechaCorta(x.fecha)}</td><td>${x.hora != null ? x.hora + ':00' : '-'}</td><td>${esc(x.animo)}</td><td>${x.duracion}</td><td>${pct(x)}</td><td>${x.ayudas}</td><td>${x.tMed != null ? sg(x.tMed) + ' s' : '-'}</td><td>${esc(x.calib || '-')}</td><td>${esc(x.nota || '')}</td></tr>`).join('')}</tbody></table></div>
+  <div class="card" style="margin-top:16px"><h2>Sesiones</h2><div class="tabla"><table><thead><tr><th>Fecha</th><th>Hora</th><th>Cómo llegó</th><th>Minutos</th><th>Pausas</th><th>Sin ayuda</th><th>Ayudas</th><th>Tiempo por respuesta</th><th>Dijo que le fue</th><th>Observación</th></tr></thead><tbody>
+    ${h.slice().reverse().map(x => `<tr><td>${fechaCorta(x.fecha)}</td><td>${x.hora != null ? x.hora + ':00' : '-'}</td><td>${esc(x.animo)}</td><td>${x.duracion}</td><td>${esc(pausasTxt(x))}</td><td>${pct(x)}</td><td>${x.ayudas}</td><td>${x.tMed != null ? sg(x.tMed) + ' s' : '-'}</td><td>${esc(x.calib || '-')}</td><td>${esc(x.nota || '')}</td></tr>`).join('')}</tbody></table></div>
     <p class="muted" style="margin-top:8px">El tiempo es la mediana de lo que tarda en contestar cada pregunta. La persona no ve ningún reloj.</p></div>`;
 }
 
@@ -522,7 +576,7 @@ function resumenSesion(p) {
   AREAS.forEach(ar => { const ts = res.filter(x => x.area === ar && x.tipo === 'p' && x.t != null).map(x => x.t); if (ts.length) tiempos[ar] = +mediana(ts).toFixed(1); });
   const ts = res.filter(x => x.tipo === 'p' && x.t != null).map(x => x.t), cb = res.find(x => x.cambio);
   return {fecha: hoyISO(), hora: new Date(S.inicio).getHours(), duracion: Math.max(1, Math.round((Date.now() - S.inicio) / 60000)), animo: {bien: 'Bien', regular: 'Regular', mal: 'Cansancio'}[S.animo] || 'Bien', nivel: nivel(p, S.animo),
-    areas, ayudas: ay, sonda: S.sondas && S.sondas.length === 2 ? [S.sondas[0].t, S.sondas[1].t] : null, cambio: cb ? {int: !!cb.trasInt, ok: cb.ok} : null, tMed: ts.length ? +mediana(ts).toFixed(1) : null, tiempos, calib: S.calib};
+    areas, ayudas: ay, sonda: S.sondas && S.sondas.length === 2 ? [S.sondas[0].t, S.sondas[1].t] : null, cambio: cb ? {int: !!cb.trasInt, ok: cb.ok} : null, tMed: ts.length ? +mediana(ts).toFixed(1) : null, tiempos, calib: S.calib, pausas: (S.pausas || []).map(q => ({tipo: q.tipo, min: q.min, act: q.act})), fin: S.terminada || null};
 }
 function vistaCalibracion(p) {
   return `<div class="panel"><div class="area">Para terminar</div><h2>¿Cómo crees que te ha ido hoy?</h2>
@@ -531,13 +585,14 @@ function vistaCalibracion(p) {
 }
 function vistaFinSesion(p) {
   S.resumen = resumenSesion(p); const R = S.resumen, tot = totalSesion(R);
-  return `<div class="panel"><h2>Sesión terminada. ¡Muy bien, ${esc(p.nombre)}!</h2><p>Has hecho ${S.acts.filter(x => x.tipo !== 'descanso' && x.tipo !== 'aviso').length} actividades en ${R.duracion} ${R.duracion === 1 ? 'minuto' : 'minutos'}.</p>
+  return `<div class="panel"><h2>Sesión terminada. ¡Muy bien, ${esc(p.nombre)}!</h2><p>Has hecho ${S.terminada ? S.terminada.hechas : S.acts.filter(x => x.tipo !== 'descanso' && x.tipo !== 'aviso' && !x.sonda).length} actividades en ${R.duracion} ${R.duracion === 1 ? 'minuto' : 'minutos'}.</p>
     <div class="tabla"><table class="resumen"><thead><tr><th>Área</th><th>Sin ayuda</th></tr></thead><tbody>${Object.entries(R.areas).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v[0]} de ${v[1]}</td></tr>`).join('')}</tbody></table></div>
     <p class="muted" style="margin:12px 0 0">Funciones trabajadas hoy:</p><div class="funciones">${[...new Set(S.acts.filter(x => x.funcion).map(x => x.area + ': ' + x.funcion.toLowerCase()))].map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>
     <div class="claves" style="margin-top:12px">
       ${tot[1] ? `<div class="clave"><b>Sin ayuda</b><span>${pcOf(tot)} % (${tot[0]} de ${tot[1]}); ${R.ayudas} ayudas.</span></div>` : ''}
       ${R.sonda ? `<div class="clave"><b>La misma tarea al principio y al final</b><span>${sg(R.sonda[0])} s y ${sg(R.sonda[1])} s por toque. Si al final tarda más, es cansancio.</span></div>` : ''}
       ${R.cambio ? `<div class="clave"><b>El cambio${R.cambio.int ? ', tras una llamada' : ', sin llamada'}</b><span>${R.cambio.ok ? 'Lo calculó bien a la primera.' : 'Necesitó ayuda.'} Las llamadas van una sesión sí y otra no, para poder comparar.</span></div>` : ''}
+      <div class="clave"><b>Pausas</b><span>${(S.pausas || []).length ? S.pausas.map(q => (q.tipo === 'corta' ? 'Corta' : 'Media') + ' en el minuto ' + Math.round(q.min)).join('; ') + '.' : 'No ha pedido ninguna.'}${S.terminada ? ' Terminó antes, en el minuto ' + Math.round(S.terminada.min) + '.' : ''}</span></div>
       <div class="clave"><b>Dijo que le había ido</b><span>${esc(R.calib || '-')}.${tot[1] ? ' Con lo que ha hecho, sería "' + CALIB[catDe(pcOf(tot))] + '".' : ''}</span></div>
       ${R.tMed != null ? `<div class="clave"><b>Tiempo por respuesta</b><span>Mediana de ${sg(R.tMed)} s. No ha visto ningún reloj.</span></div>` : ''}</div>
     <p class="muted" style="margin-top:10px">Esto es un registro de la sesión, no una valoración clínica.</p>
@@ -564,17 +619,18 @@ const NIVEL_TXT = [
 function adaptaciones(p) {
   const L = {alz: ['Más peso en memoria y orientación: el calendario, su historia, fotos de su vida y una señal que recordar durante la sesión.', 'Si se equivoca, primero una pista y después la respuesta: no se queda con el error.'],
     park: ['Más peso en funciones ejecutivas y visoespaciales (alternar números y letras, planificar recados, cambiar de regla, girar figuras, poner las agujas del reloj), que es lo que más cuesta en el Parkinson.', 'Nada cronometrado a la vista; en la tarea con ritmo, el ritmo es lento. Todo se contesta tocando, sin escribir.'],
-    lewy: ['Pantallas limpias: no salen sombras ni dibujos casi iguales, que pueden confundir.', 'Al empezar pregunta cómo es el día: si es malo, baja un nivel y la sesión se acorta.', 'Más peso en atención, que es lo que más fluctúa.'],
+    lewy: ['Pantallas limpias: no salen sombras ni dibujos casi iguales, que pueden confundir.', 'Al empezar pregunta cómo es el día: si es malo, baja un nivel y hay menos actividades en los 45 minutos.', 'Más peso en atención, que es lo que más fluctúa.'],
     dft: ['Más peso en frenar la respuesta automática: el color y la palabra, tocar solo cuando toca.', 'Antes de comprobar, unos segundos para pensar.', 'Situaciones de trato con los demás en las que ninguna opción es absurda: hay que elegir la más adecuada.'],
     app: ['Más peso en lenguaje: nombrar dibujos, entender órdenes, categorías y refranes.', 'Siempre elige entre opciones, con la primera letra como pista.'],
     vasc: ['Instrucciones cortas, una cosa cada vez.', 'Más peso en funciones ejecutivas y en velocidad: alternar, planificar, el código.'],
-    hunt: ['Un nivel por debajo del que le tocaría y sesiones más cortas.', 'Más peso en funciones ejecutivas (cambiar de regla, alternar); ritmo lento en las tareas con ritmo.'],
-    em: ['Sesión en dos partes, con un descanso en medio.', 'Al empezar pregunta por el cansancio: si es mucho, baja un nivel y la sesión se acorta.', 'Más peso en velocidad y memoria de trabajo (el código, las luces, los números de teléfono), lo que más suele costar.'],
+    hunt: ['Un nivel por debajo del que le tocaría y menos actividades en los 45 minutos.', 'Más peso en funciones ejecutivas (cambiar de regla, alternar); ritmo lento en las tareas con ritmo.'],
+    em: ['Hacia la mitad de la sesión, la pantalla le recuerda que puede hacer una pausa; la decide ella.', 'Al empezar pregunta por el cansancio: si es mucho, baja un nivel y hay menos actividades.', 'Más peso en velocidad y memoria de trabajo (el código, las luces, los números de teléfono), lo que más suele costar.'],
     ela: ['Se contesta tocando la pantalla; quien acompaña puede tocar por la persona.', 'Nada de escribir ni de arrastrar, y nada a contrarreloj.', 'Más peso en lenguaje y en funciones ejecutivas, que pueden afectarse en la ELA.'],
     psp: ['Un nivel por debajo del que le tocaría, pocas cosas en cada pantalla y botones grandes.', 'Más peso en funciones ejecutivas.'],
     sin: ['Mantenimiento con algo de reto en las ocho funciones.']}[p.diag] || [];
   const out = L.slice();
-  out.push('Cada sesión toca las ocho funciones; dentro de cada una, la actividad cambia de una sesión a otra.');
+  out.push('Sesiones de 45 minutos. Las pausas las pide la propia persona: corta, de un minuto, o media, de cinco; también puede terminar antes.');
+  out.push('Cada sesión toca las ocho funciones, con dos actividades de su vida diaria: su camino al centro, un mensaje de su familia, su pastillero, el tique de su mercado o su ciudad.');
   out.push(NIVEL_TXT[nivel(p)]);
   out.push('El nivel sale de la fase y sube uno con estudios medios o superiores. Un mal día baja uno.');
   if (p.escritura !== 'si') out.push('Ninguna actividad pide escribir.');
@@ -1213,6 +1269,7 @@ const piezasJustas = (v, disp) => { const out = []; disp.slice().sort((x, y) => 
 // ---------------------------------------------------------------- Catálogo: todas las actividades, por función
 const CATALOGO = [
   {id: 'orient', area: 'Orientación', funcion: 'Orientación temporal', nombre: 'El día de hoy', desc: 'El día, la fecha y sus citas, con el calendario del mes y su propia semana.', gen: (p, L, r, c) => orientacion(p, L, nOps(L), r, c.hoy)},
+  {id: 'ciudad', area: 'Orientación', funcion: 'Orientación en su ciudad', nombre: 'Tu ciudad', desc: 'Fotos reales de su ciudad: reconocer los sitios, sus fiestas y su historia.', gen: ciudad},
   {id: 'relojLeer', area: 'Orientación', funcion: 'Lectura de la hora', nombre: '¿Qué hora es?', desc: 'Leer relojes de agujas: en punto, cuartos y minutos sueltos; en el nivel 4, calcular la hora de después.', gen: relojLeer},
   {id: 'historia', area: 'Memoria', funcion: 'Memoria episódica', nombre: 'Una semana de su vida', desc: 'Una historia nueva con su gente y su mercado. Preguntas al momento y otra vez al final de la sesión.', gen: (p, L, r) => historia(p, L, nOps(L), r)},
   {id: 'lista', area: 'Memoria', funcion: 'Memoria diferida', nombre: 'La lista de la compra', desc: 'Aprender una lista al principio y reconocerla al final entre cosas parecidas que no estaban.', gen: (p, L, r) => listaCompra(L, r)},
@@ -1231,17 +1288,21 @@ const CATALOGO = [
   {id: 'series', area: 'Funciones ejecutivas', funcion: 'Razonamiento', nombre: '¿Qué sigue?', desc: 'Series de días, números, letras y figuras: descubrir la regla y continuarla.', gen: series},
   {id: 'recados', area: 'Funciones ejecutivas', funcion: 'Planificación', nombre: 'Planifica los recados', desc: 'Ordenar los recados de una mañana con horarios, cierres y citas que encajar.', gen: recados},
   {id: 'palabras', area: 'Lenguaje', funcion: 'Vocabulario y refranes', nombre: 'Palabras y refranes', desc: 'Contrarios, definiciones con opciones muy parecidas y refranes que no se entienden al pie de la letra.', gen: (p, L, r) => lenguaje(p, L, nOps(L), r)},
-  {id: 'nombrar', area: 'Lenguaje', funcion: 'Denominación', nombre: '¿Cómo se llama?', desc: 'Nombrar objetos de casa entre nombres que se parecen por el sonido o por el uso.', gen: nombrar},
+  {id: 'mensaje', area: 'Lenguaje', funcion: 'Comprensión lectora', nombre: 'Un mensaje de la familia', desc: 'Leer un mensaje del móvil de su hija o su nieta y entender quién, cuándo y dónde; en el nivel 4, un segundo mensaje lo cambia.', gen: mensaje},
+  {id: 'nombrar', area: 'Lenguaje', funcion: 'Denominación', nombre: '¿Cómo se llama?', desc: 'Nombrar con fotos reales cosas de casa, entre nombres que se parecen por el sonido o por el uso.', gen: nombrarFotos},
   {id: 'ordenes', area: 'Lenguaje', funcion: 'Comprensión', nombre: 'Toca lo que te digo', desc: 'Seguir órdenes con color, forma y tamaño; en los niveles altos, con "y después" y "antes de".', gen: fichas},
   {id: 'categorias', area: 'Lenguaje', funcion: 'Categorías', nombre: 'Por categorías', desc: 'Reconocer las palabras de una categoría; en los niveles altos, con dos condiciones a la vez.', gen: categorias},
+  {id: 'camino', area: 'Visoespacial', funcion: 'Orientación en el espacio', nombre: 'Tu camino al centro', desc: 'Con su dirección y su trayecto: el mapa, la línea, las paradas, el orden del camino, la hora de salir y la vuelta.', gen: camino},
   {id: 'copia', area: 'Visoespacial', funcion: 'Visoconstrucción', nombre: 'Copia el dibujo', desc: 'Reproducir un dibujo en una cuadrícula; en el nivel 4, como en un espejo.', gen: copia},
   {id: 'giro', area: 'Visoespacial', funcion: 'Rotación mental', nombre: 'La misma figura, girada', desc: 'Reconocer una figura girada y distinguirla de su imagen en el espejo.', gen: giro},
   {id: 'ponHora', area: 'Visoespacial', funcion: 'Praxia constructiva', nombre: 'Pon la hora', desc: 'Colocar las agujas de un reloj, la corta y la larga, cada una en su número.', gen: ponHora},
   {id: 'sombras', area: 'Visoespacial', funcion: 'Reconocimiento visual', nombre: 'Sombras', desc: 'Reconocer objetos de casa por su silueta, girada o con otro dibujo encima.', gen: sombras},
   {id: 'diferencias', area: 'Visoespacial', funcion: 'Percepción de detalles', nombre: 'Encuentra los cambios', desc: 'Comparar dos estanterías de cocina y tocar lo que ha cambiado.', gen: diferencias},
   {id: 'compra', area: 'Cálculo', funcion: 'Cálculo con dinero', nombre: 'De compras', desc: 'Sumar, el cambio, partes y descuentos con los precios de su mercado, y una llamada a mitad.', gen: (p, L, r) => calculo(p, L, nOps(L), r)},
+  {id: 'tique', area: 'Cálculo', funcion: 'Revisar un tique', nombre: 'El tique de la compra', desc: 'Leer el tique de su mercado, calcular el cambio y encontrar un error.', gen: tique},
   {id: 'monedas', area: 'Cálculo', funcion: 'Manejo de monedas', nombre: 'Paga justo', desc: 'Elegir monedas y billetes para pagar sin cambio; en el nivel 4, con las mínimas.', gen: monedas},
   {id: 'receta', area: 'Vida diaria', funcion: 'Secuenciación', nombre: 'Su receta', desc: 'Ordenar los pasos de una receta de su casa, con un paso que sobra desde el nivel 2.', gen: (p, L, r) => vidaDiaria(p, L, nOps(L), r, 'receta')},
+  {id: 'pastillero', area: 'Vida diaria', funcion: 'Organizar la medicación', nombre: 'El pastillero', desc: 'Preparar el pastillero de la semana siguiendo la receta, con días y momentos distintos.', gen: pastillero},
   {id: 'organizar', area: 'Vida diaria', funcion: 'Organización del día', nombre: 'Organizar el día', desc: 'Horas, medicación y citas que se pisan, con su propia semana.', gen: (p, L, r) => organizar(p, Math.max(1, L), nOps(L), r)},
   {id: 'social', area: 'Vida diaria', funcion: 'Cognición social', nombre: '¿Qué harías?', desc: 'Situaciones de trato con los demás en las que hay que elegir la respuesta más adecuada.', gen: (p, L, r) => vidaDiaria(p, L, nOps(L), r, 'social')}];
 const CAT = {}; CATALOGO.forEach(c => { CAT[c.id] = c; });
@@ -1257,16 +1318,207 @@ function fotoVida(p, L, r) {
 }
 
 // Qué pesa más en cada enfermedad, y qué no sale
-const POOL = {'Orientación': ['orient', 'relojLeer'], 'Memoria': ['lista', 'luces', 'foto', 'telefono', 'prosp'], 'Atención': ['busca', 'codigo', 'tachar', 'cinta'],
-  'Funciones ejecutivas': ['stroop', 'clasificar', 'series', 'recados', 'numletras'], 'Lenguaje': ['palabras', 'nombrar', 'ordenes', 'categorias'],
-  'Visoespacial': ['copia', 'giro', 'ponHora', 'sombras', 'diferencias'], 'Vida diaria': ['receta', 'organizar']};
-const EXTRAS = {alz: ['foto', 'prosp', 'nombrar', 'lista'], park: ['numletras', 'recados', 'giro', 'clasificar', 'ponHora'], lewy: ['busca', 'codigo', 'copia', 'cinta'], psp: ['numletras', 'clasificar'],
-  vasc: ['codigo', 'recados', 'numletras'], hunt: ['clasificar', 'numletras'], dft: ['stroop', 'cinta'], app: ['nombrar', 'ordenes', 'categorias'], em: ['codigo', 'telefono', 'luces'], ela: ['nombrar', 'recados', 'categorias'], sin: []};
+const POOL = {'Orientación': ['orient', 'ciudad', 'relojLeer'], 'Memoria': ['lista', 'luces', 'foto', 'telefono', 'prosp'], 'Atención': ['busca', 'codigo', 'tachar', 'cinta'],
+  'Funciones ejecutivas': ['stroop', 'clasificar', 'series', 'recados', 'numletras'], 'Lenguaje': ['palabras', 'mensaje', 'nombrar', 'ordenes', 'categorias'],
+  'Visoespacial': ['camino', 'copia', 'giro', 'ponHora', 'sombras', 'diferencias'], 'Vida diaria': ['receta', 'organizar', 'pastillero']};
+const EXTRAS = {alz: ['foto', 'prosp', 'ciudad', 'nombrar', 'mensaje', 'lista'], park: ['numletras', 'recados', 'pastillero', 'giro', 'clasificar', 'ponHora'], lewy: ['busca', 'codigo', 'copia', 'cinta'], psp: ['numletras', 'clasificar'],
+  vasc: ['codigo', 'recados', 'pastillero', 'numletras'], hunt: ['clasificar', 'numletras'], dft: ['stroop', 'cinta'], app: ['nombrar', 'mensaje', 'ordenes', 'categorias'], em: ['codigo', 'telefono', 'luces'], ela: ['nombrar', 'recados', 'categorias'], sin: []};
 const EXCLUYE = {lewy: ['diferencias', 'sombras'], ela: ['cinta']};
 const POR_DIAG = {social: ['dft'], orient: ['alz'], foto: ['alz']};
 
 // ---------------------------------------------------------------- Pintar y manejar las actividades por rondas
 const PINTA = {}, MANEJA = {}, PAPEL = {};
+// ---------------------------------------------------------------- Fotos reales (Wikimedia Commons, con licencia libre)
+const CRED_F = [ ["ayuntamiento", "008 Ajuntament de València, façana principal, pl. de l'Ajuntament", "Enric", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:008_Ajuntament_de_Val%C3%A8ncia,_fa%C3%A7ana_principal,_pl._de_l%27Ajuntament.jpg"], ["ciudad-artes", "Hemisfèric y Palau de les Arts Valencia. - panoramio", "Валерий Дед", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Hemisf%C3%A8ric_y_Palau_de_les_Arts_Valencia._-_panoramio.jpg"], ["lonja", "Llotja de la Seda de València Façana", "Romang", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Llotja_de_la_Seda_de_Val%C3%A8ncia_Fa%C3%A7ana.jpg"], ["micalet", "Vista del Micalet i la catedral des del campanar de santa Caterina", "Joanbanjo", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Vista_del_Micalet_i_la_catedral_des_del_campanar_de_santa_Caterina.JPG"], ["estacion-norte", "Estacio del Nord Valencia 20-01-2025", "Azulino", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Estacio_del_Nord_Valencia_20-01-2025.jpg"], ["mercado-ruzafa", "Mercat de Russafa (València)", "Desesser", "CC0", "https://commons.wikimedia.org/wiki/File:Mercat_de_Russafa_(Val%C3%A8ncia).JPG"], ["torres-serranos", "Torres de Serranos in Ciutat Vella, Valencia, Spain", "MCAE Consulting", "CC0", "https://commons.wikimedia.org/wiki/File:Torres_de_Serranos_in_Ciutat_Vella,_Valencia,_Spain.jpg"], ["malvarrosa", "Platja de la Malva-rosa 03", "Jordiferrer", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Platja_de_la_Malva-rosa_03.JPG"], ["jardin-turia", "L'Àgora and Assut de l'Or bridge from the Turia gardens, Valencia", "Esniom", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:L%27%C3%80gora_and_Assut_de_l%27Or_bridge_from_the_Turia_gardens,_Valencia.jpg"], ["autobus", "Autobús de la EMT de Valencia para personas con movilidad reducida", "Dorieo", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Autob%C3%BAs_de_la_EMT_de_Valencia_para_personas_con_movilidad_reducida.jpg"], ["parada", "EMT 2187 - \"Gavines - Bitàcora\" (1)", "Vlcongaku", "CC0", "https://commons.wikimedia.org/wiki/File:EMT_2187_-_%22Gavines_-_Bit%C3%A0cora%22_(1).jpg"], ["metro-benimaclet", "Estació de Benimaclet (Metrovalència) 2", "V0ctor", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Estaci%C3%B3_de_Benimaclet_(Metroval%C3%A8ncia)_2.jpg"], ["metro-tren", "Metro Albereda - 4", "Coentor", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Metro_Albereda_-_4.jpeg"], ["naranjas", "Ambersweet oranges", "USDA", "Public domain", "https://commons.wikimedia.org/wiki/File:Ambersweet_oranges.jpg"], ["pan", "Baguettes,", "Abdellah zou", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Baguettes,.jpg"], ["huevos", "Carton of eggs", "Gisela Francisco", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Carton_of_eggs.jpg"], ["queso", "Flickr - cyclonebill - Manchego", "cyclonebill", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Manchego.jpg"], ["tomates", "Organic home-grown tomatoes - unripe to ripe", "Michal Klajban", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Organic_home-grown_tomatoes_-_unripe_to_ripe.jpg"], ["alcachofas", "Artichoke ready to cook", "Keagiles", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Artichoke_ready_to_cook.jpg"], ["lechuga", "2018-06-18 (109) Lactuca sativa (garden lettuce) at Bichlhäusl in Frankenfels, Austria", "GT1976", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:2018-06-18_(109)_Lactuca_sativa_(garden_lettuce)_at_Bichlh%C3%A4usl_in_Frankenfels,_Austria.jpg"], ["horchata", "Horchata y fartons (8507237785)", "Nacho Pintos from Barcelona", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Horchata_y_fartons_(8507237785).jpg"], ["despertador", "Classic alarm clock 20180513", "Santeri Viinamäki", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Classic_alarm_clock_20180513.jpg"], ["gafas", "Eyeglasses (AM 71518-7)", "Auckland Museum", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Eyeglasses_(AM_71518-7).jpg"], ["llaves", "Various keys on keyring", "Pittigrilli", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Various_keys_on_keyring.jpg"], ["mando", "AverMedia RM-RH Remote control (white background) edit", "Barcex", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:AverMedia_RM-RH_Remote_control_(white_background)_edit.jpg"], ["paraguas", "Closeup of black umbrella in rain", "Shixart1985", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Closeup_of_black_umbrella_in_rain.jpg"], ["pastillero", "2023 Kasetka z lekami", "Jacek Halicki", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:2023_Kasetka_z_lekami.jpg"], ["tijeras", "Pair of scissors with black handle, 2015-06-07", "Crisco 1492", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Pair_of_scissors_with_black_handle,_2015-06-07.jpg"], ["taza", "A small cup of coffee", "Julius Schorzman", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:A_small_cup_of_coffee.JPG"], ["falla", "Falla del Ayuntamiento Valencia 2007", "Chosovi", "CC BY-SA 2.5", "https://commons.wikimedia.org/wiki/File:Falla_del_Ayuntamiento_Valencia_2007.jpg"]];
+const FOTO = k => 'img/f/' + k + '.webp';
+const fotoImg = (k, alt, cls) => `<img class="${cls || 'foto-op'}" src="${FOTO(k)}" alt="${esc(alt || 'Foto')}" loading="lazy">`;
+const LUGARES = {ayuntamiento: 'El Ayuntamiento', 'mercado-central': 'El Mercado Central', lonja: 'La Lonja', micalet: 'El Miguelete', 'torres-serranos': 'Las Torres de Serranos', 'estacion-norte': 'La Estación del Norte',
+  'mercado-ruzafa': 'El Mercado de Ruzafa', 'ciudad-artes': 'La Ciudad de las Artes y las Ciencias', malvarrosa: 'La playa de la Malvarrosa', 'jardin-turia': 'El Jardín del Turia'};
+const PISTA_LUGAR = {ayuntamiento: 'Está en la plaza donde se oye la mascletà.', 'mercado-central': 'Es el mercado grande del centro, al lado de la Lonja.', lonja: 'Es un edificio gótico donde se comerciaba con la seda.',
+  micalet: 'Es el campanario de la Catedral.', 'torres-serranos': 'Era una de las puertas de la muralla.', 'estacion-norte': 'De aquí salen los trenes, al lado de la plaza de toros.', 'mercado-ruzafa': 'Es un mercado de colores, en el barrio de Ruzafa.',
+  'ciudad-artes': 'Está en el antiguo cauce, hacia el mar, y es muy moderna.', malvarrosa: 'Es una playa de la ciudad.', 'jardin-turia': 'Es el antiguo cauce del río, ahora un jardín.'};
+const OBJ_FOTO = {taza: ['taza', ['tazón', 'vaso', 'jarra']], llaves: ['llaves', ['candado', 'llavero', 'cerrojo']], tijeras: ['tijeras', ['tenazas', 'alicates', 'pinzas']], paraguas: ['paraguas', ['sombrilla', 'bastón', 'toldo']],
+  gafas: ['gafas', ['lupa', 'prismáticos', 'antifaz']], despertador: ['despertador', ['reloj de pulsera', 'brújula', 'báscula']], mando: ['mando a distancia', ['teléfono', 'calculadora', 'radio']], pastillero: ['pastillero', ['joyero', 'costurero', 'estuche']]};
+const PROD_FOTO = {Naranjas: 'naranjas', 'Barra de pan': 'pan', Huevos: 'huevos', Queso: 'queso', Tomates: 'tomates', Alcachofas: 'alcachofas', Lechuga: 'lechuga'};
+const tablaPrecios = t => `<div class="precios-f">${t.map(([x, y]) => `<div>${PROD_FOTO[x] ? fotoImg(PROD_FOTO[x], x, 'prod') : '<span class="prod sin"></span>'}<b>${esc(x)}</b><span>${esc(y)}</span></div>`).join('')}</div>`;
+const articuloMin = s => s.replace(/^(El|La|Las|Los) /, m => m.toLowerCase());
+
+// Orientación en su ciudad, con fotos de verdad
+function ciudad(p, L, r) {
+  const n = nOps(L), ks = Object.keys(LUGARES), faciles = ['ayuntamiento', 'mercado-central', 'malvarrosa', 'ciudad-artes', 'torres-serranos'];
+  const pick = baraja(L === 0 ? faciles : ks, r).slice(0, 3), items = [];
+  pick.forEach(k => items.push({area: 'Orientación', q: '¿Qué sitio es este?', visual: fotoImg(k, 'Foto de un sitio de Valencia', 'foto'), c: LUGARES[k],
+    ops: opcionesEn(LUGARES[k], baraja(ks.filter(x => x !== k).map(x => LUGARES[x]), r), n, r), pista: PISTA_LUGAR[k]}));
+  if (L >= 1) { const k = elige(ks.filter(x => !pick.includes(x)), r), xs = baraja([k, ...baraja(ks.filter(x => x !== k), r).slice(0, n - 1)], r), opsHtml = {}; xs.forEach(x => { opsHtml[x] = fotoImg(x, 'Foto', 'foto-op'); });
+    items.push({area: 'Orientación', q: (/^(Las|Los) /.test(LUGARES[k]) ? '¿Cuáles son ' : '¿Cuál es ') + articuloMin(LUGARES[k]) + '?', ops: xs, opsHtml, c: k, pista: PISTA_LUGAR[k]}); }
+  if (L >= 2) { items.push({area: 'Orientación', q: '¿Qué fiesta es esta?', visual: fotoImg('falla', 'Foto de una fiesta', 'foto'), c: 'Las Fallas', ops: opcionesEn('Las Fallas', ['La Tomatina', 'Moros y Cristianos', 'La Semana Santa Marinera'], n, r), pista: 'Se queman en la calle la noche de San José.'},
+    {area: 'Orientación', q: '¿En qué mes son las Fallas?', c: 'En marzo', ops: opcionesEn('En marzo', baraja(['En abril', 'En febrero', 'En mayo'], r), n, r), pista: 'Terminan el 19, día de San José.'}); }
+  if (L === 3) { const xs = baraja(['torres-serranos', 'lonja', 'estacion-norte', 'ciudad-artes'], r), opsHtml = {}; xs.forEach(x => { opsHtml[x] = fotoImg(x, 'Foto', 'foto-op'); });
+    items.push({area: 'Orientación', q: '¿Cuál de estos sitios es el más antiguo?', ops: xs, opsHtml, c: 'torres-serranos', pista: 'Piensa en cuál es de la época de las murallas.'}); }
+  return {tipo: 'preguntas', area: 'Orientación', titulo: 'Tu ciudad', items, por: 'Fotos reales de su ciudad: reconocer los sitios donde ha vivido' + (L >= 2 ? ', sus fiestas y su historia.' : '.') + ' En la versión real, la familia puede añadir los sitios de su barrio.'};
+}
+
+// Nombrar con fotos reales de objetos de casa
+function nombrarFotos(p, L, r) {
+  const n = nOps(L), ks = Object.keys(OBJ_FOTO), todos = ks.map(k => OBJ_FOTO[k][0]).concat(Object.keys(ICO).map(k => ICO[k].nom));
+  const items = baraja(ks, r).slice(0, [3, 4, 5, 5][L]).map(k => { const [nom, cerca] = OBJ_FOTO[k];
+    const pool = baraja(cerca, r).slice(0, Math.min(L, n - 1)).concat(baraja(todos.filter(x => x !== nom), r));
+    return {area: 'Lenguaje', q: '¿Cómo se llama esto?', visual: fotoImg(k, 'Foto de un objeto', 'foto'), c: nom, ops: opcionesEn(nom, pool, n, r), pista: 'Empieza por "' + nom.slice(0, 2) + '".'}; });
+  return {tipo: 'preguntas', area: 'Lenguaje', titulo: '¿Cómo se llama?', items,
+    por: 'Denominación con fotos reales de cosas de su casa' + (L ? ', entre nombres que se parecen por el sonido o por el uso.' : '.') + (p.diag === 'app' ? ' Siempre con opciones y la primera letra como pista.' : '')};
+}
+
+// Un mensaje de la familia, como los del móvil
+function saludo(p, F) { const rel = (F.relacion || '').toLowerCase(); if (/hij/.test(rel)) return a(p, 'mamá', 'papá'); if (/niet/.test(rel)) return a(p, 'abuela', 'abuelo'); if (/marido|mujer|esposa|pareja/.test(rel)) return 'cariño'; return p.nombre; }
+const esPareja = F => /marido|mujer|esposa|pareja/i.test(F.relacion || '');
+const chatHTML = msgs => `<div class="chat">${msgs.map(m => `<div class="burbuja"><b>${esc(m.de)}</b>${esc(m.txt)}<span>${esc(m.hora)}</span></div>`).join('')}</div>`;
+function mensaje(p, L, r) {
+  const fam = p.familia && p.familia.length ? p.familia : [ {nombre: 'Rosa', relacion: 'hija'}], F1 = fam.find(x => !esPareja(x)) || fam[0], F2 = fam.filter(x => x !== F1)[0] || F1, n = nOps(L);
+  const ru = (p.rutina || []).find(x => /^ir /.test(x.que)) || {dia: 'jueves', que: 'ir al centro de día'}, sitio = ru.que.replace(/^ir (a |al )?/, m => m.includes('al') ? 'el ' : '');
+  const hora = elige(['9:30', '9:45', '10:15'], r), hora2 = hora === '9:45' ? '10:00' : '9:45';
+  const q = (txt, c, otras, pista) => ({area: 'Lenguaje', q: txt, c, ops: opcionesEn(c, baraja(otras, r), n, r), pista});
+  let msgs, items;
+  if (L === 0) { msgs = [ {de: F1.nombre, txt: cap(saludo(p, F1)) + ', mañana vengo a comer a las dos. Un beso.', hora: '11:02'}];
+    items = [q('¿Quién viene mañana?', F1.nombre, fam.map(x => x.nombre).concat(['Pilar', 'Vicente']), 'Mira quién firma el mensaje.'), q('¿A qué hora viene?', 'a las dos', ['a las doce', 'a las cuatro', 'a las nueve'], 'Lo dice al final de la frase.')]; }
+  else { msgs = [ {de: F1.nombre, txt: 'Hola, ' + saludo(p, F1) + '. El ' + ru.dia + ' no puedo llevarte ' + (sitio.startsWith('el ') ? 'al ' + sitio.slice(3) : 'a ' + sitio) + '. Te recoge ' + F2.nombre + ' a las ' + hora + ' en el portal.' + (L >= 2 ? ' Coge la tarjeta sanitaria, que a las 12 tienes el análisis.' : '') + ' Un beso.', hora: '18:40'}];
+    if (L === 3) msgs.push({de: F2.nombre, txt: 'Al final paso a las ' + hora2 + ', que tengo el coche en el taller. Espérame dentro, que hace frío.', hora: '20:15'});
+    items = [q('¿Quién te recoge el ' + ru.dia + '?', F2.nombre, fam.map(x => x.nombre).filter(x => x !== F2.nombre).concat(['Pilar', 'Vicente', 'Lola']), 'Lo dice después de "Te recoge".'),
+      q('¿A qué hora te recoge' + (L === 3 ? ' al final' : '') + '?', 'a las ' + (L === 3 ? hora2 : hora), ['a las 9:30', 'a las 9:45', 'a las 10:00', 'a las 10:15', 'a las 9:15'], L === 3 ? 'Hay un segundo mensaje que cambia la hora.' : 'Busca la hora en el mensaje.'),
+      q('¿Dónde te espera?', 'en el portal', ['en la parada', 'en el mercado', 'en la plaza'], 'Lee la frase de la hora.')];
+    if (L >= 2) items.push(q('¿Qué tienes que llevar?', 'la tarjeta sanitaria', ['el paraguas', 'las gafas', 'el monedero'], 'Es para el análisis.'), q('¿Qué tienes a las 12?', 'el análisis', ['el médico de cabecera', 'la peluquería', 'la comida'], 'Lo dice al final del primer mensaje.'));
+    if (L === 3) items.push(q('¿Por qué cambia la hora?', 'porque tiene el coche en el taller', ['porque hace frío', 'porque sale tarde del trabajo', 'porque hay obras en la calle'], 'Lo explica en el segundo mensaje.')); }
+  const base = {area: 'Lenguaje', titulo: 'Un mensaje de ' + F1.nombre, chatHtml: chatHTML(msgs), items,
+    por: 'Leer y entender un mensaje real de su familia' + (L >= 2 ? ', y recordarlo sin volver a verlo.' : ', con el mensaje a la vista.') + (L === 3 ? ' Un segundo mensaje cambia la hora: hay que quedarse con lo último.' : '')};
+  return L >= 2 ? Object.assign(base, {tipo: 'lectura', texto: msgs.map(m => m.de + ': ' + m.txt).join(' ')}) : Object.assign(base, {tipo: 'preguntas'});
+}
+
+// El tique de la compra
+function tique(p, L, r) {
+  const ms = (p.mercado || 'el mercado').replace(/^(el|la) /i, ''), n = nOps(L), E = v => euros(v / 100);
+  const lineas = [ [ ['2 kg', 'Naranjas', 400], ['1 barra', 'Pan', 100], ['1 kg', 'Tomates', 300]],
+    [ ['2 kg', 'Naranjas', 360], ['2 barras', 'Pan', 220], ['1 docena', 'Huevos', 235], ['1/4 kg', 'Queso', 340]],
+    [ ['2 kg', 'Naranjas', 360], ['1/4 kg', 'Queso', 340], ['1 docena', 'Huevos', 235], ['1/4 kg', 'Queso', 340], ['1 kg', 'Tomates', 220]],
+    [ ['2 kg', 'Naranjas', 370], ['2 barras', 'Pan', 230], ['1 docena', 'Huevos', 240], ['1/4 kg', 'Queso', 340], ['1 kg', 'Tomates', 215], ['1/2 kg', 'Alcachofas', 175]]][L];
+  const suma = lineas.reduce((s, x) => s + x[2], 0), total = L === 3 ? suma + 100 : suma;
+  const html = `<div class="tique"><div class="tq-cab">FRUTAS Y VERDURAS PEPA<br>${esc(ms)}, puesto 34<br>${fechaCorta(hoyISO())} 10:42</div>${lineas.map(x => `<div class="tq-l"><span>${esc(x[0])} ${esc(x[1])}</span><span>${(x[2] / 100).toFixed(2).replace('.', ',')}</span></div>`).join('')}<div class="tq-tot"><span>TOTAL</span><span>${(total / 100).toFixed(2).replace('.', ',')} €</span></div><div class="tq-pie">Gracias por su compra</div></div>`;
+  const q = (txt, c, otras, pista) => ({area: 'Cálculo', q: txt, c, ops: opcionesEn(c, baraja(otras, r), n, r), pista});
+  let items;
+  if (L === 0) items = [q('¿Cuánto ha costado toda la compra?', E(total), [E(1000), E(200), E(700)], 'Mira la línea de TOTAL.'), q('¿Qué ha sido lo más caro?', 'Las naranjas', ['El pan', 'Los tomates'], 'Mira qué número es más grande.'), q('Pagas con un billete de 10 €. ¿Cuánto te devuelven?', E(1000 - total), [E(800), E(300), E(1000 - total + 100)], 'De 8 a 10 van 2.')];
+  else if (L === 1) items = [q('¿Cuánto ha costado la compra?', E(total), [E(total + 100), E(total - 10), E(1155 + 45)], 'Mira la línea de TOTAL.'), q('¿Cuántas barras de pan has comprado?', '2', ['1', '3', '4'], 'Mira la línea del pan.'), q('Pagas con un billete de 20 €. ¿Cuánto te tienen que devolver?', E(2000 - total), [E(2000 - total + 100), E(2000 - total - 10), E(1000 - total + 1000 - 100)], 'Cuenta desde ' + E(total) + ' hasta 20 €.')];
+  else if (L === 2) items = [q('Solo compraste un trozo de queso. ¿Qué te han cobrado dos veces?', 'El queso', ['Las naranjas', 'Los huevos', 'Los tomates'], 'Busca una línea que esté repetida.'), q('¿Cuánto te han cobrado de más?', E(340), [E(235), E(360), E(680)], 'Lo que cuesta la línea repetida.'), q('Sin ese error, ¿cuánto tendría que ser el total?', E(suma - 340), [E(suma), E(suma - 235), E(suma - 340 + 100)], 'Resta al total lo cobrado de más.')];
+  else items = [q('Suma las líneas del tique. ¿Cuánto tendría que ser el total?', E(suma), [E(total), E(suma - 100), E(suma + 10)], 'Suma de dos en dos y apunta lo que llevas.'), q('¿Cuánto te han cobrado de más?', E(100), [E(10), E(50), E(200)], 'Compara tu suma con el TOTAL del tique.'), q('Pagaste con 20 €. Con el total bien hecho, ¿cuánto te tendrían que devolver?', E(2000 - suma), [E(2000 - total), E(2000 - suma + 10), E(2000 - suma - 50)], 'Cuenta desde el total bueno hasta 20 €.')];
+  return {tipo: 'preguntas', area: 'Cálculo', titulo: 'El tique de la compra', tiqueHtml: html, items, por: 'Revisar el tique de su mercado como en la vida real' + (L >= 2 ? ': hay un error y hay que encontrarlo.' : '.')};
+}
+
+// El pastillero de la semana
+const PILDORAS = {b: {n: 'blanca', col: '#ffffff'}, a: {n: 'amarilla', col: '#f2c230'}, r: {n: 'roja', col: '#c62828'}};
+const MOMENTOS = ['Mañana', 'Mediodía', 'Tarde', 'Noche'];
+function pastillero(p, L, r) {
+  const dias = L === 0 ? ['Lunes', 'Martes', 'Miércoles'] : L < 3 ? ['Lunes', 'Martes', 'Miércoles', 'Jueves'] : ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+  const park = p.diag === 'park', ob = new Set(), receta = [];
+  const pon = (pil, momentos, filtro, txt) => { receta.push({pil, txt}); dias.forEach((d, i) => { if (filtro && !filtro(d, i)) return; momentos.forEach(m => ob.add(d + '|' + m + '|' + pil)); }); };
+  if (L === 0) pon('b', ['Mañana'], null, 'Pastilla blanca: una por la mañana.');
+  else if (L === 1) park ? pon('b', ['Mañana', 'Mediodía', 'Tarde'], null, 'Pastilla blanca, la del Parkinson: por la mañana, al mediodía y por la tarde.') : pon('b', ['Mañana', 'Noche'], null, 'Pastilla blanca: una por la mañana y otra por la noche.');
+  else if (L === 2) { park ? pon('b', ['Mañana', 'Mediodía', 'Tarde'], null, 'Pastilla blanca, la del Parkinson: por la mañana, al mediodía y por la tarde.') : pon('b', ['Mañana', 'Noche'], null, 'Pastilla blanca: una por la mañana y otra por la noche.');
+    pon('a', ['Mediodía'], d => d === 'Lunes' || d === 'Miércoles', 'Pastilla amarilla: al mediodía, solo los lunes y los miércoles.'); }
+  else { pon('b', ['Mañana'], null, 'Pastilla blanca: una por la mañana, todos los días.'); pon('a', ['Mediodía'], d => ['Lunes', 'Miércoles', 'Viernes'].includes(d), 'Pastilla amarilla: al mediodía, los lunes, miércoles y viernes.');
+    pon('r', ['Noche'], d => d !== 'Domingo', 'Pastilla roja: por la noche, todos los días menos el domingo.'); }
+  return {tipo: 'pastillero', area: 'Vida diaria', titulo: 'El pastillero de la semana', dias, receta, k: 0, rondas: [ {ob: [...ob]}],
+    por: 'Preparar el pastillero siguiendo la receta: planificar, atender a los días y a los momentos y comprobar' + (park ? '. En el Parkinson, las tomas a su hora son de todos los días.' : '.') + ' Las pastillas son de colores, sin nombres de medicamentos.'};
+}
+const pildora = (c, w) => `<svg viewBox="0 0 40 22" width="${w || 30}" height="${Math.round((w || 30) * .55)}" aria-hidden="true"><rect x="2" y="2" width="36" height="18" rx="9" fill="${PILDORAS[c].col}" stroke="${TINTA}" stroke-width="2"/></svg>`;
+PINTA.pastillero = (A, R) => { const e = nuevoE(R, {pone: {}, sel: Object.keys(PILDORAS).find(c => A.receta.some(x => x.pil === c))}), ob = new Set(R.ob);
+  let h = `<div class="pasti-cab">${fotoImg('pastillero', 'Foto de un pastillero', 'foto-mini')}<div class="receta"><b>La receta</b>${A.receta.map(x => `<div>${pildora(x.pil, 26)} ${esc(x.txt)}</div>`).join('')}</div></div>`;
+  if (!e.fin) h += `<p>Elige la pastilla y toca las casillas donde va. Si te equivocas, vuelve a tocar para quitarla.</p><div class="fila centro-f">${A.receta.map(x => `<button class="btn ${e.sel === x.pil ? '' : 'o'}" data-x="pil" data-v="${x.pil}">${pildora(x.pil, 26)} ${cap(PILDORAS[x.pil].n)}</button>`).join('')}</div>`;
+  h += `<div class="pastillero" style="grid-template-columns:auto repeat(${A.dias.length},1fr)"><span></span>${A.dias.map(d => `<b>${esc(A.dias.length > 4 ? d.slice(0, 3) : d)}</b>`).join('')}`;
+  MOMENTOS.forEach(m => { h += `<b class="mom">${m}</b>`; A.dias.forEach(d => { const key = d + '|' + m, puestos = Object.keys(PILDORAS).filter(c => e.pone[key + '|' + c]);
+    let cls = ''; if (e.rev) { const deb = Object.keys(PILDORAS).filter(c => ob.has(key + '|' + c)); const okC = deb.every(c => puestos.includes(c)) && puestos.every(c => deb.includes(c)); cls = (deb.length || puestos.length) ? (okC ? 'bien' : 'falla') : ''; }
+    const mostrar = e.rev ? Object.keys(PILDORAS).filter(c => ob.has(key + '|' + c)) : puestos;
+    h += `<button class="caja ${cls}" data-x="caja" data-v="${esc(key)}" ${e.fin ? 'disabled' : ''} aria-label="${esc(d + ', ' + m)}">${mostrar.map(c => pildora(c, 22)).join('')}</button>`; }); });
+  h += '</div>';
+  return h + msgHTML(e) + (e.fin ? sigBtn() : `<div class="siguiente"><button class="btn grande" data-x="pasti-fin">He terminado</button></div>`); };
+MANEJA.pastillero = (A, R, x, v) => { const e = R.e; if (e.fin) return;
+  if (x === 'pil') { e.sel = v; render(); return; }
+  if (x === 'caja' && e.sel) { const k = v + '|' + e.sel; if (e.pone[k]) delete e.pone[k]; else e.pone[k] = true; render(); return; }
+  if (x !== 'pasti-fin') return;
+  const ob = new Set(R.ob), puestos = Object.keys(e.pone), falta = R.ob.filter(k => !e.pone[k]).length, sobra = puestos.filter(k => !ob.has(k)).length, t = tPor(e, R.ob.length);
+  if (!falta && !sobra) { e.msg = bien(e) + (e.ayudas ? '' : ' El pastillero está listo para la semana.'); e.msgc = 'ok'; finRonda(A, e, e.ayudas === 0, e.ayudas, {tipo: 'o', t}); }
+  else if (e.ayudas === 0) { e.ayudas = 1; e.msgc = 'pista'; e.msg = 'Casi. Te ayudo: ' + (falta ? (falta === 1 ? 'falta 1 pastilla' : 'faltan ' + falta + ' pastillas') : '') + (falta && sobra ? ' y ' : '') + (sobra ? (sobra === 1 ? 'sobra 1' : 'sobran ' + sobra) : '') + '. Lee la receta línea a línea y repasa cada día.'; }
+  else { e.ayudas = 2; e.rev = true; e.msg = 'Así queda bien. En verde, las casillas que tenías bien; en rojo, las que no.'; e.msgc = 'ver'; finRonda(A, e, false, 2, {tipo: 'o', t}); }
+  render(); };
+PAPEL.pastillero = A => `<div class="receta"><b>La receta</b>${A.receta.map(x => `<div>${pildora(x.pil, 26)} ${esc(x.txt)}</div>`).join('')}</div><p>Dibuja o pinta las pastillas en cada casilla.</p><div class="pastillero" style="grid-template-columns:auto repeat(${A.dias.length},1fr)"><span></span>${A.dias.map(d => `<b>${esc(d.slice(0, 3))}</b>`).join('')}${MOMENTOS.map(m => `<b class="mom">${m}</b>` + A.dias.map(() => '<span class="caja"></span>').join('')).join('')}</div>`;
+
+// Su camino de casa al centro: mapa, línea, paradas, hora de salir
+const CAMINO_DEMO = {destino: 'el centro de día', calle: 'su calle', modo: 'a pie', linea: '', direccion: '', sube: 'Tu portal', paradas: ['La panadería', 'La plaza', 'El centro de día'], aPie1: 0, minutos: 12, aPie2: 0, llegada: '10:00', foto: ''};
+const paradasDe = C => [C.sube].concat(C.paradas || []);
+const aDest = d => /^el /i.test(d) ? 'al ' + d.slice(3) : 'a ' + d;
+const vehiculo = C => C.modo === 'metro' ? 'metro' : 'autobús';
+function mapaCamino(C, o) {
+  const st = paradasDe(C), n = st.length, W = 640, H = 300, col = C.modo === 'metro' ? '#c8102e' : C.modo === 'a pie' ? '#3d2466' : '#e1251b';
+  const P = st.map((_, i) => { const t = n === 1 ? 0 : i / (n - 1); return {x: Math.round(165 + t * 380), y: Math.round(200 - t * 105 + (i % 2 ? -14 : 14))}; });
+  let s = `<svg viewBox="0 0 ${W} ${H}" class="mapa" role="img" aria-label="Mapa del camino"><rect width="${W}" height="${H}" rx="12" fill="#f3efe6"/>`;
+  for (let x = 14; x < W - 30; x += 72) for (let y = 14; y < H - 30; y += 62) s += `<rect x="${x}" y="${y}" width="58" height="46" rx="5" fill="#e7e1d4"/>`;
+  const casa = {x: 62, y: 248}, fin = {x: Math.min(W - 48, P[n - 1].x + 52), y: Math.max(40, P[n - 1].y - 62)};
+  s += `<path d="M${casa.x} ${casa.y}L${P[0].x} ${P[0].y}" stroke="#5c5468" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>`;
+  s += `<path d="M${P[n - 1].x} ${P[n - 1].y}L${fin.x} ${fin.y}" stroke="#5c5468" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>`;
+  if (n > 1) s += `<polyline points="${P.map(q => q.x + ',' + q.y).join(' ')}" fill="none" stroke="${col}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if (C.linea && n > 1) { const bw = C.modo === 'metro' ? 50 : 42, mx = Math.round((P[0].x + P[1].x) / 2), my = Math.round((P[0].y + P[1].y) / 2); s += `<g><rect x="${mx - bw / 2 - 18}" y="${my - 58}" width="${bw}" height="32" rx="8" fill="${col}"/><text x="${mx - 18}" y="${my - 35}" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">${C.modo === 'metro' ? 'L' + esc(C.linea) : esc(C.linea)}</text></g>`; }
+  s += `<g><path d="M${casa.x - 22} ${casa.y - 2}l22-20 22 20v24h-44z" fill="#fff" stroke="${TINTA}" stroke-width="3" stroke-linejoin="round"/><rect x="${casa.x - 6}" y="${casa.y + 8}" width="12" height="14" fill="${TINTA}"/></g><text x="${casa.x}" y="${casa.y + 42}" text-anchor="middle" font-size="15" font-weight="700" fill="${TINTA}" class="halo">Tu casa</text>`;
+  s += `<g><rect x="${fin.x - 22}" y="${fin.y - 22}" width="44" height="40" rx="3" fill="#fff" stroke="${TINTA}" stroke-width="3"/><path d="M${fin.x - 12} ${fin.y - 12}h8v8h-8zM${fin.x + 4} ${fin.y - 12}h8v8h-8zM${fin.x - 6} ${fin.y + 4}h12v14h-12z" fill="${TINTA}"/></g><text x="${fin.x + 24}" y="${fin.y - 30}" text-anchor="end" font-size="15" font-weight="700" fill="${TINTA}" class="halo">${esc(cap(C.destino || 'El centro'))}</text>`;
+  P.forEach((q, i) => { const sel = o.sel === i, ok = o.rev && o.ok === i, mal = (o.malas || []).includes(i), arriba = i % 2 === 1;
+    const lineas = String(st[i]).split(' - '), ty = arriba ? q.y - 22 - (lineas.length - 1) * 15 : q.y + 30;
+    s += `<g ${o.clic ? `data-x="parada" data-v="${i}" class="parada"` : ''}><circle cx="${q.x}" cy="${q.y}" r="24" fill="#fff" fill-opacity="0" pointer-events="all"/><circle cx="${q.x}" cy="${q.y}" r="12" fill="${ok ? '#1f7a63' : sel ? '#3d2466' : mal ? '#b3402a' : '#fff'}" stroke="${col}" stroke-width="5"/></g>`;
+    if (o.etiquetas !== false) s += `<text x="${q.x}" y="${ty}" text-anchor="middle" font-size="13" font-weight="500" fill="${TINTA}" class="halo" pointer-events="none">${lineas.map((l, j) => `<tspan x="${q.x}" dy="${j ? 15 : 0}">${esc(l)}</tspan>`).join('')}</text>`; });
+  return s + '</svg>';
+}
+function camino(p, L, r) {
+  const C = Object.assign({}, CAMINO_DEMO, p.camino || {}), st = paradasDe(C), baja = st[st.length - 1], veh = vehiculo(C), n = nOps(L), pie = C.modo === 'a pie';
+  const opR = (q, c, otras, pista, extra) => Object.assign({modo: 'op', q, c, ops: opcionesEn(c, baraja(otras, r), n, r), pista}, extra || {});
+  const R = [];
+  if (!pie) R.push(opR('¿Qué ' + (C.modo === 'metro' ? 'línea de metro' : 'autobús') + ' coges para ir ' + aDest(C.destino) + '?', (C.modo === 'metro' ? 'La ' : 'El ') + C.linea,
+    (C.modo === 'metro' ? ['La 1', 'La 5', 'La 7', 'La 9'] : ['El 8', 'El 6', 'El 19', 'El 10']), 'Mira el número que hay en el mapa.', {visual: fotoImg(C.modo === 'metro' ? 'metro-tren' : 'autobus', 'Foto', 'foto')}));
+  R.push({modo: 'mapa', q: pie ? 'Toca en el mapa el primer sitio por el que pasas.' : 'Toca en el mapa la parada donde te subes.', c: pie ? 1 : 0, pista: pie ? 'Es el más cercano a tu casa.' : 'Es la que está más cerca de tu casa: la del camino de puntos.'});
+  if (L >= 1) R.push({modo: 'mapa', q: pie ? 'Toca dónde está ' + C.destino + '.' : 'Toca la parada donde te bajas.', c: st.length - 1, pista: pie ? 'Es el último punto del camino.' : 'Te bajas en ' + baja + '.'});
+  if (L >= 1 && !pie) R.push(opR('¿Cuántas paradas vas en el ' + veh + '? Cuenta desde la siguiente a la tuya hasta la que te bajas.', String(C.paradas.length), [String(C.paradas.length + 1), String(C.paradas.length - 1), String(C.paradas.length + 2)].filter(x => +x > 0), 'Cuenta los círculos del mapa sin contar el primero.'));
+  if (C.foto && LUGARES[C.foto] || C.foto === 'metro-benimaclet') { const otras = baraja(Object.keys(LUGARES).filter(k => k !== C.foto), r).slice(0, n - 1), xs = baraja([C.foto, ...otras], r), opsHtml = {}; xs.forEach(k => { opsHtml[k] = fotoImg(k, 'Foto', 'foto-op'); });
+    R.push({modo: 'op', q: C.modo === 'metro' ? 'Toca la foto de la estación donde te bajas.' : 'Al bajarte, ¿qué ves? Toca la foto.', c: C.foto, ops: xs, opsHtml, pista: C.modo === 'metro' ? 'Es la entrada del metro, con el nombre de la estación.' : 'Te bajas al lado de ' + articuloMin(LUGARES[C.foto] || 'la estación') + '.'}); }
+  if (L >= 2) { const pasos = ['Salir de casa por ' + C.calle];
+    if (pie) C.paradas.forEach(x => pasos.push('Pasar por ' + articuloMin(x)));
+    else { pasos.push('Andar ' + C.aPie1 + ' minutos hasta ' + (C.modo === 'metro' ? 'la estación de ' : 'la parada de ') + C.sube); pasos.push(C.modo === 'metro' ? 'Coger el metro de la línea ' + C.linea + ', dirección ' + C.direccion : 'Subir al ' + C.linea + ' y pasar la tarjeta');
+      pasos.push('Bajar en ' + baja); pasos.push('Andar ' + C.aPie2 + ' minutos hasta ' + C.destino); }
+    const sobra = L === 3 && !pie ? 'Bajar en ' + C.paradas[0] : null;
+    R.push({modo: 'orden', q: 'Ordena los pasos de tu camino.' + (sobra ? ' Hay uno que no es de tu camino: déjalo.' : ''), pasos, sobra, mezcla: baraja(sobra ? pasos.concat(sobra) : pasos, r), pista: 'Piensa en el camino desde que sales de casa.'});
+    const hh = C.llegada.split(':').map(Number), tot = (pie ? C.minutos : C.aPie1 + 5 + C.minutos + C.aPie2), mins = hh[0] * 60 + hh[1] - tot, hm = m => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+    R.push(opR('Quieres llegar a las ' + C.llegada + '. ' + (pie ? 'El camino andando son ' + C.minutos + ' minutos.' : 'Andas ' + C.aPie1 + ' minutos hasta ' + (C.modo === 'metro' ? 'la estación' : 'la parada') + ', cuentas 5 minutos de espera, el ' + veh + ' tarda ' + C.minutos + ' y luego andas ' + C.aPie2 + '.') + ' ¿A qué hora tienes que salir de casa como muy tarde?',
+      'a las ' + hm(mins), ['a las ' + hm(mins + 5), 'a las ' + hm(mins - 10), 'a las ' + hm(mins + 10), 'a las ' + hm(mins + 15)], pie ? 'Resta los minutos del camino a la hora de llegar.' : 'Suma todos los minutos (' + tot + ') y réstalos de la hora de llegar.', {area: 'Funciones ejecutivas'})); }
+  if (L === 3 && !pie) { R.push(opR('Para volver a casa, ¿dónde coges el ' + veh + '?', C.modo === 'metro' ? 'En el andén de enfrente, dirección ' + C.vuelta : 'En la parada de enfrente, dirección ' + C.vuelta,
+      [C.modo === 'metro' ? 'En el mismo andén donde te bajaste' : 'En la misma parada donde te bajaste', 'En la parada donde te subiste por la mañana', 'En cualquier parada de la calle'], 'Para volver, el ' + veh + ' va en la dirección contraria.'));
+    R.push(opR('Llevas 20 minutos esperando y el ' + veh + ' no llega. ¿Qué haces?', 'Llamo para avisar de que llegaré tarde y pregunto qué hago', ['Me vuelvo a casa sin avisar a nadie', 'Cojo el primer ' + veh + ' que pase, sea cual sea', 'Me voy andando aunque esté muy lejos'], 'Piensa en lo que haría que nadie se preocupe y llegues bien.', {area: 'Funciones ejecutivas'})); }
+  return {tipo: 'camino', area: 'Visoespacial', titulo: 'Tu camino ' + aDest(C.destino), C, k: 0, rondas: R,
+    por: 'Su camino de verdad, con los datos que da la familia: orientarse en el mapa, ' + (pie ? 'el orden de las calles' : 'la línea, las paradas, el orden del trayecto') + ' y la hora de salir' + (L === 3 ? ', la vuelta y qué hacer si algo falla.' : '.') + (C.nota ? ' ' + C.nota : '')};
+}
+PINTA.camino = (A, R) => { const e = nuevoE(R, {malas: [], hechos: []}), C = A.C;
+  let h = rondaTxt(A) + `<p class="pregunta">${esc(R.q)}</p>`;
+  if (R.modo === 'mapa') h += `<div class="visual">${mapaCamino(C, {clic: !e.fin, sel: e.sel, ok: R.c, rev: e.fin, malas: e.malas})}</div>`;
+  else h += `<div class="visual mapa-peq">${mapaCamino(C, {})}</div>`;
+  if (R.modo === 'op') { if (R.visual) h += `<div class="visual">${R.visual}</div>`;
+    h += `<div class="ops${R.opsHtml ? ' vis' : ''}">${R.ops.map(o => { const c = e.fin && o === R.c ? 'ok' : e.malas.includes(o) ? 'mal' : ''; return `<button class="op ${c}${R.opsHtml ? ' vis' : ''}" data-x="cop" data-v="${esc(o)}" ${e.fin ? 'disabled' : ''}>${R.opsHtml ? R.opsHtml[o] : esc(o)}</button>`; }).join('')}</div>`; }
+  if (R.modo === 'orden') { h += `<ol class="orden">${e.hechos.map(x => `<li>${esc(x)}</li>`).join('')}</ol><div class="ops">${R.mezcla.map((x, i) => e.hechos.includes(x) ? '' : `<button class="op ${e.malo === x || (e.fin && x === R.sobra) ? 'mal' : ''}" data-x="cpaso" data-v="${i}" ${e.fin ? 'disabled' : ''}>${esc(x)}</button>`).join('')}</div>`; }
+  return h + msgHTML(e) + (e.fin ? sigBtn() : ''); };
+MANEJA.camino = (A, R, x, v) => { const e = R.e; if (e.fin) return; const reg = (ok, ay) => finRonda(Object.assign({}, A, {area: R.area || A.area}), e, ok, ay, {tipo: 'o', t: tPor(e, 1)});
+  const juzga = (bienEs, pistaMal, revela) => {
+    if (bienEs) { e.msg = bien(e); e.msgc = 'ok'; reg(e.ayudas === 0, e.ayudas); }
+    else if (e.ayudas === 0) { e.ayudas = 1; e.msg = 'Casi. Te ayudo: ' + R.pista.charAt(0).toLowerCase() + R.pista.slice(1); e.msgc = 'pista'; pistaMal(); }
+    else { e.ayudas = 2; pistaMal(); e.msg = revela; e.msgc = 'ver'; reg(false, 2); } };
+  if (x === 'cop' && R.modo === 'op') { juzga(v === R.c, () => e.malas.push(v), R.opsHtml ? 'Era la que ahora está en verde. Lo recordamos juntos.' : 'Era "' + R.c + '". Lo recordamos juntos.'); }
+  else if (x === 'parada' && R.modo === 'mapa') { e.sel = +v; juzga(+v === R.c, () => { e.malas.push(+v); e.sel = null; }, 'Es la que ahora está en verde. Lo recordamos juntos.'); }
+  else if (x === 'cpaso' && R.modo === 'orden') { const paso = R.mezcla[+v], toca = R.pasos[e.hechos.length];
+    if (paso === toca) { e.hechos.push(paso); e.malo = null; if (e.msgc === 'pista') e.msg = ''; }
+    else { e.malo = paso; e.errores = (e.errores || 0) + 1; e.ayudas = Math.min(2, e.ayudas + 1); if (e.errores >= 2 && e.ayudas >= 2) { e.hechos.push(toca); e.malo = null; e.msg = 'Tocaba: "' + toca + '".'; e.msgc = 'ver'; } else { e.msg = paso === R.sobra ? 'Ese paso no es de tu camino.' : 'Casi. Piensa qué haces justo después.'; e.msgc = 'pista'; } }
+    if (e.hechos.length === R.pasos.length) { e.msg = (e.errores ? 'Ya está. Con ayuda también vale.' : '¡Muy bien! Ese es tu camino.') + (R.sobra ? ' El que sobraba era "' + R.sobra + '".' : ''); e.msgc = 'ok'; reg(!e.errores, e.ayudas); } }
+  render(); };
+PAPEL.camino = A => `<div class="visual">${mapaCamino(A.C, {})}</div>` + A.rondas.map((R, k) => `<p class="pregunta">${k + 1}. ${esc(R.q)}</p>` + (R.modo === 'op' ? `<div class="papel-ops${R.opsHtml ? ' vis' : ''}">${R.ops.map(o => `<div><span class="casilla"></span>${R.opsHtml ? R.opsHtml[o] : esc(o)}</div>`).join('')}</div>` : R.modo === 'orden' ? R.mezcla.map(x => `<p><span class="casilla" style="width:28px"></span>${esc(x)}</p>`).join('') : '<p class="muted"><i>Señala en el mapa.</i></p>')).join('');
+
 const rondaTxt = A => A.rondas.length > 1 ? `<p class="muted">${A.k + 1} de ${A.rondas.length}</p>` : '';
 const sigBtn = () => `<div class="siguiente"><button class="btn grande" data-sig>Siguiente</button></div>`;
 const msgHTML = e => e.msg ? `<div class="msg ${e.msgc}">${esc(e.msg)}</div>` : '';
@@ -1475,8 +1727,14 @@ function sonda(L, r, k) {
     por: 'La misma tarea al principio y al final: si al final tarda más, es cansancio. No hay ningún reloj a la vista.'};
 }
 const NIV_MIN = {lista: 1, organizar: 1};
-// Cada sesión toca las ocho funciones. Dentro de cada función, la actividad va rotando de una sesión a otra,
-// y cada enfermedad suma una actividad más de lo que más le cuesta.
+// Minutos que suele llevar cada actividad. La sesión se llena hasta unos 40 minutos de trabajo: con la acogida, el cierre y las pausas que pida la persona, 45.
+const MIN = {sonda1: 1, sonda2: 1, orient: 3, relojLeer: 2, ciudad: 3, historia: 5, recuerdo: 1, lista: 1, reclista: 1, luces: 2, telefono: 2, prosp: 1, foto: 3, busca: 2, tachar: 2, codigo: 2, cinta: 2, numletras: 2,
+  stroop: 2, clasificar: 3, series: 3, recados: 3, palabras: 3, nombrar: 2, ordenes: 2, categorias: 2, mensaje: 3, copia: 2, giro: 2, ponHora: 2, sombras: 2, diferencias: 3, camino: 6, compra: 4, monedas: 3, tique: 3,
+  receta: 2, organizar: 3, social: 3, pastillero: 4};
+const VIDA_REAL = ['camino', 'mensaje', 'pastillero', 'tique', 'ciudad'];
+const minutosPlan = (acts, p, L) => Math.round(acts.reduce((s, x) => s + (MIN[x.clave] || 3), 0) * (L === 0 ? 1.2 : 1) * (MOTOR.includes(p.diag) ? 1.1 : 1));
+// Cada sesión toca las ocho funciones, con dos actividades de su vida diaria (su camino, un mensaje de la familia, el pastillero, el tique, su ciudad).
+// Dentro de cada función, la actividad rota de una sesión a otra; cada enfermedad suma lo que más le cuesta, y se llena hasta los 45 minutos.
 function generar(p, animo) {
   const r = rng(p.id + '|' + hoyISO() + '|' + animo + '|' + p.fase + p.estudios + p.diag);
   const L = nivel(p, animo), hoy = new Date(), turno = (p.historial || []).length;
@@ -1485,47 +1743,97 @@ function generar(p, animo) {
   const usado = new Set();
   const vale = id => { const c = CAT[id]; if (!c || usado.has(id) || (EXCLUYE[p.diag] || []).includes(id)) return false;
     if (NIV_MIN[id] && LA(c.area) < NIV_MIN[id]) return false; if (id === 'foto' && !(p.foto && FOTOS[p.foto])) return false; return true; };
-  const toma = (pool, salto) => { const xs = pool.filter(vale); if (!xs.length) return null; const id = xs[(salto ? turno * 7 + 3 : turno) % xs.length]; usado.add(id); return id; };
+  const toma = (pool, salto) => { const xs = pool.filter(vale); if (!xs.length) return null; const id = xs[(salto ? turno * 7 + salto * 3 : turno) % xs.length]; usado.add(id); return id; };
   const fija = id => { usado.add(id); return id; };
-  const ids = {orient: p.diag === 'alz' ? fija('orient') : toma(POOL['Orientación']), historia: fija('historia'), compra: fija('compra'),
-    vida: p.diag === 'dft' ? fija('social') : toma(POOL['Vida diaria'])};
-  ids.mem = toma(POOL['Memoria']); ids.aten = toma(POOL['Atención']); ids.leng = toma(POOL['Lenguaje']); ids.viso = toma(POOL['Visoespacial']); ids.ejec = toma(POOL['Funciones ejecutivas']);
-  ids.extra = toma(EXTRAS[p.diag] || [], 1);
-  if (turno % 3 === 2 && LA('Cálculo') >= 1) ids.monedas = fija('monedas');
+  const real = [VIDA_REAL[turno % 5], VIDA_REAL[(turno + 2) % 5]].filter(id => !(EXCLUYE[p.diag] || []).includes(id));
+  const ids = {historia: fija('historia'), compra: fija('compra')};
+  ids.orient = p.diag === 'alz' ? fija('orient') : real.includes('ciudad') ? fija('ciudad') : toma(POOL['Orientación']);
+  ids.vida = p.diag === 'dft' ? fija('social') : real.includes('pastillero') ? fija('pastillero') : toma(POOL['Vida diaria']);
+  ids.viso = real.includes('camino') ? fija('camino') : toma(POOL['Visoespacial']);
+  ids.leng = real.includes('mensaje') ? fija('mensaje') : toma(POOL['Lenguaje']);
+  if (real.includes('tique')) ids.tique = fija('tique');
+  if (real.includes('ciudad') && ids.orient !== 'ciudad') ids.ciudad = fija('ciudad');
+  if (real.includes('pastillero') && ids.vida !== 'pastillero') ids.pasti = fija('pastillero');
+  ids.mem = toma(POOL['Memoria']); ids.aten = toma(POOL['Atención']); ids.ejec = toma(POOL['Funciones ejecutivas']);
+  ids.extra = toma((EXTRAS[p.diag] || []).filter(x => x !== 'lista' && x !== 'prosp'), 1);
   const hecho = {}; const mk = id => { if (!id) return []; const xs = crear(id, p, LA(CAT[id].area), r, ctx); hecho[id] = xs; return xs; };
-  const acts = [sonda(L, r, 1)];
-  acts.push(...mk(ids.orient));
-  const memAntes = ['lista', 'prosp'].includes(ids.mem); let mem = [];
-  if (memAntes) { mem = mk(ids.mem); acts.push(mem[0]); }
-  const hist = mk('historia')[0]; acts.push(hist);
-  if (!memAntes) acts.push(...mk(ids.mem));
-  acts.push(...mk(ids.aten), ...mk(ids.leng));
-  if (p.diag === 'em' && animo !== 'mal') acts.push({tipo: 'descanso', clave: 'descanso'});
-  acts.push(...mk(ids.viso), ...mk(ids.ejec), ...mk(ids.extra));
-  const calc = mk('compra')[0]; (calc.items || []).forEach(it => { if (it.interrumpe) { it.cambio = true; if (!ctx.conInt) delete it.interrumpe; } }); acts.push(calc);
-  if (ids.monedas) acts.push(...mk('monedas'));
-  acts.push(...mk(ids.vida));
-  if (LA('Memoria') >= 1) acts.push({tipo: 'preguntas', clave: 'recuerdo', area: 'Memoria', funcion: 'Memoria episódica diferida', titulo: '¿Te acuerdas?', intro: 'Al principio leíste lo que hizo ' + p.nombre + ' la semana pasada. Sin volver a leerlo:',
+  const memAntes = ['lista', 'prosp'].includes(ids.mem);
+  const mem = mk(ids.mem), hist = mk('historia')[0], calc = mk('compra')[0];
+  (calc.items || []).forEach(it => { if (it.interrumpe) { it.cambio = true; if (!ctx.conInt) delete it.interrumpe; } });
+  const inicio = [sonda(L, r, 1), ...mk(ids.orient)];
+  if (memAntes) inicio.push(mem[0]);
+  inicio.push(hist);
+  const medio = [];
+  if (!memAntes) medio.push(...mem);
+  [ids.aten, ids.viso, ids.leng, ids.ejec, ids.ciudad, ids.extra, ids.tique, ids.pasti].forEach(id => medio.push(...mk(id)));
+  const vida = mk(ids.vida);
+  const fin = [];
+  if (LA('Memoria') >= 1) fin.push({tipo: 'preguntas', clave: 'recuerdo', area: 'Memoria', funcion: 'Memoria episódica diferida', titulo: '¿Te acuerdas?', intro: 'Al principio leíste lo que hizo ' + p.nombre + ' la semana pasada. Sin volver a leerlo:',
     items: baraja(hist.items, r).slice(0, 2).map(it => ({area: it.area, q: it.q, c: it.c, pista: it.pista, ops: baraja(it.ops, r)})), por: 'Recuerdo diferido de la historia, al final de la sesión.'});
-  if (ids.mem === 'lista' && mem[1]) acts.push(mem[1]);
-  acts.push(sonda(L, r, 2));
-  let out = acts;
-  // Sesiones más cortas: mal día, nivel 1 de 4, Huntington y parálisis supranuclear
-  const maxAct = animo === 'mal' ? 4 : (L === 0 || ['hunt', 'psp'].includes(p.diag) ? 6 : 99);
-  if (maxAct < 99) {
-    const dom = [ids.aten, ids.ejec, ids.leng, ids.viso];
-    const prio = ['sonda1', 'sonda2', ids.orient, 'historia', 'compra', ...(p.diag === 'dft' ? [ids.vida, ids.extra] : [ids.extra, ids.vida]), dom[turno % 4], dom[(turno + 1) % 4], dom[(turno + 2) % 4], ids.mem];
-    const quedan = new Set(prio.filter(k => k && acts.some(x => x.clave === k)).slice(0, maxAct + 2));
-    if (quedan.has('lista')) quedan.add('reclista');
-    out = acts.filter(x => quedan.has(x.clave) || x.clave === 'descanso');
-  }
+  if (ids.mem === 'lista' && mem[1]) fin.push(mem[1]);
+  fin.push(sonda(L, r, 2));
+  // Hasta los 45 minutos: un mal día, menos trabajo y más sitio para las pausas que pida
+  const objetivo = animo === 'mal' ? 32 : 40, total = () => minutosPlan(inicio.concat(medio, [calc], vida, fin), p, L);
+  const AR = ['Atención', 'Lenguaje', 'Funciones ejecutivas', 'Visoespacial', 'Memoria', 'Orientación', 'Vida diaria'];
+  for (let k = 0, g = 0; total() < objetivo - 1 && g < 20; g++) { const ar = AR[(turno + k++) % AR.length]; const id = toma((ar === 'Vida diaria' ? ['receta', 'organizar', 'pastillero'] : POOL[ar]).filter(x => x !== 'lista' && x !== 'prosp'), 2 + g);
+    if (!id) continue; const xs = mk(id); if (total() + minutosPlan(xs, p, L) > objetivo + 2) { usado.delete(id); continue; } medio.push(...xs); }
+  // Si se pasa (nivel 1, mal día, Huntington, parálisis supranuclear): se quita lo menos importante, sin tocar lo que mide
+  const fijo = ['sonda1', 'sonda2', 'historia', 'compra', ids.orient, ids.vida, 'reclista'];
+  // Nunca se quita una función: solo lo que se añadió de más
+  const quitar = [...new Set(medio.filter(x => !Object.values(ids).includes(x.clave)).map(x => x.clave)), ids.extra, ids.pasti, ids.ciudad, ids.tique].filter(Boolean).reverse();
+  while (total() > objetivo + 2 && quitar.length) { const id = quitar.shift(); if (fijo.includes(id)) continue; const xs = hecho[id] || [];
+    [inicio, medio, fin].forEach(lst => { for (let i = lst.length - 1; i >= 0; i--) if (xs.includes(lst[i])) lst.splice(i, 1); }); }
+  if (total() > objetivo + 2) for (let i = fin.length - 1; i >= 0; i--) if (fin[i].clave === 'recuerdo') fin.splice(i, 1);
+  // Orden: la compra hacia los dos tercios, la vida diaria al final
+  const pos = Math.round(medio.length * .65); medio.splice(pos, 0, calc);
+  const out = inicio.concat(medio, vida, fin);
+  if (p.diag === 'em') { const mid = Math.floor(out.length / 2); if (out[mid] && !out[mid].sonda) out[mid].sugierePausa = true; }
   // La señal de memoria prospectiva sale unas actividades después del aviso
   const ia = out.findIndex(x => x.tipo === 'aviso');
-  if (ia >= 0) { const gap = LA('Memoria') === 0 ? 1 : 3; let j = ia + gap; while (j < out.length && (out[j].tipo === 'descanso' || out[j].sonda)) j++;
-    if (j >= out.length || out[j].sonda) { j = ia + 1; while (j < out.length && (out[j].tipo === 'descanso' || out[j].sonda)) j++; }
+  if (ia >= 0) { const gap = LA('Memoria') === 0 ? 1 : 3; let j = ia + gap; while (j < out.length && out[j].sonda) j++;
+    if (j >= out.length || out[j].sonda) { j = ia + 1; while (j < out.length && out[j].sonda) j++; }
     if (j < out.length && !out[j].sonda) out[ia].en = j; else out.splice(ia, 1); }
+  out.minutos = minutosPlan(out, p, L);
   return out;
 }
+
+// ---------------------------------------------------------------- Pausas: las pide la propia persona
+const PAUSAS = {corta: {min: 1, txt: 'Pausa corta', h: 'Un minuto para descansar'}, media: {min: 5, txt: 'Pausa media', h: 'Cinco minutos para descansar'}};
+const minSesion = () => +((Date.now() - S.inicio) / 60000).toFixed(1);
+function barraPausas(A) {
+  if (!S || S.prueba || S.i < 0 || !S.acts || S.i >= S.acts.length || S.pausa) return '';
+  return `<div class="pausas no-print${A && A.sugierePausa ? ' sugiere' : ''}">${A && A.sugierePausa ? '<span>Vas por la mitad: si lo necesitas, haz una pausa.</span>' : ''}<button class="btn o s" data-pausa="corta">Pausa corta (1 min)</button><button class="btn o s" data-pausa="media">Pausa media (5 min)</button><button class="btn o s" id="terminarSesion">Terminar la sesión</button></div>`;
+}
+function vistaPausa() {
+  const P = PAUSAS[S.pausa.tipo], seg = P.min * 60 * VEL();
+  return `<div class="panel pausa"><div class="area">${P.txt}</div><h2>${P.h}</h2><p>Respira despacio, bebe un poco de agua o estira las piernas. Cuando quieras, seguimos.</p>
+    <div class="barra-pausa"><i style="animation-duration:${seg}s"></i></div><p class="muted" id="pausaFin" style="visibility:hidden">Ya está. Seguimos cuando quieras.</p>
+    <div class="siguiente"><button class="btn grande" data-seguir>Seguir</button></div>
+    <p class="por">Por qué así: la pausa la pide la persona cuando la necesita. Queda apuntado en qué minuto y en qué actividad, para saber cuándo empieza a cansarse.</p></div>`;
+}
+let PAUSA_T = null;
+function empezarPausa(tipo) {
+  const A = S.acts[S.i]; S.pausas = S.pausas || []; S.pausas.push({tipo, min: minSesion(), act: A ? A.clave : ''});
+  S.pausa = {tipo, ini: Date.now()}; clearTimeout(PAUSA_T);
+  PAUSA_T = setTimeout(() => { const x = $('#pausaFin'); if (x) x.style.visibility = 'visible'; }, PAUSAS[tipo].min * 60000 * VEL());
+  render(); window.scrollTo(0, 0);
+}
+function seguirTrasPausa() {
+  const P = S.pausas[S.pausas.length - 1]; P.dur = +((Date.now() - S.pausa.ini) / 60000).toFixed(1); if (S.pausa.tipo === 'media') S.trasDescanso = true;
+  S.pausa = null; clearTimeout(PAUSA_T);
+  // El tiempo de la pausa no cuenta en lo que tarda en contestar
+  const A = S.acts[S.i]; if (A) { if (A.items && A.items[A.k] && A.items[A.k].estado && !A.items[A.k].estado.fin) { A.items[A.k].estado.t0 = null; A.items[A.k].estado.t1 = null; }
+    if (A.rondas && A.rondas[A.k] && A.rondas[A.k].e) A.rondas[A.k].e.t0 = ahora(); if (A.est && !A.est.fin) A.est.t0 = ahora(); }
+  render();
+}
+function terminarSesion() {
+  S.terminada = {min: minSesion(), hechas: S.acts.slice(0, S.i).filter(x => x.tipo !== 'aviso' && !x.sonda).length};
+  const j = S.acts.findIndex(x => x.sonda === 2);
+  if (j > S.i) { S.acts[j].titulo = 'Antes de irte: la misma tarea del principio'; S.acts[j].por = 'Al terminar antes, se hace igualmente la tarea del principio (un minuto): así se ve el cansancio en el momento de parar.'; S.i = j; }
+  else S.i = S.acts.length;
+  render(); window.scrollTo(0, 0);
+}
+const pausasTxt = x => { const ps = x.pausas || []; const t = ps.map(q => (q.tipo === 'corta' ? 'corta' : 'media') + ' (min ' + Math.round(q.min) + ')'); if (x.fin) t.push('terminó en el min ' + Math.round(x.fin.min)); return t.length ? t.join(', ') : '-'; };
 
 // ---------------------------------------------------------------- Biblioteca: el catálogo entero, para probar cada actividad en cada nivel
 let BIB_P = 'amparo';
@@ -1562,7 +1870,7 @@ function marcoSesion(p, c, o) {
     <div class="ses-top no-print"><a class="btn o s" href="${o.salir}">${o.salirTxt || 'Salir'}</a>${o.titulo ? `<span class="muted">${o.titulo}</span>` : ''}
       <div class="puntos">${S.acts && S.acts.length > 1 ? S.acts.map((x, k) => `<span class="${k < S.i ? 'hecho' : k === S.i ? 'ahora' : ''}"></span>`).join('') : ''}</div>
       <label class="muted" style="margin-left:auto;display:flex;align-items:center;gap:6px"><input type="checkbox" id="prof" ${S.prof ? 'checked' : ''}> Ver por qué está adaptado así</label></div>
-    ${c}</div>`;
+    ${o.pausas ? barraPausas(S.acts && S.acts[S.i]) : ''}${c}</div>`;
 }
 const panelActividad = (p, A) => `<div class="panel" id="panel">${prospHTML()}${pintarActividad(p, A)}</div>`;
 
@@ -1575,12 +1883,14 @@ const ahora = () => (window.performance && performance.now) ? performance.now() 
 function vistaSesion(id) {
   const p = persona(id); if (!p) return vistaPersonas();
   if (!S || S.id !== id || S.prueba) S = {id, i: -1, res: [], inicio: Date.now(), animo: null, prof: false, nota: ''};
-  const marco = c => marcoSesion(p, c, {salir: '#/persona/' + p.id});
+  const marco = c => marcoSesion(p, c, {salir: '#/persona/' + p.id, pausas: true});
+  if (S.pausa) return marco(vistaPausa());
   if (S.i === -1) {
     const q = p.diag === 'em' ? ['¿Cuánto cansancio notas ahora?', ['Poco', 'Algo', 'Mucho']] : p.diag === 'lewy' ? ['¿Cómo es hoy el día?', ['Bueno', 'Regular', 'Malo']] : ['¿Cómo te encuentras hoy?', ['Bien', 'Regular', a(p, 'Cansada', 'Cansado')]];
     return marco(`<div class="panel"><h2>Hola, ${esc(p.nombre)}</h2><p>${q[0]}</p>
       <div class="ops">${q[1].map((o, k) => `<button class="op" data-animo="${['bien', 'regular', 'mal'][k]}">${o}</button>`).join('')}</div>
-      <p class="por">${p.diag === 'em' ? 'Con mucho cansancio la sesión baja un nivel y se acorta.' : p.diag === 'lewy' ? 'En los días malos la sesión baja un nivel y se acorta: los síntomas fluctúan.' : 'Si está muy cansada o cansado, la sesión baja un nivel y se acorta.'}</p></div>`);
+      <p class="plan-hoy">La sesión dura unos 45 minutos. Si necesitas parar, arriba tendrás pausa corta, pausa media o terminar.</p>
+      <p class="por">${p.diag === 'em' ? 'Con mucho cansancio baja un nivel y hay menos actividades. Las pausas las pide ella.' : p.diag === 'lewy' ? 'En los días malos baja un nivel y hay menos actividades: los síntomas fluctúan.' : 'Si está muy cansada o cansado, baja un nivel y hay menos actividades. Las pausas las pide la persona.'}</p></div>`);
   }
   if (S.i >= S.acts.length) return marco(S.calib ? vistaFinSesion(p) : vistaCalibracion(p));
   return marco(panelActividad(p, S.acts[S.i]));
@@ -1596,7 +1906,7 @@ function pintarActividad(p, A) {
   if (A.tipo === 'lista') return cab + `<p>Lee la lista despacio, dos veces. Al final de la sesión te preguntaré qué había.</p><ul class="lista-compra">${A.lista.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     <div class="siguiente"><button class="btn grande" data-sig>Ya la he leído</button></div>`;
   if (A.tipo === 'foto') return cab + fotoHTML() + `<p class="msg ver">${esc(A.conversa)}</p><div class="siguiente"><button class="btn grande" data-sig>Seguir</button></div>`;
-  if (A.tipo === 'lectura' && !A.leido) return cab + `<p>Lee despacio, dos veces. Después te haré unas preguntas y ya no verás el texto.</p><div class="lectura">${esc(A.texto)}</div>
+  if (A.tipo === 'lectura' && !A.leido) return cab + `<p>Lee despacio, dos veces. Después te haré unas preguntas y ya no verás el texto.</p>${A.chatHtml || '<div class="lectura">' + esc(A.texto) + '</div>'}
     <div class="siguiente"><button class="btn grande" data-leido>Ya lo he leído</button></div>`;
   if (A.tipo === 'preguntas' || A.tipo === 'lectura') {
     A.k = A.k || 0; const it = A.items[A.k]; it.estado = it.estado || {ayudas: 0, fin: false, sel: null};
@@ -1606,7 +1916,9 @@ function pintarActividad(p, A) {
     if (it.estado.t0 == null && !it.estado.fin) it.estado.t0 = ahora();
     let h = cab;
     if (A.foto) h += fotoHTML();
-    if (A.tabla) h += `<table class="resumen precios"><tbody>${A.tabla.map(([x, y]) => `<tr><td>${esc(x)}</td><td><b>${esc(y)}</b></td></tr>`).join('')}</tbody></table>`;
+    if (A.tabla) h += tablaPrecios(A.tabla);
+    if (A.tiqueHtml) h += A.tiqueHtml;
+    if (A.chatHtml && A.tipo === 'preguntas') h += A.chatHtml;
     if (A.calendario && A.k >= A.calendario) h += calendarioHTML(new Date());
     if (it.interrumpe) h += `<p class="msg ver">Ya está. Volvemos a la compra.</p>`;
     if (A.intro && A.k === 0) h += `<p>${esc(A.intro)}</p>`;
@@ -1710,11 +2022,12 @@ function vistaPersona(id) {
   const p = persona(id); if (!p) return vistaPersonas();
   const fam = (p.familia || []).map(x => x.nombre + ': ' + x.relacion).join('\n');
   const rut = (p.rutina || []).map(x => x.dia + ': ' + x.que).join('\n');
-  const pasos = ((p.receta && p.receta.pasos) || []).join('\n');
+  const pasos = ((p.receta && p.receta.pasos) || []).join('\n'), CC = Object.assign({}, CAMINO_DEMO, p.camino || {}), hoyActs = generar(p, 'bien');
   return `<p class="muted"><a href="#/personas">Personas</a> / ${esc(p.nombre)}</p>
   <div class="grid g2">
     <div>
       <div class="card"><div class="fila" style="flex-wrap:nowrap"><div class="avatar">${esc(p.nombre[0] || '?')}</div><div><h1 style="margin:0">${esc(p.nombre)}, ${esc(p.edad)}</h1><div class="muted">${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}</div></div></div>
+        <p class="plan-hoy">Sesión de hoy: ${hoyActs.filter(x => !x.sonda && x.tipo !== 'aviso').length} actividades, unos 45 minutos. Las pausas las pide la persona.</p>
         <h2 style="margin-top:16px">Cómo se adaptan sus sesiones</h2><ul class="lista">${adaptaciones(p).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
         <h2 style="margin-top:16px">Nivel por área</h2><div class="niveles">${AREAS.map(ar => { const X = analisis(p), pr = X && X.A[ar].prop; return `<span>${ar}${pr ? ' <span class="chip">propuesta: ' + (pr > 0 ? 'subir' : 'bajar') + '</span>' : ''}</span><span>${nivelArea(p, ar) + 1} de 4</span>`; }).join('')}</div>
         <p class="muted" style="margin:6px 0 0">Las propuestas salen de sus tres últimas sesiones. Las aplica el profesional desde el informe.</p>
@@ -1730,7 +2043,11 @@ function vistaPersona(id) {
         ${campo('Aficiones (separadas por comas)', 'aficiones', (p.aficiones || []).join(', '))}${campo('Comidas favoritas (separadas por comas)', 'comidas', (p.comidas || []).join(', '))}
         ${area('Su semana (un día por línea: día: qué hace)', 'rutina', rut, 'lunes: ir al centro de día')}</fieldset>
       <fieldset><legend>Una receta de su casa</legend>${campo('Nombre', 'recetaNombre', (p.receta || {}).nombre || '')}${area('Pasos en orden (uno por línea)', 'recetaPasos', pasos)}</fieldset>
-      <fieldset><legend>Una foto de su vida</legend>${sel('Foto (en la demo, fotos libres)', 'foto', p.foto || '', {'': 'Sin foto', mercado: 'Mercado Central', paella: 'Una paella', radio: 'Una radio antigua', coser: 'Una máquina de coser'})}${campo('Qué es para la persona', 'fotoTexto', p.fotoTexto || '')}</fieldset>
+      <fieldset><legend>Su camino al centro</legend><div class="dos">${campo('A dónde va', 'camino.destino', CC.destino)}${campo('Calle de su casa', 'camino.calle', CC.calle)}${sel('Cómo va', 'camino.modo', CC.modo, {'autobús': 'En autobús', metro: 'En metro', 'a pie': 'Andando'})}${campo('Línea', 'camino.linea', CC.linea)}
+        ${campo('Dirección de la línea', 'camino.direccion', CC.direccion)}${campo('Para volver, dirección', 'camino.vuelta', CC.vuelta || '')}${campo('Parada o estación donde sube', 'camino.sube', CC.sube)}${campo('Hora a la que tiene que llegar', 'camino.llegada', CC.llegada)}
+        ${campo('Minutos andando hasta la parada', 'camino.aPie1', CC.aPie1, 'number', 'min="0" max="60"')}${campo('Minutos en el autobús o el metro', 'camino.minutos', CC.minutos, 'number', 'min="0" max="90"')}${campo('Minutos andando al final', 'camino.aPie2', CC.aPie2, 'number', 'min="0" max="60"')}${sel('Qué ve al bajarse o al subir (foto)', 'camino.foto', CC.foto || '', Object.assign({'': 'Sin foto', 'metro-benimaclet': 'Estación de metro de Benimaclet'}, LUGARES))}</div>
+        ${area('Paradas hasta la suya (una por línea; la última es donde baja)', 'camino.paradas', (CC.paradas || []).join('\n'))}<p class="muted" style="margin:0 0 10px">En la demo, un trayecto de ejemplo. En la real lo escribe la familia y el mapa se dibuja solo con estos datos.</p></fieldset>
+      <fieldset><legend>Una foto de su vida</legend>${sel('Foto (en la demo, fotos libres)', 'foto', p.foto || '', {'': 'Sin foto', mercado: 'Mercado Central', paella: 'Una paella', radio: 'Una radio antigua', coser: 'Una máquina de coser', falla: 'Las Fallas', horchata: 'Horchata con fartons'})}${campo('Qué es para la persona', 'fotoTexto', p.fotoTexto || '')}</fieldset>
     </div></div>`;
 }
 
@@ -1744,6 +2061,7 @@ function actualizarCampo(id, f, v) {
   else if (f === 'recetaNombre') { p.receta = p.receta || {pasos: []}; p.receta.nombre = v; }
   else if (f === 'recetaPasos') { p.receta = p.receta || {nombre: ''}; p.receta.pasos = lineas(v); }
   else if (f === 'edad') p.edad = parseInt(v, 10) || p.edad;
+  else if (f.startsWith('camino.')) { const k = f.slice(7); p.camino = Object.assign({}, CAMINO_DEMO, p.camino || {}); p.camino[k] = k === 'paradas' ? lineas(v) : ['aPie1', 'minutos', 'aPie2'].includes(k) ? (parseInt(v, 10) || 0) : v; }
   else p[f] = v;
   guardar();
 }
@@ -1773,8 +2091,10 @@ function vistaPapel(id) {
     if (A.foto) h += `<img class="foto" style="max-width:300px" src="${FOTOS[A.foto].src}" alt=""><p class="pie">${esc(A.pieFoto || '')} Foto: ${esc(FOTOS[A.foto].cred)}, Wikimedia Commons.</p>`;
     if (A.tipo === 'foto') h += `<p>${esc(A.conversa)}</p>`;
     if (A.tipo === 'lista') h += `<p><i>Lee la lista dos veces y tápala. Al final de la sesión hay que reconocerla.</i></p><ul class="lista-compra">${A.lista.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
-    if (A.tipo === 'lectura') h += `<p><i>Lee despacio, dos veces, y tapa el texto antes de contestar.</i></p><div class="lectura" style="font-size:18px">${esc(A.texto)}</div>`;
-    if (A.tabla) h += `<p>${A.tabla.map(([x, y]) => esc(x) + ': <b>' + esc(y) + '</b>').join('; ')}</p>`;
+    if (A.tipo === 'lectura') h += `<p><i>Lee despacio, dos veces, y tapa el texto antes de contestar.</i></p>${A.chatHtml || '<div class="lectura" style="font-size:18px">' + esc(A.texto) + '</div>'}`;
+    if (A.tipo === 'preguntas' && A.chatHtml) h += A.chatHtml;
+    if (A.tiqueHtml) h += A.tiqueHtml;
+    if (A.tabla) h += tablaPrecios(A.tabla);
     if (A.calendario) h += calendarioHTML(hoy);
     if (A.intro && A.clave !== 'orient') h += `<p>${esc(A.intro)}</p>`;
     if (A.items) h += A.items.map((it, k) => (it.interrumpe ? `<p class="muted"><i>Antes de esta pregunta, quien acompaña le interrumpe con otra cosa (qué comeréis el domingo) y después le pide que vuelva a la cuenta.</i></p>` : '') + (it.aviso ? `<p><b>${esc(it.aviso)}</b></p>` : '') + (it.visual ? `<div class="visual">${it.visual}</div>` : '') + `<p class="pregunta">${k + 1}. ${esc(it.q)}</p><div class="papel-ops${it.opsHtml ? ' vis' : ''}">${it.ops.map(o => it.opsHtml ? `<div><span class="casilla"></span>${it.opsHtml[o]}</div>` : caja(o)).join('')}</div>`).join('');
@@ -1793,25 +2113,26 @@ function vistaPapel(id) {
 function vistaComo() {
   return `<h1>Estimulación a medida, con datos</h1><p class="sub">Para centros que atienden enfermedades neurodegenerativas.</p>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
-    <div class="card"><h2>1. Su vida</h2><p>La familia o el centro rellena su historia: barrio, mercado, oficio, familia, comidas, su semana, una receta y alguna foto. De ahí sale cada sesión.</p></div>
+    <div class="card"><h2>1. Su vida</h2><p>La familia o el centro rellena su historia: barrio, mercado, oficio, familia, su semana, una receta, fotos y su camino al centro. De ahí sale cada sesión, con fotos reales y cosas de su día a día.</p></div>
     <div class="card"><h2>2. Ocho funciones</h2><p>Orientación, atención, memoria, funciones ejecutivas, lenguaje, visoespacial, cálculo y vida diaria: ${CATALOGO.length} actividades, cada una con cuatro niveles. Cada sesión toca las ocho.</p></div>
-    <div class="card"><h2>3. Sus datos</h2><p>Aciertos sin ayuda, ayudas, tiempo de respuesta sin ningún reloj a la vista, qué pasa tras una interrupción, si aguanta hasta el final y cómo cree que le ha ido.</p></div>
+    <div class="card"><h2>3. Sus datos</h2><p>Sesiones de 45 minutos. Aciertos sin ayuda, ayudas, tiempo de respuesta sin ningún reloj a la vista, qué pasa tras una interrupción, las pausas que pide y en qué minuto, y cómo cree que le ha ido.</p></div>
     <div class="card"><h2>4. Su informe</h2><p>Comparado con la propia persona, nunca con otras. Función por función: qué mide, el resultado, qué significa en el día a día y qué hacer. Y un plan para la semana.</p></div>
   </div>
   <div class="grid g2" style="margin-top:16px">
     <div class="card"><h2>Adaptado a cada enfermedad</h2><ul class="lista">
       <li><b>Alzheimer:</b> más memoria y orientación: el calendario, su historia, fotos de su vida y una señal que recordar durante la sesión; pista antes de la respuesta.</li>
       <li><b>Parkinson:</b> más funciones ejecutivas y visoespaciales: alternar, planificar recados, cambiar de regla, girar figuras y poner las agujas del reloj. Nada cronometrado a la vista.</li>
-      <li><b>Cuerpos de Lewy:</b> más atención; pantallas limpias, sin sombras ni dibujos casi iguales, y sesiones más cortas en los días malos.</li>
+      <li><b>Cuerpos de Lewy:</b> más atención; pantallas limpias, sin sombras ni dibujos casi iguales, y sesiones más ligeras en los días malos.</li>
       <li><b>Demencia frontotemporal:</b> frenar la respuesta automática (el color y la palabra, tocar solo cuando toca), situaciones de trato con los demás y una pausa antes de comprobar.</li>
       <li><b>Afasia progresiva primaria:</b> más lenguaje: nombrar, entender órdenes y categorías, siempre con opciones y la primera letra como pista.</li>
-      <li><b>Esclerosis múltiple:</b> velocidad y memoria de trabajo (el código, las luces, los números); sesión en dos partes.</li>
+      <li><b>Esclerosis múltiple:</b> velocidad y memoria de trabajo (el código, las luces, los números); a mitad de sesión se le recuerda que puede hacer una pausa.</li>
       <li><b>ELA:</b> todo se contesta tocando y nada va a contrarreloj; el tiempo de respuesta se lee como tendencia.</li></ul>
       <p style="margin-top:12px"><a class="btn o s" href="#/biblioteca">Ver las ${CATALOGO.length} actividades</a></p></div>
     <div class="card"><h2>Lo que no hace</h2><p>No diagnostica, no mide la enfermedad ni su evolución clínica y no es un producto sanitario. Compara a cada persona consigo misma para ajustar la estimulación, y el equipo que la atiende decide.</p>
       <h2 style="margin-top:16px">Datos</h2><p>En esta demo todo es inventado y se queda en tu navegador. En la versión real: servidores en la Unión Europea, consentimiento de la persona o de quien la representa y contrato con cada centro. Cada familia ve solo los datos de su familiar.</p>
       <h2 style="margin-top:16px">Cómo se mide</h2><p>Con el método de medición de RENDIR: cada persona se compara consigo misma y cada dato viene con lo que significa y lo que se puede hacer.</p>
-      <p class="muted">Fotos de la demo, de Wikimedia Commons: ${Object.values(FOTOS).map(f => esc(f.cred)).join('; ')}. Los dibujos de las actividades son propios.</p></div></div>
+      <p class="muted">Las fotos son reales, de Wikimedia Commons, con licencia libre; los dibujos son propios. En la versión real, la familia puede añadir las suyas.</p>
+      <details class="creditos"><summary>Créditos de las fotos</summary><ul>${['mercado', 'paella', 'radio', 'coser'].map(k => `<li>${esc(FOTOS[k].cred)}</li>`).join('')}${CRED_F.map(c => `<li>${esc(c[1])}: ${esc(c[2] || 'autor en Commons')}, ${esc(c[3])}. <a href="${c[4]}" target="_blank" rel="noopener">Ver en Commons</a></li>`).join('')}</ul></details></div></div>
   <p style="margin-top:20px"><a class="btn y" href="#/personas">Probar con las personas de ejemplo</a> <a class="btn o" href="#/biblioteca">Probar actividades sueltas</a> <a class="btn o" href="#/informe/amparo">Ver un informe</a></p>`;
 }
 
@@ -1839,9 +2160,16 @@ document.addEventListener('click', ev => {
     t.dataset.seguro = '1'; t.textContent = 'Se pierden los cambios. Pulsa otra vez para confirmar';
     setTimeout(() => { if (t.isConnected) { delete t.dataset.seguro; t.textContent = 'Volver a los datos de ejemplo'; } }, 5000); return;
   }
-  if (t.id === 'nueva') { const id = 'p' + Date.now().toString(36); ESTADO.personas.push({id, nombre: 'Nueva persona', genero: 'f', edad: 75, diag: 'alz', fase: 'leve', estudios: 'bas', escritura: 'si', nacimiento: 'Valencia', ciudad: 'Valencia', barrio: 'el Carmen', oficio: 'dependienta', set: 'comercio', familia: [{nombre: 'Pilar', relacion: 'hija'}], aficiones: ['pasear'], comidas: ['paella'], mercado: 'Mercado Central', rutina: [{dia: 'lunes', que: 'ir al centro de día'}], receta: {nombre: 'un café', pasos: ['Llenar la cafetera de agua', 'Poner el café', 'Calentarla en el fuego', 'Servir el café']}, foto: '', fotoTexto: '', historial: [], dias: [1, 4]}); guardar(); ir('#/persona/' + id); return; }
+  if (t.id === 'nueva') { const id = 'p' + Date.now().toString(36); ESTADO.personas.push({id, nombre: 'Nueva persona', genero: 'f', edad: 75, diag: 'alz', fase: 'leve', estudios: 'bas', escritura: 'si', nacimiento: 'Valencia', ciudad: 'Valencia', barrio: 'el Carmen', oficio: 'dependienta', set: 'comercio', familia: [{nombre: 'Pilar', relacion: 'hija'}], aficiones: ['pasear'], comidas: ['paella'], mercado: 'Mercado Central', rutina: [{dia: 'lunes', que: 'ir al centro de día'}], receta: {nombre: 'un café', pasos: ['Llenar la cafetera de agua', 'Poner el café', 'Calentarla en el fuego', 'Servir el café']}, foto: '', fotoTexto: '', historial: [], dias: [1, 4], camino: Object.assign({}, CAMINO_DEMO)}); guardar(); ir('#/persona/' + id); return; }
   if (t.dataset.ajuste !== undefined) { const p = persona(ruta().id); if (p) { p.ajustes = p.ajustes || {}; const L0 = nivel(p), d = +t.dataset.delta; p.ajustes[t.dataset.ajuste] = d === 0 ? 0 : Math.max(0, Math.min(3, nivelArea(p, t.dataset.ajuste) + d)) - L0; guardar(); render(); } return; }
   if (!S) return;
+  if (t.dataset.pausa) { if (!S.pausa) empezarPausa(t.dataset.pausa); return; }
+  if (t.dataset.seguir !== undefined) { if (S.pausa) seguirTrasPausa(); return; }
+  if (t.id === 'terminarSesion') {
+    if (t.dataset.seguro) { terminarSesion(); return; }
+    t.dataset.seguro = '1'; t.textContent = '¿Terminar ya? Pulsa otra vez';
+    setTimeout(() => { if (t.isConnected) { delete t.dataset.seguro; t.textContent = 'Terminar la sesión'; } }, 5000); return;
+  }
   if (t.dataset.otra !== undefined && S.prueba) { nuevaPrueba(CAT[S.prueba.id], S.prueba.L, persona(S.prueba.pid) || ESTADO.personas[0], S.prueba.vez + 1); render(); window.scrollTo(0, 0); return; }
   if (t.dataset.prosp !== undefined) { if (S.prosp && !S.prosp.hecho) { S.prosp.hecho = true; S.prosp.ok = true; registrar('Memoria', true, 0, {tipo: 'pr'}); } render(); return; }
   if (t.dataset.x !== undefined) { const A = S.acts && S.acts[S.i]; if (A && A.rondas && MANEJA[A.tipo]) MANEJA[A.tipo](A, A.rondas[A.k], t.dataset.x, t.dataset.v); return; }
