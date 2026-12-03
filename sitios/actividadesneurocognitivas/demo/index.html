@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Demo: estimulación cognitiva a medida | Actividades Neurocognitivas</title>
-<meta name="description" content="Demostración con datos inventados de una plataforma de estimulación cognitiva hecha con la historia de vida de cada persona.">
+<title>RENDIR | Estimulación a medida (demo)</title>
+<meta name="description" content="RENDIR para centros: demostración con datos inventados de estimulación cognitiva hecha con la historia de vida de cada persona y medida frente a ella misma.">
 <meta name="theme-color" content="#3d2466">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
@@ -21,7 +21,8 @@ button,select,input,textarea{font:inherit;color:inherit}
 .top{background:var(--vio);color:#fff;position:sticky;top:0;z-index:5}
 .top .in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:9px;font-weight:700;color:#fff;text-decoration:none;font-size:17px}
-.logo svg{width:26px;height:26px}
+.wordmark{font-weight:700;letter-spacing:.08em;font-size:19px}.linea{font-weight:400;color:#e9e1f6;font-size:15px;padding-left:10px;border-left:1px solid rgba(255,255,255,.35)}
+@media(max-width:520px){.linea{display:none}}
 .tag{background:var(--pen);color:#1d1a24;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700;letter-spacing:.04em}
 .nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 .nav a{color:#e9e1f6;text-decoration:none;padding:6px 11px;border-radius:8px;font-size:15px}
@@ -101,6 +102,20 @@ th{color:var(--soft);font-weight:500;font-size:13px}
 .precios{max-width:460px;margin:8px 0}.precios td{padding:5px 8px}
 .lista-compra{columns:2;gap:24px;font-size:24px;margin:14px 0;padding-left:26px}.lista-compra li{margin:4px 0}
 .secuencia{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}.secuencia .celda{font-size:24px;font-weight:700}
+.informe{max-width:980px}.inf-cab{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end}
+.marca-txt{font-weight:700;letter-spacing:.08em;color:var(--vio);font-size:15px}.marca-txt span{font-weight:400;letter-spacing:0;color:var(--soft);margin-left:6px}
+.aviso-inf{background:var(--vio2);color:var(--vio);border-radius:10px;padding:10px 14px;font-size:15px;margin:12px 0 22px}
+.informe h2{margin-top:26px}
+.claves{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.clave{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45}.clave b{display:block;color:var(--vio);margin-bottom:3px}
+.caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.cap{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.cap-cab{display:flex;justify-content:space-between;align-items:baseline}.cap-cab b{font-size:24px}
+.cap dl{margin:10px 0 0;font-size:15px}.cap dt{font-weight:700;color:var(--soft);font-size:13px;margin-top:8px}.cap dd{margin:2px 0 0}
+.barra{height:8px;background:#efe8fa;border-radius:4px;overflow:hidden;margin-top:4px}.barra i{display:block;height:100%;border-radius:4px}
+.prop{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--pista);border-radius:10px;padding:8px 10px;margin-top:12px;font-size:14px}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.plan>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+.niveles{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px;margin-top:8px}.niveles span:nth-child(even){font-weight:700;color:var(--vio)}
+@media print{.informe .cap,.informe .clave,.plan>div{break-inside:avoid}}
 .foto{display:block;width:auto;max-width:100%;max-height:300px;border-radius:14px;margin:10px 0 4px;object-fit:cover}
 .pie{font-size:13px;color:var(--soft)}
 .siguiente{margin-top:20px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
@@ -130,17 +145,17 @@ footer{max-width:1180px;margin:0 auto;padding:18px;color:var(--soft);font-size:1
 <body>
 <header class="top">
   <div class="in">
-    <a class="logo" href="#/personas"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="3" width="20" height="25" rx="3" fill="#fff"/><path d="M9 10h10M9 15h10M9 20h6" stroke="#3d2466" stroke-width="2.2" stroke-linecap="round"/><path d="M20 26l7-12 2.5 1.4-7 12-3 1z" fill="#f2c230"/></svg>Estimulación a medida <span class="tag">DEMO</span></a>
+    <a class="logo" href="#/personas"><span class="wordmark">RENDIR</span><span class="linea">Estimulación a medida</span> <span class="tag">DEMO</span></a>
     <nav class="nav" id="nav">
       <a href="#/personas" data-r="personas">Personas</a>
       <a href="#/como" data-r="como">Cómo funciona</a>
-      <a href="/">Actividades Neurocognitivas</a>
+      <a href="https://www.rendir-altorendimiento.com/">rendir-altorendimiento.com</a>
     </nav>
   </div>
 </header>
 <div class="aviso">Demostración con personas y datos inventados. No escribas datos reales: lo que cambies se queda solo en este navegador.</div>
 <main id="app"></main>
-<footer>Actividades Neurocognitivas. Material de estimulación cognitiva: no es un producto sanitario, no diagnostica y no sustituye a los profesionales que atienden a la persona. Demostración sin datos reales.</footer>
+<footer>RENDIR, estimulación cognitiva a medida para centros. Se mide, no se promete. Material de estimulación cognitiva: no es un producto sanitario, no diagnostica y no sustituye a los profesionales que atienden a la persona. Demostración sin datos reales. <a href="https://www.rendir-altorendimiento.com/">rendir-altorendimiento.com</a></footer>
 
 <script>
 'use strict';
@@ -212,7 +227,7 @@ function opciones(correcta, pool, n, r) { const otras = baraja([...new Set(pool)
 const losDias = d => 'Los ' + (/s$/.test(d) ? d : d + 's');
 
 // ---------------------------------------------------------------- Estado (solo en este navegador)
-const CLAVE = 'an_demo_plataforma_v1';
+const CLAVE = 'rendir_demo_centros_v2';
 let ESTADO;
 function cargar() {
   try { const s = localStorage.getItem(CLAVE); if (s) { ESTADO = JSON.parse(s); return; } } catch (e) {}
@@ -226,34 +241,216 @@ function reiniciar(g = true) {
 }
 const persona = id => ESTADO.personas.find(p => p.id === id);
 
+// ---------------------------------------------------------------- Medición: historial inventado con los mismos datos que guarda una sesión real
+const mediana = xs => { const s = xs.slice().sort((a, b) => a - b); const m = Math.floor(s.length / 2); return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : null; };
+const CALIB = ['Mal', 'Regular', 'Bien', 'Muy bien'];
+const catDe = pct => pct >= 85 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
+const T_AREA = {Orientación: .8, Memoria: 1, Atención: 1.2, Lenguaje: 1.1, Cálculo: 1.5, 'Vida diaria': 1.2};
+const PERFILES = {
+  amparo: {base: {Orientación: .7, Memoria: .47, Atención: .72, Lenguaje: .88, Cálculo: .7, 'Vida diaria': .76}, horas: [10, 10, 11, 17], manana: .04, tarde: -.08, fatiga: .06, interr: .3, calib: 1, pcalib: .6, t: 7.4, tdia: 0, toque: 1.7, cansa: .08},
+  lucia: {base: {Orientación: .95, Memoria: .82, Atención: .62, Lenguaje: .9, Cálculo: .78, 'Vida diaria': .88}, horas: [10, 17, 10, 17], manana: .03, tarde: -.05, fatiga: .14, interr: .1, calib: -1, pcalib: .5, t: 5.6, tdia: -.012, toque: 1.2, cansa: .24},
+  josep: {base: {Orientación: .94, Memoria: .86, Atención: .83, Lenguaje: .74, Cálculo: .88, 'Vida diaria': .9}, horas: [11, 18, 11, 11], manana: 0, tarde: -.01, fatiga: .02, interr: .05, calib: 0, pcalib: .15, t: 9.8, tdia: .005, toque: 2.9, cansa: .05}};
+const NOTAS = {amparo: {Bien: ['Muy animada: habló de las Fallas y de su taller.', 'Recordó el nombre de su nieta Carla sin ayuda.', 'Le gustó la foto del mercado; contó que iba con su madre.', '', ''],
+    Regular: ['Le costó arrancar; mejor a partir de la lectura.', ''], Cansancio: ['Se cansó en el cálculo; lo terminamos juntas.', 'Sesión más corta: había dormido mal.']},
+  lucia: {Bien: ['Bien concentrada; pidió más lectura.', 'Hizo la sesión entera sin pedir alargar el descanso.', '', ''], Regular: ['Le costó la búsqueda de palabras.', ''],
+    Cansancio: ['Cansada después de fisioterapia: la segunda parte le costó mucho más.', 'Mucho cansancio: sesión corta.']},
+  josep: {Bien: ['Contestó todo tocando la pantalla, sin ayuda para seleccionar.', 'Le gustó la actividad de la horchata.', '', ''], Regular: ['Más lento que otros días al tocar.', ''],
+    Cansancio: ['Más lento al final: fatiga en el brazo.', 'Neus tocó por él las últimas respuestas.']}};
 function historialFalso(p) {
-  const r = rng('historial-' + p.id);
-  const base = {amparo: {Orientación: .64, Memoria: .55, Atención: .74, Lenguaje: .8, Cálculo: .7, 'Vida diaria': .76},
-    lucia: {Orientación: .96, Memoria: .82, Atención: .64, Lenguaje: .9, Cálculo: .78, 'Vida diaria': .9},
-    josep: {Orientación: .95, Memoria: .86, Atención: .84, Lenguaje: .76, Cálculo: .88, 'Vida diaria': .92}}[p.id] || {};
-  const NOTAS = {amparo: {Bien: ['Muy animada: habló de las Fallas y de su taller.', 'Recordó el nombre de su nieta Carla sin ayuda.', 'Le gustó la foto del mercado; contó que iba con su madre.', '', ''],
-      Regular: ['Le costó arrancar; mejor a partir de la lectura.', ''], Cansancio: ['Se cansó en el cálculo; lo terminamos juntas.', 'Sesión más corta: había dormido mal.']},
-    lucia: {Bien: ['Bien concentrada; pidió más lectura.', 'Hizo la sesión entera sin pedir el descanso.', '', ''], Regular: ['Le costó la búsqueda de palabras.', ''],
-      Cansancio: ['Cansada después de fisioterapia: hicimos la sesión en dos ratos.', 'Mucho cansancio: sesión corta.']},
-    josep: {Bien: ['Contestó todo tocando la pantalla, sin ayuda para seleccionar.', 'Le gustó la actividad de la horchata.', '', ''], Regular: ['Más lento que otros días al tocar.', ''],
-      Cansancio: ['Más lento al final: fatiga en el brazo.', 'Neus tocó por él las últimas respuestas.']}};
-  const usadas = {};
-  const nota = animo => { const l = (NOTAS[p.id] || {})[animo] || ['']; usadas[animo] = (usadas[animo] || 0) + 1; return l[(usadas[animo] - 1) % l.length]; };
-  const h = []; const hoy = new Date(); hoy.setHours(12, 0, 0, 0);
+  const P = PERFILES[p.id]; if (!P) return [];
+  const r = rng('historial3-' + p.id); const usadas = {};
+  const nota = an => { const l = (NOTAS[p.id] || {})[an] || ['']; usadas[an] = (usadas[an] || 0) + 1; return l[(usadas[an] - 1) % l.length]; };
+  const h = []; const hoy = new Date(); hoy.setHours(12, 0, 0, 0); let k = 0; const accC = {};
   for (let d = 36; d >= 1; d--) {
     const f = new Date(hoy); f.setDate(f.getDate() - d);
     if (!(p.dias || [1, 4]).includes(f.getDay())) continue;
-    const animo = elige(['Bien', 'Bien', 'Bien', 'Regular', 'Cansancio'], r);
-    const areas = {}; let ayudas = 0;
-    AREAS.forEach(ar => {
-      const total = 4 + Math.floor(r() * 3);
-      const prob = Math.min(.97, Math.max(.2, (base[ar] || .75) + (r() - .5) * .1 + (36 - d) * .0015 - (animo === 'Cansancio' ? .1 : 0)));
-      let ok = 0; for (let i = 0; i < total; i++) if (r() < prob) ok++;
-      areas[ar] = [ok, total]; ayudas += total - ok;
+    // Lucía va a fisioterapia los martes: esos días llega más cansada
+    const animo = p.id === 'lucia' ? (f.getDay() === 2 ? (r() < .6 ? 'Cansancio' : 'Regular') : (r() < .8 ? 'Bien' : 'Regular')) : elige(['Bien', 'Bien', 'Bien', 'Regular', 'Cansancio'], r);
+    const conInt = k % 2 === 0, hora = P.horas[k++ % P.horas.length], dia = 36 - d;
+    const seq = []; AREAS.forEach(ar => { const n = 4 + Math.floor(r() * 3); for (let i = 0; i < n; i++) seq.push({area: ar, cambio: ar === 'Cálculo' && i === 1}); });
+    const N = seq.length, acc = {}; let ayudas = 0;
+    seq.forEach((x, i) => {
+      x.trasInt = x.cambio && conInt;
+      let prob = P.base[x.area] + dia * .0015 + (hora < 14 ? P.manana : P.tarde) - (animo === 'Cansancio' ? .1 : 0) - (i >= N / 2 ? P.fatiga * (animo === 'Cansancio' ? 1.6 : 1) : 0) - (x.trasInt ? P.interr : 0);
+      prob = Math.min(.97, Math.max(.15, prob));
+      const clave = x.cambio ? 'cambio' + conInt : x.area, A_ = x.cambio ? accC : acc;
+      A_[clave] = (A_[clave] == null ? r() : A_[clave]) + prob; x.ok = A_[clave] >= 1; if (x.ok) A_[clave] -= 1;
+      if (!x.ok) ayudas += r() < .6 ? 1 : 2;
+      x.t = Math.max(1.5, P.t * T_AREA[x.area] * (1 + dia * P.tdia) * (1 + (r() - .5) * .35) * (x.ok ? 1 : 1.3));
     });
-    h.push({fecha: f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2, '0') + '-' + String(f.getDate()).padStart(2, '0'), duracion: (animo === 'Cansancio' ? 14 : 22) + Math.floor(r() * 10), animo, areas, ayudas, nota: nota(animo)});
+    const cuenta = xs => [xs.filter(x => x.ok).length, xs.length];
+    const areas = {}, tiempos = {}; AREAS.forEach(ar => { const xs = seq.filter(x => x.area === ar); areas[ar] = cuenta(xs); tiempos[ar] = +mediana(xs.map(x => x.t)).toFixed(1); });
+    const pct = Math.round(100 * seq.filter(x => x.ok).length / N), cb = seq.find(x => x.cambio);
+    let cal = catDe(pct); if (r() < P.pcalib) cal += P.calib || (r() < .5 ? 1 : -1); cal = Math.max(0, Math.min(3, cal));
+    h.push({fecha: f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2, '0') + '-' + String(f.getDate()).padStart(2, '0'), hora, duracion: (animo === 'Cansancio' ? 16 : 24) + Math.floor(r() * 9), animo, nivel: nivel(p),
+      areas, ayudas, sonda: (() => { const s1 = P.toque * (1 + (r() - .5) * .16); return [+s1.toFixed(2), +(s1 * (1 + P.cansa * (animo === 'Cansancio' ? 1.6 : 1) + (r() - .5) * .08)).toFixed(2)]; })(), cambio: cb ? {int: cb.trasInt, ok: cb.ok} : null,
+      tMed: +mediana(seq.map(x => x.t)).toFixed(1), tiempos, calib: CALIB[cal], nota: nota(animo)});
   }
   return h;
+}
+
+// ---------------------------------------------------------------- Análisis: siempre frente a la propia persona
+const pcOf = v => v && v[1] ? Math.round(100 * v[0] / v[1]) : null;
+const sumar = (xs, f) => xs.reduce((s, x) => { const v = f(x) || [0, 0]; return [s[0] + v[0], s[1] + v[1]]; }, [0, 0]);
+const totalSesion = x => sumar(Object.values(x.areas || {}), v => v);
+const nivelArea = (p, ar) => Math.max(0, Math.min(3, nivel(p) + ((p.ajustes || {})[ar] || 0)));
+function analisis(p) {
+  const h = (p.historial || []).filter(x => x.areas); if (h.length < 3) return null;
+  const ini = new Date(h[0].fecha + 'T12:00:00'); const sem = x => Math.floor((new Date(x.fecha + 'T12:00:00') - ini) / 6048e5); const ns = sem(h[h.length - 1]) + 1;
+  const prim = h.filter(x => sem(x) < 2), ult = h.filter(x => sem(x) >= Math.max(2, ns - 2));
+  const A = {}; AREAS.forEach(ar => {
+    const con = h.filter(x => x.areas[ar] && x.areas[ar][1]);
+    const ult3 = con.slice(-3); const p3 = pcOf(sumar(ult3, x => x.areas[ar]));
+    const L = nivelArea(p, ar); let prop = 0; if (ult3.length === 3 && p3 >= 85 && L < 3) prop = 1; else if (ult3.length === 3 && p3 <= 50 && L > 0) prop = -1;
+    const tB = mediana(prim.map(x => (x.tiempos || {})[ar]).filter(Boolean)), tA = mediana(ult.map(x => (x.tiempos || {})[ar]).filter(Boolean));
+    A[ar] = {base: pcOf(sumar(prim, x => x.areas[ar])), ahora: pcOf(sumar(ult, x => x.areas[ar])), p3, L, prop, tB, tA, n: con.length};
+  });
+  const conHora = h.filter(x => x.hora != null), man = conHora.filter(x => x.hora < 14), tar = conHora.filter(x => x.hora >= 14);
+  const conCal = h.filter(x => x.calib);
+  const cal = conCal.map(x => CALIB.indexOf(x.calib) - catDe(pcOf(totalSesion(x))));
+  const resp = xs => sumar(xs, totalSesion)[1];
+  const orden = AREAS.slice().filter(ar => A[ar].ahora != null).sort((a, b) => A[b].ahora - A[a].ahora);
+  return {h, ns, prim, ult, A, orden,
+    base: pcOf(sumar(prim, totalSesion)), ahora: pcOf(sumar(ult, totalSesion)),
+    man: man.length >= 2 ? pcOf(sumar(man, totalSesion)) : null, tar: tar.length >= 2 ? pcOf(sumar(tar, totalSesion)) : null, nMan: man.length, nTar: tar.length,
+    s1: mediana(h.filter(x => x.sonda).map(x => x.sonda[0])), s2: mediana(h.filter(x => x.sonda).map(x => x.sonda[1])), nSonda: h.filter(x => x.sonda).length,
+    cInt: sumar(h.filter(x => x.cambio && x.cambio.int), x => [x.cambio.ok ? 1 : 0, 1]), cSin: sumar(h.filter(x => x.cambio && !x.cambio.int), x => [x.cambio.ok ? 1 : 0, 1]),
+    tB: mediana(prim.map(x => x.tMed).filter(Boolean)), tA: mediana(ult.map(x => x.tMed).filter(Boolean)),
+    calMejor: cal.filter(x => x > 0).length, calIgual: cal.filter(x => x === 0).length, calPeor: cal.filter(x => x < 0).length, nCal: cal.length,
+    ayB: resp(prim) ? Math.round(10 * sumar(prim, x => [x.ayudas, 0])[0] / resp(prim) * 10) / 10 : null, ayA: resp(ult) ? Math.round(10 * sumar(ult, x => [x.ayudas, 0])[0] / resp(ult) * 10) / 10 : null,
+    cans: h.filter(x => x.animo === 'Cansancio').length >= 2 ? pcOf(sumar(h.filter(x => x.animo === 'Cansancio'), totalSesion)) : null, noCans: pcOf(sumar(h.filter(x => x.animo !== 'Cansancio'), totalSesion)), nCans: h.filter(x => x.animo === 'Cansancio').length,
+    dur: mediana(h.map(x => x.duracion))};
+}
+const sg = s => s == null ? '-' : String(Math.round(s * 10) / 10).replace('.', ',');
+
+// ---------------------------------------------------------------- Textos del informe por área
+const QUE_MIDE = {Orientación: 'Saber en qué día, mes y momento está, y situar sus citas en el calendario.', Memoria: 'Guardar algo nuevo (una historia, una lista de la compra) y recuperarlo un rato después.',
+  Atención: 'Mantenerse en una tarea, encontrar lo que busca y alternar entre dos cosas.', Lenguaje: 'Encontrar la palabra justa y entender lo que no se dice al pie de la letra.',
+  Cálculo: 'Manejar dinero: sumar, calcular el cambio y comparar precios.', 'Vida diaria': 'Ordenar los pasos de una tarea y organizar horas, citas y medicación.'};
+function textoArea(p, ar, pct) {
+  const b = pct >= 80 ? 0 : pct >= 60 ? 1 : 2, ella = a(p, 'ella', 'él'), merc = p.mercado || 'el mercado', rec = (p.receta && p.receta.nombre) || 'sus comidas', fam = (p.familia && p.familia[0] && p.familia[0].nombre) || 'su familia';
+  const rut = (p.rutina || []).map(x => x.que + ' el ' + x.dia).slice(0, 2).join(' y ');
+  const T = {
+    Orientación: [ ['Se sitúa bien en el día y en su semana.', 'Que siga llevando ' + ella + ' el calendario de la cocina y apunte sus citas' + (rut ? ' (' + rut + ')' : '') + '.'],
+      ['A veces duda del día o de la fecha de una cita.', 'Un calendario a la vista y tachar cada noche el día que acaba. Por la mañana, repasar qué toca hoy.'],
+      ['Se pierde en las fechas y en lo que toca cada día.', 'Un tablero con el día, la fecha y lo que toca hoy, siempre en el mismo sitio. Decir la fecha con naturalidad al hablar.']],
+    Memoria: [ ['Guarda bien lo nuevo y lo recuerda después.', 'Que haga ' + ella + ' la lista de la compra de memoria y la comprobéis al volver del ' + merc.replace(/^(el|la) /i, '') + '.'],
+      ['Recuerda lo principal, pero se le escapan detalles: quién, cuándo, cuánto.', 'Una cosa cada vez y apuntada. Antes de ir al ' + merc.replace(/^(el|la) /i, '') + ', repasar la lista; al volver, que cuente qué compró.'],
+      ['Le cuesta guardar lo nuevo; lo de su vida lo conserva mejor.', 'Apoyarse en notas y fotos. Volver a lo que ha pasado en el día sin preguntarle "¿te acuerdas?" como si fuera un examen.']],
+    Atención: [ ['Mantiene la atención y alterna entre dos cosas sin perderse.', 'Puede hacer tareas con varios pasos mientras le hablan, como poner la mesa.'],
+      ['Si hay que atender a dos cosas, se le escapa alguna.', 'Una tarea cada vez y sin televisión ni radio de fondo cuando haga algo que pide atención.'],
+      ['Se distrae con facilidad y le cuesta pasar de una cosa a otra.', 'Ambiente tranquilo, instrucciones de una en una y esperar a que acabe antes de pedir otra cosa.']],
+    Lenguaje: [ ['Encuentra las palabras y entiende refranes y dobles sentidos.', 'Conversaciones largas, crucigramas o leer el periódico en voz alta con ' + fam + '.'],
+      ['A veces le falta la palabra justa o se queda en lo literal.', 'Darle tiempo para encontrar la palabra, sin acabarle las frases.'],
+      ['Le cuesta encontrar las palabras y entender lo que no es literal.', 'Frases cortas, de una en una, y apoyarse en gestos y objetos.']],
+    Cálculo: [ ['Maneja el dinero y calcula el cambio sin ayuda.', 'Que siga pagando ' + ella + ' en el ' + merc.replace(/^(el|la) /i, '') + ' y compruebe el tique.'],
+      ['Con céntimos o con varios pasos necesita algo de ayuda.', 'Que pague ' + ella + ' con monedas y billetes, y revisar el cambio en casa, sin prisa.'],
+      ['El dinero le cuesta, sobre todo el cambio.', 'Pagos sencillos, con importes redondos, y alguien de confianza para las compras grandes.']],
+    'Vida diaria': [ ['Ordena los pasos de una tarea y organiza sus horas y citas.', 'Que siga haciendo ' + rec + ' y llevando su agenda, con alguien cerca.'],
+      ['En tareas largas se salta o desordena algún paso.', 'Los pasos de ' + rec + ' escritos en la cocina, en orden, y una agenda con las citas de la semana.'],
+      ['Le cuesta seguir una tarea de varios pasos y organizar el día.', 'Las tareas, en compañía y paso a paso; el pastillero semanal, preparado por otra persona.']]};
+  return T[ar][b];
+}
+
+// ---------------------------------------------------------------- Lo que sabemos de la persona, cada punto con su dato
+function puntosClave(p, X) {
+  const out = [], n = p.nombre, A = X.A, mejor = X.orden[0], peor = X.orden[X.orden.length - 1];
+  const dif = (a_, b_) => a_ - b_;
+  out.push(['Lo que mejor conserva', mejor + ': ' + A[mejor].ahora + ' % sin ayuda en las dos últimas semanas.']);
+  out.push(['Lo que más le cuesta', peor + ': ' + A[peor].ahora + ' % sin ayuda.']);
+  const d = dif(X.ahora, X.base);
+  out.push(['Desde el principio', (Math.abs(d) < 5 ? 'Estable: ' : d > 0 ? 'Mejora: ' : 'Baja: ') + X.base + ' % sin ayuda en las dos primeras semanas y ' + X.ahora + ' % en las dos últimas.']);
+  if (X.man != null && X.tar != null) {
+    const dm = X.man - X.tar;
+    out.push(['Su mejor momento', Math.abs(dm) < 5 ? 'Rinde igual por la mañana (' + X.man + ' %) que por la tarde (' + X.tar + ' %).' : 'Por la ' + (dm > 0 ? 'mañana' : 'tarde') + ': ' + Math.max(X.man, X.tar) + ' % sin ayuda, frente a ' + Math.min(X.man, X.tar) + ' % por la ' + (dm > 0 ? 'tarde' : 'mañana') + '.']);
+  } else out.push(['Su mejor momento', 'Casi todas sus sesiones han sido por la ' + (X.nMan >= X.nTar ? 'mañana' : 'tarde') + ': falta probar a otra hora para saberlo.']);
+  if (X.nSonda >= 3) { const sube = Math.round(100 * (X.s2 / X.s1 - 1));
+    out.push(['Su bloque útil', 'En la misma tarea de toque, al final de la sesión tarda ' + sg(X.s2) + ' s por toque, frente a ' + sg(X.s1) + ' s al principio' + (sube >= 15 ? ' (un ' + sube + ' % más): se cansa' + (p.diag === 'em' ? ' aunque haga el descanso' : '') + ', y su bloque útil ronda los ' + Math.round(X.dur / 2) + ' minutos.' : ': mantiene el ritmo hasta el final.')]); }
+  if (X.cInt[1] >= 3 && X.cSin[1] >= 3) { const rs = X.cSin[0] / X.cSin[1], di = rs - X.cInt[0] / X.cInt[1];
+    out.push(['Después de una interrupción', 'Calcula bien el cambio justo después de una llamada en ' + X.cInt[0] + ' de ' + X.cInt[1] + ' sesiones; sin llamada, en ' + X.cSin[0] + ' de ' + X.cSin[1] + (di >= .25 ? ': le cuesta volver a lo que estaba haciendo.' : rs < .5 ? ': el cambio le cuesta haya llamada o no.' : ': retoma bien la tarea.')]); }
+  if (X.tA != null) out.push(['Velocidad', 'Tarda una mediana de ' + sg(X.tA) + ' s por respuesta (al principio, ' + sg(X.tB) + ' s). Nunca ve un reloj.' + (p.diag === 'ela' ? ' En la ELA este tiempo incluye el movimiento: se mira su tendencia, no la cifra.' : PARKINSONIANOS.includes(p.diag) && p.diag !== 'dft' ? ' Se mira su tendencia, no la cifra.' : '')]);
+  if (X.nCal >= 3) out.push(['Cómo cree que le va', X.calMejor > X.nCal / 2 ? 'En ' + X.calMejor + ' de ' + X.nCal + ' sesiones dijo que le había ido mejor de lo que le fue.' : X.calPeor > X.nCal / 2 ? 'En ' + X.calPeor + ' de ' + X.nCal + ' sesiones dijo que le había ido peor de lo que le fue.' : 'Acertó cómo le había ido en ' + X.calIgual + ' de ' + X.nCal + ' sesiones.']);
+  if (X.ayA != null) out.push(['Ayudas', sg(X.ayA) + ' ayudas por cada 10 respuestas (al principio, ' + sg(X.ayB) + ').']);
+  if (X.cans != null) out.push(['Los días de cansancio', 'Acierta ' + X.cans + ' %, frente a ' + X.noCans + ' % el resto de días (' + X.nCans + ' sesiones con cansancio).']);
+  return out;
+}
+
+// ---------------------------------------------------------------- Vistas: informe, registro y fin de sesión
+function barra(pct, color) { return `<div class="barra"><i style="width:${Math.max(2, pct || 0)}%;background:${color}"></i></div>`; }
+function vistaInforme(id) {
+  const p = persona(id); if (!p) return vistaPersonas();
+  const X = analisis(p);
+  const cab = `<p class="muted no-print"><a href="#/personas">Personas</a> / <a href="#/persona/${p.id}">${esc(p.nombre)}</a> / Informe</p>`;
+  if (!X) return cab + `<h1>Informe de ${esc(p.nombre)}</h1><p class="sub">Hacen falta al menos tres sesiones para tener datos que comparar.</p><button class="btn" data-empezar="${p.id}">Empezar sesión</button>`;
+  const desde = fechaCorta(X.h[0].fecha), hasta = fechaCorta(X.h[X.h.length - 1].fecha), misma = a(p, 'ella misma', 'él mismo');
+  const pts = puntosClave(p, X);
+  const caps = AREAS.map((ar, k) => { const s = X.A[ar]; if (s.ahora == null) return ''; const [sig, hacer] = textoArea(p, ar, s.ahora);
+    const prop = s.prop ? `<div class="prop no-print"><span>Las tres últimas sesiones: ${s.p3} % sin ayuda. Propuesta: ${s.prop > 0 ? 'subir' : 'bajar'} al nivel ${s.L + s.prop + 1} de 4.</span><button class="btn s ${s.prop > 0 ? '' : 'o'}" data-ajuste="${esc(ar)}" data-delta="${s.prop}">${s.prop > 0 ? 'Subir' : 'Bajar'} el nivel</button></div>` :
+      `<p class="muted">Nivel ${s.L + 1} de 4. ${s.L === 3 && s.p3 >= 85 ? 'Ya está en el nivel más alto.' : 'Sin cambios propuestos.'}${(p.ajustes || {})[ar] ? ' <button class="btn o s no-print" data-ajuste="' + esc(ar) + '" data-delta="0">Volver al nivel de su fase</button>' : ''}</p>`;
+    return `<div class="cap"><div class="cap-cab"><h3>${ar}</h3><b>${s.ahora} %</b></div>${barra(s.ahora, COLORES[k])}
+      <dl><dt>Qué mide</dt><dd>${QUE_MIDE[ar]}</dd><dt>Resultado</dt><dd>${s.ahora} % sin ayuda en las dos últimas semanas; en las dos primeras, ${s.base} %.${s.tA != null ? ' Tiempo mediano por respuesta: ' + sg(s.tA) + ' s (antes, ' + sg(s.tB) + ' s).' : ''}</dd>
+      <dt>Qué significa en el día a día</dt><dd>${esc(sig)}</dd><dt>Qué hacer</dt><dd>${esc(hacer)}</dd></dl>${prop}</div>`; }).join('');
+  const peores = X.orden.slice(-2).reverse(), mejorMom = X.man != null && X.tar != null && Math.abs(X.man - X.tar) >= 5 ? (X.man > X.tar ? 'por la mañana' : 'por la tarde') : 'a la hora de siempre';
+  const diasTxt = listaY((p.dias || [1, 4]).map(d => DIAS[d]));
+  const props = AREAS.filter(ar => X.A[ar].prop);
+  const equipo = [];
+  if (X.nCal >= 3 && (X.calMejor > X.nCal / 2 || X.calPeor > X.nCal / 2)) equipo.push('Cómo cree que le va no coincide con lo que hace: ' + (X.calMejor > X.calPeor ? 'se ve mejor' : 'se ve peor') + '. Conviene comentarlo.');
+  if (X.cInt[1] >= 3 && X.cSin[1] >= 3 && X.cSin[0] / X.cSin[1] - X.cInt[0] / X.cInt[1] >= .25) equipo.push('Las interrupciones le hacen perder el hilo: mejor sin llamadas ni visitas a mitad de sesión, y en casa, una cosa cada vez.');
+  if (X.nSonda >= 3 && X.s2 / X.s1 >= 1.15) equipo.push(p.diag === 'em' ? 'Al final va más lenta en la misma tarea aunque descanse a mitad: probar una segunda parte más corta.' : 'Al final de la sesión va más despacio en la misma tarea: sesiones de unos ' + Math.round(X.dur / 2) + ' minutos o con una pausa.');
+  if (props.length) equipo.push('Propuestas de nivel: ' + props.map(ar => ar + ' ' + (X.A[ar].prop > 0 ? 'sube' : 'baja')).join(', ') + '. Decide el profesional.');
+  return cab + `<div class="informe">
+  <div class="inf-cab"><div><div class="marca-txt">RENDIR <span>Estimulación a medida</span></div><h1>Informe de ${esc(p.nombre)}</h1>
+    <p class="sub">${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}. ${X.h.length} sesiones en ${X.ns} semanas, del ${desde} al ${hasta}. ${esc(NIVEL_TXT[nivel(p)].split(':')[0])}.</p></div>
+    <div class="fila no-print">${botonImprimir('Imprimir el informe', 'o')}<a class="btn o" href="#/registro/${p.id}">Ver el registro</a></div></div>
+  <p class="aviso-inf">Se compara con ${misma}, no con otras personas. Es un registro de la estimulación para ajustar las sesiones: no es una valoración clínica ni un diagnóstico, y se comenta con su equipo.</p>
+  <h2>Lo que sabemos de ${esc(p.nombre)}</h2><div class="claves">${pts.map(([t, d]) => `<div class="clave"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div>
+  <h2>Área por área</h2><div class="caps">${caps}</div>
+  <h2>Plan para la semana</h2><div class="plan">
+    <div><h3>Sesiones</h3><p>${esc(diasTxt.charAt(0).toUpperCase() + diasTxt.slice(1))}, ${mejorMom}, unos ${Math.round(X.dur)} minutos${p.diag === 'em' ? ', con el descanso a mitad' : ''}.</p></div>
+    <div><h3>En casa</h3><ul class="lista">${peores.map(ar => `<li>${esc(textoArea(p, ar, X.A[ar].ahora)[1])}</li>`).join('')}<li>${esc(textoArea(p, X.orden[0], X.A[X.orden[0]].ahora)[1])}</li></ul></div>
+    <div><h3>Para el equipo</h3>${equipo.length ? `<ul class="lista">${equipo.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p>Sin avisos: seguir igual y volver a mirar en dos semanas.</p>'}</div></div>
+  <p class="muted" style="margin-top:18px">Datos de demostración, inventados. RENDIR. Se mide, no se promete.</p></div>`;
+}
+
+function vistaRegistro(id) {
+  const p = persona(id); if (!p) return vistaPersonas();
+  const h = p.historial || [];
+  const pct = x => { const v = pcOf(totalSesion(x)); return v == null ? '-' : v + ' %'; };
+  return `<p class="muted no-print"><a href="#/personas">Personas</a> / <a href="#/persona/${p.id}">${esc(p.nombre)}</a> / Registro</p>
+  <h1>Registro de ${esc(p.nombre)}</h1><p class="sub">${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}. ${h.length} sesiones. Lo que hace en cada sesión, comparado con ${a(p, 'ella misma', 'él mismo')}: no es una valoración clínica.</p>
+  <div class="fila no-print" style="margin-bottom:16px"><button class="btn" data-empezar="${p.id}">Empezar sesión</button><a class="btn y" href="#/informe/${p.id}">Ver el informe</a></div>
+  <div class="card"><h2>Respuestas sin ayuda, por semana</h2>${grafica(h)}</div>
+  <div class="card" style="margin-top:16px"><h2>Sesiones</h2><div class="tabla"><table><thead><tr><th>Fecha</th><th>Hora</th><th>Cómo llegó</th><th>Minutos</th><th>Sin ayuda</th><th>Ayudas</th><th>Tiempo por respuesta</th><th>Dijo que le fue</th><th>Observación</th></tr></thead><tbody>
+    ${h.slice().reverse().map(x => `<tr><td>${fechaCorta(x.fecha)}</td><td>${x.hora != null ? x.hora + ':00' : '-'}</td><td>${esc(x.animo)}</td><td>${x.duracion}</td><td>${pct(x)}</td><td>${x.ayudas}</td><td>${x.tMed != null ? sg(x.tMed) + ' s' : '-'}</td><td>${esc(x.calib || '-')}</td><td>${esc(x.nota || '')}</td></tr>`).join('')}</tbody></table></div>
+    <p class="muted" style="margin-top:8px">El tiempo es la mediana de lo que tarda en contestar cada pregunta. La persona no ve ningún reloj.</p></div>`;
+}
+
+function resumenSesion(p) {
+  const res = S.res, areas = {}, tiempos = {}; let ay = 0;
+  res.forEach(x => { areas[x.area] = areas[x.area] || [0, 0]; areas[x.area][1]++; if (x.ok) areas[x.area][0]++; ay += x.ayudas; });
+  AREAS.forEach(ar => { const ts = res.filter(x => x.area === ar && x.tipo === 'p' && x.t != null).map(x => x.t); if (ts.length) tiempos[ar] = +mediana(ts).toFixed(1); });
+  const ts = res.filter(x => x.tipo === 'p' && x.t != null).map(x => x.t), cb = res.find(x => x.cambio);
+  return {fecha: hoyISO(), hora: new Date(S.inicio).getHours(), duracion: Math.max(1, Math.round((Date.now() - S.inicio) / 60000)), animo: {bien: 'Bien', regular: 'Regular', mal: 'Cansancio'}[S.animo] || 'Bien', nivel: nivel(p, S.animo),
+    areas, ayudas: ay, sonda: S.sondas && S.sondas.length === 2 ? [S.sondas[0].t, S.sondas[1].t] : null, cambio: cb ? {int: !!cb.trasInt, ok: cb.ok} : null, tMed: ts.length ? +mediana(ts).toFixed(1) : null, tiempos, calib: S.calib};
+}
+function vistaCalibracion(p) {
+  return `<div class="panel"><div class="area">Para terminar</div><h2>¿Cómo crees que te ha ido hoy?</h2>
+    <div class="ops">${CALIB.slice().reverse().map(o => `<button class="op" data-calib="${o}">${o}</button>`).join('')}</div>
+    <p class="por">Por qué así: como en RENDIR, se compara lo que la persona cree con lo que ha hecho. No se le corrige: es un dato para el equipo.</p></div>`;
+}
+function vistaFinSesion(p) {
+  S.resumen = resumenSesion(p); const R = S.resumen, tot = totalSesion(R);
+  return `<div class="panel"><h2>Sesión terminada. ¡Muy bien, ${esc(p.nombre)}!</h2><p>Has hecho ${S.acts.filter(x => x.tipo !== 'descanso').length} actividades en ${R.duracion} ${R.duracion === 1 ? 'minuto' : 'minutos'}.</p>
+    <div class="tabla"><table class="resumen"><thead><tr><th>Área</th><th>Sin ayuda</th></tr></thead><tbody>${Object.entries(R.areas).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v[0]} de ${v[1]}</td></tr>`).join('')}</tbody></table></div>
+    <div class="claves" style="margin-top:12px">
+      ${tot[1] ? `<div class="clave"><b>Sin ayuda</b><span>${pcOf(tot)} % (${tot[0]} de ${tot[1]}); ${R.ayudas} ayudas.</span></div>` : ''}
+      ${R.sonda ? `<div class="clave"><b>La misma tarea al principio y al final</b><span>${sg(R.sonda[0])} s y ${sg(R.sonda[1])} s por toque. Si al final tarda más, es cansancio.</span></div>` : ''}
+      ${R.cambio ? `<div class="clave"><b>El cambio${R.cambio.int ? ', tras una llamada' : ', sin llamada'}</b><span>${R.cambio.ok ? 'Lo calculó bien a la primera.' : 'Necesitó ayuda.'} Las llamadas van una sesión sí y otra no, para poder comparar.</span></div>` : ''}
+      <div class="clave"><b>Dijo que le había ido</b><span>${esc(R.calib || '-')}.${tot[1] ? ' Con lo que ha hecho, sería "' + CALIB[catDe(pcOf(tot))] + '".' : ''}</span></div>
+      ${R.tMed != null ? `<div class="clave"><b>Tiempo por respuesta</b><span>Mediana de ${sg(R.tMed)} s. No ha visto ningún reloj.</span></div>` : ''}</div>
+    <p class="muted" style="margin-top:10px">Esto es un registro de la sesión, no una valoración clínica.</p>
+    <label class="campo">Observación de quien acompaña (opcional)<textarea id="nota" placeholder="Por ejemplo: muy animada, habló de su taller."></textarea></label>
+    <div class="siguiente"><button class="btn y grande" id="guardarSesion">Guardar en el registro</button></div></div>`;
 }
 
 // ---------------------------------------------------------------- Nivel y adaptaciones según la persona
@@ -452,6 +649,11 @@ function lenguaje(p, L, n, r) {
     por: (p.diag === 'app' ? 'Siempre elige entre opciones, con la primera letra como pista. ' : '') + 'Opciones parecidas (pescador y pescadero) y refranes que no se pueden entender al pie de la letra.'};
 }
 
+function interrupcion(p) {
+  const fam = p.familia && p.familia.length ? p.familia : [{nombre: 'Rosa', relacion: 'hija'}], F = fam[1] || fam[0];
+  const com = (p.comidas || []).slice(0, 2); while (com.length < 2) com.push(['paella', 'cocido'][com.length]);
+  return {texto: 'Suena el teléfono. Es ' + F.nombre + ', tu ' + F.relacion + ': quiere saber qué comeréis el domingo.', ops: [com[0], com[1], 'Lo que quieras tú']};
+}
 function calculo(p, L, n, r) {
   const sitio = 'De compras en el ' + (p.mercado || 'mercado').replace(/^(el|la) /i, '');
   const num = (v, d) => opciones(euros(v), d.map(euros), n, r);
@@ -465,14 +667,14 @@ function calculo(p, L, n, r) {
   if (L === 1) {
     return {tipo: 'preguntas', clave: 'calculo', area: 'Cálculo', titulo: sitio, tabla: [ ['Naranjas', '1,80 € el kilo'], ['Barra de pan', '1,10 €'], ['Huevos', '2,35 € la docena'], ['Queso', '12 € el kilo']], items: [
       {area: 'Cálculo', q: '¿Cuánto cuestan 2 kilos de naranjas y una barra de pan?', c: euros(4.7), ops: num(4.7, [4.6, 3.9, 5.7]), pista: 'Primero las naranjas: 1,80 € dos veces.'},
-      {area: 'Cálculo', q: 'Pagas eso con un billete de 10 €. ¿Cuánto te devuelven?', c: euros(5.3), ops: num(5.3, [6.3, 5.7, 4.3]), pista: 'Cuenta desde 4,70 € hasta 10 €.'},
+      {area: 'Cálculo', q: 'Pagas eso con un billete de 10 €. ¿Cuánto te devuelven?', c: euros(5.3), ops: num(5.3, [6.3, 5.7, 4.3]), pista: 'Cuenta desde 4,70 € hasta 10 €.', interrumpe: interrupcion(p)},
       {area: 'Cálculo', q: '¿Cuánto cuesta un cuarto de kilo de queso?', c: euros(3), ops: num(3, [4, 2.5, 3.5]), pista: 'Un cuarto es dividir entre cuatro.'},
       {area: 'Cálculo', q: 'Tienes 5 €. ¿Cuántas barras de pan puedes comprar como mucho?', c: '4 barras', ops: opciones('4 barras', ['3 barras', '5 barras', '6 barras'], n, r), pista: 'Ve sumando 1,10 € hasta que pase de 5 €.'}],
       por: 'Cuentas con céntimos y de varios pasos, como las de su compra.'};
   }
   const items = [
     {area: 'Cálculo', q: '¿Cuánto cuestan 2 kilos de naranjas, 2 barras de pan y una docena de huevos?', c: euros(8.4), ops: num(8.4, [8.3, 7.4, 9.4]), pista: 'Naranjas 3,70 €; pan 2,30 €; después suma los huevos.'},
-    {area: 'Cálculo', q: 'Pagas eso con un billete de 20 €. ¿Cuánto te devuelven?', c: euros(11.6), ops: num(11.6, [12.6, 11.4, 10.6]), pista: 'Cuenta desde 8,40 € hasta 20 €.'},
+    {area: 'Cálculo', q: 'Pagas eso con un billete de 20 €. ¿Cuánto te devuelven?', c: euros(11.6), ops: num(11.6, [12.6, 11.4, 10.6]), pista: 'Cuenta desde 8,40 € hasta 20 €.', interrumpe: interrupcion(p)},
     {area: 'Cálculo', q: '¿Cuánto cuesta un cuarto de kilo de queso?', c: euros(3.4), ops: num(3.4, [3.6, 3.25, 4.4]), pista: 'Divide 13,60 € entre cuatro: primero la mitad y luego otra vez la mitad.'},
     {area: 'Cálculo', q: 'La botella de aceite tiene un 10 % de descuento. ¿Cuánto cuesta ahora?', c: euros(8.1), ops: num(8.1, [8.9, 8, 7.1]), pista: 'El 10 % de 9 € son 0,90 €.'}];
   if (L === 3) items.push({area: 'Cálculo', q: 'Yogures: 4 por 2,20 € o 6 por 3 €. ¿Qué paquete sale más barato por yogur?', c: 'El de 6: 0,50 € cada uno', ops: opciones('El de 6: 0,50 € cada uno', ['El de 4: 0,55 € cada uno', 'Salen igual', 'El de 4: 0,50 € cada uno'], n, r), pista: 'Divide el precio entre los yogures de cada paquete.'});
@@ -522,36 +724,48 @@ function organizar(p, L, n, r) {
 }
 
 // ---------------------------------------------------------------- Generador de la sesión
+function sonda(L, r, k) {
+  const n = L === 0 ? 6 : 9, pasos = Array.from({length: n}, (_, i) => String(i + 1));
+  return {tipo: 'ordenar', estilo: 'celdas', sonda: k, clave: 'sonda' + k, area: '', titulo: k === 1 ? 'Para empezar: del 1 al ' + n : 'Para terminar: la misma tarea del principio',
+    instr: 'Toca los números del 1 al ' + n + ', en orden. Sin prisa.', instrPapel: 'Une con una línea los números del 1 al ' + n + ', en orden.', pasos, mezcla: baraja(pasos, r),
+    por: 'La misma tarea al principio y al final, como en RENDIR: si al final tarda más, es cansancio. No hay ningún reloj a la vista.'};
+}
 function generar(p, animo) {
   const r = rng(p.id + '|' + hoyISO() + '|' + animo + '|' + p.fase + p.estudios + p.diag);
-  const L = nivel(p, animo), n = nOps(L), hoy = new Date();
-  const acts = [orientacion(p, L, n, r, hoy)];
-  const lista = L >= 1 ? listaCompra(L, r) : null;
+  const L = nivel(p, animo), hoy = new Date();
+  const LA = ar => Math.max(0, Math.min(3, L + ((p.ajustes || {})[ar] || 0)));
+  const Lo = LA('Orientación'), Lm = LA('Memoria'), Lt = LA('Atención'), Ll = LA('Lenguaje'), Lc = LA('Cálculo'), Lv = LA('Vida diaria');
+  const acts = [sonda(L, r, 1), orientacion(p, Lo, nOps(Lo), r, hoy)];
+  const lista = Lm >= 1 ? listaCompra(Lm, r) : null;
   if (lista) acts.push(lista[0]);
-  const hist = historia(p, L, n, r); acts.push(hist);
+  const hist = historia(p, Lm, nOps(Lm), r); acts.push(hist);
   if (p.foto && FOTOS[p.foto]) {
     const F = FOTOS[p.foto];
-    if (L === 0) acts.push({tipo: 'preguntas', clave: 'foto', area: 'Memoria', titulo: 'Una foto de tu vida', foto: p.foto, pieFoto: p.fotoTexto, items: [{area: 'Memoria', q: F.q, ops: opciones(F.ok, F.otras, n, r), c: F.ok, pista: 'Mira bien la foto.'}], conversa: '¿Qué te recuerda? Cuéntaselo a quien te acompaña.', por: 'Reminiscencia con una foto que aporta la familia. En la demo son fotos libres.'});
+    if (Lm === 0) acts.push({tipo: 'preguntas', clave: 'foto', area: 'Memoria', titulo: 'Una foto de tu vida', foto: p.foto, pieFoto: p.fotoTexto, items: [{area: 'Memoria', q: F.q, ops: opciones(F.ok, F.otras, nOps(Lm), r), c: F.ok, pista: 'Mira bien la foto.'}], conversa: '¿Qué te recuerda? Cuéntaselo a quien te acompaña.', por: 'Reminiscencia con una foto que aporta la familia. En la demo son fotos libres.'});
     else acts.push({tipo: 'foto', clave: 'foto', area: 'Memoria', titulo: 'Una foto de tu vida', foto: p.foto, pieFoto: p.fotoTexto, conversa: 'Cuéntale a quien te acompaña qué es, dónde está, con quién ibas y qué recuerdas de ese tiempo.', por: 'Reminiscencia para hablar, sin puntuar. En la demo son fotos libres; en la real, las aporta la familia.'});
   }
   if (p.diag === 'em' && animo !== 'mal') acts.push({tipo: 'descanso', clave: 'descanso'});
-  acts.push(atencion(p, L, r), lenguaje(p, L, n, r), calculo(p, L, n, r), ...vidaDiaria(p, L, n, r));
-  if (L >= 1) acts.push(organizar(p, L, n, r));
-  if (L >= 1) acts.push({tipo: 'preguntas', clave: 'recuerdo', area: 'Memoria', titulo: '¿Te acuerdas?', intro: 'Al principio leíste lo que hizo ' + p.nombre + ' la semana pasada. Sin volver a leerlo:',
+  const calc = calculo(p, Lc, nOps(Lc), r); const conInt = (p.historial || []).length % 2 === 0;
+  (calc.items || []).forEach(it => { if (it.interrumpe) { it.cambio = true; if (!conInt) delete it.interrumpe; } });
+  acts.push(atencion(p, Lt, r), lenguaje(p, Ll, nOps(Ll), r), calc, ...vidaDiaria(p, Lv, nOps(Lv), r));
+  if (Lv >= 1) acts.push(organizar(p, Lv, nOps(Lv), r));
+  if (Lm >= 1) acts.push({tipo: 'preguntas', clave: 'recuerdo', area: 'Memoria', titulo: '¿Te acuerdas?', intro: 'Al principio leíste lo que hizo ' + p.nombre + ' la semana pasada. Sin volver a leerlo:',
     items: baraja(hist.items, r).slice(0, 2).map(it => ({area: it.area, q: it.q, c: it.c, pista: it.pista, ops: baraja(it.ops, r)})), por: 'Recuerdo diferido de la historia, al final de la sesión.'});
   if (lista) acts.push(lista[1]);
+  acts.push(sonda(L, r, 2));
   // Sesiones más cortas: mal día, nivel 1 de 4, Huntington y parálisis supranuclear
   const maxAct = animo === 'mal' ? 4 : (L === 0 || ['hunt', 'psp'].includes(p.diag) ? 5 : 99);
   if (maxAct === 99) return acts;
-  const prio = ['orient', 'historia', 'vida', 'calculo', 'atencion', 'lenguaje', 'organizar', 'foto'];
-  const quedan = new Set(prio.filter(k => acts.some(x => x.clave === k)).slice(0, maxAct));
+  const prio = ['sonda1', 'sonda2', 'orient', 'historia', 'vida', 'calculo', 'atencion', 'lenguaje', 'organizar', 'foto'];
+  const quedan = new Set(prio.filter(k => acts.some(x => x.clave === k)).slice(0, maxAct + 2));
   return acts.filter(x => quedan.has(x.clave) || (x.clave === 'descanso'));
 }
 
 // ---------------------------------------------------------------- Sesión en curso
 let S = null; // {p, acts, i, sub, res:[], inicio, animo, prof}
 function iniciarSesion(id) { S = {id, i: -1, res: [], inicio: Date.now(), animo: null, prof: false, nota: ''}; ir('#/sesion/' + id); }
-function registrar(area, ok, ayudas) { S.res.push({area, ok, ayudas}); }
+function registrar(area, ok, ayudas, extra) { S.res.push(Object.assign({area, ok, ayudas, parte: S.trasDescanso ? 2 : 1}, extra || {})); }
+const ahora = () => (window.performance && performance.now) ? performance.now() : Date.now();
 
 function vistaSesion(id) {
   const p = persona(id); if (!p) return vistaPersonas();
@@ -567,7 +781,7 @@ function vistaSesion(id) {
       <div class="ops">${q[1].map((o, k) => `<button class="op" data-animo="${['bien', 'regular', 'mal'][k]}">${o}</button>`).join('')}</div>
       <p class="por">${p.diag === 'em' ? 'Con mucho cansancio la sesión baja un nivel y se acorta.' : p.diag === 'lewy' ? 'En los días malos la sesión baja un nivel y se acorta: los síntomas fluctúan.' : 'Si está muy cansada o cansado, la sesión baja un nivel y se acorta.'}</p></div>`);
   }
-  if (S.i >= S.acts.length) return marco(vistaFinSesion(p));
+  if (S.i >= S.acts.length) return marco(S.calib ? vistaFinSesion(p) : vistaCalibracion(p));
   const A = S.acts[S.i];
   return marco(`<div class="panel" id="panel">${pintarActividad(p, A)}</div>`);
 }
@@ -584,10 +798,15 @@ function pintarActividad(p, A) {
     <div class="siguiente"><button class="btn grande" data-leido>Ya lo he leído</button></div>`;
   if (A.tipo === 'preguntas' || A.tipo === 'lectura') {
     A.k = A.k || 0; const it = A.items[A.k]; it.estado = it.estado || {ayudas: 0, fin: false, sel: null};
+    if (it.interrumpe && !it.intHecha) return `<div class="area">Una interrupción</div><h2>Suena el teléfono</h2><p>${esc(it.interrumpe.texto)}</p>
+      <div class="ops">${it.interrumpe.ops.map(o => `<button class="op" data-int="${esc(o)}">${esc(o)}</button>`).join('')}</div>
+      <p class="por">Por qué así: en la vida diaria nos interrumpen. Se mira si después retoma la cuenta que estaba haciendo, como en RENDIR.</p>`;
+    if (it.estado.t0 == null && !it.estado.fin) it.estado.t0 = ahora();
     let h = cab;
     if (A.foto) h += fotoHTML();
     if (A.tabla) h += `<table class="resumen precios"><tbody>${A.tabla.map(([x, y]) => `<tr><td>${esc(x)}</td><td><b>${esc(y)}</b></td></tr>`).join('')}</tbody></table>`;
     if (A.calendario && A.k >= A.calendario) h += calendarioHTML(new Date());
+    if (it.interrumpe) h += `<p class="msg ver">Ya está. Volvemos a la compra.</p>`;
     if (A.intro && A.k === 0) h += `<p>${esc(A.intro)}</p>`;
     h += `<p class="pregunta">${A.items.length > 1 ? (A.k + 1) + ' de ' + A.items.length + '. ' : ''}${esc(it.q)}</p><div class="ops">`;
     h += it.ops.map(o => { let c = ''; if (it.estado.fin && o === it.c) c = 'ok'; else if (it.estado.malas && it.estado.malas.includes(o)) c = 'mal'; else if (it.estado.sel === o) c = 'sel';
@@ -600,7 +819,7 @@ function pintarActividad(p, A) {
     return h;
   }
   if (A.tipo === 'buscar') {
-    A.marca = A.marca || A.celdas.map(() => false); A.est = A.est || {ayudas: 0, fin: false, rev: false};
+    A.marca = A.marca || A.celdas.map(() => false); A.est = A.est || {ayudas: 0, fin: false, rev: false}; if (A.est.t0 == null) A.est.t0 = ahora();
     const es = w => A.objetivos.includes(w);
     let h = cab + `<p>${esc(A.instr)}</p><div class="rejilla">`;
     h += A.celdas.map((w, k) => { let c = A.marca[k] ? 'marca' : ''; if (A.est.rev) c = A.marca[k] && es(w) ? 'bien' : !A.marca[k] && es(w) ? 'falta' : A.marca[k] ? 'sobra' : '';
@@ -610,7 +829,7 @@ function pintarActividad(p, A) {
     return h;
   }
   if (A.tipo === 'ordenar') {
-    A.hechos = A.hechos || []; A.est = A.est || {ayudas: 0, errores: 0, fallosPaso: 0, fin: false};
+    A.hechos = A.hechos || []; A.est = A.est || {ayudas: 0, errores: 0, fallosPaso: 0, fin: false}; if (A.est.t0 == null) A.est.t0 = ahora();
     let h = cab + `<p>${esc(A.instr || 'Toca los pasos en el orden en que se hacen.')}</p>`;
     if (A.estilo === 'celdas') {
       h += `<p class="muted">Llevas: ${A.hechos.length ? A.hechos.map(esc).join(' - ') : 'ninguno'}</p><div class="rejilla secuencia">`;
@@ -629,33 +848,25 @@ function pintarActividad(p, A) {
 function pistaOrden(A, x) {
   if (A.sobra && x === A.sobra) return 'Ese paso no es de esta receta.';
   const ult = A.hechos[A.hechos.length - 1], toca = A.pasos[A.hechos.length];
+  if (A.sonda) return 'Busca el ' + toca + '.';
   if (A.estilo === 'celdas') return (ult ? 'Vas por ' + (/\d/.test(ult) ? 'el ' : 'la ') + ult + '. ' : '') + (/\d/.test(toca) ? 'Ahora toca un número.' : 'Ahora toca una letra.');
   return ult ? 'Piensa qué se hace justo después de "' + ult + '".' : 'Piensa qué se hace lo primero de todo.';
 }
 
-function vistaFinSesion(p) {
-  const por = {}; let ay = 0; S.res.forEach(x => { por[x.area] = por[x.area] || [0, 0]; por[x.area][1]++; if (x.ok) por[x.area][0]++; ay += x.ayudas; });
-  const min = Math.max(1, Math.round((Date.now() - S.inicio) / 60000));
-  S.resumen = {fecha: hoyISO(), duracion: min, animo: {bien: 'Bien', regular: 'Regular', mal: 'Cansancio'}[S.animo] || 'Bien', areas: por, ayudas: ay};
-  return `<div class="panel"><h2>Sesión terminada. ¡Muy bien, ${esc(p.nombre)}!</h2><p>Has hecho ${S.acts.filter(x => x.tipo !== 'descanso').length} actividades en ${min} ${min === 1 ? 'minuto' : 'minutos'}.</p>
-    <div class="tabla"><table class="resumen"><thead><tr><th>Área</th><th>Sin ayuda</th></tr></thead><tbody>${Object.entries(por).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v[0]} de ${v[1]}</td></tr>`).join('')}</tbody></table></div>
-    <p class="muted" style="margin-top:10px">Ayudas usadas: ${ay}. Esto es un registro de la sesión, no una valoración clínica.</p>
-    <label class="campo">Observación de quien acompaña (opcional)<textarea id="nota" placeholder="Por ejemplo: muy animada, habló de su taller."></textarea></label>
-    <div class="siguiente"><button class="btn y grande" id="guardarSesion">Guardar en el registro</button></div></div>`;
-}
-
-function siguiente() { const A = S.acts[S.i]; if (A && A.tipo === 'preguntas' || A && A.tipo === 'lectura') { if (A.k < A.items.length - 1) { A.k++; render(); return; } } S.i++; render(); window.scrollTo(0, 0); }
+function siguiente() { const A = S.acts[S.i]; if (A && A.tipo === 'descanso') S.trasDescanso = true; if (A && A.tipo === 'preguntas' || A && A.tipo === 'lectura') { if (A.k < A.items.length - 1) { A.k++; render(); return; } } S.i++; render(); window.scrollTo(0, 0); }
 
 function responder(o) {
   const A = S.acts[S.i]; const it = A.items[A.k]; const e = it.estado; if (e.fin) return;
+  if (e.t1 == null) e.t1 = ahora();
   if (persona(S.id).diag === 'dft' && !e.confirmar) { e.sel = o; render(); retrasoComprobar(); return; }
   evaluar(A, it, o);
 }
 function evaluar(A, it, o) {
   const e = it.estado; e.confirmar = false;
-  if (o === it.c) { e.fin = true; e.msg = e.ayudas ? 'Eso es. Con ayuda también vale.' : '¡Muy bien!'; e.msgc = 'ok'; registrar(it.area, e.ayudas === 0, e.ayudas); }
+  const extra = {tipo: 'p', t: e.t1 != null && e.t0 != null ? +((e.t1 - e.t0) / 1000).toFixed(1) : null, trasInt: !!it.interrumpe, cambio: !!it.cambio};
+  if (o === it.c) { e.fin = true; e.msg = e.ayudas ? 'Eso es. Con ayuda también vale.' : '¡Muy bien!'; e.msgc = 'ok'; registrar(it.area, e.ayudas === 0, e.ayudas, extra); }
   else if (e.ayudas === 0) { e.ayudas = 1; e.malas = [o]; e.msg = 'Casi. Te ayudo: ' + it.pista; e.msgc = 'pista'; e.sel = null; }
-  else { e.ayudas = 2; e.fin = true; e.malas = (e.malas || []).concat(o); e.msg = 'Era "' + it.c + '". Lo recordamos juntos.'; e.msgc = 'ver'; registrar(it.area, false, 2); }
+  else { e.ayudas = 2; e.fin = true; e.malas = (e.malas || []).concat(o); e.msg = 'Era "' + it.c + '". Lo recordamos juntos.'; e.msgc = 'ver'; registrar(it.area, false, 2, extra); }
   render();
 }
 let tempo = null;
@@ -667,12 +878,12 @@ function retrasoComprobar() {
 
 // ---------------------------------------------------------------- Vistas de gestión
 function vistaPersonas() {
-  return `<h1>Personas</h1><p class="sub">Cada persona tiene su historia de vida. Con ella, la plataforma prepara cada sesión adaptada a su enfermedad, su fase y lo que puede hacer con las manos.</p>
+  return `<h1>Personas</h1><p class="sub">Cada sesión sale de su historia de vida y se adapta a su enfermedad, su fase y lo que puede hacer con las manos. Cada dato se compara con la propia persona.</p>
   <div class="grid g3">${ESTADO.personas.map(p => { const u = p.historial[p.historial.length - 1];
     return `<div class="card persona-card"><div class="fila" style="flex-wrap:nowrap"><div class="avatar">${esc(p.nombre[0] || '?')}</div><div><h3>${esc(p.nombre)}, ${esc(p.edad)}</h3>
       <div class="muted">${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}</div></div></div>
       <p class="muted" style="margin:10px 0">${esc(p.oficio ? a(p, 'Fue ', 'Fue ') + p.oficio : '')}${p.barrio ? '. Vive en ' + esc(p.barrio) : ''}.<br>${u ? 'Última sesión: ' + fechaCorta(u.fecha) + '.' : 'Sin sesiones todavía.'}</p>
-      <div class="fila"><button class="btn s" data-empezar="${p.id}">Empezar sesión</button><a class="btn o s" href="#/persona/${p.id}">Historia de vida</a><a class="btn o s" href="#/registro/${p.id}">Registro</a></div></div>`; }).join('')}
+      <div class="fila"><button class="btn s" data-empezar="${p.id}">Empezar sesión</button><a class="btn o s" href="#/persona/${p.id}">Historia de vida</a><a class="btn o s" href="#/informe/${p.id}">Informe</a></div></div>`; }).join('')}
     <div class="card" style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;border-style:dashed"><h3>Añadir una persona</h3><p class="muted" style="margin:0">En la demo, con datos inventados.</p><button class="btn y s" id="nueva">Añadir</button></div></div>
   <p class="muted" style="margin-top:22px"><button class="btn o s" id="reiniciar">Volver a los datos de ejemplo</button></p>`;
 }
@@ -692,7 +903,9 @@ function vistaPersona(id) {
     <div>
       <div class="card"><div class="fila" style="flex-wrap:nowrap"><div class="avatar">${esc(p.nombre[0] || '?')}</div><div><h1 style="margin:0">${esc(p.nombre)}, ${esc(p.edad)}</h1><div class="muted">${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}</div></div></div>
         <h2 style="margin-top:16px">Cómo se adaptan sus sesiones</h2><ul class="lista">${adaptaciones(p).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-        <div class="fila" style="margin-top:16px"><button class="btn" data-empezar="${p.id}">Empezar la sesión de hoy</button><a class="btn o" href="#/papel/${p.id}">Sesión en papel</a><a class="btn o" href="#/registro/${p.id}">Registro</a></div></div>
+        <h2 style="margin-top:16px">Nivel por área</h2><div class="niveles">${AREAS.map(ar => { const X = analisis(p), pr = X && X.A[ar].prop; return `<span>${ar}${pr ? ' <span class="chip">propuesta: ' + (pr > 0 ? 'subir' : 'bajar') + '</span>' : ''}</span><span>${nivelArea(p, ar) + 1} de 4</span>`; }).join('')}</div>
+        <p class="muted" style="margin:6px 0 0">Las propuestas salen de sus tres últimas sesiones. Las aplica el profesional desde el informe.</p>
+        <div class="fila" style="margin-top:16px"><button class="btn" data-empezar="${p.id}">Empezar la sesión de hoy</button><a class="btn y" href="#/informe/${p.id}">Informe</a><a class="btn o" href="#/registro/${p.id}">Registro</a><a class="btn o" href="#/papel/${p.id}">Sesión en papel</a></div></div>
       <p class="muted" style="margin-top:12px">Los cambios se guardan solos y se ven en la siguiente sesión. Prueba a cambiar la enfermedad o la fase y mira cómo cambian las adaptaciones.</p>
     </div>
     <div class="card"><h2>Historia de vida</h2><p class="muted">La rellena la familia o el centro. Cuanto más se parezca a su vida, más le dirá cada sesión.</p>
@@ -738,18 +951,6 @@ function grafica(h) {
   }).join('') + '</div><p class="muted" style="margin:8px 0 0">Porcentaje de respuestas acertadas sin ayuda cada semana. La línea discontinua marca el 50 %; la cifra es la última semana.</p>';
 }
 
-function vistaRegistro(id) {
-  const p = persona(id); if (!p) return vistaPersonas();
-  const h = p.historial || [];
-  const pct = x => { let ok = 0, t = 0; Object.values(x.areas).forEach(v => { ok += v[0]; t += v[1]; }); return t ? Math.round(100 * ok / t) + '%' : '-'; };
-  return `<p class="muted no-print"><a href="#/personas">Personas</a> / <a href="#/persona/${p.id}">${esc(p.nombre)}</a> / Registro</p>
-  <h1>Registro de ${esc(p.nombre)}</h1><p class="sub">${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}. ${h.length} sesiones. Es un registro de lo que hace en cada sesión, no una valoración clínica: los cambios se comentan con su equipo.</p>
-  <div class="fila no-print" style="margin-bottom:16px"><button class="btn" data-empezar="${p.id}">Empezar sesión</button>${botonImprimir('Imprimir informe para la familia', 'o')}</div>
-  <div class="card"><h2>Respuestas sin ayuda, por semana</h2>${grafica(h)}</div>
-  <div class="card" style="margin-top:16px"><h2>Sesiones</h2><div class="tabla"><table><thead><tr><th>Fecha</th><th>Cómo llegó</th><th>Minutos</th><th>Sin ayuda</th><th>Ayudas</th><th>Observación</th></tr></thead><tbody>
-    ${h.slice().reverse().map(x => `<tr><td>${fechaCorta(x.fecha)}</td><td>${esc(x.animo)}</td><td>${x.duracion}</td><td>${pct(x)}</td><td>${x.ayudas}</td><td>${esc(x.nota || '')}</td></tr>`).join('')}</tbody></table></div></div>`;
-}
-
 function vistaPapel(id) {
   const p = persona(id); if (!p) return vistaPersonas();
   const acts = generar(p, 'bien'); const hoy = new Date(); let n = 0;
@@ -763,7 +964,7 @@ function vistaPapel(id) {
     if (A.tabla) h += `<p>${A.tabla.map(([x, y]) => esc(x) + ': <b>' + esc(y) + '</b>').join('; ')}</p>`;
     if (A.calendario) h += calendarioHTML(hoy);
     if (A.intro && A.clave !== 'orient') h += `<p>${esc(A.intro)}</p>`;
-    if (A.items) h += A.items.map((it, k) => `<p class="pregunta">${k + 1}. ${esc(it.q)}</p><div class="papel-ops">${it.ops.map(caja).join('')}</div>`).join('');
+    if (A.items) h += A.items.map((it, k) => (it.interrumpe ? `<p class="muted"><i>Antes de esta pregunta, quien acompaña le interrumpe con otra cosa (qué comeréis el domingo) y después le pide que vuelva a la cuenta.</i></p>` : '') + `<p class="pregunta">${k + 1}. ${esc(it.q)}</p><div class="papel-ops">${it.ops.map(caja).join('')}</div>`).join('');
     if (A.tipo === 'buscar') h += `<p>${esc(A.instrPapel || A.instr)}</p><p style="font-size:20px;letter-spacing:.04em;line-height:2">${A.celdas.map(esc).join('&nbsp;&nbsp;&nbsp; ')}</p>`;
     if (A.tipo === 'ordenar' && A.estilo === 'celdas') h += `<p>${esc(A.instrPapel)}</p><p style="font-size:24px;letter-spacing:.1em;line-height:2.4">${A.mezcla.map(esc).join('&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ')}</p>`;
     else if (A.tipo === 'ordenar') h += `<p>${esc(A.instrPapel || 'Numera los pasos en el orden en que se hacen.')}</p>${A.mezcla.map(x => `<p><span class="casilla" style="width:28px"></span>${esc(x)}</p>`).join('')}`;
@@ -774,26 +975,27 @@ function vistaPapel(id) {
 }
 
 function vistaComo() {
-  return `<h1>Cómo funciona</h1><p class="sub">Estimulación cognitiva hecha con la vida de cada persona, para centros, terapeutas y familias.</p>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-    <div class="card"><h2>1. Su historia de vida</h2><p>La familia o el centro rellena una ficha: dónde nació y vivió, su oficio, su familia, sus aficiones, sus comidas, su semana y alguna foto.</p></div>
-    <div class="card"><h2>2. Sesiones a su medida</h2><p>Cada sesión sale de esa historia y se adapta a su enfermedad, su fase, sus estudios y lo que puede hacer con las manos. En pantalla o en papel.</p></div>
-    <div class="card"><h2>3. Un registro claro</h2><p>Qué hace en cada sesión, cuántas ayudas necesita y cómo llega cada día, con las observaciones de quien acompaña. Para comentarlo con el equipo.</p></div>
+  return `<h1>Estimulación a medida, con datos</h1><p class="sub">RENDIR para centros que atienden enfermedades neurodegenerativas. Se mide, no se promete.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+    <div class="card"><h2>1. Su vida</h2><p>La familia o el centro rellena su historia: barrio, mercado, oficio, familia, comidas, su semana, una receta y alguna foto. De ahí sale cada sesión.</p></div>
+    <div class="card"><h2>2. Su nivel</h2><p>Cuatro niveles según la fase y los estudios, y adaptaciones según la enfermedad. Cada área puede subir o bajar con sus resultados; lo decide el profesional.</p></div>
+    <div class="card"><h2>3. Sus datos</h2><p>Aciertos sin ayuda, ayudas, tiempo de respuesta sin ningún reloj a la vista, qué pasa tras una interrupción, si aguanta la segunda mitad y cómo cree que le ha ido.</p></div>
+    <div class="card"><h2>4. Su informe</h2><p>Comparado con la propia persona, nunca con otras. Área por área: qué mide, el resultado, qué significa en el día a día y qué hacer. Y un plan para la semana.</p></div>
   </div>
   <div class="grid g2" style="margin-top:16px">
     <div class="card"><h2>Adaptado a cada enfermedad</h2><ul class="lista">
       <li><b>Alzheimer:</b> orientación con el calendario y recuerdos de su vida en cada sesión; pista antes de la respuesta.</li>
-      <li><b>Parkinson:</b> más atención y planificación (números y letras alternados, el horario de la medicación) y, en memoria, opciones muy parecidas entre sí.</li>
-      <li><b>Esclerosis múltiple:</b> sesión en dos partes y pregunta por el cansancio al empezar.</li>
-      <li><b>ELA:</b> todo se contesta tocando, sin escribir ni arrastrar.</li>
+      <li><b>Parkinson:</b> más atención y planificación (números y letras alternados, el horario de la medicación) y, en memoria, opciones muy parecidas entre sí. Nada cronometrado a la vista.</li>
+      <li><b>Esclerosis múltiple:</b> sesión en dos partes; el informe mira si recupera tras el descanso.</li>
+      <li><b>ELA:</b> todo se contesta tocando; el tiempo de respuesta se lee como tendencia, porque incluye el movimiento.</li>
       <li><b>Demencia frontotemporal:</b> situaciones de trato con los demás y una pausa antes de comprobar.</li>
       <li><b>Cuerpos de Lewy:</b> pantallas limpias y sesiones más cortas en los días malos.</li>
       <li><b>Afasia progresiva primaria:</b> siempre opciones, con la primera letra como pista.</li></ul></div>
-    <div class="card"><h2>Cuatro niveles</h2><p>El nivel sale de la fase (demencia moderada, demencia leve, deterioro cognitivo leve) y sube uno con estudios medios o superiores. Un mal día baja uno. En el nivel de demencia leve: calendario del mes, una historia nueva de seis frases con preguntas de detalle, una lista de la compra que se reconoce al final, cuentas con céntimos, refranes y recetas con un paso que sobra.</p>
-      <h2 style="margin-top:16px">Lo que no hace</h2><p>No diagnostica, no valora la evolución clínica y no sustituye a los profesionales que atienden a la persona. Es material de estimulación cognitiva.</p>
-      <h2 style="margin-top:16px">Datos</h2><p>En esta demo todo es inventado y se queda en tu navegador. En la versión real, los datos se guardarían en servidores de la Unión Europea, con el consentimiento de la persona o de quien la representa y un contrato con cada centro.</p>
+    <div class="card"><h2>Lo que no hace</h2><p>No diagnostica, no mide la enfermedad ni su evolución clínica y no es un producto sanitario. Compara a cada persona consigo misma para ajustar la estimulación, y el equipo que la atiende decide.</p>
+      <h2 style="margin-top:16px">Datos</h2><p>En esta demo todo es inventado y se queda en tu navegador. En la versión real: servidores en la Unión Europea, consentimiento de la persona o de quien la representa y contrato con cada centro. Cada familia ve solo los datos de su familiar.</p>
+      <h2 style="margin-top:16px">RENDIR</h2><p>RENDIR mide el rendimiento cognitivo en el trabajo con una simulación de la jornada. Esta es su línea para centros: el mismo método (medir, comparar con uno mismo y explicar qué hacer) aplicado a la estimulación. <a href="https://www.rendir-altorendimiento.com/">rendir-altorendimiento.com</a></p>
       <p class="muted">Fotos de la demo, de Wikimedia Commons: ${Object.values(FOTOS).map(f => esc(f.cred)).join('; ')}.</p></div></div>
-  <p style="margin-top:20px"><a class="btn y" href="#/personas">Probar con las personas de ejemplo</a></p>`;
+  <p style="margin-top:20px"><a class="btn y" href="#/personas">Probar con las personas de ejemplo</a> <a class="btn o" href="#/informe/amparo">Ver un informe</a></p>`;
 }
 
 // ---------------------------------------------------------------- Rutas y eventos
@@ -804,7 +1006,7 @@ function ruta() { const h = RUTA.replace(/^#\/?/, '').split('/'); return {v: h[0
 function render() {
   const {v, id} = ruta(); let html;
   if (v === 'persona') html = vistaPersona(id); else if (v === 'sesion') html = vistaSesion(id); else if (v === 'registro') html = vistaRegistro(id);
-  else if (v === 'papel') html = vistaPapel(id); else if (v === 'como') html = vistaComo(); else html = vistaPersonas();
+  else if (v === 'papel') html = vistaPapel(id); else if (v === 'informe') html = vistaInforme(id); else if (v === 'como') html = vistaComo(); else html = vistaPersonas();
   $('#app').innerHTML = html;
   document.querySelectorAll('#nav a[data-r]').forEach(x => x.classList.toggle('on', x.dataset.r === (v === 'como' ? 'como' : 'personas')));
   if (v === 'sesion' && S && S.acts && S.acts[S.i] && persona(S.id) && persona(S.id).diag === 'dft') { const A = S.acts[S.i]; const it = A.items && A.items[A.k]; if (it && it.estado && it.estado.sel && !it.estado.fin) retrasoComprobar(); }
@@ -821,7 +1023,10 @@ document.addEventListener('click', ev => {
     setTimeout(() => { if (t.isConnected) { delete t.dataset.seguro; t.textContent = 'Volver a los datos de ejemplo'; } }, 5000); return;
   }
   if (t.id === 'nueva') { const id = 'p' + Date.now().toString(36); ESTADO.personas.push({id, nombre: 'Nueva persona', genero: 'f', edad: 75, diag: 'alz', fase: 'leve', estudios: 'bas', escritura: 'si', nacimiento: 'Valencia', ciudad: 'Valencia', barrio: 'el Carmen', oficio: 'dependienta', set: 'comercio', familia: [{nombre: 'Pilar', relacion: 'hija'}], aficiones: ['pasear'], comidas: ['paella'], mercado: 'Mercado Central', rutina: [{dia: 'lunes', que: 'ir al centro de día'}], receta: {nombre: 'un café', pasos: ['Llenar la cafetera de agua', 'Poner el café', 'Calentarla en el fuego', 'Servir el café']}, foto: '', fotoTexto: '', historial: [], dias: [1, 4]}); guardar(); ir('#/persona/' + id); return; }
+  if (t.dataset.ajuste !== undefined) { const p = persona(ruta().id); if (p) { p.ajustes = p.ajustes || {}; const L0 = nivel(p), d = +t.dataset.delta; p.ajustes[t.dataset.ajuste] = d === 0 ? 0 : Math.max(0, Math.min(3, nivelArea(p, t.dataset.ajuste) + d)) - L0; guardar(); render(); } return; }
   if (!S) return;
+  if (t.dataset.calib) { S.calib = t.dataset.calib; render(); window.scrollTo(0, 0); return; }
+  if (t.dataset.int !== undefined) { const A = S.acts[S.i]; A.items[A.k].intHecha = true; render(); return; }
   if (t.dataset.animo) { S.animo = t.dataset.animo; S.acts = generar(persona(S.id), S.animo); S.i = 0; render(); return; }
   if (t.dataset.leido !== undefined) { S.acts[S.i].leido = true; render(); return; }
   if (t.dataset.sig !== undefined) { siguiente(); return; }
@@ -829,11 +1034,11 @@ document.addEventListener('click', ev => {
   if (t.id === 'comprobar') { const A = S.acts[S.i]; const it = A.items[A.k]; if (it.estado.sel != null) { it.estado.confirmar = true; evaluar(A, it, it.estado.sel); } return; }
   if (t.dataset.celda !== undefined) { const A = S.acts[S.i]; A.marca[+t.dataset.celda] = !A.marca[+t.dataset.celda]; render(); return; }
   if (t.id === 'terminar') {
-    const A = S.acts[S.i]; const es = w => A.objetivos.includes(w);
+    const A = S.acts[S.i]; const es = w => A.objetivos.includes(w); if (A.est.t1 == null) A.est.t1 = ahora(); const extB = {tipo: 'b', t: +((A.est.t1 - A.est.t0) / 1000).toFixed(1)};
     const tot = A.celdas.filter(es).length, bien = A.celdas.filter((w, k) => A.marca[k] && es(w)).length, sobra = A.celdas.filter((w, k) => A.marca[k] && !es(w)).length;
-    if (bien === tot && sobra === 0) { A.est.fin = true; A.est.rev = true; A.est.msg = A.est.ayudas ? 'Eso es. Con ayuda también vale.' : '¡Muy bien! Las has encontrado todas.'; A.est.msgc = 'ok'; registrar(A.area, A.est.ayudas === 0, A.est.ayudas); }
+    if (bien === tot && sobra === 0) { A.est.fin = true; A.est.rev = true; A.est.msg = A.est.ayudas ? 'Eso es. Con ayuda también vale.' : '¡Muy bien! Las has encontrado todas.'; A.est.msgc = 'ok'; registrar(A.area, A.est.ayudas === 0, A.est.ayudas, extB); }
     else if (A.est.ayudas === 0) { A.est.ayudas = 1; A.est.msg = (tot - bien > 0 ? 'Te ' + (tot - bien === 1 ? 'falta 1' : 'faltan ' + (tot - bien)) + '. ' : '') + (sobra ? (sobra === 1 ? 'Hay 1 marcada que no va. ' : 'Hay ' + sobra + ' marcadas que no van. ') : '') + (A.clave === 'reclista' ? 'Piensa en la lista del principio.' : 'Mira otra vez, fila a fila.'); A.est.msgc = 'pista'; }
-    else { A.est.ayudas = 2; A.est.fin = true; A.est.rev = true; A.est.msg = 'En verde, las que estaban bien; en amarillo, las que faltaban; en rojo, las que no iban.'; A.est.msgc = 'ver'; registrar(A.area, false, 2); }
+    else { A.est.ayudas = 2; A.est.fin = true; A.est.rev = true; A.est.msg = 'En verde, las que estaban bien; en amarillo, las que faltaban; en rojo, las que no iban.'; A.est.msgc = 'ver'; registrar(A.area, false, 2, extB); }
     render(); return;
   }
   if (t.dataset.paso !== undefined) {
@@ -843,7 +1048,8 @@ document.addEventListener('click', ev => {
     else { A.est.errores++; A.est.fallosPaso++; A.est.ayudas++; A.est.malo = x;
       if (A.est.fallosPaso >= 2) { A.hechos.push(toca); A.est.fallosPaso = 0; A.est.malo = null; A.est.msg = 'Tocaba: "' + toca + '".'; A.est.msgc = 'ver'; }
       else { A.est.msg = pistaOrden(A, x); A.est.msgc = 'pista'; } }
-    if (A.hechos.length === A.pasos.length) { A.est.fin = true; A.est.msg = (A.est.errores ? 'Ya está. Con ayuda también vale.' : '¡Muy bien! Todo en orden.') + (A.sobra ? ' El paso que sobraba era "' + A.sobra + '".' : ''); A.est.msgc = 'ok'; registrar(A.area, A.est.errores === 0, A.est.ayudas); }
+    if (A.hechos.length === A.pasos.length) { A.est.fin = true; A.est.msg = (A.est.errores ? 'Ya está. Con ayuda también vale.' : '¡Muy bien! Todo en orden.') + (A.sobra ? ' El paso que sobraba era "' + A.sobra + '".' : ''); A.est.msgc = 'ok'; const tp = +((ahora() - A.est.t0) / 1000 / A.pasos.length).toFixed(2);
+      if (A.sonda) { S.sondas = S.sondas || []; S.sondas.push({t: tp, e: A.est.errores}); } else registrar(A.area, A.est.errores === 0, A.est.ayudas, {tipo: 'o', t: tp}); }
     render(); return;
   }
   if (t.id === 'guardarSesion') { const p = persona(S.id); const r_ = S.resumen; r_.nota = ($('#nota') || {}).value || ''; p.historial.push(r_); guardar(); const id = S.id; S = null; ir('#/registro/' + id); return; }
