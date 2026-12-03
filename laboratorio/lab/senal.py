@@ -155,6 +155,8 @@ def calcular(dd, anterior=None, hoy=None, operables=MONEDAS_SERVIDOR):
     d_btc = d
     no_antes = pd.Timestamp((anterior or {}).get('fecha'), tz='UTC') if (anterior or {}).get('fecha') else None
     d, n_dia = dia_completo(dd, orden_mes, btc.index, d, set(operables), no_antes=no_antes)
+    if no_antes is not None and d < no_antes:
+        raise SystemExit('Datos más viejos (%s) que la señal ya publicada (%s): revisar la descarga' % (d.date(), no_antes.date()))
     # si se repite la fecha de la señal publicada (reserva o ejecución a mano), la cartera previa es la de antes de esa
     previa = (anterior or {}).get('anterior') if (anterior or {}).get('fecha') == str(d.date()) else (anterior or {}).get('cartera')
     fin = d
