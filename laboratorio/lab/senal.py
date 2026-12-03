@@ -122,6 +122,17 @@ def cartera_nueva(pred, operables, anterior):
     return w
 
 
+def dia_completo(miembros, dias_btc, d, operables, minimo=2 * K, atras=3):
+    """Binance publica el día de cada moneda por separado: si el último día de BTC todavía no está para al menos
+    `minimo` monedas operables del universo, se usa el día anterior (como mucho `atras` días antes).
+    Devuelve (día, monedas operables con datos ese día); si ningún día llega al mínimo, (d, None) y sigue como antes."""
+    for x in [t for t in dias_btc if t <= d][-(atras + 1):][::-1]:
+        n = sum(1 for s, m in miembros.items() if a_servidor(s) in operables and x in m.index and bool(m.loc[x]))
+        if n >= minimo:
+            return x, n
+    return d, None
+
+
 def calcular(dd, anterior=None, hoy=None, operables=MONEDAS_SERVIDOR):
     """Con el panel diario ya cargado: entrena, predice el último día cerrado y devuelve la señal."""
     hoy = hoy or pd.Timestamp.now(tz='UTC').normalize()
@@ -132,8 +143,10 @@ def calcular(dd, anterior=None, hoy=None, operables=MONEDAS_SERVIDOR):
     d = btc.index[-1]
     if d >= hoy:
         d = btc.index[btc.index < hoy][-1]
-    fin = d
     miembros, orden_mes = pertenencia(dd, TOP)
+    d_btc = d
+    d, n_dia = dia_completo(miembros, btc.index, d, set(operables))
+    fin = d
     mes = d.tz_localize(None).to_period('M')
     hoy_miembros = sorted(s for s, m in miembros.items() if d in m.index and m.loc[d])
     for x in dd.values():
@@ -153,6 +166,8 @@ def calcular(dd, anterior=None, hoy=None, operables=MONEDAS_SERVIDOR):
         'version': 1,
         'generado': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'fecha': str(d.date()),                       # cierre usado (00:00 UTC del día siguiente)
+        'ultimo_dia_btc': str(d_btc.date()),          # si es posterior a 'fecha', ese día aún no estaba para todas
+        'operables_con_datos': n_dia,
         'valida_hasta': str((d + pd.Timedelta(days=3)).date()),
         'modelo': 'LightGBM, %d indicadores (Alpha158 de Qlib + funding, compras agresivas y beta con BTC)' % len(feats),
         'regla': 'lenta largo-corto: compra las %d mejores y vende las %d peores entre las monedas del servidor; se mantienen mientras sigan entre las %d mejores (o peores); %.0f %% del dinero en cada una' % (K, K, SALIDA, PESO * 100),

@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from lab.senal import PESO, a_servidor, calcular, cartera_nueva, top_por_volumen  # noqa: E402
+from lab.senal import PESO, a_servidor, calcular, cartera_nueva, dia_completo, top_por_volumen  # noqa: E402
 
 
 def _dd(n=30, dias=800, semilla=3):
@@ -68,7 +68,33 @@ def test_calcular():
     print('OK    test_calcular  (compradas %s; vendidas %s)' % (sorted(m for m, x in w.items() if x > 0), sorted(m for m, x in w.items() if x < 0)))
 
 
+def test_dia_incompleto():
+    """3-12-2026: BTC ya tenía el día 2, pero casi ninguna otra moneda; la cartera salía vacía. Ahora usa el día 1."""
+    dd, idx = _dd()
+    oper = {a_servidor(s) for s in list(dd)[:18]}
+    hoy = idx[-1] + pd.Timedelta(days=1)
+    for s, d in dd.items():
+        if s not in ('BTCUSDT', 'C00USDT', 'C01USDT'):
+            d.loc[idx[-1], ['open', 'high', 'low', 'close', 'vol', 'tb']] = np.nan
+    r = calcular({s: d.copy() for s, d in dd.items()}, None, hoy, operables=oper)
+    assert r['fecha'] == str(idx[-2].date()) and r['ultimo_dia_btc'] == str(idx[-1].date()), (r['fecha'], r['ultimo_dia_btc'])
+    w = r['cartera']
+    assert sum(1 for x in w.values() if x > 0) == 5 and sum(1 for x in w.values() if x < 0) == 5, w
+    assert r['operables_con_datos'] >= 10
+    # día completo: no cambia nada
+    dd2, _ = _dd()
+    r2 = calcular({s: d.copy() for s, d in dd2.items()}, None, hoy, operables=oper)
+    assert r2['fecha'] == r2['ultimo_dia_btc'] == str(idx[-1].date())
+    # sin ningún día con 10 operables en los 4 últimos: se queda con el de BTC (y saldrá el aviso de cartera vacía)
+    from lab.universo import pertenencia
+    m, _ = pertenencia(dd2, 20)
+    x, n = dia_completo(m, dd2['BTCUSDT'].index, idx[-1], {'BTC'})
+    assert x == idx[-1] and n is None
+    print('OK    test_dia_incompleto  (usa el %s en vez del %s)' % (r['fecha'], r['ultimo_dia_btc']))
+
+
 if __name__ == '__main__':
     test_nombres()
     test_cartera()
     test_calcular()
+    test_dia_incompleto()
