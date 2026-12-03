@@ -61,8 +61,13 @@ def test_calcular():
     sem = {a_servidor(s): float(np.log(d['close'].iloc[-1] / d['close'].iloc[-8])) for s, d in dd.items()}
     assert np.mean([sem[m] for m, x in w.items() if x > 0]) > np.mean([sem[m] for m, x in w.items() if x < 0])
     # al día siguiente, con la cartera anterior, la banda mantiene casi todo
-    r2 = calcular({s: d.copy() for s, d in dd.items()}, r, hoy, operables=oper)
+    ayer = dict(r, fecha=str(idx[-2].date()))
+    r2 = calcular({s: d.copy() for s, d in dd.items()}, ayer, hoy, operables=oper)
     assert r2['cartera'] == w and r2['anterior'] == w
+    # misma fecha repetida (reserva o a mano): la cartera previa es la de antes de esa señal, no la suya
+    otra = {m: (-x) for m, x in w.items()}
+    r3 = calcular({s: d.copy() for s, d in dd.items()}, dict(r, anterior=otra), hoy, operables=oper)
+    assert r3['anterior'] == otra and r3['fecha'] == r['fecha']
     t3 = top_por_volumen(dd, idx[-40], 3)
     assert len(t3) == 3 and set(t3) <= {'BTCUSDT', '1000PEPEUSDT', 'C00USDT', 'C01USDT', 'C02USDT'}, t3
     print('OK    test_calcular  (compradas %s; vendidas %s)' % (sorted(m for m, x in w.items() if x > 0), sorted(m for m, x in w.items() if x < 0)))
@@ -85,11 +90,20 @@ def test_dia_incompleto():
     dd2, _ = _dd()
     r2 = calcular({s: d.copy() for s, d in dd2.items()}, None, hoy, operables=oper)
     assert r2['fecha'] == r2['ultimo_dia_btc'] == str(idx[-1].date())
-    # sin ningún día con 10 operables en los 4 últimos: se queda con el de BTC (y saldrá el aviso de cartera vacía)
+    # sin ningún día con 10 operables en los 3 últimos: se queda con el de BTC (y saldrá el aviso de cartera vacía)
     from lab.universo import pertenencia
-    m, _ = pertenencia(dd2, 20)
-    x, n = dia_completo(m, dd2['BTCUSDT'].index, idx[-1], {'BTC'})
+    _, om = pertenencia(dd2, 20)
+    x, n = dia_completo(dd2, om, dd2['BTCUSDT'].index, idx[-1], {'BTC'})
     assert x == idx[-1] and n is None
+    # día publicado a medias (15 de 18 operables): se prefiere el día anterior, completo
+    dd3, _ = _dd()
+    for s in list(dd3)[2:5]:
+        dd3[s].loc[idx[-1], ['open', 'high', 'low', 'close', 'vol', 'tb']] = np.nan
+    r3 = calcular({s: d.copy() for s, d in dd3.items()}, None, hoy, operables=oper)
+    assert r3['fecha'] == str(idx[-2].date()), r3['fecha']
+    # nunca más vieja que la señal ya publicada
+    r4 = calcular({s: d.copy() for s, d in dd.items()}, dict(r, fecha=str(idx[-1].date())), hoy, operables=oper)
+    assert r4['fecha'] == str(idx[-1].date())
     print('OK    test_dia_incompleto  (usa el %s en vez del %s)' % (r['fecha'], r['ultimo_dia_btc']))
 
 

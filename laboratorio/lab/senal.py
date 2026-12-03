@@ -122,15 +122,23 @@ def cartera_nueva(pred, operables, anterior):
     return w
 
 
-def dia_completo(miembros, dias_btc, d, operables, minimo=2 * K, atras=3):
-    """Binance publica el día de cada moneda por separado: si el último día de BTC todavía no está para al menos
-    `minimo` monedas operables del universo, se usa el día anterior (como mucho `atras` días antes).
-    Devuelve (día, monedas operables con datos ese día); si ningún día llega al mínimo, (d, None) y sigue como antes."""
-    for x in [t for t in dias_btc if t <= d][-(atras + 1):][::-1]:
-        n = sum(1 for s, m in miembros.items() if a_servidor(s) in operables and x in m.index and bool(m.loc[x]))
-        if n >= minimo:
-            return x, n
-    return d, None
+def dia_completo(dd, orden_mes, dias_btc, d, operables, minimo=2 * K, atras=2, no_antes=None):
+    """Binance publica el día de cada moneda por separado. Se usa el día más reciente (de d hacia atrás, como mucho
+    `atras` días) en que ninguna operable del universo de ese mes está pendiente (tenía cierre el día antes y aún no ese
+    día) y al menos `minimo` se pueden predecir (cierre ese día y 60 días antes, como exige preparar_dd). Si ninguno
+    está completo, el más reciente que llegue al mínimo; si ninguno llega, (d, None) y sigue como antes.
+    Nunca baja de `no_antes` (la fecha de la señal ya publicada): no se publica una señal más vieja que la anterior."""
+    reserva = None
+    for x in [t for t in dias_btc if t <= d and (no_antes is None or t >= no_antes)][-(atras + 1):][::-1]:
+        univ = [s for s in orden_mes.get(str(x.tz_localize(None).to_period('M')), []) if a_servidor(s) in operables]
+        c = {s: dd[s]['close'] for s in univ}
+        con = [s for s in univ if pd.notna(c[s].get(x)) and pd.notna(c[s].get(x - pd.Timedelta(days=60)))]
+        pendientes = [s for s in univ if pd.isna(c[s].get(x)) and pd.notna(c[s].get(x - pd.Timedelta(days=1)))]
+        if len(con) >= minimo and not pendientes:
+            return x, len(con)
+        if len(con) >= minimo and reserva is None:
+            reserva = (x, len(con))
+    return reserva or (d, None)
 
 
 def calcular(dd, anterior=None, hoy=None, operables=MONEDAS_SERVIDOR):
@@ -145,7 +153,10 @@ def calcular(dd, anterior=None, hoy=None, operables=MONEDAS_SERVIDOR):
         d = btc.index[btc.index < hoy][-1]
     miembros, orden_mes = pertenencia(dd, TOP)
     d_btc = d
-    d, n_dia = dia_completo(miembros, btc.index, d, set(operables))
+    no_antes = pd.Timestamp((anterior or {}).get('fecha'), tz='UTC') if (anterior or {}).get('fecha') else None
+    d, n_dia = dia_completo(dd, orden_mes, btc.index, d, set(operables), no_antes=no_antes)
+    # si se repite la fecha de la señal publicada (reserva o ejecución a mano), la cartera previa es la de antes de esa
+    previa = (anterior or {}).get('anterior') if (anterior or {}).get('fecha') == str(d.date()) else (anterior or {}).get('cartera')
     fin = d
     mes = d.tz_localize(None).to_period('M')
     hoy_miembros = sorted(s for s, m in miembros.items() if d in m.index and m.loc[d])
@@ -160,7 +171,7 @@ def calcular(dd, anterior=None, hoy=None, operables=MONEDAS_SERVIDOR):
     if not hoy_x.any():
         raise SystemExit('Sin monedas del universo el %s' % d.date())
     pred = pd.Series(modelo.predict(Xn[hoy_x]), index=df.index[hoy_x].get_level_values(1))
-    w = cartera_nueva(pred, set(operables), (anterior or {}).get('cartera'))
+    w = cartera_nueva(pred, set(operables), previa)
     orden = pred.sort_values(ascending=False)
     return {
         'version': 1,
@@ -175,7 +186,7 @@ def calcular(dd, anterior=None, hoy=None, operables=MONEDAS_SERVIDOR):
         'dias_de_entrenamiento': int(pd.Index(dias[entreno]).nunique()), 'filas_de_entrenamiento': int(entreno.sum()),
         'ranking': [{'simbolo': s, 'moneda': a_servidor(s), 'operable': a_servidor(s) in set(operables), 'puntuacion': round(float(v), 5)} for s, v in orden.items()],
         'cartera': w,
-        'anterior': (anterior or {}).get('cartera'),
+        'anterior': previa,
         'fuera_no_cripto': len(fuera),
         'aviso': 'Investigación en papel. En la prueba de 2022 a 2026: +21 % al año de media con caídas del 37 %, y 2026 en negativo. No es una recomendación.',
     }
@@ -226,6 +237,9 @@ def main():
     with open(os.path.join(a.salida, 'senal.json'), 'w') as f:
         json.dump(r, f, ensure_ascii=False, indent=1, default=str)
     print(json.dumps({k: r[k] for k in ('fecha', 'cartera', 'universo_mes', 'segundos')}, ensure_ascii=False))
+    if r['fecha'] != r['ultimo_dia_btc']:
+        print('::warning::Señal con el día %s: el %s de BTC aún no estaba publicado para todas las monedas operables'
+              % (r['fecha'], r['ultimo_dia_btc']))
     if not r['cartera']:
         raise SystemExit('Cartera vacía: revisar')
 
