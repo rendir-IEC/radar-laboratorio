@@ -17,7 +17,7 @@ Elección: 2021-02-01 → 2024-12-01. Examen (no visto): 2024-12-01 → 2026-12-
 
 **Aprueba: no.**
 
-Kelly en el examen: apostar el 5.1 % del dinero cada vez; crece 0.021 % por apuesta; días para duplicar: 9840.0.
+Kelly en el examen: apostar el 5.1 % del dinero cada vez; crece 0.021 % por apuesta; días para duplicar: 9846.0.
 
 Todas las reglas en el examen: 138; ganan de media 11; superan la t exigida 0.
 
@@ -29,4 +29,4 @@ Todas las reglas en el examen: 138; ganan de media 11; superan la t exigida 0.
 | Sigue el de 30 días, en Ethereum, ×10 | 1.49 % | 3.61 % | 9.8 % | 8.2 % | 0.21 |
 | Sigue el de 7 días, en la moneda más extrema, ×10 | 0.27 % | -6.55 % | 26.7 % | 31.9 % | -1.16 |
 | Sigue el de 30 días, en la moneda más extrema, ×10 | 0.09 % | -6.33 % | 25.7 % | 31.7 % | -2.0 |
-| Siempre compra en Bitcoin, ×10 | -0.16 % | -4.2 % | 1.2 % | 5.1 % | -1.13 |
+| Siempre compra en Bitcoin, ×10 | -0.16 % | -4.19 % | 1.2 % | 5.1 % | -1.13 |
