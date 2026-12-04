@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-03T15:06:11Z",
+ "generado": "2026-12-04T07:26:52Z",
  "fecha": "2026-12-02",
  "valida_hasta": "2026-12-05",
  "modelo": "LightGBM, 101 indicadores (Alpha158 de Qlib + funding, compras agresivas y beta con BTC)",
@@ -164,22 +164,21 @@
   "kPEPE": -0.1
  },
  "anterior": {
-  "ADA": 0.1,
-  "ETH": 0.1,
-  "BTC": 0.1,
   "BNB": 0.1,
+  "ADA": 0.1,
+  "BTC": 0.1,
+  "ETH": 0.1,
   "ENA": 0.1,
-  "ZEC": -0.1,
-  "kPEPE": -0.1,
-  "NEAR": -0.1,
   "UNI": -0.1,
-  "WLD": -0.1
+  "ZEC": -0.1,
+  "NEAR": -0.1,
+  "kPEPE": -0.1
  },
  "fuera_no_cripto": 189,
  "aviso": "Investigación en papel. En la prueba de 2022 a 2026: +21 % al año de media con caídas del 37 %, y 2026 en negativo. No es una recomendación.",
  "registro": {
   "simbolos": 930,
-  "listado_s": 6.8,
+  "listado_s": 7.1,
   "descargas_pendientes": 82,
   "descargas": {
    "0": 82
@@ -187,9 +186,9 @@
   "descarga_s": 120.0,
   "ultimo_mes": "2026-11",
   "diarios": {
-   "pedidos": 13,
+   "pedidos": 30,
    "estados": {
-    "200": 13
+    "404": 30
    }
   },
   "funding_hyperliquid": [
@@ -217,5 +216,5 @@
    "kPEPE"
   ]
  },
- "segundos": 787.5
+ "segundos": 709.5
 }
