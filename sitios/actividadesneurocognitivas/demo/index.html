@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Demo: estimulación a medida para centros | Actividades Neurocognitivas</title>
+<title>Demo: plataforma de estimulación cognitiva personalizada | Actividades Neurocognitivas</title>
 <meta name="description" content="Demostración con datos inventados: estimulación cognitiva hecha con la historia de vida de cada persona, adaptada a su enfermedad y medida frente a ella misma.">
 <meta name="theme-color" content="#3d2466">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -260,7 +260,7 @@ details.creditos{margin-top:10px;font-size:13px;color:var(--soft)}details.credit
 <body>
 <header class="top">
   <div class="in">
-    <a class="logo" href="#/personas"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="3" width="20" height="25" rx="3" fill="#fff"/><path d="M9 10h10M9 15h10M9 20h6" stroke="#3d2466" stroke-width="2.2" stroke-linecap="round"/><path d="M20 26l7-12 2.5 1.4-7 12-3 1z" fill="#f2c230"/></svg><span class="wordmark">Actividades Neurocognitivas</span><span class="linea">Estimulación a medida</span> <span class="tag">DEMO</span></a>
+    <a class="logo" href="#/personas"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="3" width="20" height="25" rx="3" fill="#fff"/><path d="M9 10h10M9 15h10M9 20h6" stroke="#3d2466" stroke-width="2.2" stroke-linecap="round"/><path d="M20 26l7-12 2.5 1.4-7 12-3 1z" fill="#f2c230"/></svg><span class="wordmark">Actividades Neurocognitivas</span><span class="linea">Estimulación personalizada</span> <span class="tag">DEMO</span></a>
     <nav class="nav" id="nav">
       <a href="#/personas" data-r="personas">Personas</a>
       <a href="#/biblioteca" data-r="biblioteca">Actividades</a>
@@ -271,7 +271,7 @@ details.creditos{margin-top:10px;font-size:13px;color:var(--soft)}details.credit
 </header>
 <div class="aviso">Demostración con personas y datos inventados. No escribas datos reales: lo que cambies se queda solo en este navegador.</div>
 <main id="app"></main>
-<footer>Actividades Neurocognitivas. Estimulación cognitiva a medida para centros, con el método de medición de RENDIR. Material de estimulación cognitiva: no es un producto sanitario, no diagnostica y no sustituye a los profesionales que atienden a la persona. Demostración sin datos reales.</footer>
+<footer>Actividades Neurocognitivas. Plataforma de estimulación cognitiva personalizada para centros, con el método de medición de RENDIR. Es un producto que ayuda a los profesionales a ajustar la terapia de estimulación cognitiva. No es un producto sanitario, no diagnostica y no sustituye a los profesionales que atienden a la persona. Demostración sin datos reales.</footer>
 
 <script>
 'use strict';
@@ -544,7 +544,7 @@ function vistaInforme(id) {
   if (X.pausas.fins >= 2) equipo.push('Terminó antes en ' + X.pausas.fins + ' sesiones, ' + listaY(X.pausas.finDias.map(plural)) + ': esos días, empezar por lo más ligero.');
   if (props.length) equipo.push('Propuestas de nivel: ' + props.map(ar => ar + ' ' + (X.A[ar].prop > 0 ? 'sube' : 'baja')).join(', ') + '. Decide el profesional.');
   return cab + `<div class="informe">
-  <div class="inf-cab"><div><div class="marca-txt">Actividades Neurocognitivas <span>Estimulación a medida</span></div><h1>Informe de ${esc(p.nombre)}</h1>
+  <div class="inf-cab"><div><div class="marca-txt">Actividades Neurocognitivas <span>Estimulación personalizada</span></div><h1>Informe de ${esc(p.nombre)}</h1>
     <p class="sub">${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}. ${X.h.length} sesiones en ${X.ns} semanas, del ${desde} al ${hasta}. ${esc(NIVEL_TXT[nivel(p)].split(':')[0])}.</p></div>
     <div class="fila no-print">${botonImprimir('Imprimir el informe', 'o')}<a class="btn o" href="#/registro/${p.id}">Ver el registro</a></div></div>
   <p class="aviso-inf">Se compara con ${misma}, no con otras personas. Es un registro de la estimulación para ajustar las sesiones: no es una valoración clínica ni un diagnóstico, y se comenta con su equipo.</p>
@@ -2111,7 +2111,7 @@ function vistaPapel(id) {
 }
 
 function vistaComo() {
-  return `<h1>Estimulación a medida, con datos</h1><p class="sub">Para centros que atienden enfermedades neurodegenerativas.</p>
+  return `<h1>Estimulación personalizada, con datos</h1><p class="sub">Para centros que atienden enfermedades neurodegenerativas.</p>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
     <div class="card"><h2>1. Su vida</h2><p>La familia o el centro rellena su historia: barrio, mercado, oficio, familia, su semana, una receta, fotos y su camino al centro. De ahí sale cada sesión, con fotos reales y cosas de su día a día.</p></div>
     <div class="card"><h2>2. Ocho funciones</h2><p>Orientación, atención, memoria, funciones ejecutivas, lenguaje, visoespacial, cálculo y vida diaria: ${CATALOGO.length} actividades, cada una con cuatro niveles. Cada sesión toca las ocho.</p></div>
@@ -2128,7 +2128,7 @@ function vistaComo() {
       <li><b>Esclerosis múltiple:</b> velocidad y memoria de trabajo (el código, las luces, los números); a mitad de sesión se le recuerda que puede hacer una pausa.</li>
       <li><b>ELA:</b> todo se contesta tocando y nada va a contrarreloj; el tiempo de respuesta se lee como tendencia.</li></ul>
       <p style="margin-top:12px"><a class="btn o s" href="#/biblioteca">Ver las ${CATALOGO.length} actividades</a></p></div>
-    <div class="card"><h2>Lo que no hace</h2><p>No diagnostica, no mide la enfermedad ni su evolución clínica y no es un producto sanitario. Compara a cada persona consigo misma para ajustar la estimulación, y el equipo que la atiende decide.</p>
+    <div class="card"><h2>Qué es y qué no hace</h2><p>Es un producto que ayuda a los profesionales a ajustar la terapia de estimulación cognitiva. No diagnostica, no mide la enfermedad ni su evolución clínica y no es un producto sanitario. Compara a cada persona consigo misma para ajustar la estimulación, y el equipo que la atiende decide.</p>
       <h2 style="margin-top:16px">Datos</h2><p>En esta demo todo es inventado y se queda en tu navegador. En la versión real: servidores en la Unión Europea, consentimiento de la persona o de quien la representa y contrato con cada centro. Cada familia ve solo los datos de su familiar.</p>
       <h2 style="margin-top:16px">Cómo se mide</h2><p>Con el método de medición de RENDIR: cada persona se compara consigo misma y cada dato viene con lo que significa y lo que se puede hacer.</p>
       <p class="muted">Las fotos son reales, de Wikimedia Commons, con licencia libre; los dibujos son propios. En la versión real, la familia puede añadir las suyas.</p>
