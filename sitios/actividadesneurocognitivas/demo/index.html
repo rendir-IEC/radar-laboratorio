@@ -664,7 +664,7 @@ function vistaInforme(id) {
   if (props.length) equipo.push('Propuestas de nivel: ' + props.map(ar => ar + ' ' + (X.A[ar].prop > 0 ? 'sube' : 'baja')).join(', ') + '. Decide el profesional.');
   return cab + `<div class="informe">
   <div class="inf-cab"><div><div class="marca-txt">Actividades Neurocognitivas <span>Estimulación personalizada</span></div><h1>Informe de ${esc(p.nombre)}</h1>
-    <p class="sub">${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}. ${X.h.length} sesiones en ${X.ns} semanas, del ${desde} al ${hasta}. ${esc(NIVEL_TXT[nivel(p)].split(':')[0])}.</p></div>
+    <p class="sub">${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}. ${X.h.length} sesiones en ${X.ns} semanas, del ${desde} al ${hasta}.</p></div>
     <div class="fila no-print">${botonImprimir('Imprimir el informe', 'o')}<a class="btn o" href="#/registro/${p.id}">Ver el registro</a></div></div>
   <p class="aviso-inf">Se compara con ${misma}, no con otras personas. Es un registro de la estimulación para ajustar las sesiones: no es una valoración clínica ni un diagnóstico, y se comenta con su equipo.</p>
   <h2>Lo que sabemos de ${esc(p.nombre)}</h2><div class="claves">${pts.map(([t, d]) => `<div class="clave"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div>
