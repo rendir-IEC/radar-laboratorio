@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Demo: plataforma de estimulación cognitiva personalizada | Actividades Neurocognitivas</title>
+<meta name="claude:search" content="Demostración de una plataforma de estimulación cognitiva con personas inventadas. Se crean sesiones de ejercicios adaptadas a cada enfermedad neurodegenerativa y sus variantes, con preguntas leídas en voz alta y respuesta hablada. Incluye una página con las peculiaridades de cada enfermedad, informes y biblioteca de actividades.">
 <meta name="description" content="Demostración con datos inventados: estimulación cognitiva hecha con la historia de vida de cada persona, adaptada a su enfermedad y medida frente a ella misma.">
 <meta name="theme-color" content="#3d2466">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -82,6 +83,24 @@ th{color:var(--soft);font-weight:500;font-size:13px}
 .op.sel{border-color:var(--vio);background:var(--vio2)}
 .op.ok{border-color:var(--ok);background:var(--okbg)}
 .op.mal{border-color:var(--mal);background:var(--malbg)}
+.msg-previa{border-radius:12px;padding:10px 16px;margin:10px 0;font-size:20px;background:var(--pista);color:#4a3b00}
+/* Pantalla según el perfil de su enfermedad */
+.enf-grande .panel{font-size:26px}.enf-grande .op{min-height:84px;font-size:26px;padding:16px 20px}.enf-grande .celda{min-height:78px;font-size:24px}.enf-grande .grande,.enf-grande .siguiente .btn{min-height:70px;font-size:23px}
+.enf-limpia .panel{border-color:#6b6478;background:#fff}.enf-limpia .op,.enf-limpia .celda{border-color:#4a4458;border-width:3px;background:#fff}.enf-limpia .por{background:#f4f2f7}
+@media(min-width:620px){.enf-fila .ops{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}.enf-fila .ops .op{text-align:center}}
+.vista-izq .panel{border-left:16px solid var(--mal)}
+.acomp{font-weight:700;color:var(--vio)}
+.enf-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:16px}
+.enf-card h2{margin-bottom:2px}.enf-card h3{color:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin:12px 0 4px}.enf-card ul{margin:0;padding-left:20px;font-size:15px}.enf-card li{margin:3px 0}
+.enf-var{border-top:1px dashed var(--line);margin-top:12px;padding-top:8px}.enf-var>b{color:var(--vio)}
+.vz-bar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:-4px 0 12px;padding:8px 12px;background:#fff;border:1.5px solid var(--line);border-radius:12px;font-size:15px}
+.vz-b{display:inline-flex;align-items:center;gap:6px}.vz-b.on{background:var(--vio);color:#fff;border-color:var(--vio);animation:vzlat 1.4s ease-in-out infinite}
+@keyframes vzlat{50%{box-shadow:0 0 0 6px rgba(61,36,102,.18)}}
+.vz-chk{display:flex;align-items:center;gap:5px;color:var(--soft)}.vz-est{color:var(--vio);font-weight:500;flex-basis:100%}.vz-est:empty{display:none}
+.vz-foco{outline:5px solid var(--pen)!important;outline-offset:3px;background:#fff8dc!important}
+.vz-esta{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;min-width:min(90vw,420px);min-height:86px;font-size:30px;font-weight:700;border:0;border-radius:20px;background:var(--pen);color:#1d1a24;box-shadow:0 6px 24px rgba(0,0,0,.25);cursor:pointer}
+@media(prefers-reduced-motion:reduce){.vz-b.on{animation:none}}
+body:has(.vz-esta) #app{padding-bottom:120px}
 .op:disabled{cursor:default}
 .msg{border-radius:12px;padding:10px 16px;margin:10px 0;font-size:20px}
 .msg.ok{background:var(--okbg);color:var(--ok)}
@@ -119,6 +138,9 @@ th{color:var(--soft);font-weight:500;font-size:13px}
 .foto{display:block;width:auto;max-width:100%;max-height:300px;border-radius:14px;margin:10px 0 4px;object-fit:cover}
 .pie{font-size:13px;color:var(--soft)}
 .siguiente{margin-top:20px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.btn.auto-sig{position:relative;overflow:hidden}.btn.auto-sig::after{content:"";position:absolute;left:0;bottom:0;height:6px;width:100%;background:var(--pen);transform-origin:left;animation:autosig var(--dur,3s) linear forwards}
+@keyframes autosig{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.btn.auto-sig::after{animation:none;transform:none}}
 .siguiente .btn{font-size:20px;padding:14px 26px;border-radius:14px}
 .grande{font-size:20px;padding:14px 26px;border-radius:14px}
 .resumen td,.resumen th{font-size:17px}
@@ -264,6 +286,7 @@ details.creditos{margin-top:10px;font-size:13px;color:var(--soft)}details.credit
     <nav class="nav" id="nav">
       <a href="#/personas" data-r="personas">Personas</a>
       <a href="#/biblioteca" data-r="biblioteca">Actividades</a>
+      <a href="#/enfermedades" data-r="enfermedades">Enfermedades</a>
       <a href="#/como" data-r="como">Cómo funciona</a>
       <a href="/centros/">Para centros</a>
     </nav>
@@ -277,7 +300,7 @@ details.creditos{margin-top:10px;font-size:13px;color:var(--soft)}details.credit
 'use strict';
 // ---------------------------------------------------------------- Datos de la demo (todos inventados)
 const DIAG = {alz: 'Alzheimer', park: 'Parkinson', lewy: 'Cuerpos de Lewy', dft: 'Demencia frontotemporal', app: 'Afasia progresiva primaria', vasc: 'Demencia vascular o mixta',
-  hunt: 'Huntington', em: 'Esclerosis múltiple', ela: 'ELA', psp: 'Parálisis supranuclear', sin: 'Aún sin diagnóstico', nada: 'Ninguna enfermedad diagnosticada'};
+  hunt: 'Huntington', em: 'Esclerosis múltiple', ela: 'ELA', psp: 'Parálisis supranuclear y otros parkinsonismos', sin: 'Aún sin diagnóstico', nada: 'Ninguna enfermedad diagnosticada'};
 const FASE = {sindet: 'Sin deterioro cognitivo', muyleve: 'Deterioro cognitivo muy leve', dcl: 'Deterioro cognitivo leve', leve: 'Demencia leve', mod: 'Demencia moderada'};
 const ESTUD = {bas: 'Básicos', sup: 'Medios o superiores'};
 const ESCRIT = {si: 'Escribe sin problema', cuesta: 'Le cuesta escribir', no: 'No puede escribir'};
@@ -324,7 +347,7 @@ const EJEMPLO = [
     receta: {nombre: 'un arroz al horno', pasos: ['Encender el horno', 'Dorar las costillas y la morcilla', 'Sofreír el tomate y el ajo', 'Añadir el arroz y los garbanzos', 'Pasarlo todo a la cazuela de barro', 'Echar el caldo caliente', 'Hornearlo unos veinte minutos']},
     foto: 'paella', fotoTexto: 'La paella de los domingos en casa de sus padres.', dias: [2, 5],
     camino: {destino: 'fisioterapia', calle: 'la calle de Emilio Baró', modo: 'metro', linea: '3', direccion: 'Aeroport', vuelta: 'Rafelbunyol', sube: 'Benimaclet', paradas: ['Facultats', 'Alameda', 'Colón'], aPie1: 6, minutos: 8, aPie2: 5, llegada: '17:00', foto: 'metro-benimaclet', fotoEs: 'sube'}},
-  {id: 'josep', nombre: 'Josep', genero: 'm', edad: 67, diag: 'ela', fase: 'dcl', estudios: 'sup', escritura: 'no',
+  {id: 'josep', nombre: 'Josep', genero: 'm', edad: 67, diag: 'ela', fase: 'dcl', estudios: 'sup', escritura: 'no', lectura: 'si', habla: 'cuesta',
     nacimiento: 'Alboraia', ciudad: 'Alboraia', barrio: 'la huerta', oficio: 'ingeniero agrónomo', set: 'campo',
     familia: [{nombre: 'Maria', relacion: 'mujer'}, {nombre: 'Neus', relacion: 'hija'}, {nombre: 'Vicent', relacion: 'amigo'}],
     aficiones: ['la pilota valenciana', 'la huerta', 'el fútbol'], comidas: ['horchata con fartons', 'all i pebre', 'paella'], mercado: 'Mercado de Alboraia',
@@ -333,7 +356,7 @@ const EJEMPLO = [
     foto: 'radio', fotoTexto: 'La radio con la que escuchaba las partidas de pilota.', dias: [3, 6],
     camino: {destino: 'la logopeda', calle: 'la calle Mayor', modo: 'metro', linea: '3', direccion: 'Aeroport', vuelta: 'Rafelbunyol', sube: 'Alboraia Peris Aragó', paradas: ['Alboraia Palmaret', 'Machado', 'Benimaclet'], aPie1: 7, minutos: 8, aPie2: 4, llegada: '11:00', foto: 'metro-benimaclet', fotoEs: 'baja', nota: 'Va con Maria; las estaciones de su trayecto tienen ascensor.'}},
   // Acaba de llegar: de su vida solo se sabe la edad, la ciudad, el diagnóstico y la fase. Sus sesiones usan actividades salvavidas.
-  {id: 'encarna', nombre: 'Encarna', genero: 'f', edad: 81, diag: 'alz', fase: 'leve', estudios: 'bas', escritura: 'si',
+  {id: 'encarna', nombre: 'Encarna', genero: 'f', edad: 81, diag: 'alz', fase: 'leve', estudios: 'bas', escritura: 'si', lectura: 'cuesta', habla: 'si',
     nacimiento: '', ciudad: 'Valencia', barrio: '', oficio: '', set: 'casa', familia: [], aficiones: [], comidas: [], mercado: '', rutina: [], receta: null, foto: '', fotoTexto: '', dias: [2, 5], camino: null},
   // Sin deterioro: entrena con un reto cada día y el nivel se ajusta solo.
   {id: 'vicente', nombre: 'Vicente', genero: 'm', edad: 69, diag: 'nada', fase: 'sindet', estudios: 'bas', escritura: 'si',
@@ -419,7 +442,7 @@ function generarReto(p0) {
   const recientes = new Set((p.retos || []).slice(-6).flatMap(x => x.acts || [])), vistos = vistosRecientes(p);
   const ctx = {hoy: new Date(), conInt: false, turno: (p.retos || []).length, reto: true}, out = [];
   RETO_AREAS.forEach(([ar, ids]) => {
-    const ok = ids.filter(id => CAT[id] && !(EXCLUYE[p.diag] || []).includes(id)), frescos = ok.filter(id => !recientes.has(id)), id = elige(frescos.length ? frescos : ok, r);
+    const ok = ids.filter(id => CAT[id] && !(id in perfilEnf(p).evita)), frescos = ok.filter(id => !recientes.has(id)), id = elige(frescos.length ? frescos : ok, r);
     let xs, f; for (let t = 0; t < 6; t++) { xs = crear(id, p, LA(ar), rng('reto|' + p.id + '|' + dia + '|' + id + '|' + t), ctx); f = firmaDe(xs); if (!vistos.has(f)) break; }
     xs[0].firma = f; xs.forEach(x => (x.items || []).forEach(it => { delete it.interrumpe; })); out.push(...xs); });
   return out;
@@ -463,7 +486,7 @@ function tablaRetos(p) {
 }
 
 // ---------------------------------------------------------------- Estado (solo en este navegador)
-const CLAVE = 'rendir_demo_centros_v4';
+const CLAVE = 'rendir_demo_centros_v5';
 let ESTADO;
 function cargar() {
   try { const s = localStorage.getItem(CLAVE); if (s) { ESTADO = JSON.parse(s); return; } } catch (e) {}
@@ -492,7 +515,7 @@ const NOTAS = {amparo: {Bien: ['Muy animada: habló de las Fallas y de su taller
     Regular: ['Le costó arrancar; mejor a partir de la lectura.', ''], Cansancio: ['Se cansó en el cálculo; lo terminamos juntas.', 'Le costó más que otros días: había dormido mal.']},
   lucia: {Bien: ['Bien concentrada; pidió más lectura.', 'Hizo la sesión entera con una sola pausa.', '', ''], Regular: ['Le costó la búsqueda de palabras.', ''],
     Cansancio: ['Cansada después de fisioterapia: la segunda parte le costó mucho más.', 'Mucho cansancio: le costó seguir el ritmo.']},
-  josep: {Bien: ['Contestó todo tocando la pantalla, sin ayuda para seleccionar.', 'Le gustó la actividad de la horchata.', '', ''], Regular: ['Más lento que otros días al tocar.', ''],
+  josep: {Bien: ['Contestó casi todo hablando; cuando se cansaba, tocaba la pantalla.', 'Le gustó la actividad de la horchata.', '', ''], Regular: ['Más lento que otros días al tocar.', ''],
     Cansancio: ['Más lento al final: fatiga en el brazo.', 'Neus tocó por él las últimas respuestas.']},
   encarna: {Bien: ['Primera sesión. Le gustaron las preguntas de las Fallas y de las pesetas.', 'Contó que de joven trabajó en un almacén de naranjas: falta apuntarlo en su historia.'], Regular: ['Le costó arrancar; mejor con las fotos de Valencia.'], Cansancio: ['Cansada; hizo la mitad con ayuda.']},
   vicente: {Bien: ['Pidió que las cuentas fueran más difíciles.', 'Muy rápido en el código; la lista le costó más.', 'Hizo el reto del día en casa antes de venir.', ''], Regular: ['Había dormido poco: le costó la cinta.', ''], Cansancio: ['Venía de la petanca; terminó igualmente.']}};
@@ -533,7 +556,7 @@ function historialFalso(p) {
     const rp = rng('pausas-' + p.id + '-' + k), ult = h[h.length - 1]; ult.pausas = [];
     if (p.id === 'amparo' && rp() < .4) ult.pausas.push({tipo: 'corta', min: 24 + Math.floor(rp() * 8)});
     if (p.id === 'lucia') { if (rp() < .8) ult.pausas.push({tipo: 'media', min: 17 + Math.floor(rp() * 6)}); if (animo === 'Cansancio' && rp() < .2) ult.fin = {min: 29 + Math.floor(rp() * 5), hechas: 8 + Math.floor(rp() * 2)}; }
-    if (p.id === 'josep') { ult.pausas.push({tipo: 'corta', min: 14 + Math.floor(rp() * 5)}); if (rp() < .5) ult.pausas.push({tipo: 'corta', min: 30 + Math.floor(rp() * 5)}); }
+    if (p.id === 'josep') { const rv = rng('voz-' + p.id + '-' + k), nv = 26 + Math.floor(rv() * 8); ult.voz = {n: nv, prim: Math.round(nv * Math.max(.6, .93 - dia * .0045 - rv() * .05)), rep: 2 + Math.floor(rv() * 4 + dia * .08), t: +(2.1 + dia * .012 + rv() * .5).toFixed(1)}; ult.pausas.push({tipo: 'corta', min: 14 + Math.floor(rp() * 5)}); if (rp() < .5) ult.pausas.push({tipo: 'corta', min: 30 + Math.floor(rp() * 5)}); }
     ult.duracion = ult.fin ? Math.round(ult.fin.min + 1) : ult.duracion + ult.pausas.reduce((s_, q) => s_ + (q.tipo === 'media' ? 5 : 1), 0);
   }
   return h;
@@ -570,6 +593,8 @@ function analisis(p) {
     ayB: resp(prim) ? Math.round(10 * sumar(prim, x => [x.ayudas, 0])[0] / resp(prim) * 10) / 10 : null, ayA: resp(ult) ? Math.round(10 * sumar(ult, x => [x.ayudas, 0])[0] / resp(ult) * 10) / 10 : null,
     cans: h.filter(x => x.animo === 'Cansancio').length >= 2 ? pcOf(sumar(h.filter(x => x.animo === 'Cansancio'), totalSesion)) : null, noCans: pcOf(sumar(h.filter(x => x.animo !== 'Cansancio'), totalSesion)), nCans: h.filter(x => x.animo === 'Cansancio').length,
     dur: mediana(h.map(x => x.duracion)),
+    voz: (() => { const con = h.filter(x => x.voz && x.voz.n), pr = con.filter(x => prim.includes(x)), ul = con.filter(x => ult.includes(x)), pc = xs => { const s_ = sumar(xs, x => [x.voz.prim, x.voz.n]); return s_[1] ? Math.round(100 * s_[0] / s_[1]) : null; };
+      return {n: con.length, b: pc(pr), a: pc(ul), tB: mediana(pr.map(x => x.voz.t).filter(x => x != null)), tA: mediana(ul.map(x => x.voz.t).filter(x => x != null))}; })(),
     pausas: (() => { const con = h.filter(x => x.pausas && x.pausas.length), fins = h.filter(x => x.fin); return {n: con.length, primera: mediana(con.map(x => x.pausas[0].min)), fins: fins.length, finDias: [...new Set(fins.map(x => DIAS[new Date(x.fecha + 'T12:00:00').getDay()]))]}; })()};
 }
 const sg = s => s == null ? '-' : String(Math.round(s * 10) / 10).replace('.', ',');
@@ -628,11 +653,12 @@ function puntosClave(p, X) {
   } else out.push(['Su mejor momento', 'Casi todas sus sesiones han sido por la ' + (X.nMan >= X.nTar ? 'mañana' : 'tarde') + ': falta probar a otra hora para saberlo.']);
   if (X.nSonda >= 3) { const sube = Math.round(100 * (X.s2 / X.s1 - 1));
     out.push(['Su bloque útil', 'En la misma tarea de toque, al final de la sesión tarda ' + sg(X.s2) + ' s por toque, frente a ' + sg(X.s1) + ' s al principio' + (sube >= 15 ? ' (un ' + sube + ' % más): se cansa' + (p.diag === 'em' ? ' aunque haga una pausa' : '') + (X.pausas.primera ? ', y pide la primera pausa hacia el minuto ' + Math.round(X.pausas.primera) + '.' : '.') : ': mantiene el ritmo hasta el final.')]); }
-  out.push(['Pausas', (X.pausas.n ? 'Pide pausa en ' + X.pausas.n + ' de ' + X.h.length + ' sesiones; la primera, hacia el minuto ' + Math.round(X.pausas.primera) + '.' : 'No ha pedido pausas: aguanta los 45 minutos.') + (X.pausas.fins ? ' Terminó antes en ' + X.pausas.fins + (X.pausas.fins === 1 ? ' sesión' : ' sesiones') + ' (' + listaY(X.pausas.finDias.map(plural)) + ').' : ' Siempre ha terminado la sesión.')]);
+  out.push(['Pausas', (X.pausas.n ? 'Pide pausa en ' + X.pausas.n + ' de ' + X.h.length + ' sesiones; la primera, hacia el minuto ' + Math.round(X.pausas.primera) + '.' : 'No ha pedido pausas: aguanta la sesión entera.') + (X.pausas.fins ? ' Terminó antes en ' + X.pausas.fins + (X.pausas.fins === 1 ? ' sesión' : ' sesiones') + ' (' + listaY(X.pausas.finDias.map(plural)) + ').' : ' Siempre ha terminado la sesión.')]);
   if (X.cInt[1] >= 3 && X.cSin[1] >= 3) { const rs = X.cSin[0] / X.cSin[1], di = rs - X.cInt[0] / X.cInt[1];
     out.push(['Después de una interrupción', 'Calcula bien el cambio justo después de una llamada en ' + X.cInt[0] + ' de ' + X.cInt[1] + ' sesiones; sin llamada, en ' + X.cSin[0] + ' de ' + X.cSin[1] + (di >= .25 ? ': le cuesta volver a lo que estaba haciendo.' : rs < .5 ? ': el cambio le cuesta haya llamada o no.' : ': retoma bien la tarea.')]); }
   if (X.tA != null) out.push(['Velocidad', 'Tarda una mediana de ' + sg(X.tA) + ' s por respuesta (al principio, ' + sg(X.tB) + ' s). Nunca ve un reloj.' + (p.diag === 'ela' ? ' En la ELA este tiempo incluye el movimiento: se mira su tendencia, no la cifra.' : PARKINSONIANOS.includes(p.diag) && p.diag !== 'dft' ? ' Se mira su tendencia, no la cifra.' : '')]);
   if (X.nCal >= 3) out.push(['Cómo cree que le va', X.calMejor > X.nCal / 2 ? 'En ' + X.calMejor + ' de ' + X.nCal + ' sesiones dijo que le había ido mejor de lo que le fue.' : X.calPeor > X.nCal / 2 ? 'En ' + X.calPeor + ' de ' + X.nCal + ' sesiones dijo que le había ido peor de lo que le fue.' : 'Acertó cómo le había ido en ' + X.calIgual + ' de ' + X.nCal + ' sesiones.']);
+  if (X.voz && X.voz.n >= 3 && X.voz.a != null) out.push(['Su voz', 'Contesta hablando en ' + X.voz.n + ' de ' + X.h.length + ' sesiones. La plataforma le entiende a la primera el ' + X.voz.a + ' % de las veces' + (X.voz.b != null ? ' (al principio, ' + X.voz.b + ' %)' : '') + (X.voz.tA != null ? ' y empieza a hablar a los ' + sg(X.voz.tA) + ' s de mediana' : '') + '.' + (X.voz.b != null && X.voz.b - X.voz.a >= 8 ? ' Le entiende algo peor que al principio: conviene comentarlo con su logopeda.' : ' Sin cambios que llamen la atención.') + ' Es un dato para ajustar las sesiones, no una valoración del habla.']);
   if (X.ayA != null) out.push(['Ayudas', sg(X.ayA) + ' ayudas por cada 10 respuestas (al principio, ' + sg(X.ayB) + ').']);
   if (X.cans != null) out.push(['Los días de cansancio', 'Acierta ' + X.cans + ' %, frente a ' + X.noCans + ' % el resto de días (' + X.nCans + ' sesiones con cansancio).']);
   return out;
@@ -664,13 +690,13 @@ function vistaInforme(id) {
   if (props.length) equipo.push('Propuestas de nivel: ' + props.map(ar => ar + ' ' + (X.A[ar].prop > 0 ? 'sube' : 'baja')).join(', ') + '. Decide el profesional.');
   return cab + `<div class="informe">
   <div class="inf-cab"><div><div class="marca-txt">Actividades Neurocognitivas <span>Estimulación personalizada</span></div><h1>Informe de ${esc(p.nombre)}</h1>
-    <p class="sub">${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}. ${X.h.length} sesiones en ${X.ns} semanas, del ${desde} al ${hasta}.</p></div>
+    <p class="sub">${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}. ${X.h.length} sesiones en ${X.ns} semanas, del ${desde} al ${hasta}. ${esc(NIVEL_TXT[nivel(p)].split(':')[0])}.</p></div>
     <div class="fila no-print">${botonImprimir('Imprimir el informe', 'o')}<a class="btn o" href="#/registro/${p.id}">Ver el registro</a></div></div>
   <p class="aviso-inf">Se compara con ${misma}, no con otras personas. Es un registro de la estimulación para ajustar las sesiones: no es una valoración clínica ni un diagnóstico, y se comenta con su equipo.</p>
   <h2>Lo que sabemos de ${esc(p.nombre)}</h2><div class="claves">${pts.map(([t, d]) => `<div class="clave"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('')}</div>
   <h2>Función por función</h2><div class="caps">${caps}</div>
   <h2>Plan para la semana</h2><div class="plan">
-    <div><h3>Sesiones</h3><p>${esc(diasTxt.charAt(0).toUpperCase() + diasTxt.slice(1))}, ${mejorMom}, de 45 minutos${X.pausas.primera ? '; suele pedir la primera pausa hacia el minuto ' + Math.round(X.pausas.primera) : ''}.</p></div>
+    <div><h3>Sesiones</h3><p>${esc(diasTxt.charAt(0).toUpperCase() + diasTxt.slice(1))}, ${mejorMom}${X.pausas.primera ? '; suele pedir la primera pausa hacia el minuto ' + Math.round(X.pausas.primera) : ''}.</p></div>
     <div><h3>En casa</h3><ul class="lista">${peores.map(ar => `<li>${esc(textoArea(p, ar, X.A[ar].ahora)[1])}</li>`).join('')}<li>${esc(textoArea(p, X.orden[0], X.A[X.orden[0]].ahora)[1])}</li></ul></div>
     <div><h3>Para el equipo</h3>${equipo.length ? `<ul class="lista">${equipo.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p>Sin avisos: seguir igual y volver a mirar en dos semanas.</p>'}</div></div>
   <p class="muted" style="margin-top:18px">Datos de demostración, inventados. Medición con el método de RENDIR.</p></div>`;
@@ -695,7 +721,7 @@ function resumenSesion(p) {
   AREAS.forEach(ar => { const ts = res.filter(x => x.area === ar && x.tipo === 'p' && x.t != null).map(x => x.t); if (ts.length) tiempos[ar] = +mediana(ts).toFixed(1); });
   const ts = res.filter(x => x.tipo === 'p' && x.t != null).map(x => x.t), cb = res.find(x => x.cambio);
   return {fecha: hoyISO(), hora: new Date(S.inicio).getHours(), duracion: Math.max(1, Math.round((Date.now() - S.inicio) / 60000)), animo: {bien: 'Bien', regular: 'Regular', mal: 'Cansancio'}[S.animo] || 'Bien', nivel: nivel(p, S.animo),
-    areas, ayudas: ay, sonda: S.sondas && S.sondas.length === 2 ? [S.sondas[0].t, S.sondas[1].t] : null, cambio: cb ? {int: !!cb.trasInt, ok: cb.ok} : null, tMed: ts.length ? +mediana(ts).toFixed(1) : null, tiempos, calib: S.calib, pausas: (S.pausas || []).map(q => ({tipo: q.tipo, min: q.min, act: q.act})), fin: S.terminada || null};
+    areas, ayudas: ay, sonda: S.sondas && S.sondas.length === 2 ? [S.sondas[0].t, S.sondas[1].t] : null, cambio: cb ? {int: !!cb.trasInt, ok: cb.ok} : null, tMed: ts.length ? +mediana(ts).toFixed(1) : null, tiempos, calib: S.calib, pausas: (S.pausas || []).map(q => ({tipo: q.tipo, min: q.min, act: q.act})), fin: S.terminada || null, mas: S.masPedidas || 0, voz: vozResumen()};
 }
 function vistaCalibracion(p) {
   return `<div class="panel"><div class="area">Para terminar</div><h2>¿Cómo crees que te ha ido hoy?</h2>
@@ -704,7 +730,7 @@ function vistaCalibracion(p) {
 }
 function vistaFinSesion(p) {
   S.resumen = resumenSesion(p); const R = S.resumen, tot = totalSesion(R);
-  return `<div class="panel"><h2>Sesión terminada. ¡Muy bien, ${esc(p.nombre)}!</h2><p>Has hecho ${S.terminada ? S.terminada.hechas : S.acts.filter(x => x.tipo !== 'descanso' && x.tipo !== 'aviso' && !x.sonda).length} actividades en ${R.duracion} ${R.duracion === 1 ? 'minuto' : 'minutos'}.</p>
+  return `<div class="panel"><h2>Sesión terminada. ¡Muy bien, ${esc(p.nombre)}!</h2><p>Has hecho ${S.terminada ? S.terminada.hechas : S.acts.filter(x => x.tipo !== 'descanso' && x.tipo !== 'aviso' && x.tipo !== 'seguir' && !x.sonda).length} actividades en ${R.duracion} ${R.duracion === 1 ? 'minuto' : 'minutos'}.</p>
     <div class="tabla"><table class="resumen"><thead><tr><th>Área</th><th>Sin ayuda</th></tr></thead><tbody>${Object.entries(R.areas).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v[0]} de ${v[1]}</td></tr>`).join('')}</tbody></table></div>
     <p class="muted" style="margin:12px 0 0">Funciones trabajadas hoy:</p><div class="funciones">${[...new Set(S.acts.filter(x => x.funcion).map(x => x.area + ': ' + x.funcion.toLowerCase()))].map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>
     <div class="claves" style="margin-top:12px">
@@ -713,6 +739,7 @@ function vistaFinSesion(p) {
       ${R.cambio ? `<div class="clave"><b>El cambio${R.cambio.int ? ', tras una llamada' : ', sin llamada'}</b><span>${R.cambio.ok ? 'Lo calculó bien a la primera.' : 'Necesitó ayuda.'} Las llamadas van una sesión sí y otra no, para poder comparar.</span></div>` : ''}
       <div class="clave"><b>Pausas</b><span>${(S.pausas || []).length ? S.pausas.map(q => (q.tipo === 'corta' ? 'Corta' : 'Media') + ' en el minuto ' + Math.round(q.min)).join('; ') + '.' : 'No ha pedido ninguna.'}${S.terminada ? ' Terminó antes, en el minuto ' + Math.round(S.terminada.min) + '.' : ''}</span></div>
       <div class="clave"><b>Dijo que le había ido</b><span>${esc(R.calib || '-')}.${tot[1] ? ' Con lo que ha hecho, sería "' + CALIB[catDe(pcOf(tot))] + '".' : ''}</span></div>
+      ${R.voz ? `<div class="clave"><b>Respuestas por voz</b><span>${R.voz.n}; entendidas a la primera, ${R.voz.prim}${R.voz.rep ? '; tuvo que repetir ' + R.voz.rep + (R.voz.rep === 1 ? ' vez' : ' veces') : ''}.${R.voz.t != null ? ' Empieza a hablar a los ' + sg(R.voz.t) + ' s, de mediana.' : ''}</span></div>` : ''}
       ${R.tMed != null ? `<div class="clave"><b>Tiempo por respuesta</b><span>Mediana de ${sg(R.tMed)} s. No ha visto ningún reloj.</span></div>` : ''}</div>
     <p class="muted" style="margin-top:10px">Esto es un registro de la sesión, no una valoración clínica.</p>
     ${previaAjuste(p, R.areas)}${preguntaVida(p)}
@@ -727,7 +754,7 @@ const PARKINSONIANOS = ['park', 'lewy', 'psp', 'hunt', 'vasc', 'dft', 'em'];
 const LMAX = 5;
 function nivel(p, animo) {
   let L = ({mod: 0, leve: 1, dcl: 2, muyleve: 3, sindet: 4}[p.fase] ?? 1) + (p.estudios === 'sup' ? 1 : 0);
-  if (['hunt', 'psp'].includes(p.diag)) L--;
+  L += perfilEnf(p).nivel || 0;
   if (animo === 'mal') L--;
   return Math.max(0, Math.min(LMAX, L));
 }
@@ -743,20 +770,13 @@ const NIVEL_TXT = [
   'Nivel 5 de 6, de reto: para quien no tiene deterioro o lo tiene muy leve. Sobre el nivel 4, cinco opciones donde se puede, listas de 12, más luces y números al revés más largos, más estímulos en la cinta y en el código, más cartas que cambian de regla y cuentas de más pasos.',
   'Nivel 6 de 6, de reto: lo más exigente: listas de 14, las secuencias más largas al revés, la cinta más rápida, más palabras y dibujos que buscar a la vez, y sin pista previa: si falla, ve la respuesta.'];
 function adaptaciones(p) {
-  const L = {alz: ['Más peso en memoria y orientación: el calendario, su historia, fotos de su vida y una señal que recordar durante la sesión.', 'Si se equivoca, primero una pista y después la respuesta: no se queda con el error.'],
-    park: ['Más peso en funciones ejecutivas y visoespaciales (alternar números y letras, planificar recados, cambiar de regla, girar figuras, poner las agujas del reloj), que es lo que más cuesta en el Parkinson.', 'Nada cronometrado a la vista; en la tarea con ritmo, el ritmo es lento. Todo se contesta tocando, sin escribir.'],
-    lewy: ['Pantallas limpias: no salen sombras ni dibujos casi iguales, que pueden confundir.', 'Al empezar pregunta cómo es el día: si es malo, baja un nivel y hay menos actividades en los 45 minutos.', 'Más peso en atención, que es lo que más fluctúa.'],
-    dft: ['Más peso en frenar la respuesta automática: el color y la palabra, tocar solo cuando toca.', 'Antes de comprobar, unos segundos para pensar.', 'Situaciones de trato con los demás en las que ninguna opción es absurda: hay que elegir la más adecuada.'],
-    app: ['Más peso en lenguaje: nombrar dibujos, entender órdenes, categorías y refranes.', 'Siempre elige entre opciones, con la primera letra como pista.'],
-    vasc: ['Instrucciones cortas, una cosa cada vez.', 'Más peso en funciones ejecutivas y en velocidad: alternar, planificar, el código.'],
-    hunt: ['Un nivel por debajo del que le tocaría y menos actividades en los 45 minutos.', 'Más peso en funciones ejecutivas (cambiar de regla, alternar); ritmo lento en las tareas con ritmo.'],
-    em: ['Hacia la mitad de la sesión, la pantalla le recuerda que puede hacer una pausa; la decide ella.', 'Al empezar pregunta por el cansancio: si es mucho, baja un nivel y hay menos actividades.', 'Más peso en velocidad y memoria de trabajo (el código, las luces, los números de teléfono), lo que más suele costar.'],
-    ela: ['Se contesta tocando la pantalla; quien acompaña puede tocar por la persona.', 'Nada de escribir ni de arrastrar, y nada a contrarreloj.', 'Más peso en lenguaje y en funciones ejecutivas, que pueden afectarse en la ELA.'],
-    psp: ['Un nivel por debajo del que le tocaría, pocas cosas en cada pantalla y botones grandes.', 'Más peso en funciones ejecutivas.'],
-    sin: [esReto(p) ? 'Entrenamiento con reto en las ocho funciones.' : 'Mantenimiento con algo de reto en las ocho funciones.'],
-    nada: ['Entrenamiento para mantenerse en forma, con reto en las ocho funciones.']}[p.diag] || [];
-  const out = L.slice();
-  out.push('Sesiones de 45 minutos. Las pausas las pide la propia persona: corta, de un minuto, o media, de cinco; también puede terminar antes.');
+  const L = haceEnf(perfilEnf(p));
+  if (p.diag === 'sin') L.unshift(esReto(p) ? 'Entrenamiento con reto en las ocho funciones.' : 'Mantenimiento con algo de reto en las ocho funciones.');
+  if (p.vista === 'poca') L.push('Ve poco: letra y botones más grandes, y la voz lee sola cada pregunta.');
+  if (p.vista === 'izq') L.push('No atiende al lado izquierdo: una franja roja a la izquierda de cada pantalla marca por dónde empezar a mirar (técnica de anclaje).');
+  const out = L.slice().concat(vozAdaptaciones(p));
+  out.push('Cuando acierta, pasa sola a la siguiente en unos segundos; si se le enseña la respuesta, espera un poco más para que la vea. No tiene que buscar ningún botón para avanzar.');
+  out.push('Sin tiempo fijo: hace las actividades de hoy y después elige si sigue con más o termina. Las pausas las pide la propia persona: corta, de un minuto, o media, de cinco; también puede terminar antes.');
   out.push('Cada sesión toca las ocho funciones, con dos actividades de su vida diaria: ' + (p.camino ? 'su camino al centro, un mensaje de su familia, su pastillero, el tique de su mercado o su ciudad.' : 'un mensaje en el móvil, su pastillero, el tique del mercado o su ciudad.'));
   out.push(NIVEL_TXT[nivel(p)]);
   out.push('El nivel sale de la fase y sube uno con estudios medios o superiores. Un mal día baja uno.' + (esReto(p) ? ' Con deterioro muy leve o sin deterioro, niveles 5 y 6, de reto.' : ''));
@@ -1477,6 +1497,9 @@ function crear(id, p, L, r, ctx) {
   const c = CAT[id], X = Math.max(0, L - 3), antes = RETO; RETO = X;
   let xs; try { xs = c.gen(p, Math.min(3, L), r, ctx); } finally { RETO = antes; }
   xs = Array.isArray(xs) ? xs : [xs];
+  // Como mucho las opciones que permite su perfil (fase moderada, atrofia cortical posterior): se queda la buena y las primeras de las demás
+  const mx = perfilEnf(p).maxOps;
+  if (mx) xs.forEach(x => (x.items || []).forEach(it => { if (Array.isArray(it.ops) && it.ops.length > mx && !it.opsHtml && it.ops.includes(it.c)) { let otras = mx - 1; it.ops = it.ops.filter(o => o === it.c || otras-- > 0); } }));
   xs.forEach((x, i) => { if (i === 0) { x.clave = id; x.funcion = c.funcion; x.area = c.area; }
     if (X) { x.reto = X; if (X === 2) x.sinPista = true; if (i === 0 && x.por) x.por += ' Nivel de reto: más carga que en el nivel 4' + (X === 2 ? ' y, si falla, ve la respuesta sin pista previa.' : ' y cinco opciones donde se puede.'); } });
   return xs;
@@ -1530,6 +1553,203 @@ const EXTRAS = {alz: ['foto', 'prosp', 'ciudad', 'nombrar', 'mensaje', 'lista'],
   vasc: ['codigo', 'recados', 'pastillero', 'numletras'], hunt: ['clasificar', 'numletras'], dft: ['stroop', 'cinta'], app: ['nombrar', 'mensaje', 'ordenes', 'categorias'], em: ['codigo', 'telefono', 'luces'], ela: ['nombrar', 'recados', 'categorias'], sin: []};
 const EXCLUYE = {lewy: ['diferencias', 'sombras'], ela: ['cinta']};
 const POR_DIAG = {social: ['dft'], orient: ['alz'], foto: ['alz']};
+
+// ---------------------------------------------------------------- Perfil de cada enfermedad (y de cada variante)
+// Una sola tabla manda en todo: qué funciones pesan más, qué actividades no salen y por qué, el nivel, cuántas opciones,
+// cómo se tratan los errores, cuánto se espera, cómo es la pantalla, qué se pregunta al llegar y cómo es la voz.
+// Las variantes heredan de su enfermedad y cambian solo lo que es distinto.
+const VARIANTES = {
+  alz: {tipica: 'Típica, empieza por la memoria', acp: 'Atrofia cortical posterior (empieza por la vista)', frontal: 'Frontal o disejecutiva'},
+  dft: {conductual: 'Variante conductual', ela: 'Con ELA (ELA-DFT)'},
+  app: {log: 'Logopénica', nf: 'No fluente o agramatical', sem: 'Semántica'},
+  vasc: {sub: 'Subcortical, de pequeño vaso', cort: 'Cortical, por infartos', mixta: 'Mixta, con Alzheimer'},
+  em: {rr: 'Remitente-recurrente', prog: 'Progresiva'},
+  ela: {esp: 'De inicio espinal (brazos y piernas)', bul: 'De inicio bulbar (habla y tragar)', dft: 'Con demencia frontotemporal'},
+  psp: {psp: 'Parálisis supranuclear progresiva', dcb: 'Degeneración corticobasal', ams: 'Atrofia multisistémica'},
+  sin: {amn: 'Fallos de memoria (amnésico)', noamn: 'Otros fallos, con la memoria bien (no amnésico)'}};
+const VISTA = {bien: 'Ve bien', poca: 'Ve poco', izq: 'No atiende al lado izquierdo (heminegligencia)'};
+const CHECK = (q, ops, por, acomp) => ({q, ops, por, acomp});
+const ENF = {
+  alz: {
+    cuesta: ['Aprender y retener lo nuevo: lo olvida en minutos aunque lo haya entendido, y las pistas ayudan poco (fallo de consolidación).', 'La orientación en el tiempo, y más tarde en el espacio.', 'Encontrar palabras y nombres (anomia).', 'El dinero, la medicación y las citas: de lo primero que se pierde en la vida diaria.', 'Más adelante, lo visoespacial, las funciones ejecutivas y las praxias.'],
+    conserva: ['Los recuerdos antiguos y de su vida.', 'Lo aprendido con la práctica: hábitos y rutinas.', 'Leer en voz alta, la música y lo emocional.', 'El trato social, que a menudo tapa el deterioro.'],
+    foco: ['Memoria', 'Orientación', 'Vida diaria', 'Lenguaje'], extras: ['foto', 'prosp', 'ciudad', 'nombrar', 'mensaje', 'lista'], fijo: {orient: 'orient'}, lento: true,
+    hace: ['Orientación en cada sesión, con el calendario y su propia semana.', 'La historia se pregunta al momento y otra vez al final: recuperar lo mismo varias veces ayuda a fijarlo.', 'Recuerdos, fotos y cosas de su tiempo: se apoya en lo que conserva.'],
+    cuidado: ['Suele creer que le va mejor de lo que le va (anosognosia): su valoración no basta, se mira con sus datos.', 'Al caer la tarde puede estar más confusa: mejor por la mañana.', 'Sin "eso ya te lo he dicho": la respuesta se da con naturalidad.']},
+  'alz.acp': {
+    cuesta: ['Ver y reconocer objetos, letras y caras aunque los ojos estén bien.', 'Ver varias cosas a la vez (simultagnosia): en una pantalla llena se pierde.', 'Situarse en el espacio, calcular por escrito, escribir y vestirse.', 'La memoria y el lenguaje aguantan mejor al principio.'],
+    conserva: ['La memoria de lo que oye, el lenguaje y el razonamiento.', 'La conciencia de lo que le pasa: por eso hay más ansiedad.'],
+    foco: ['Memoria', 'Lenguaje', 'Funciones ejecutivas', 'Orientación'], extras: ['lista', 'telefono', 'palabras', 'categorias', 'epoca'], fijo: {}, maxOps: 3, pantalla: ['limpia', 'grande'], voz: {leerSiempre: true, porque: 'La voz lee sola cada pregunta: la pantalla le cuesta y el oído no.'},
+    evita: {tachar: 'buscar entre muchos dibujos', diferencias: 'comparar dos dibujos llenos de cosas', sombras: 'siluetas y dibujos superpuestos', busca: 'buscar palabras en una rejilla', copia: 'copiar dibujos', giro: 'figuras giradas', camino: 'leer un mapa', codigo: 'traducir dibujos deprisa'},
+    propio: true, hace: ['La voz lee sola cada pregunta: el oído es su vía buena.', 'Se apoya en lo que conserva: la memoria de lo que oye, el lenguaje y el razonamiento.'],
+    cuidado: ['A menudo pasa antes por el oculista: "no ve", y no es de los ojos.', 'Se da cuenta de sus fallos: no medirle con tareas visuales y cuidar la frustración.']},
+  'alz.frontal': {
+    cuesta: ['Planificar, cambiar de regla y frenar la respuesta desde el principio.', 'Cambios de conducta (apatía o desinhibición), parecidos a la frontotemporal pero con más fallos de memoria.', 'La memoria de lo nuevo, como en la típica.'],
+    foco: ['Funciones ejecutivas', 'Memoria', 'Vida diaria', 'Orientación'], extras: ['stroop', 'clasificar', 'recados', 'numletras'], pensar: 2,
+    hace: ['Reglas claras y una cosa cada vez.']},
+  park: {
+    cuesta: ['Las funciones ejecutivas: planificar, cambiar de tarea, memoria de trabajo.', 'La lentitud al pensar (bradifrenia), no solo al moverse.', 'Lo visoespacial y visoperceptivo: distancias, ángulos, figuras.', 'Sacar un recuerdo a demanda; si se le dan opciones, lo reconoce.', 'La fluidez verbal, la voz baja (hipofonía) y la letra pequeña (micrografía).'],
+    conserva: ['Reconocer entre opciones, el lenguaje y la orientación durante años.', 'El razonamiento, si se le da tiempo.'],
+    foco: ['Funciones ejecutivas', 'Visoespacial', 'Atención', 'Memoria'], extras: ['numletras', 'recados', 'pastillero', 'giro', 'clasificar', 'ponHora'], toque: 350, pantalla: ['grande'],
+    check: p => CHECK('¿Cómo te mueves hoy?', ['Bien', 'Regular', a(p, 'Bloqueada', 'Bloqueado')], 'Mejor en las horas buenas de la medicación (on). En off baja un nivel y hay menos actividades.'),
+    hace: ['Nada cronometrado a la vista; en la tarea con ritmo, el ritmo es lento.', 'Todo se contesta tocando o hablando, sin escribir ni arrastrar.', 'La memoria se pregunta con opciones: es como mejor recupera.'],
+    cuidado: ['Fluctuaciones on y off: el mismo día rinde muy distinto. Apuntar la hora de la última toma.', 'La apatía y la depresión son frecuentes y bajan el rendimiento: no confundirlas con deterioro.', 'Si aparecen alucinaciones o confusión nueva, al neurólogo: puede ser la medicación.']},
+  lewy: {
+    cuesta: ['La atención y el estado de alerta fluctúan: de una hora o un día a otro parece otra persona.', 'La percepción visual y lo visoespacial, desde muy pronto.', 'Las funciones ejecutivas y la lentitud.', 'Alucinaciones visuales bien formadas (personas, animales) y malas interpretaciones de lo que ve.', 'Parkinsonismo, sueño agitado (trastorno de conducta del sueño REM) y somnolencia de día.'],
+    conserva: ['La memoria aguanta mejor que en el Alzheimer al principio, sobre todo con opciones.', 'El lenguaje.'],
+    foco: ['Atención', 'Funciones ejecutivas', 'Visoespacial', 'Memoria'], extras: ['busca', 'codigo', 'copia', 'cinta'], toque: 300, pantalla: ['limpia'],
+    evita: {diferencias: 'dibujos casi iguales que confunden', tachar: 'buscar entre dibujos que se parecen', sombras: 'siluetas y figuras ambiguas que pueden dar malas interpretaciones'},
+    check: () => CHECK('¿Cómo es hoy el día?', ['Bueno', 'Regular', 'Malo'], 'En los días malos baja un nivel y hay menos actividades: los síntomas fluctúan.'),
+    hace: [],
+    cuidado: ['No discutir las alucinaciones ni reírse: tranquilizar y cambiar de actividad.', 'Si está muy somnolienta, sesión corta.', 'Muy sensible a algunos fármacos (antipsicóticos): un empeoramiento brusco, al médico.']},
+  dft: {
+    cuesta: ['La conducta: desinhibición, apatía, menos empatía, conductas repetitivas y cambios con la comida.', 'Frenar la respuesta, planificar y ser flexible.', 'Reconocer emociones y ponerse en el lugar del otro (cognición social).', 'No nota sus propios cambios (anosognosia).'],
+    conserva: ['La memoria y la orientación al principio.', 'Lo visoespacial y el cálculo.'],
+    foco: ['Funciones ejecutivas', 'Vida diaria', 'Atención', 'Lenguaje'], extras: ['stroop', 'cinta'], fijo: {vida: 'social'}, pensar: 3,
+    check: p => CHECK('Para quien acompaña: ¿cómo está hoy?', [a(p, 'Tranquila', 'Tranquilo'), a(p, 'Algo inquieta', 'Algo inquieto'), a(p, 'Muy inquieta o muy apagada', 'Muy inquieto o muy apagado')], 'En la frontotemporal la persona no suele notar sus cambios: contesta quien acompaña.', true),
+    hace: ['Siempre una situación de trato con los demás en la que ninguna opción es absurda: hay que elegir la más adecuada.', 'Reglas claras y una cosa cada vez.'],
+    cuidado: ['Buenos resultados en memoria no quieren decir que esté bien: lo que falla es la conducta y el juicio.', 'Si se engancha repitiendo, cambiar de actividad sin discutir.', 'Cuidado con temas de comida o de dinero que puedan desinhibir.']},
+  'dft.ela': {
+    cuesta: ['Lo de la frontotemporal (conducta, frenar, cognición social) y la debilidad de la ELA.', 'El habla y las manos se van perdiendo, a veces deprisa.'],
+    extras: ['stroop', 'clasificar'], pantalla: ['grande'], evita: {cinta: 'tarea con ritmo, que exige rapidez con las manos'},
+    hace: ['Se contesta tocando o hablando; quien acompaña puede tocar por la persona.'],
+    cuidado: ['Revisar cada mes cómo contesta: lo que hoy sirve puede no servir en dos meses.']},
+  app: {
+    cuesta: ['Encontrar palabras: pausas largas buscándolas.', 'Repetir frases largas y retener lo que oye (memoria de trabajo verbal).', 'Errores de sonidos en las palabras (parafasias fonológicas).'],
+    conserva: ['La gramática y el significado de las palabras.', 'Entender palabras sueltas.'],
+    foco: ['Lenguaje', 'Memoria', 'Funciones ejecutivas', 'Vida diaria'], extras: ['nombrar', 'mensaje', 'ordenes', 'categorias'], lento: true, voz: {inicio: true},
+    hace: ['Siempre elige entre opciones, con la primera letra como pista.'],
+    cuidado: []},
+  'app.log': {cuidado: ['La logopénica suele deberse al Alzheimer: con el tiempo aparecen fallos de memoria.', 'Frases cortas: una idea cada vez.']},
+  'app.nf': {
+    cuesta: ['Hablar le cuesta esfuerzo: frases cortas, sin palabras de enlace (agramatismo).', 'Apraxia del habla: errores al articular que cambian de una vez a otra.', 'Entender frases largas o con un orden poco habitual.'],
+    conserva: ['El significado de las palabras sueltas.', 'La memoria y la orientación.'],
+    hace: ['Hablar nunca es obligatorio: siempre puede tocar.'], voz: {tol: .5, espera: 15, inicio: true, porque: 'Se espera más a que hable, vale el principio de la palabra y se acepta aunque no salga bien articulada.'},
+    cuidado: ['Puede acabar en parálisis supranuclear o degeneración corticobasal: vigilar caídas, rigidez o torpeza de una mano.', 'Hablar le agota: lo funcional primero, con su logopeda.']},
+  'app.sem': {
+    cuesta: ['Pierde el significado de las palabras y de los objetos: ve un dedal y no sabe qué es.', 'Nombrar cuesta mucho y la primera letra ayuda poco.', 'Lee las palabras irregulares tal como se escriben (dislexia de superficie).', 'Puede reconocer peor las caras y volverse rígida en sus costumbres.'],
+    conserva: ['Habla con fluidez y buena gramática.', 'La memoria del día a día, la orientación, lo visoespacial y el cálculo.'],
+    foco: ['Lenguaje', 'Memoria', 'Vida diaria', 'Cálculo'], extras: ['nombrar', 'categorias', 'foto', 'epoca'], errores: 'sinError', voz: {tol: .7, inicio: false, porque: 'Habla con fluidez, pero puede decir una palabra general ("eso", "la cosa") en lugar de la exacta: siempre puede tocarla.'},
+    evita: {palabras: 'refranes y definiciones, que dependen del significado que está perdiendo'},
+    propio: true, hace: ['Siempre elige entre opciones.', 'Palabras de su propia vida y fotos reales: se mantiene mejor el vocabulario que usa a diario.'],
+    cuidado: ['Practicar palabras que no usa no sirve: mejor las de su casa, su familia y su barrio, cada semana.']},
+  vasc: {
+    cuesta: ['La lentitud al pensar (velocidad de procesamiento): es lo más típico.', 'Las funciones ejecutivas y la atención: planificar, mantenerse, cambiar de tarea.', 'Sacar un recuerdo a demanda; con opciones lo reconoce.', 'Apatía, llanto o risa fáciles, problemas de marcha y de orina.'],
+    conserva: ['El reconocimiento y la memoria con pistas.', 'El lenguaje, salvo que un infarto haya tocado esa zona.'],
+    foco: ['Atención', 'Funciones ejecutivas', 'Memoria', 'Vida diaria'], extras: ['codigo', 'recados', 'pastillero', 'numletras'], lento: true,
+    hace: ['Instrucciones cortas, una cosa cada vez.', 'Sin prisa: se mide su ritmo sin reloj a la vista.'],
+    cuidado: ['Puede empeorar a saltos: un bajón brusco no es "un mal día", hay que avisar al médico.', 'La tensión, el azúcar y el colesterol también son tratamiento.']},
+  'vasc.cort': {
+    cuesta: ['Depende de dónde fue el infarto: lenguaje (afasia), el lado izquierdo del espacio (heminegligencia), praxias o visión.', 'Lo demás puede estar bien.'],
+    conserva: ['Todo lo que no depende de la zona dañada.'],
+    hace: ['Si no atiende al lado izquierdo, se marca en "Vista": la pantalla lleva una franja roja a la izquierda para empezar a mirar por ahí.'],
+    cuidado: ['Mirar el informe del ictus para saber qué zona se afectó.']},
+  'vasc.mixta': {
+    cuesta: ['Lo del Alzheimer (memoria de lo nuevo, orientación) y lo vascular (lentitud, funciones ejecutivas).'],
+    foco: ['Memoria', 'Atención', 'Funciones ejecutivas', 'Orientación'], extras: ['codigo', 'recados', 'lista', 'prosp'], fijo: {orient: 'orient'}},
+  hunt: {
+    cuesta: ['Las funciones ejecutivas y la velocidad, a menudo años antes de los movimientos.', 'Hacer dos cosas a la vez.', 'Sacar un recuerdo a demanda; con opciones lo reconoce.', 'Reconocer emociones en otros, sobre todo enfado y asco.', 'Movimientos involuntarios (corea), habla poco clara, irritabilidad, apatía y poca conciencia de sus cambios.'],
+    conserva: ['Entender lo que se le dice y el vocabulario.', 'La memoria con opciones, la orientación y lo que sabe.'],
+    foco: ['Funciones ejecutivas', 'Atención', 'Memoria', 'Vida diaria'], extras: ['clasificar', 'numletras', 'recados'], nivel: -1, toque: 600, pantalla: ['grande'], lento: true,
+    evita: {cinta: 'tarea con ritmo: los movimientos involuntarios hacen tocar sin querer'},
+    check: p => CHECK('¿Cómo te encuentras hoy?', ['Bien', 'Regular', a(p, 'Cansada o enfadada', 'Cansado o enfadado')], 'La irritabilidad y la apatía cambian de un día a otro: un mal día baja un nivel.'),
+    hace: ['Nada cronometrado.'],
+    cuidado: ['Si se bloquea o se irrita, no insistir: ofrecer una pausa.', 'Más riesgo de depresión y de ideas de suicidio que en otras enfermedades: cualquier comentario así, al equipo.', 'Es hereditaria: cuidado con los temas de hijos y familia.']},
+  em: {
+    cuesta: ['La velocidad de procesamiento: lo más frecuente y lo primero.', 'La memoria de trabajo y aprender lo nuevo: le cuesta guardar, no sacar.', 'La atención mantenida y la fluidez verbal.', 'La fatiga cognitiva: rinde bien al principio y cae a los 20 o 30 minutos.', 'La vista (neuritis óptica, visión doble), que empeora con el calor.'],
+    conserva: ['El lenguaje, la orientación y el razonamiento general.'],
+    foco: ['Atención', 'Memoria', 'Funciones ejecutivas', 'Lenguaje'], extras: ['codigo', 'telefono', 'luces'], pausa: 'mitad',
+    check: p => CHECK('¿Cuánto cansancio notas ahora?', ['Poco', 'Algo', 'Mucho'], 'Con mucho cansancio baja un nivel y hay menos actividades. Las pausas las pide ' + a(p, 'ella', 'él') + '.'),
+    hace: ['Hacia la mitad de la sesión, la pantalla le recuerda que puede hacer una pausa; la decide la persona.', 'La misma tarea al principio y al final mide su fatiga.'],
+    cuidado: ['En un brote, con fiebre o con calor rinde peor: no es que avance. Apuntarlo.', 'La fatiga, el sueño y el ánimo pesan mucho: preguntarlos.']},
+  'em.prog': {
+    cuesta: ['Lo mismo que en la remitente, más marcado.', 'Más torpeza en las manos y peor vista.'],
+    toque: 300, pantalla: ['grande'], lento: true},
+  ela: {
+    cuesta: ['La fuerza en manos y brazos: tocar cuesta y cansa.', 'Hasta la mitad tiene cambios cognitivos o de conducta leves: fluidez verbal, funciones ejecutivas, lenguaje y cognición social.', 'Alrededor de una de cada siete personas desarrolla una demencia frontotemporal.'],
+    conserva: ['La memoria y la orientación, en la mayoría.', 'Lo visoespacial.'],
+    foco: ['Lenguaje', 'Funciones ejecutivas', 'Atención', 'Memoria'], extras: ['nombrar', 'recados', 'categorias'], pantalla: ['grande'],
+    evita: {cinta: 'tarea con ritmo, que exige rapidez con las manos'},
+    hace: ['Se contesta tocando o hablando; quien acompaña puede tocar por la persona.', 'Nada de escribir ni de arrastrar, y nada a contrarreloj.'],
+    cuidado: ['Si toca más despacio es la fuerza, no la memoria.', 'Revisar cada mes cómo contesta: lo que hoy sirve puede no servir en dos meses.']},
+  'ela.bul': {
+    cuesta: ['Hablar y tragar: la voz se vuelve poco clara y cansa.', 'Risa o llanto que no puede frenar (afecto pseudobulbar): no es lo que siente.', 'Los mismos cambios cognitivos que en la espinal, algo más a menudo.'],
+    voz: {tol: .5, espera: 15},
+    hace: ['Se da por buena la palabra aunque no salga clara. Si en "Habla" pone que no puede, barrido: las opciones se iluminan y basta un toque o una tecla grande.']},
+  'ela.dft': {
+    cuesta: ['Lo de la ELA y lo de la frontotemporal: conducta, frenar, cognición social y poca conciencia de los cambios.'],
+    foco: ['Funciones ejecutivas', 'Vida diaria', 'Lenguaje', 'Atención'], extras: ['stroop', 'clasificar'], fijo: {vida: 'social'}, pensar: 3},
+  psp: {
+    cuesta: ['Mover los ojos arriba y abajo, sobre todo hacia abajo: leer, bajar escaleras y mirar la parte baja de la pantalla.', 'Las funciones frontales: lentitud extrema al pensar, poca fluidez, perseveración e impulsividad.', 'Caídas hacia atrás desde el principio, habla poco clara y problemas para tragar.', 'Apatía.'],
+    conserva: ['La memoria, sobre todo con opciones, y entender lo que se le dice.', 'La orientación.'],
+    foco: ['Funciones ejecutivas', 'Atención', 'Lenguaje', 'Memoria'], extras: ['numletras', 'clasificar'], nivel: -1, toque: 400, pantalla: ['grande', 'fila'], pensar: 2, lento: true, voz: {alto: true},
+    hace: ['Oír la pregunta evita tener que mirar arriba y abajo.'],
+    cuidado: ['Contesta muy despacio: esperar. Contestar por la persona le quita el ejercicio.', 'Sentado y con la tableta a la altura de los ojos; riesgo de caídas.']},
+  'psp.dcb': {
+    cuesta: ['Una mano torpe o que va por su cuenta (apraxia, mano ajena) y rígida.', 'Lo visoespacial, el cálculo y a veces un lenguaje no fluente.', 'Las funciones ejecutivas.'],
+    conserva: ['La memoria de lo vivido, bastante al principio.'],
+    foco: ['Visoespacial', 'Funciones ejecutivas', 'Lenguaje', 'Cálculo'], extras: ['giro', 'series', 'monedas'], toque: 500, pantalla: ['grande'], pensar: 0, voz: {porque: 'Contestar hablando ahorra usar la mano torpe. Se espera más a que hable.'},
+    evita: {copia: 'copiar dibujos con una mano con apraxia frustra y no mide lo que se busca'},
+    propio: true, hace: ['Se toca con la mano buena.', 'Nada cronometrado.'],
+    cuidado: ['No pedirle que use la mano afectada para responder.']},
+  'psp.ams': {
+    cuesta: ['La tensión baja al ponerse de pie (mareo, desmayo), la orina y la voz.', 'Torpeza o temblor al tocar (ataxia) o rigidez.', 'Cambios cognitivos más leves: funciones ejecutivas, atención y velocidad.'],
+    conserva: ['La memoria y el lenguaje, en general.'],
+    foco: ['Funciones ejecutivas', 'Atención', 'Memoria', 'Visoespacial'], nivel: 0, toque: 450, pantalla: ['grande'], pensar: 0, voz: {porque: 'La voz puede salir baja: el micrófono espera más y, si no la oye, pide hablar un poco más alto.'},
+    check: () => CHECK('¿Notas mareo hoy?', ['Nada', 'Un poco', 'Bastante'], 'Si hay mareo, la sesión se hace sentada, con agua a mano, un nivel menos y menos actividades.'),
+    propio: true, hace: ['Nada cronometrado.'], cuidado: ['Siempre sentado; en las pausas, no levantarse de golpe.']},
+  sin: {
+    cuesta: ['Depende de la causa: por eso se mira cada función por separado y frente a la propia persona.'], conserva: [], foco: [], extras: [],
+    cuidado: ['No sirve para diagnosticar: si algo cae de forma clara, que lo valore su médico.']},
+  'sin.amn': {
+    cuesta: ['Fallos de memoria mayores de lo esperado para su edad, con el resto bien. Es el que más a menudo acaba en Alzheimer.'],
+    foco: ['Memoria', 'Orientación', 'Atención'], extras: ['telefono', 'epoca', 'luces']},
+  'sin.noamn': {
+    cuesta: ['Fallos en atención, funciones ejecutivas, lenguaje o lo visoespacial, con la memoria bien. Puede ser vascular, de Lewy o de otras causas.'],
+    foco: ['Atención', 'Funciones ejecutivas', 'Lenguaje', 'Visoespacial'], extras: ['codigo', 'recados', 'giro']},
+  nada: {cuesta: [], conserva: [], foco: [], extras: [], hace: ['Entrenamiento para mantenerse en forma, con reto en las ocho funciones.'], cuidado: ['Un cambio claro que se mantiene: comentarlo con su médico.']}};
+const varDe = p => { const vs = VARIANTES[p.diag]; if (!vs) return ''; return vs[p.variante] ? p.variante : Object.keys(vs)[0]; };
+// El perfil de una persona: su enfermedad, su variante y su fase
+function perfilEnf(p) {
+  const base = ENF[p.diag] || ENF.sin, v = varDe(p), vv = (v && ENF[p.diag + '.' + v]) || {};
+  const P = Object.assign({evita: {}, fijo: {}, pantalla: [], voz: {}, hace: [], cuidado: [], cuesta: [], conserva: [], foco: [], extras: [], nivel: 0, toque: 0, pensar: 0}, base, vv);
+  P.evita = Object.assign({}, base.evita || {}, vv.evita || {});
+  P.voz = Object.assign({}, base.voz || {}, vv.voz || {});
+  P.hace = (base.hace || []).concat(vv.hace || []);
+  // Una variante "propia" (muy distinta de su enfermedad) no hereda lo que hace ni las precauciones
+  if (vv.propio) { P.hace = (vv.hace || []).slice(); P.cuidado = (vv.cuidado || []).slice(); }
+  else P.cuidado = (vv.cuidado || []).concat(base.cuidado || []);
+  P.pantalla = [...new Set(P.pantalla.concat(p.vista === 'poca' ? ['grande'] : []))];
+  // En fase moderada: aprendizaje sin error y como mucho tres opciones
+  if (p.fase === 'mod') { P.errores = 'sinError'; P.maxOps = Math.min(P.maxOps || 3, 3); P.lento = true; }
+  P.check = (vv.check || base.check || (q => CHECK('¿Cómo te encuentras hoy?', ['Bien', 'Regular', a(q, 'Cansada', 'Cansado')], 'Si está muy ' + a(q, 'cansada', 'cansado') + ', baja un nivel y hay menos actividades. Las pausas las pide la persona.')))(p);
+  if (p.fase === 'mod' && !P.check.acomp) P.check = CHECK('Para quien acompaña: ¿cómo está hoy?', [a(p, 'Bien', 'Bien'), 'Regular', a(p, 'Cansada o inquieta', 'Cansado o inquieto')], 'En fase moderada contesta quien acompaña: la persona no siempre nota cómo está. Un mal día baja un nivel.', true);
+  P.titulo = DIAG[p.diag] + (v ? ': ' + VARIANTES[p.diag][v].charAt(0).toLowerCase() + VARIANTES[p.diag][v].slice(1) : '');
+  return P;
+}
+const AREA_TXT = {Orientación: 'la orientación', Atención: 'la atención', Memoria: 'la memoria', 'Funciones ejecutivas': 'las funciones ejecutivas', Lenguaje: 'el lenguaje', Visoespacial: 'lo visoespacial', Cálculo: 'el cálculo', 'Vida diaria': 'la vida diaria'};
+// Lo que hace la plataforma con ese perfil, en frases (para la ficha de la persona y la página de enfermedades)
+function haceEnf(P) {
+  const out = [];
+  if (P.foco.length) out.push('Lo que más se trabaja, además de las ocho funciones de cada sesión: ' + listaY(P.foco.map(x => AREA_TXT[x])) + '.');
+  out.push(...P.hace);
+  const ev = Object.entries(P.evita).filter(([id]) => CAT[id]);
+  if (ev.length) out.push('No salen: ' + ev.map(([id, m]) => '"' + CAT[id].nombre + '" (' + m + ')').join('; ') + '.');
+  if (P.nivel < 0) out.push('Un nivel por debajo del que le tocaría por fase y estudios.');
+  if (P.maxOps) out.push('Como mucho ' + P.maxOps + ' opciones en cada pregunta.');
+  if (P.errores === 'sinError') out.push('Aprendizaje sin error: la pista está a la vista desde el principio y, si falla, se le enseña la respuesta sin hacerle adivinar otra vez.');
+  else out.push('Si se equivoca, primero una pista y después la respuesta: no se queda con el error.');
+  if (P.pensar) out.push('Antes de comprobar, ' + P.pensar + ' segundos para pensar: frena la respuesta impulsiva.');
+  if (P.toque) out.push('Los toques repetidos sin querer no cuentan: se ignora un segundo toque en menos de ' + (P.toque / 1000).toLocaleString('es-ES') + ' s.');
+  if (P.pantalla.includes('fila')) out.push('Las opciones van en una sola fila, a la altura de los ojos, para no tener que mirar hacia abajo.');
+  if (P.pantalla.includes('limpia')) out.push('Pantalla limpia y con mucho contraste.');
+  if (P.pantalla.includes('grande')) out.push('Botones y letra más grandes.');
+  if (P.lento) out.push('Más tiempo entre una pregunta y la siguiente.');
+  out.push('Al llegar: "' + P.check.q + '" ' + P.check.por);
+  return out;
+}
+// Las listas de siempre salen ahora del perfil
+Object.keys(ENF).filter(k => !k.includes('.')).forEach(d => { EXTRAS[d] = ENF[d].extras || []; EXCLUYE[d] = Object.keys(ENF[d].evita || {}); });
 
 // ---------------------------------------------------------------- Pintar y manejar las actividades por rondas
 const PINTA = {}, MANEJA = {}, PAPEL = {};
@@ -1937,9 +2157,10 @@ const MIN = {sonda1: 1, sonda2: 1, epoca: 3, orient: 3, relojLeer: 2, ciudad: 3,
   stroop: 2, clasificar: 3, series: 3, recados: 3, palabras: 3, nombrar: 2, ordenes: 2, categorias: 2, mensaje: 3, copia: 2, giro: 2, ponHora: 2, sombras: 2, diferencias: 3, camino: 6, compra: 4, monedas: 3, tique: 3,
   receta: 2, organizar: 3, social: 3, pastillero: 4};
 const VIDA_REAL = ['camino', 'mensaje', 'pastillero', 'tique', 'ciudad'];
-const minutosPlan = (acts, p, L) => Math.round(acts.reduce((s, x) => s + (MIN[x.clave] || 3), 0) * (L === 0 ? 1.2 : 1) * (MOTOR.includes(p.diag) ? 1.1 : 1));
+const minutosPlan = (acts, p, L) => Math.round(acts.reduce((s, x) => s + (MIN[x.clave] || 3), 0) * (L === 0 ? 1.2 : 1) * (MOTOR.includes(p.diag) || perfilEnf(p).toque ? 1.1 : 1));
 // Cada sesión toca las ocho funciones, con dos actividades de su vida diaria (su camino, un mensaje de la familia, el pastillero, el tique, su ciudad).
-// Dentro de cada función, la actividad rota de una sesión a otra; cada enfermedad suma lo que más le cuesta, y se llena hasta los 45 minutos.
+// Dentro de cada función, la actividad rota de una sesión a otra. Sin tiempo fijo (decisión de Catalina, 8/12): antes de terminar,
+// la persona elige si sigue con más (primero lo que más pesa en su enfermedad) o termina.
 function generar(p0, animo) {
   const p = conSalvavidas(p0);
   const r = rng(p.id + '|' + hoyISO() + '|' + animo + '|' + p.fase + p.estudios + p.diag);
@@ -1947,21 +2168,22 @@ function generar(p0, animo) {
   const LA = ar => Math.max(0, Math.min(LMAX, L + ((p.ajustes || {})[ar] || 0)));
   const ctx = {hoy, conInt: turno % 2 === 0, turno};
   const usado = new Set();
-  const vale = id => { const c = CAT[id]; if (!c || usado.has(id) || (EXCLUYE[p.diag] || []).includes(id)) return false;
+  const PE = perfilEnf(p), fuera = id => id in PE.evita;
+  const vale = id => { const c = CAT[id]; if (!c || usado.has(id) || fuera(id)) return false;
     if (NIV_MIN[id] && LA(c.area) < NIV_MIN[id]) return false; if (id === 'foto' && !(p.foto && FOTOS[p.foto])) return false; if (id === 'camino' && !p.camino) return false; return true; };
   const toma = (pool, salto) => { const xs = pool.filter(vale); if (!xs.length) return null; const id = xs[(salto ? turno * 7 + salto * 3 : turno) % xs.length]; usado.add(id); return id; };
   const fija = id => { usado.add(id); return id; };
-  const real = [VIDA_REAL[turno % 5], VIDA_REAL[(turno + 2) % 5]].filter(id => !(EXCLUYE[p.diag] || []).includes(id) && (id !== 'camino' || p.camino));
+  const real = [VIDA_REAL[turno % 5], VIDA_REAL[(turno + 2) % 5]].filter(id => !fuera(id) && (id !== 'camino' || p.camino));
   const ids = {historia: fija('historia'), compra: fija('compra')};
-  ids.orient = p.diag === 'alz' ? fija('orient') : real.includes('ciudad') ? fija('ciudad') : toma(POOL['Orientación']);
-  ids.vida = p.diag === 'dft' ? fija('social') : real.includes('pastillero') ? fija('pastillero') : toma(POOL['Vida diaria']);
+  ids.orient = PE.fijo.orient ? fija(PE.fijo.orient) : real.includes('ciudad') ? fija('ciudad') : toma(POOL['Orientación']);
+  ids.vida = PE.fijo.vida ? fija(PE.fijo.vida) : real.includes('pastillero') ? fija('pastillero') : toma(POOL['Vida diaria']);
   ids.viso = real.includes('camino') ? fija('camino') : toma(POOL['Visoespacial']);
   ids.leng = real.includes('mensaje') ? fija('mensaje') : toma(POOL['Lenguaje']);
   if (real.includes('tique')) ids.tique = fija('tique');
   if (real.includes('ciudad') && ids.orient !== 'ciudad') ids.ciudad = fija('ciudad');
   if (real.includes('pastillero') && ids.vida !== 'pastillero') ids.pasti = fija('pastillero');
   ids.mem = toma(POOL['Memoria']); ids.aten = toma(POOL['Atención']); ids.ejec = toma(POOL['Funciones ejecutivas']);
-  ids.extra = (p.salvavidas || []).length >= 3 && vale('epoca') ? fija('epoca') : toma((EXTRAS[p.diag] || []).filter(x => x !== 'lista' && x !== 'prosp'), 1);
+  ids.extra = (p.salvavidas || []).length >= 3 && vale('epoca') ? fija('epoca') : toma(PE.extras.filter(x => x !== 'lista' && x !== 'prosp'), 1);
   // Sin repetir: si el ejercicio ya salió con el mismo contenido en las últimas cuatro semanas, se rellena con otros datos (hasta seis intentos)
   const vistos = vistosRecientes(p), semilla = p.id + '|' + hoyISO() + '|' + animo;
   const hecho = {}; const mk = id => { if (!id) return []; let xs, f;
@@ -1982,11 +2204,14 @@ function generar(p0, animo) {
     items: baraja(hist.items, r).slice(0, 2).map(it => ({area: it.area, q: it.q, c: it.c, pista: it.pista, ops: baraja(it.ops, r)})), por: 'Recuerdo diferido de la historia, al final de la sesión.'});
   if (ids.mem === 'lista' && mem[1]) fin.push(mem[1]);
   fin.push(sonda(L, r, 2));
-  // Hasta los 45 minutos: un mal día, menos trabajo y más sitio para las pausas que pida
+  // Un mal día, menos trabajo y más sitio para las pausas que pida
   const objetivo = animo === 'mal' ? 32 : 40, total = () => minutosPlan(inicio.concat(medio, [calc], vida, fin), p, L);
-  const AR = ['Atención', 'Lenguaje', 'Funciones ejecutivas', 'Visoespacial', 'Memoria', 'Orientación', 'Vida diaria'];
-  for (let k = 0, g = 0; total() < objetivo - 1 && g < 20; g++) { const ar = AR[(turno + k++) % AR.length]; const id = toma((ar === 'Vida diaria' ? ['receta', 'organizar', 'pastillero'] : POOL[ar]).filter(x => x !== 'lista' && x !== 'prosp'), 2 + g);
-    if (!id) continue; const xs = mk(id); if (total() + minutosPlan(xs, p, L) > objetivo + 2) { usado.delete(id); continue; } medio.push(...xs); }
+  // Actividades de más, por si quiere seguir: primero lo que más pesa en su enfermedad (dos veces), después el resto
+  const AR0 = ['Atención', 'Lenguaje', 'Funciones ejecutivas', 'Visoespacial', 'Memoria', 'Orientación', 'Vida diaria'], FOCO = PE.foco.filter(x => AR0.includes(x));
+  const AR = FOCO.length ? FOCO.concat(FOCO, AR0.filter(x => !FOCO.includes(x))) : AR0;
+  const mas = [];
+  for (let k = 0, g = 0; mas.length < 6 && g < 20; g++) { const ar = AR[(FOCO.length ? k++ : turno + k++) % AR.length]; const id = toma((ar === 'Vida diaria' ? ['receta', 'organizar', 'pastillero'] : POOL[ar]).filter(x => x !== 'lista' && x !== 'prosp'), 2 + g);
+    if (!id) continue; mas.push(mk(id)); }
   // Si se pasa (nivel 1, mal día, Huntington, parálisis supranuclear): se quita lo menos importante, sin tocar lo que mide
   const fijo = ['sonda1', 'sonda2', 'historia', 'compra', ids.orient, ids.vida, 'reclista'];
   // Nunca se quita una función: solo lo que se añadió de más
@@ -1996,14 +2221,15 @@ function generar(p0, animo) {
   if (total() > objetivo + 2) for (let i = fin.length - 1; i >= 0; i--) if (fin[i].clave === 'recuerdo') fin.splice(i, 1);
   // Orden: la compra hacia los dos tercios, la vida diaria al final
   const pos = Math.round(medio.length * .65); medio.splice(pos, 0, calc);
-  const out = inicio.concat(medio, vida, fin);
-  if (p.diag === 'em') { const mid = Math.floor(out.length / 2); if (out[mid] && !out[mid].sonda) out[mid].sugierePausa = true; }
+  const seguir = mas.length ? [{tipo: 'seguir', clave: 'seguir', titulo: 'Las actividades de hoy, hechas'}] : [];
+  const out = inicio.concat(medio, vida, seguir, fin);
+  if (PE.pausa === 'mitad') { const mid = Math.floor(out.length / 2); if (out[mid] && !out[mid].sonda) out[mid].sugierePausa = true; }
   // La señal de memoria prospectiva sale unas actividades después del aviso
   const ia = out.findIndex(x => x.tipo === 'aviso');
   if (ia >= 0) { const gap = LA('Memoria') === 0 ? 1 : 3; let j = ia + gap; while (j < out.length && out[j].sonda) j++;
     if (j >= out.length || out[j].sonda) { j = ia + 1; while (j < out.length && out[j].sonda) j++; }
     if (j < out.length && !out[j].sonda) out[ia].en = j; else out.splice(ia, 1); }
-  out.minutos = minutosPlan(out, p, L);
+  out.minutos = minutosPlan(out.filter(x => x.tipo !== 'seguir'), p, L); out.mas = mas;
   return out;
 }
 
@@ -2037,7 +2263,7 @@ function seguirTrasPausa() {
   render();
 }
 function terminarSesion() {
-  S.terminada = {min: minSesion(), hechas: S.acts.slice(0, S.i).filter(x => x.tipo !== 'aviso' && !x.sonda).length};
+  S.terminada = {min: minSesion(), hechas: S.acts.slice(0, S.i).filter(x => x.tipo !== 'aviso' && x.tipo !== 'seguir' && !x.sonda).length};
   const j = S.acts.findIndex(x => x.sonda === 2);
   if (j > S.i) { S.acts[j].titulo = 'Antes de irte: la misma tarea del principio'; S.acts[j].por = 'Al terminar antes, se hace igualmente la tarea del principio (un minuto): así se ve el cansancio en el momento de parar.'; S.i = j; }
   else S.i = S.acts.length;
@@ -2076,11 +2302,12 @@ function vistaProbar(id, Lx) {
   return m(panelActividad(p, S.acts[S.i]));
 }
 function marcoSesion(p, c, o) {
-  return `<div class="ses ${S.prof ? '' : 'prof-off'}">
+  const PE = perfilEnf(p), cls = PE.pantalla.map(x => 'enf-' + x).concat(p.vista === 'izq' ? ['vista-izq'] : []).join(' ');
+  return `<div class="ses ${S.prof ? '' : 'prof-off'} ${cls}">
     <div class="ses-top no-print"><a class="btn o s" href="${o.salir}">${o.salirTxt || 'Salir'}</a>${o.titulo ? `<span class="muted">${o.titulo}</span>` : ''}
       <div class="puntos">${S.acts && S.acts.length > 1 ? S.acts.map((x, k) => `<span class="${k < S.i ? 'hecho' : k === S.i ? 'ahora' : ''}"></span>`).join('') : ''}</div>
       <label class="muted" style="margin-left:auto;display:flex;align-items:center;gap:6px"><input type="checkbox" id="prof" ${S.prof ? 'checked' : ''}> Ver por qué está adaptado así</label></div>
-    ${o.pausas ? barraPausas(S.acts && S.acts[S.i]) : ''}${c}</div>`;
+    ${barraVoz()}${o.pausas ? barraPausas(S.acts && S.acts[S.i]) : ''}${c}</div>`;
 }
 const panelActividad = (p, A) => `<div class="panel" id="panel">${prospHTML()}${pintarActividad(p, A)}</div>`;
 
@@ -2096,11 +2323,12 @@ function vistaSesion(id) {
   const marco = c => marcoSesion(p, c, {salir: '#/persona/' + p.id, pausas: true});
   if (S.pausa) return marco(vistaPausa());
   if (S.i === -1) {
-    const q = p.diag === 'em' ? ['¿Cuánto cansancio notas ahora?', ['Poco', 'Algo', 'Mucho']] : p.diag === 'lewy' ? ['¿Cómo es hoy el día?', ['Bueno', 'Regular', 'Malo']] : ['¿Cómo te encuentras hoy?', ['Bien', 'Regular', a(p, 'Cansada', 'Cansado')]];
-    return marco(`<div class="panel"><h2>Hola, ${esc(p.nombre)}</h2><p>${q[0]}</p>
-      <div class="ops">${q[1].map((o, k) => `<button class="op" data-animo="${['bien', 'regular', 'mal'][k]}">${o}</button>`).join('')}</div>
-      <p class="plan-hoy">La sesión dura unos 45 minutos. Si necesitas parar, arriba tendrás pausa corta, pausa media o terminar.</p>
-      <p class="por">${p.diag === 'em' ? 'Con mucho cansancio baja un nivel y hay menos actividades. Las pausas las pide ella.' : p.diag === 'lewy' ? 'En los días malos baja un nivel y hay menos actividades: los síntomas fluctúan.' : 'Si está muy cansada o cansado, baja un nivel y hay menos actividades. Las pausas las pide la persona.'}</p></div>`);
+    const ck = perfilEnf(p).check;
+    return marco(`<div class="panel"><h2>Hola, ${esc(p.nombre)}</h2><p${ck.acomp ? ' class="acomp"' : ''}>${esc(ck.q)}</p>
+      <div class="ops">${ck.ops.map((o, k) => `<button class="op" data-animo="${['bien', 'regular', 'mal'][k]}">${esc(o)}</button>`).join('')}</div>
+      <p class="plan-hoy">No hay prisa ni tiempo fijo. Si necesitas parar, arriba tendrás pausa corta, pausa media o terminar; al final podrás seguir con más si te apetece.</p>
+      ${p.vista === 'izq' ? '<p class="plan-hoy">Empieza siempre a mirar por la franja roja de la izquierda.</p>' : ''}
+      <p class="por">${esc(ck.por)}</p></div>`);
   }
   if (S.i >= S.acts.length) return marco(S.calib ? vistaFinSesion(p) : vistaCalibracion(p));
   return marco(panelActividad(p, S.acts[S.i]));
@@ -2111,6 +2339,9 @@ function pintarActividad(p, A) {
   const fotoHTML = () => `<img class="foto" src="${FOTOS[A.foto].src}" alt=""><p class="pie">${esc(A.pieFoto || '')}<br>Foto de la demo: ${esc(FOTOS[A.foto].cred)}, Wikimedia Commons.</p>`;
   if (A.tipo === 'descanso') return `<div class="area">Descanso</div><h2>Un descanso de cinco minutos</h2><p>Bebe un poco de agua y estira las piernas. Seguimos cuando quieras.</p>
     <p class="por">Por qué así: en la esclerosis múltiple la fatiga cognitiva es frecuente; la sesión se hace en dos partes.</p><div class="siguiente"><button class="btn grande" data-sig>Seguir</button></div>`;
+  if (A.tipo === 'seguir') return `<h2>${esc(A.titulo)}</h2><p class="pregunta">¿Seguimos un poco más o vamos terminando?</p>
+    <div class="ops"><button class="op" data-mas="si">Un poco más</button><button class="op" data-mas="no">Vamos terminando</button></div>
+    <p class="por">Por qué así: la sesión no tiene un tiempo fijo. La persona decide si sigue; queda apuntado cuántas veces pide más.</p>`;
   if (A.tipo === 'aviso') return cab + `<div class="visual">${dibujo(A.ico, null, 'width="140" height="140"')}</div><p>${esc(A.texto)}</p><div class="siguiente"><button class="btn grande" data-sig>Entendido</button></div>`;
   if (A.rondas && PINTA[A.tipo]) return cab + PINTA[A.tipo](A, A.rondas[A.k], p);
   if (A.tipo === 'lista') return cab + `<p>Lee la lista despacio, dos veces. Al final de la sesión te preguntaré qué había.</p><ul class="lista-compra">${A.lista.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -2134,10 +2365,12 @@ function pintarActividad(p, A) {
     if (A.intro && A.k === 0) h += `<p>${esc(A.intro)}</p>`;
     if (it.aviso) h += `<p class="msg ver"><b>${esc(it.aviso)}</b></p>`;
     if (it.visual) h += `<div class="visual">${it.visual}</div>`;
+    if (!it.estado.fin && it.estado.ayudas === 0 && it.pista && !A.sinPista && perfilEnf(p).errores === 'sinError') { it.estado.ayudas = 1; it.estado.previa = true; }
+    if (it.estado.previa && !it.estado.fin && it.pista) h += `<div class="msg-previa">Una ayuda: ${esc(it.pista.charAt(0).toLowerCase() + it.pista.slice(1))}</div>`;
     h += `<p class="pregunta">${A.items.length > 1 ? (A.k + 1) + ' de ' + A.items.length + '. ' : ''}${esc(it.q)}</p><div class="ops${it.opsHtml ? ' vis' : ''}">`;
     h += it.ops.map(o => { let c = ''; if (it.estado.fin && o === it.c) c = 'ok'; else if (it.estado.malas && it.estado.malas.includes(o)) c = 'mal'; else if (it.estado.sel === o) c = 'sel';
       return `<button class="op ${c}${it.opsHtml ? ' vis' : ''}" data-op="${esc(o)}" ${it.estado.fin ? 'disabled' : ''} ${it.opsHtml ? 'aria-label="Opción ' + esc(o) + '"' : ''}>${it.opsHtml ? it.opsHtml[o] : esc(o)}</button>`; }).join('') + '</div>';
-    if (persona(S.id).diag === 'dft' && !it.estado.fin) h += `<div class="fila"><button class="btn grande" id="comprobar" disabled>${it.estado.sel == null ? 'Elige una respuesta' : 'Piénsalo un momento...'}</button></div>`;
+    if (pensarSeg() && !it.estado.fin) h += `<div class="fila"><button class="btn grande" id="comprobar" disabled>${it.estado.sel == null ? 'Elige una respuesta' : 'Piénsalo un momento...'}</button></div>`;
     if (it.estado.msg) h += `<div class="msg ${it.estado.msgc}">${esc(it.estado.msg)}</div>`;
     if (it.estado.fin && it.tras) h += `<p class="msg ver"><b>${esc(it.tras)}</b></p>`;
     if (it.estado.fin && A.conversa) h += `<p class="msg ver">${esc(A.conversa)}</p>`;
@@ -2193,7 +2426,7 @@ function siguiente() {
 function responder(o) {
   const A = S.acts[S.i]; const it = A.items[A.k]; const e = it.estado; if (e.fin) return;
   if (e.t1 == null) e.t1 = ahora();
-  if (persona(S.id).diag === 'dft' && !e.confirmar) { e.sel = o; render(); retrasoComprobar(); return; }
+  if (pensarSeg() && !e.confirmar) { e.sel = o; render(); retrasoComprobar(); return; }
   evaluar(A, it, o);
 }
 function evaluar(A, it, o) {
@@ -2208,8 +2441,9 @@ let tempo = null;
 function retrasoComprobar() {
   clearTimeout(tempo); const b = $('#comprobar'); if (!b) return;
   b.disabled = true; b.textContent = 'Piénsalo un momento...';
-  tempo = setTimeout(() => { const bb = $('#comprobar'); if (bb) { bb.disabled = false; bb.textContent = 'Comprobar'; } }, 3000);
+  tempo = setTimeout(() => { const bb = $('#comprobar'); if (bb) { bb.disabled = false; bb.textContent = 'Comprobar'; } }, pensarSeg() * 1000);
 }
+const pensarSeg = () => { const p = pS(); return p ? perfilEnf(p).pensar || 0 : 0; };
 
 // ---------------------------------------------------------------- Vistas de gestión
 function vistaPersonas() {
@@ -2237,8 +2471,9 @@ function vistaPersona(id) {
   <div class="grid g2">
     <div>
       <div class="card"><div class="fila" style="flex-wrap:nowrap"><div class="avatar">${esc(p.nombre[0] || '?')}</div><div><h1 style="margin:0">${esc(p.nombre)}, ${esc(p.edad)}</h1><div class="muted">${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}</div></div></div>
-        <p class="plan-hoy">Sesión de hoy: ${hoyActs.filter(x => !x.sonda && x.tipo !== 'aviso').length} actividades, unos 45 minutos. Las pausas las pide la persona.</p>
+        <p class="plan-hoy">Sesión de hoy: ${hoyActs.filter(x => !x.sonda && x.tipo !== 'aviso' && x.tipo !== 'seguir').length} actividades, unos ${hoyActs.minutos} minutos, sin tiempo fijo: puede parar antes o seguir con más. Las pausas las pide la persona.</p>
         <h2 style="margin-top:16px">Cómo se adaptan sus sesiones</h2><ul class="lista">${adaptaciones(p).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        ${bloqueEnf(p)}
         <h2 style="margin-top:16px">Nivel por área</h2><div class="niveles">${AREAS.map(ar => { const X = analisis(p), pr = X && X.A[ar].prop; return `<span>${ar}${pr ? ' <span class="chip">propuesta: ' + (pr > 0 ? 'subir' : 'bajar') + '</span>' : ''}</span><span>${nivelArea(p, ar) + 1} de 6</span>`; }).join('')}</div>
         <p class="muted" style="margin:6px 0 0">${p.autoajuste ? 'Con el ajuste automático, cada función sube o baja sola después de cada sesión y cada reto.' : 'Las propuestas salen de sus tres últimas sesiones. Las aplica el profesional desde el informe.'}</p>
         <label class="muted" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="autoaj" ${p.autoajuste ? 'checked' : ''}> Ajuste automático del nivel: si acierta casi todo, sube; si falla mucho, baja.</label>
@@ -2248,7 +2483,7 @@ function vistaPersona(id) {
     </div>
     <div class="card"><h2>Historia de vida</h2><p class="muted">La rellena la familia o el centro. Cuanto más se parezca a su vida, más le dirá cada sesión.</p>
       <fieldset><legend>Datos básicos</legend><div class="dos">${campo('Nombre', 'nombre', p.nombre)}${campo('Edad', 'edad', p.edad, 'number', 'min="30" max="105"')}
-        ${sel('Enfermedad', 'diag', p.diag, DIAG)}${sel('Fase', 'fase', p.fase, FASE)}${sel('Estudios', 'estudios', p.estudios, ESTUD)}${sel('Escritura', 'escritura', p.escritura, ESCRIT)}${sel('Género para los textos', 'genero', p.genero, {f: 'Femenino', m: 'Masculino'})}</div></fieldset>
+        ${sel('Enfermedad', 'diag', p.diag, DIAG)}${VARIANTES[p.diag] ? sel('Variante', 'variante', varDe(p), VARIANTES[p.diag]) : ''}${sel('Fase', 'fase', p.fase, FASE)}${sel('Estudios', 'estudios', p.estudios, ESTUD)}${sel('Escritura', 'escritura', p.escritura, ESCRIT)}${sel('Lectura', 'lectura', p.lectura || 'si', LECTURA)}${sel('Habla', 'habla', p.habla || 'si', HABLA)}${sel('Vista', 'vista', p.vista || 'bien', VISTA)}${sel('Género para los textos', 'genero', p.genero, {f: 'Femenino', m: 'Masculino'})}</div></fieldset>
       <fieldset><legend>Dónde ha vivido</legend><div class="dos">${campo('Pueblo o ciudad donde nació', 'nacimiento', p.nacimiento)}${campo('Ciudad donde vive', 'ciudad', p.ciudad)}${campo('Barrio', 'barrio', p.barrio)}${campo('Mercado o tienda donde compra', 'mercado', p.mercado)}</div></fieldset>
       <fieldset><legend>Su vida</legend><div class="dos">${campo('Oficio', 'oficio', p.oficio)}${sel('Palabras de su oficio', 'set', p.set, SET_NOMBRE)}</div>
         ${area('Familia y amigos (una persona por línea: nombre: relación)', 'familia', fam, 'Rosa: hija')}
@@ -2273,6 +2508,7 @@ function actualizarCampo(id, f, v) {
   else if (f === 'recetaNombre') { p.receta = p.receta || {pasos: []}; p.receta.nombre = v; }
   else if (f === 'recetaPasos') { p.receta = p.receta || {nombre: ''}; p.receta.pasos = lineas(v); }
   else if (f === 'edad') p.edad = parseInt(v, 10) || p.edad;
+  else if (f === 'diag') { p.diag = v; p.variante = ''; }
   else if (f.startsWith('camino.')) { const k = f.slice(7); p.camino = Object.assign({}, p.camino || {}); p.camino[k] = k === 'paradas' ? lineas(v) : ['aPie1', 'minutos', 'aPie2'].includes(k) ? (parseInt(v, 10) || 0) : v; }
   else p[f] = v;
   guardar();
@@ -2298,7 +2534,7 @@ function vistaPapel(id) {
   const p = persona(id); if (!p) return vistaPersonas();
   const acts = generar(p, 'bien'); const hoy = new Date(); let n = 0;
   const caja = o => `<div><span class="casilla"></span>${esc(o)}</div>`;
-  const hojas = acts.filter(A => A.tipo !== 'descanso').map(A => { n++;
+  const hojas = acts.filter(A => A.tipo !== 'descanso' && A.tipo !== 'seguir').map(A => { n++;
     let h = `<div class="area">${esc(A.area)}${A.funcion ? ': ' + esc(A.funcion) : ''}</div><h2>${n}. ${esc(A.titulo)}</h2>`;
     if (A.foto) h += `<img class="foto" style="max-width:300px" src="${FOTOS[A.foto].src}" alt=""><p class="pie">${esc(A.pieFoto || '')} Foto: ${esc(FOTOS[A.foto].cred)}, Wikimedia Commons.</p>`;
     if (A.tipo === 'foto') h += `<p>${esc(A.conversa)}</p>`;
@@ -2322,17 +2558,40 @@ function vistaPapel(id) {
   <div class="papel-hoja"><h1 style="margin-top:0">Sesión de ${esc(p.nombre)}</h1><p class="muted">${fechaLarga(hoy)}. ${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}. ${esc(NIVEL_TXT[nivel(p)].split(':')[0])}.</p>${hojas.join('<hr style="border:0;border-top:1px solid #ddd5e8;margin:18px 0">')}</div>`;
 }
 
+function bloqueEnf(p) {
+  const P = perfilEnf(p), li = xs => xs.map(x => `<li>${esc(x)}</li>`).join('');
+  return `<details class="enf-card" style="margin-top:14px"><summary><b>Lo que hay que saber: ${esc(P.titulo)}</b></summary>
+    ${P.cuesta.length ? `<h3>Qué suele costar más</h3><ul>${li(P.cuesta)}</ul>` : ''}${P.conserva.length ? `<h3>Qué suele conservar (y se usa de apoyo)</h3><ul>${li(P.conserva)}</ul>` : ''}
+    ${P.cuidado.length ? `<h3>Cuidado con</h3><ul>${li(P.cuidado)}</ul>` : ''}<p class="muted" style="margin:8px 0 0">Lo típico de la enfermedad: cada persona es distinta y manda lo que se ve en ella. <a href="#/enfermedades">Todas las enfermedades</a>.</p></details>`;
+}
+// Una tarjeta por enfermedad, con sus variantes: qué cuesta, qué conserva, qué hace la plataforma y con qué tener cuidado
+function vistaEnfermedades() {
+  const li = xs => xs.map(x => `<li>${esc(x)}</li>`).join('');
+  const ej = (d, v) => ({id: 'x', nombre: 'Ejemplo', genero: 'f', diag: d, variante: v || '', fase: 'leve', estudios: 'bas'});
+  const tarjeta = d => { const P = perfilEnf(ej(d)), vs = VARIANTES[d] ? Object.keys(VARIANTES[d]) : [];
+    const varHTML = vs.slice(1).map(v => { const Q = perfilEnf(ej(d, v)), bs = ENF[d + '.' + v] || {};
+      const hace = haceEnf(Q).filter(x => !haceEnf(P).includes(x));
+      return `<div class="enf-var"><b>${esc(VARIANTES[d][v])}</b>${bs.cuesta ? `<h3>Qué suele costar más</h3><ul>${li(Q.cuesta)}</ul>` : ''}${bs.conserva ? `<h3>Qué suele conservar</h3><ul>${li(Q.conserva)}</ul>` : ''}
+        ${hace.length ? `<h3>Lo que cambia en la plataforma</h3><ul>${li(hace)}</ul>` : ''}${bs.cuidado ? `<h3>Cuidado con</h3><ul>${li(bs.cuidado)}</ul>` : ''}</div>`; }).join('');
+    return `<div class="card enf-card"><h2>${esc(DIAG[d])}</h2>${vs.length ? `<p class="muted" style="margin:0">${esc(VARIANTES[d][vs[0]])}${vs.length > 1 ? '; las demás variantes, debajo.' : ''}</p>` : ''}
+      ${P.cuesta.length ? `<h3>Qué suele costar más</h3><ul>${li(P.cuesta)}</ul>` : ''}${P.conserva.length ? `<h3>Qué suele conservar (y se usa de apoyo)</h3><ul>${li(P.conserva)}</ul>` : ''}
+      <h3>Lo que hace la plataforma</h3><ul>${li(haceEnf(P))}</ul>${P.cuidado.length ? `<h3>Cuidado con</h3><ul>${li(P.cuidado)}</ul>` : ''}${varHTML}</div>`; };
+  return `<h1>Cada enfermedad, con sus peculiaridades</h1><p class="sub">Lo típico de cada enfermedad neurodegenerativa y de sus variantes, y lo que la plataforma cambia por ello: qué funciones pesan más, qué no sale y por qué, cuántas opciones, cómo se tratan los errores, cuánto se espera, cómo es la pantalla, qué se pregunta al llegar y cómo es la voz. En la fase moderada, además, aprendizaje sin error, como mucho tres opciones y más tiempo; y contesta quien acompaña a la pregunta de cómo está.</p>
+  <p class="aviso-inf">Basado en los criterios diagnósticos y consensos de referencia (NIA-AA para el Alzheimer y Crutch 2017 para la atrofia cortical posterior; MDS para el Parkinson con deterioro y la parálisis supranuclear; McKeith 2017 para Lewy; Rascovsky 2011 para la frontotemporal; Gorno-Tempini 2011 para la afasia progresiva primaria; VICCCS para la vascular; Strong 2017 para la ELA con cambios cognitivos; Armstrong 2013 para la corticobasal; Wenning 2022 para la atrofia multisistémica). Es material de estimulación cognitiva: no es un producto sanitario, no sirve para diagnosticar y no sustituye al profesional.</p>
+  <div class="enf-lista">${Object.keys(DIAG).map(tarjeta).join('')}</div>`;
+}
 function vistaComo() {
   return `<h1>Estimulación personalizada, con datos</h1><p class="sub">Para centros que atienden enfermedades neurodegenerativas.</p>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
     <div class="card"><h2>1. Su vida</h2><p>La familia o el centro rellena su historia: barrio, mercado, oficio, familia, su semana, una receta, fotos y su camino al centro. De ahí sale cada sesión, con fotos reales y cosas de su día a día.</p></div>
     <div class="card"><h2>2. Ocho funciones</h2><p>Orientación, atención, memoria, funciones ejecutivas, lenguaje, visoespacial, cálculo y vida diaria: ${CATALOGO.length} actividades, cada una con seis niveles: cuatro como en los packs y dos de reto. Cada sesión toca las ocho.</p></div>
-    <div class="card"><h2>3. Sus datos</h2><p>Sesiones de 45 minutos. Aciertos sin ayuda, ayudas, tiempo de respuesta sin ningún reloj a la vista, qué pasa tras una interrupción, las pausas que pide y en qué minuto, y cómo cree que le ha ido.</p></div>
+    <div class="card"><h2>3. Sus datos</h2><p>Sesiones sin tiempo fijo: para cuando quiere o sigue con más. Aciertos sin ayuda, ayudas, tiempo de respuesta sin ningún reloj a la vista, qué pasa tras una interrupción, las pausas que pide y en qué minuto, y cómo cree que le ha ido.</p></div>
     <div class="card"><h2>4. Su informe</h2><p>Comparado con la propia persona, nunca con otras. Función por función: qué mide, el resultado, qué significa en el día a día y qué hacer. Y un plan para la semana.</p></div>
   </div>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:16px">
     <div class="card"><h2>Desde el primer día</h2><p>Si todavía se sabe poco de su vida, actividades salvavidas: preguntas de su generación (fiestas, monedas, inventos), fotos de su ciudad y una historia con una vecina. Al final de cada sesión, una pregunta corta va completando su historia.</p></div>
     <div class="card"><h2>Sin rutina</h2><p>Cada actividad se rellena cada día con datos distintos: otros precios, otra historia, otra lista. La plataforma recuerda lo que ha salido y evita repetir el mismo ejercicio con el mismo contenido durante cuatro semanas.</p></div>
+    <div class="card"><h2>Con la voz</h2><p>Para quien no lee bien, se le lee la pregunta en voz alta, despacio, con la voz más natural del aparato. Para quien no puede escribir ni tocar bien, contesta hablando ("la primera", "repite", "pausa"). Y si tampoco puede hablar, barrido: las opciones se iluminan y se leen una a una, y un toque o una tecla grande elige. Cada enfermedad ajusta la velocidad, la espera y cuánto se le exige a la palabra. Y cuando acierta, pasa sola a la siguiente: no hay que buscar ningún botón.</p></div>
     <div class="card"><h2>Un reto cada día</h2><p>Para quien no tiene deterioro o lo tiene muy leve: niveles 5 y 6 de reto, un reto del día de unos 10 minutos distinto cada mañana, también desde casa, y ajuste automático: si acierta casi todo, sube; si falla mucho, baja.</p></div>
   </div>
   <div class="grid g2" style="margin-top:16px">
@@ -2346,12 +2605,345 @@ function vistaComo() {
       <li><b>ELA:</b> todo se contesta tocando y nada va a contrarreloj; el tiempo de respuesta se lee como tendencia.</li></ul>
       <p style="margin-top:12px"><a class="btn o s" href="#/biblioteca">Ver las ${CATALOGO.length} actividades</a></p></div>
     <div class="card"><h2>Qué es y qué no hace</h2><p>Es un producto que ayuda a los profesionales a ajustar la terapia de estimulación cognitiva. No diagnostica, no mide la enfermedad ni su evolución clínica y no es un producto sanitario. Compara a cada persona consigo misma para ajustar la estimulación, y el equipo que la atiende decide.</p>
-      <h2 style="margin-top:16px">Datos</h2><p>En esta demo todo es inventado y se queda en tu navegador. En la versión real: servidores en la Unión Europea, consentimiento de la persona o de quien la representa y contrato con cada centro. Cada familia ve solo los datos de su familiar.</p>
+      <h2 style="margin-top:16px">Datos</h2><p>En esta demo todo es inventado y se guarda solo en tu navegador. La voz y el reconocimiento de voz son los del navegador: según el navegador, pueden funcionar a través de internet. En la versión real: servidores en la Unión Europea, consentimiento de la persona o de quien la representa y contrato con cada centro. Cada familia ve solo los datos de su familiar.</p>
       <h2 style="margin-top:16px">Cómo se mide</h2><p>Con el método de medición de RENDIR: cada persona se compara consigo misma y cada dato viene con lo que significa y lo que se puede hacer.</p>
       <p class="muted">Las fotos son reales, de Wikimedia Commons, con licencia libre; los dibujos son propios. En la versión real, la familia puede añadir las suyas.</p>
       <details class="creditos"><summary>Créditos de las fotos</summary><ul>${['mercado', 'paella', 'radio', 'coser'].map(k => `<li>${esc(FOTOS[k].cred)}</li>`).join('')}${CRED_F.map(c => `<li>${esc(c[1])}: ${esc(c[2] || 'autor en Commons')}, ${esc(c[3])}. <a href="${c[4]}" target="_blank" rel="noopener">Ver en Commons</a></li>`).join('')}</ul></details></div></div>
   <p style="margin-top:20px"><a class="btn y" href="#/personas">Probar con las personas de ejemplo</a> <a class="btn o" href="#/biblioteca">Probar actividades sueltas</a> <a class="btn o" href="#/informe/amparo">Ver un informe</a> <a class="btn o" href="#/persona/encarna">Ver las actividades salvavidas</a> <a class="btn o" href="#/persona/vicente">Ver el reto del día</a></p>`;
 }
+
+// ---------------------------------------------------------------- Voz: instrucciones habladas, respuestas por voz y barrido
+// Todo con el navegador (Web Speech API): no hace falta instalar nada. Lo que se mide de la voz es para ajustar las sesiones, no para valorar el habla.
+const LECTURA = {si: 'Lee sin problema', cuesta: 'Le cuesta leer', no: 'No puede leer'};
+const HABLA = {si: 'Se le entiende bien al hablar', cuesta: 'Le cuesta hablar o se le entiende poco', no: 'No puede hablar'};
+const SRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+const TTS = typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
+// Por enfermedad: velocidad de la voz, segundos que espera a que hable, cuánto se parece lo que dice a la respuesta para darla por buena y qué hacer si no se le entiende
+const VOZ_DIAG = {
+  alz: {vel: .72, espera: 9, tol: .72, repite: 25, paso: 3.6, porque: 'Frases cortas y despacio. Si pasan 25 segundos sin respuesta, repite la pregunta una vez.'},
+  park: {vel: .75, espera: 11, tol: .62, alto: true, paso: 3.2, porque: 'En el Parkinson la voz suele ser baja: el micrófono espera más y, si no la oye, le pide que hable un poco más alto. Nada se cronometra.'},
+  lewy: {vel: .72, espera: 10, tol: .7, paso: 3.4, porque: 'La voz acompaña cuando la pantalla cuesta más. En los días malos, todavía más despacio.'},
+  dft: {vel: .8, espera: 8, tol: .75, paso: 3, porque: 'También por voz hay unos segundos para pensar antes de comprobar: no se da por buena la primera respuesta impulsiva.'},
+  app: {vel: .65, espera: 13, tol: .55, inicio: true, paso: 4, porque: 'Se le lee la pregunta todavía más despacio. Si la palabra no sale entera, vale con el principio; y siempre puede tocarla.'},
+  vasc: {vel: .72, espera: 10, tol: .7, paso: 3.4, porque: 'Una frase cada vez y despacio.'},
+  hunt: {vel: .72, espera: 13, tol: .55, paso: 3.8, porque: 'Se da por buena la palabra aunque no salga clara, y se espera más a que hable.'},
+  em: {vel: .8, espera: 9, tol: .7, paso: 3, porque: 'Contestar hablando ahorra esfuerzo en los días de cansancio, y oír las instrucciones descansa la vista.'},
+  ela: {vel: .8, espera: 13, tol: .55, paso: 3.2, porque: 'Se da por buena la palabra aunque no salga clara. Si hablar cuesta mucho, el barrido lee las opciones una a una y basta un toque o una tecla grande para elegir.'},
+  psp: {vel: .72, espera: 13, tol: .55, alto: true, paso: 3.8, porque: 'Oír las instrucciones evita tener que mirar arriba y abajo, que cuesta. Se da por buena la palabra aunque no salga clara.'},
+  sin: {vel: .85, espera: 8, tol: .75, paso: 2.8, porque: ''},
+  nada: {vel: .9, espera: 7, tol: .8, paso: 2.6, porque: ''}};
+function vozDe(p) {
+  const PV = perfilEnf(p).voz, d = Object.assign({}, VOZ_DIAG[p.diag] || VOZ_DIAG.sin, PV), mod = p.fase === 'mod';
+  const lect = p.lectura || 'si', habla = p.habla || 'si', escr = p.escritura || 'si';
+  return Object.assign({}, d, {
+    vel: Math.max(.58, d.vel - (mod ? .08 : 0)), paso: d.paso + (mod ? .6 : 0),
+    leer: lect !== 'si' || mod || !!d.leerSiempre || p.vista === 'poca',                                  // lee sola cada pantalla
+    oir: habla !== 'no' && (escr === 'no' || lect === 'no'),     // después de leer, escucha sola
+    barrido: habla === 'no' && escr === 'no',                    // ni habla ni toca bien: barrido
+    puede: habla !== 'no', tol: habla === 'cuesta' ? Math.min(d.tol, .55) : d.tol});
+}
+function vozAdaptaciones(p) {
+  const v = vozDe(p), out = [];
+  out.push(v.leer ? 'Instrucciones habladas: en cada pantalla se lee sola la pregunta, solo la pregunta y despacio. Con "repite" la vuelve a leer.' : 'En cada pantalla, el botón Escuchar lee la pregunta en voz alta, despacio.');
+  if (v.barrido) out.push('Barrido: las opciones se iluminan y se leen una a una; con un toque en el botón grande o una tecla elige la que está iluminada.');
+  else if (v.oir) out.push('Contesta hablando: después de leer, el micrófono escucha solo. Vale decir la respuesta, "la primera", "repite", "siguiente" o "pausa".');
+  else if (v.puede) out.push('Puede contestar hablando con el botón Responder hablando, o tocando.');
+  if (v.porque) out.push('Voz en su enfermedad: ' + v.porque);
+  return out;
+}
+const pS = () => S && (persona(S.id) || (S.prueba && persona(S.prueba.pid)));
+function vozSes() {
+  const p = pS(); if (!p) return null;
+  if (!S.vz) { const v = vozDe(p); S.vz = {sola: true, auto: v.leer, mic: v.oir, barrido: v.barrido, cfg: v, est: '', clave: null, msg: '', intentos: 0, porVoz: false}; }
+  if (!S.vdat) S.vdat = {n: 0, prim: 0, rep: 0, tIni: []};
+  return S.vz;
+}
+const ICO_ALTAVOZ = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const ICO_MIC = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function barraVoz() {
+  const V = vozSes(); if (!V) return '';
+  const chk = (k, t, dis) => `<label class="vz-chk"><input type="checkbox" data-vzc="${k}" ${V[k] ? 'checked' : ''} ${dis ? 'disabled' : ''}> ${t}</label>`;
+  return `<div class="vz-bar no-print" role="group" aria-label="Voz">
+    <button class="btn o s vz-b" data-vz="leer" ${TTS ? '' : 'disabled'}>${ICO_ALTAVOZ} Escuchar</button>
+    <button class="btn o s vz-b${V.escuchando ? ' on' : ''}" data-vz="oir" ${SRec && V.cfg.puede ? '' : 'disabled'}>${ICO_MIC} ${V.escuchando ? 'Te escucho...' : 'Responder hablando'}</button>
+    ${chk('sola', 'Pasar sola a la siguiente')}${chk('auto', 'Leer sola la pregunta', !TTS)}${chk('mic', 'Escuchar sola después', !SRec || !V.cfg.puede)}${chk('barrido', 'Barrido')}
+    ${TTS ? `<label class="vz-chk">Voz <select data-vzp="nombre">${vocesEs().map(v => `<option ${vozEs() && v.name === vozEs().name ? 'selected' : ''}>${esc(v.name)}</option>`).join('') || '<option>La del aparato</option>'}</select></label>
+    <label class="vz-chk">Ritmo <select data-vzp="ritmo">${[[.85, 'Más despacio'], [1, 'Normal para su enfermedad'], [1.12, 'Algo más rápido']].map(([v, t]) => `<option value="${v}" ${(PREF_VOZ().ritmo || 1) == v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>` : ''}
+    <span class="vz-est" id="vzEst" aria-live="polite">${esc(V.est || (!SRec ? 'Este navegador no reconoce la voz: prueba con Chrome, Edge o Safari.' : ''))}</span></div>
+    ${V.barrido ? '<button class="vz-esta no-print" data-vz="esta">Esta</button>' : ''}`;
+}
+function vozEstado(t) { const V = S && S.vz; if (V) V.est = t; const e = $('#vzEst'); if (e) e.textContent = t; }
+
+// --- Leer en voz alta
+let VOCES = [];
+// La voz más natural que tenga el aparato: primero las neuronales (Edge: Elvira, Álvaro; Apple: Mónica o Marisol mejoradas), después la de Google (la que prefiere Catalina, 8/12) y las de Apple
+function puntosVoz(v) { if (!/^es/i.test(v.lang)) return -1; let n = 0; const nm = v.name.toLowerCase();
+  if (v.lang === 'es-ES') n += 20; if (/natural|online|neural|premium|mejorada|enhanced|siri/.test(nm)) n += 50;
+  if (/elvira|ximena|abril|triana|irene|lia|mónica|monica|marisol|paulina/.test(nm)) n += 15; if (/google/.test(nm)) n += 40; if (/helena|laura|pablo|jorge|eloquence|compact|reed|eddy|flo|grandma|grandpa|rocko|sandy|shelley/.test(nm)) n -= 20; return n; }
+let VOZ_RED_KO = false; // si la voz de internet falla (sin conexión), se usa la del dispositivo
+function vocesEs() { if (!TTS) return []; if (!VOCES.length) VOCES = speechSynthesis.getVoices(); return VOCES.filter(v => /^es/i.test(v.lang) && !(VOZ_RED_KO && !v.localService)).sort((a_, b_) => puntosVoz(b_) - puntosVoz(a_)); }
+const PREF_VOZ = () => { try { return JSON.parse(localStorage.getItem('rendir_voz') || '{}'); } catch (e) { return {}; } };
+function vozEs() { const vs = vocesEs(), pref = PREF_VOZ().nombre; return vs.find(v => v.name === pref) || vs[0] || null; }
+if (TTS) { try { speechSynthesis.onvoiceschanged = () => { const antes = VOCES.length; VOCES = speechSynthesis.getVoices(); if (!antes && VOCES.length && document.querySelector('.vz-bar')) render(); }; } catch (e) {} }
+let HABLA_ID = 0;
+function hablar(texto, fin) {
+  if (!TTS) { if (fin) fin(); return; }
+  const id = ++HABLA_ID; speechSynthesis.cancel();
+  const V = S && S.vz, vel = Math.max(.5, (V ? V.cfg.vel : .85) * (PREF_VOZ().ritmo || 1)), voz = vozEs();
+  // Frase a frase: Chrome corta las lecturas largas, y así quien escucha tiene un respiro entre frase y frase
+  const frases = String(texto).split(/(?<=[.:;?!])\s+/).map(x => x.trim()).filter(Boolean);
+  if (!frases.length) { if (fin) fin(); return; }
+  frases.forEach((f, k) => { const u = new SpeechSynthesisUtterance(f); u.lang = 'es-ES'; if (voz) u.voice = voz; u.rate = vel; u.pitch = 1;
+    if (voz && !voz.localService) u.onerror = e => { if (id !== HABLA_ID || /interrupted|canceled/.test(e.error || '')) return; VOZ_RED_KO = true; hablar(frases.slice(k).join(' '), fin); };
+    if (k === frases.length - 1) u.onend = () => { if (id === HABLA_ID && fin) fin(); };
+    speechSynthesis.speak(u); });
+}
+function callar() { HABLA_ID++; if (TTS) { try { speechSynthesis.cancel(); } catch (e) {} } }
+const NO_LEER = '.por, .pie, .no-print, .muted, .area, .vz-bar, svg, img, button, select, input, textarea, script, style';
+function botonesPantalla() {
+  return [...document.querySelectorAll('.ses .panel button')].filter(b => !b.disabled && !b.closest('.vz-bar') && b.offsetParent !== null);
+}
+const etiqueta = b => (b.getAttribute('aria-label') || b.textContent || '').replace(/^Opción /, '').replace(/\s+/g, ' ').trim();
+const ORD = ['primera', 'segunda', 'tercera', 'cuarta', 'quinta', 'sexta'];
+// Solo la pregunta: ni opciones, ni explicaciones, ni avisos (decisión de Catalina, 7/12)
+function textoPantalla() {
+  const pan = document.querySelector('.ses .panel'); if (!pan) return '';
+  const limpio = el => { const c = el.cloneNode(true); c.querySelectorAll(NO_LEER).forEach(x => x.remove()); c.querySelectorAll('span,b,strong,em,i,small').forEach(x => x.append(' ')); return c.textContent.replace(/\s+/g, ' ').trim(); };
+  // Quien no puede leer: también se le lee el texto, el mensaje del móvil o la lista (decisión de Catalina, 8/12)
+  const per = pS(), A = S && S.acts && S.acts[S.i];
+  if (per && per.lectura === 'no') {
+    const lec = pan.querySelector('.lectura'), bur = [...pan.querySelectorAll('.chat .burbuja')], lis = [...pan.querySelectorAll('.lista-compra li')];
+    const chat = bur.length && !(A && A.items && (A.k || 0) > 0) ? bur.map(x => { const c = x.cloneNode(true), de = c.querySelector('b'); c.querySelectorAll('b, span').forEach(y => y.remove()); return (de ? de.textContent.trim() + ' escribe: ' : '') + c.textContent.replace(/\s+/g, ' ').trim(); }).join(' ') : '';
+    const cuerpo = lec ? limpio(lec) : chat || (lis.length ? lis.map(x => x.textContent.trim()).join(', ') + '.' : '');
+    if (cuerpo) {
+      const q2 = pan.querySelector('.pregunta');
+      if (q2) return chat + ' ' + limpio(q2).replace(/^\d+ de \d+\.\s*/, '');
+      const ins = [...pan.querySelectorAll('p')].filter(x => !x.closest(NO_LEER) && !x.matches('.msg, .plan-hoy, .pie, .por, .muted')).map(limpio).find(Boolean) || '';
+      return ins.replace(/^Lee (la lista )?despacio, dos veces\.\s*/, 'Escucha con atención. ').replace('y ya no verás el texto', 'y no te lo volveré a leer') + ' ' + cuerpo;
+    }
+  }
+  const q = pan.querySelector('.pregunta');
+  if (q) return limpio(q).replace(/^\d+ de \d+\.\s*/, '');
+  const ps = [...pan.querySelectorAll('p')].filter(x => !x.closest(NO_LEER) && !x.matches('.msg, .plan-hoy, .pie, .por, .muted') && limpio(x));
+  const pr = ps.find(x => /\?\s*$/.test(limpio(x))) || ps[0];
+  if (pr) { const t = limpio(pr), sig = pr.nextElementSibling; return /:$/.test(t) && sig ? t + ' ' + limpio(sig) : t; }
+  const h = pan.querySelector('h2'); return h ? limpio(h) : '';
+}
+
+// --- Entender lo que dice
+const NUMS = {cero: 0, un: 1, uno: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciseis: 16, diecisiete: 17, dieciocho: 18, diecinueve: 19,
+  veinte: 20, veintiuno: 21, veintiuna: 21, veintidos: 22, veintitres: 23, veinticuatro: 24, veinticinco: 25, veintiseis: 26, veintisiete: 27, veintiocho: 28, veintinueve: 29,
+  treinta: 30, cuarenta: 40, cincuenta: 50, sesenta: 60, setenta: 70, ochenta: 80, noventa: 90, cien: 100, ciento: 100, doscientos: 200, trescientos: 300, quinientos: 500, mil: 1000};
+const VACIAS = new Set(['el', 'la', 'los', 'las', 'lo', 'un', 'una', 'unos', 'unas', 'de', 'del', 'al', 'a', 'en', 'que', 'es', 'era', 'pues', 'eh', 'creo', 'me', 'parece', 'opcion', 'respuesta', 'yo', 'digo', 'mmm', 'em', 'euro', 'euros', 'con', 'centimos', 'centimo', 'y']);
+function normVoz(s) {
+  let t = String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/€/g, ' euros ').replace(/(\d)[.,](\d)/g, '$1 $2').replace(/[^a-z0-9ñ ]+/g, ' ');
+  const w = t.split(/\s+/).filter(Boolean), out = [];
+  for (let i = 0; i < w.length; i++) {
+    let n = NUMS[w[i]];
+    if (n != null && n !== 1 || (n === 1 && /^(uno)$/.test(w[i]))) { // "un" y "una" se quedan como artículo salvo que vayan solos
+      if (n >= 30 && n < 100 && w[i + 1] === 'y' && NUMS[w[i + 2]] != null && NUMS[w[i + 2]] < 10) { n += NUMS[w[i + 2]]; i += 2; }
+      out.push(String(n));
+    } else out.push(w[i]);
+  }
+  const sin = out.filter(x => !VACIAS.has(x));
+  return (sin.length ? sin : out).join(' ');
+}
+function leven(a_, b_) {
+  const m = a_.length, n = b_.length; if (!m) return n; if (!n) return m;
+  let prev = Array.from({length: n + 1}, (_, j) => j);
+  for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a_[i - 1] === b_[j - 1] ? 0 : 1)); prev = cur; }
+  return prev[n];
+}
+function parecido(lab, dicho, cfg) {
+  const L = normVoz(lab), T = normVoz(dicho); if (!L || !T) return 0;
+  if (L === T) return 1;
+  const pal = ' ' + T + ' ';
+  if (pal.includes(' ' + L + ' ')) return /^\d+$/.test(L) ? .97 : .93;
+  if (/^\d+( \d+)?$/.test(L)) return 0; // con números, o el número exacto o nada
+  if (L.includes(T) && T.length >= 4) return .8 + .15 * T.length / L.length;
+  if (cfg.inicio && T.length >= 3 && L.startsWith(T)) return .78;
+  const d = leven(L, T); return 1 - d / Math.max(L.length, T.length);
+}
+const ORD_N = {primera: 0, primero: 0, segunda: 1, segundo: 1, tercera: 2, tercero: 2, cuarta: 3, cuarto: 3, quinta: 4, quinto: 4, sexta: 5, sexto: 5};
+function interpretar(alts) {
+  const V = S.vz, cfg = V.cfg, bs = botonesPantalla();
+  const ops = bs.filter(b => !b.matches('[data-sig], [data-leido], #terminar, #comprobar, [data-seguir], [data-otra]'));
+  let mejor = null, seg = 0;
+  for (const a_ of alts) {
+    for (const b of ops) { const s = parecido(etiqueta(b), a_, cfg); if (!mejor || s > mejor.s) { if (mejor && mejor.b !== b) seg = Math.max(seg, mejor.s); mejor = {b, s, dicho: a_}; } else if (b !== mejor.b) seg = Math.max(seg, s); }
+  }
+  const T = normVoz(alts[0] || ''), crudo = (alts[0] || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  for (const a_ of alts) { const ex = ops.filter(b => normVoz(etiqueta(b)) === normVoz(a_)); if (ex.length === 1) return {b: ex[0], dicho: a_}; }
+  if (mejor && mejor.s >= .9 && mejor.s - seg >= .05) return {b: mejor.b, dicho: mejor.dicho};
+  // Órdenes de voz
+  if (/\b(repite|repitelo|otra vez|no (lo )?entiendo|como dices|que dices)\b/.test(crudo)) return {orden: 'repite'};
+  if (/\bpausa\b/.test(crudo)) return {b: document.querySelector('[data-pausa="' + (/media|larga|cinco/.test(crudo) ? 'media' : 'corta') + '"]')};
+  if (/\b(he terminado|terminado|ya he acabado|acabado)\b/.test(crudo) && $('#terminar')) return {b: $('#terminar')};
+  if (/\b(comprobar|comprueba)\b/.test(crudo) && $('#comprobar') && !$('#comprobar').disabled) return {b: $('#comprobar')};
+  if (/\b(siguiente|seguir|sigue|sigamos|adelante|vale|listo|entendido|ya (lo )?he leido|continua|continuar)\b/.test(crudo)) { const s = bs.find(b => b.matches('[data-sig], [data-leido], [data-seguir], [data-otra]')); if (s) return {b: s}; }
+  const o = T.split(' ').map(x => ORD_N[x]).find(x => x != null); if (o != null && ops[o]) return {b: ops[o], dicho: alts[0]};
+  if (mejor && mejor.s >= cfg.tol && mejor.s - seg >= .1) return {b: mejor.b, dicho: mejor.dicho};
+  return null;
+}
+
+// --- Escuchar
+let REC = null, REC_T = null;
+function escuchar() {
+  const V = vozSes(); if (!V) return;
+  if (!SRec) { vozEstado('Este navegador no reconoce la voz: prueba con Chrome, Edge o Safari.'); return; }
+  if (!V.cfg.puede) return;
+  callar(); pararEscucha(true); pararBarrido();
+  const r = new SRec(); REC = r; r.lang = 'es-ES'; r.interimResults = false; r.maxAlternatives = 4; r.continuous = false;
+  // Si el navegador puede entender la voz sin sacarla del dispositivo, mejor: los datos de voz son datos de salud
+  if (V.local !== false && 'processLocally' in r) { try { r.processLocally = true; } catch (e) {} }
+  const t0 = ahora(); let habla = null, hubo = false;
+  V.escuchando = true; vozEstado(V.cfg.alto ? 'Habla alto y claro, te escucho.' : ''); marcarMic(true);
+  r.onspeechstart = () => { if (habla == null) habla = (ahora() - t0) / 1000; };
+  r.onresult = ev => {
+    if (REC !== r) return; hubo = true; const res = ev.results[ev.results.length - 1]; const alts = []; for (let k = 0; k < res.length; k++) alts.push(res[k].transcript);
+    pararEscucha(); const x = interpretar(alts);
+    if (x && x.orden === 'repite') { vozEstado('Has dicho: "' + alts[0] + '". Lo repito.'); leerPantalla(true); return; }
+    if (x && x.b) {
+      if (x.b.matches('.op, .celda, [data-paso], [data-animo], [data-calib], [data-int]')) { S.vdat.n++; if (V.intentos === 0) S.vdat.prim++; if (habla != null) S.vdat.tIni.push(+habla.toFixed(1)); }
+      V.intentos = 0; V.porVoz = true; vozEstado('Has dicho: "' + alts[0] + '".'); x.b.click(); return;
+    }
+    V.intentos++; S.vdat.rep++;
+    const txt = 'No te he entendido bien' + (alts[0] ? ': he oído "' + alts[0] + '"' : '') + '. ' + (V.cfg.alto ? 'Dilo otra vez, un poco más alto, o toca la respuesta.' : 'Dilo otra vez o toca la respuesta.');
+    const sigue = () => { if (S && S.vz === V && V.mic) escuchar(); }, soloVoz = (pS() || {}).escritura === 'no';
+    vozEstado(V.intentos <= 2 ? txt : soloVoz ? 'No le entiendo bien. Quien acompaña puede tocar la respuesta, o probar otra vez.' : 'Puede tocar la respuesta en la pantalla.'); if (V.intentos <= 2 || soloVoz) setTimeout(sigue, 1200);
+  };
+  r.onerror = ev => {
+    if (REC !== r) return;
+    if ((ev.error === 'language-not-supported' || ev.error === 'service-not-allowed') && V.local !== false && 'processLocally' in r) { V.local = false; pararEscucha(); escuchar(); return; }
+    pararEscucha();
+    if (ev.error === 'not-allowed') vozEstado('El navegador no deja usar el micrófono. Hay que permitirlo en el candado de la barra de direcciones.');
+    else if (ev.error === 'no-speech') { V.intentos++; vozEstado(V.cfg.alto ? 'No te he oído. Prueba a hablar un poco más alto.' : 'No te he oído. Toca Responder hablando para probar otra vez.'); if (V.cfg.alto && V.intentos <= 1) setTimeout(() => { if (S && S.vz === V && V.mic) escuchar(); }, 1200); }
+    else if (ev.error !== 'aborted') vozEstado('No se ha podido escuchar (' + ev.error + ').');
+  };
+  r.onend = () => { if (REC === r) pararEscucha();  };
+  clearTimeout(REC_T); REC_T = setTimeout(() => { if (REC === r) { try { r.stop(); } catch (e) {} } }, V.cfg.espera * 1000);
+  try { r.start(); } catch (e) { pararEscucha(); vozEstado('No se ha podido abrir el micrófono.'); }
+}
+function pararEscucha(silencio) { clearTimeout(REC_T); const r = REC; REC = null; if (r) { try { r.abort(); } catch (e) {} } if (S && S.vz) S.vz.escuchando = false; marcarMic(false); }
+function marcarMic(on) { const b = document.querySelector('[data-vz="oir"]'); if (b) { b.classList.toggle('on', on); b.lastChild.textContent = on ? ' Te escucho...' : ' Responder hablando'; } }
+
+// --- Barrido: ilumina y lee cada opción; un toque o una tecla elige
+let BAR_T = null, BAR_I = -1;
+let BAR_UNO = null;
+function empezarBarrido() {
+  pararBarrido(); const V = S && S.vz; if (!V || !V.barrido) return;
+  const bs0 = botonesPantalla(); if (!bs0.length) return;
+  if (bs0.length === 1) {
+    const b = bs0[0], A = S.acts && S.acts[S.i], k = [S.i, A ? A.k || 0 : '', etiqueta(b)].join('|');
+    b.classList.add('vz-foco'); BAR_I = 0;
+    if (BAR_UNO !== k && TTS && !avanzaSola()) hablar(etiqueta(b), () => { BAR_UNO = k; });  // si otra lectura lo corta, se dirá después
+    return;
+  }
+  BAR_UNO = null; let vueltas = 0;
+  const paso = () => {
+    const bs = botonesPantalla(); if (!bs.length) return;
+    document.querySelectorAll('.vz-foco').forEach(x => x.classList.remove('vz-foco'));
+    BAR_I = (BAR_I + 1) % bs.length; if (BAR_I === 0) vueltas++;
+    const b = bs[BAR_I]; b.classList.add('vz-foco'); b.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+    if (TTS && vueltas <= 2) hablar(b.classList.contains('vis') ? 'La ' + (ORD[BAR_I] || (BAR_I + 1)) : etiqueta(b));
+    BAR_T = setTimeout(paso, V.cfg.paso * 1000);
+  };
+  BAR_I = -1; BAR_T = setTimeout(paso, 600);
+}
+function pararBarrido() { clearTimeout(BAR_T); BAR_T = null; document.querySelectorAll('.vz-foco').forEach(x => x.classList.remove('vz-foco')); }
+function elegirBarrido() { const b = document.querySelector('.vz-foco'); if (!b) return; pararBarrido(); callar(); if (b.matches('.op, .celda, [data-paso]')) S.vdat.n++; b.click(); }
+
+// --- Qué se lee al cambiar de pantalla
+let REPITE_T = null;
+function leerPantalla(forzar) {
+  const V = vozSes(); if (!V) return;
+  pararBarrido(); pararEscucha(true); clearTimeout(REPITE_T);
+  const tras = () => {
+    if (!S || S.vz !== V) return;
+    if (V.barrido) { empezarBarrido(); return; }
+    if (V.mic && botonesPantalla().length) escuchar();
+    if (V.cfg.repite && V.auto) REPITE_T = setTimeout(() => { if (S && S.vz === V && !V.escuchando && document.querySelector('.ses .panel')) hablar(textoPantalla()); }, V.cfg.repite * 1000);
+  };
+  if (TTS && (forzar || V.auto || V.barrido)) hablar(textoPantalla(), tras); else tras();
+}
+function vozTrasRender(v) {
+  const enSesion = (v === 'sesion' || v === 'probar' || v === 'reto') && S && document.querySelector('.ses');
+  if (!enSesion) { callar(); pararEscucha(true); pararBarrido(); clearTimeout(REPITE_T); return; }
+  const V = vozSes(); if (!V) return;
+  const A = S.acts && S.acts[S.i], it = A && A.items && A.items[A.k || 0];
+  const clave = [RUTA, S.i, A ? A.k || 0 : '', S.pausa ? 'p' : '', S.calib || '', it && it.interrumpe && !it.intHecha ? 'int' : '', A && A.tipo === 'lectura' ? !!A.leido : ''].join('|');
+  const msg = [...document.querySelectorAll('.ses .panel .msg')].map(x => x.textContent.trim()).join(' ');
+  if (V.porVoz && $('#comprobar') && !msg) { V.porVoz = false; clearTimeout(REPITE_T); REPITE_T = setTimeout(() => { const c = $('#comprobar'); if (c && S && S.vz === V) { vozEstado('Si está ' + a(pS(), 'segura', 'seguro') + ', que diga "comprobar". Si no, otra respuesta.'); escuchar(); } }, 3200); }
+  if (clave !== V.clave) { V.clave = clave; V.msg = msg; V.intentos = 0; if (V.auto || V.mic || V.barrido) leerPantalla(); return; }
+  if (msg && msg !== V.msg) {
+    V.msg = msg;
+    // Los avisos (bien, pista, la respuesta) se ven, no se leen: la voz solo lee la pregunta
+    if (V.auto || V.porVoz || V.barrido) { V.porVoz = false; clearTimeout(REPITE_T); pararBarrido(); if (V.barrido) empezarBarrido(); else if (V.mic) escuchar(); }
+    return;
+  }
+  // Misma pantalla y sin mensaje nuevo (un paso del orden, una casilla marcada): seguir escuchando o seguir el barrido
+  if (V.porVoz && V.mic) { V.porVoz = false; escuchar(); }
+  else if (V.barrido && !BAR_T && !document.querySelector('.vz-foco')) empezarBarrido();
+}
+// Pasar sola a la siguiente: quien nunca ha usado una tablet no tiene que buscar ningún botón.
+// Si acierta, pasa a los pocos segundos; si se le ha mostrado la respuesta, espera algo más para que la vea. Una línea amarilla en el botón marca la espera.
+let AUTO_T = null, AUTO_K = null;
+// Pasa sola solo tras contestar; nunca en la foto de su vida ni cuando se le pide que lo cuente a quien acompaña.
+function avanzaSola() {
+  const V = S && S.vz; if (!V || !V.sola || S.pausa) return false;
+  const A = S.acts && S.acts[S.i]; if (A && (A.tipo === 'foto' || A.conversa)) return false;
+  return !!(document.querySelector('.ses .panel [data-sig]') && document.querySelector('.ses .panel .msg.ok, .ses .panel .msg.ver'));
+}
+function autoAvance(v) {
+  const enSesion = (v === 'sesion' || v === 'probar' || v === 'reto') && S && document.querySelector('.ses');
+  if (!enSesion) { clearTimeout(AUTO_T); AUTO_T = null; AUTO_K = null; return; }
+  const V = vozSes(); if (!V || !V.sola || S.pausa) { clearTimeout(AUTO_T); AUTO_T = null; return; }
+  const sig = document.querySelector('.ses .panel [data-sig]'), msg = document.querySelector('.ses .panel .msg.ok, .ses .panel .msg.ver');
+  if (!sig || !msg || !avanzaSola()) { clearTimeout(AUTO_T); AUTO_T = null; AUTO_K = null; return; }
+  const p = pS() || {}, A = S.acts && S.acts[S.i], clave = S.i + '|' + (A ? A.k || 0 : '') + '|' + msg.className;
+  const lento = p.diag ? !!perfilEnf(p).lento || p.diag === 'lewy' : false;
+  const seg = (msg.classList.contains('ok') ? 2.5 : 5) + (lento ? 1 : 0);
+  sig.classList.add('auto-sig'); sig.style.setProperty('--dur', seg + 's');
+  if (clave === AUTO_K && AUTO_T) return;
+  clearTimeout(AUTO_T); AUTO_K = clave;
+  AUTO_T = setTimeout(() => { AUTO_T = null; const b = document.querySelector('.ses .panel [data-sig]'); if (b && S && S.vz === V && V.sola && !S.pausa) b.click(); }, seg * 1000);
+}
+function vozResumen() {
+  const d = S.vdat; if (!d || !d.n) return null;
+  return {n: d.n, prim: d.prim, rep: d.rep, t: d.tIni.length ? +mediana(d.tIni).toFixed(1) : null};
+}
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('[data-vz]'); if (!t) return; ev.stopPropagation(); ev.preventDefault();
+  const V = vozSes(); if (!V) return;
+  if (t.dataset.vz === 'leer') leerPantalla(true);
+  else if (t.dataset.vz === 'oir') { if (V.escuchando) { pararEscucha(); vozEstado(''); } else escuchar(); }
+  else if (t.dataset.vz === 'esta') elegirBarrido();
+}, true);
+document.addEventListener('change', ev => {
+  const t = ev.target;
+  if (t.dataset && t.dataset.vzp) { ev.stopPropagation(); const pr = PREF_VOZ(); pr[t.dataset.vzp] = t.dataset.vzp === 'ritmo' ? +t.value : t.value; try { localStorage.setItem('rendir_voz', JSON.stringify(pr)); } catch (e) {} leerPantalla(true); return; }
+  if (!t.dataset || !t.dataset.vzc) return; ev.stopPropagation();
+  const V = vozSes(); if (!V) return; V[t.dataset.vzc] = t.checked;
+  if (t.dataset.vzc === 'barrido') { if (t.checked) { V.mic = false; } else pararBarrido(); render(); leerPantalla(); return; }
+  if (t.dataset.vzc === 'mic' && t.checked) { V.barrido = false; pararBarrido(); render(); escuchar(); return; }
+  if (t.dataset.vzc === 'sola') { render(); return; }
+  if (!t.checked) { if (t.dataset.vzc === 'auto') callar(); if (t.dataset.vzc === 'mic') pararEscucha(); }
+}, true);
+document.addEventListener('keydown', ev => {
+  if (!S || !S.vz || !S.vz.barrido || !BAR_T && !document.querySelector('.vz-foco')) return;
+  if (ev.target.closest && ev.target.closest('input, textarea, select')) return;
+  if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); elegirBarrido(); }
+});
+
+// Temblor, corea, ataxia o apraxia: un segundo toque demasiado seguido no cuenta (se ignora antes de que llegue a la actividad)
+let ULT_TOQUE = 0;
+window.addEventListener('click', ev => {
+  const p = S && document.querySelector('.ses') && pS(); if (!p) return;
+  const ms = perfilEnf(p).toque; if (!ms) return;
+  const t = ev.target.closest && ev.target.closest('.ses .panel button'); if (!t) return;
+  const ya = Date.now(); if (ya - ULT_TOQUE < ms) { ev.stopImmediatePropagation(); ev.preventDefault(); return; }
+  ULT_TOQUE = ya;
+}, true);
 
 // ---------------------------------------------------------------- Rutas y eventos
 const ARRIBA = (() => { try { return window.top === window; } catch (e) { return false; } })();
@@ -2361,10 +2953,11 @@ function ruta() { const h = RUTA.replace(/^#\/?/, '').split('/'); return {v: h[0
 function render() {
   const {v, id, x} = ruta(); let html;
   if (v === 'persona') html = vistaPersona(id); else if (v === 'biblioteca') html = vistaBiblioteca(); else if (v === 'probar') html = vistaProbar(id, x); else if (v === 'sesion') html = vistaSesion(id); else if (v === 'registro') html = vistaRegistro(id);
-  else if (v === 'papel') html = vistaPapel(id); else if (v === 'reto') html = vistaReto(id); else if (v === 'informe') html = vistaInforme(id); else if (v === 'como') html = vistaComo(); else html = vistaPersonas();
+  else if (v === 'papel') html = vistaPapel(id); else if (v === 'reto') html = vistaReto(id); else if (v === 'informe') html = vistaInforme(id); else if (v === 'como') html = vistaComo(); else if (v === 'enfermedades') html = vistaEnfermedades(); else html = vistaPersonas();
   $('#app').innerHTML = html;
-  document.querySelectorAll('#nav a[data-r]').forEach(x => x.classList.toggle('on', x.dataset.r === (v === 'como' ? 'como' : v === 'biblioteca' || v === 'probar' ? 'biblioteca' : 'personas')));
-  if ((v === 'sesion' || v === 'probar') && S && S.acts && S.acts[S.i] && persona(S.id) && persona(S.id).diag === 'dft') { const A = S.acts[S.i]; const it = A.items && A.items[A.k]; if (it && it.estado && it.estado.sel && !it.estado.fin) retrasoComprobar(); }
+  document.querySelectorAll('#nav a[data-r]').forEach(x => x.classList.toggle('on', x.dataset.r === (v === 'como' || v === 'enfermedades' ? v : v === 'biblioteca' || v === 'probar' ? 'biblioteca' : 'personas')));
+  if ((v === 'sesion' || v === 'probar') && S && S.acts && S.acts[S.i] && pensarSeg()) { const A = S.acts[S.i]; const it = A.items && A.items[A.k]; if (it && it.estado && it.estado.sel && !it.estado.fin) retrasoComprobar(); }
+  vozTrasRender(v); autoAvance(v);
 }
 
 document.addEventListener('click', ev => {
@@ -2393,6 +2986,9 @@ document.addEventListener('click', ev => {
   if (t.dataset.calib) { S.calib = t.dataset.calib; render(); window.scrollTo(0, 0); return; }
   if (t.dataset.int !== undefined) { const A = S.acts[S.i]; A.items[A.k].intHecha = true; render(); return; }
   if (t.dataset.animo) { S.animo = t.dataset.animo; S.acts = generar(persona(S.id), S.animo); S.i = 0; render(); return; }
+  if (t.dataset.mas) { const M = S.acts.mas || [];
+    if (t.dataset.mas === 'si' && M.length) { const g = M.shift(); S.acts.splice(S.i, 0, ...g); if (!M.length) S.acts.splice(S.i + g.length, 1); S.masPedidas = (S.masPedidas || 0) + 1; render(); window.scrollTo(0, 0); }
+    else siguiente(); return; }
   if (t.dataset.leido !== undefined) { S.acts[S.i].leido = true; render(); return; }
   if (t.dataset.sig !== undefined) { siguiente(); return; }
   if (t.dataset.op !== undefined) { responder(t.dataset.op); return; }
@@ -2425,7 +3021,7 @@ document.addEventListener('change', ev => {
   if (t.id === 'prof' && S) { S.prof = t.checked; render(); return; }
   if (t.id === 'bibP') { BIB_P = t.value; render(); return; }
   if (t.id === 'autoaj') { const p = persona(ruta().id); if (p) { p.autoajuste = t.checked; guardar(); render(); } return; }
-  if (t.dataset && t.dataset.f) { const {id} = ruta(); actualizarCampo(id, t.dataset.f, t.value); if (['diag', 'fase', 'estudios', 'escritura', 'nombre', 'edad'].includes(t.dataset.f)) render(); }
+  if (t.dataset && t.dataset.f) { const {id} = ruta(); actualizarCampo(id, t.dataset.f, t.value); if (['diag', 'variante', 'vista', 'fase', 'estudios', 'escritura', 'lectura', 'habla', 'nombre', 'edad'].includes(t.dataset.f)) render(); }
 });
 document.addEventListener('input', ev => { const t = ev.target; if (t.dataset && t.dataset.f && t.tagName !== 'SELECT') { const {id} = ruta(); actualizarCampo(id, t.dataset.f, t.value); } });
 window.addEventListener('hashchange', () => { if (!ARRIBA) return; RUTA = location.hash || '#/personas'; const {v, id} = ruta(); if (v === 'sesion' && (!S || S.id !== id)) S = null; render(); window.scrollTo(0, 0); });
