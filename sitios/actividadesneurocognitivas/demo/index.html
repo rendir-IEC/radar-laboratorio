@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Demo: plataforma de estimulación cognitiva personalizada | Actividades Neurocognitivas</title>
-<meta name="claude:search" content="Demostración de una plataforma de estimulación cognitiva con personas inventadas. Se crean sesiones de ejercicios adaptadas a cada enfermedad neurodegenerativa y sus variantes, con preguntas leídas en voz alta y respuesta hablada. Incluye una página con las peculiaridades de cada enfermedad, informes y biblioteca de actividades.">
+<meta name="claude:search" content="Demostración de una plataforma de estimulación cognitiva con personas inventadas. Se crean sesiones de ejercicios adaptadas a cada enfermedad neurodegenerativa y sus variantes, con preguntas leídas en voz alta y respuesta hablada. Incluye una página con las peculiaridades de cada enfermedad, informes, biblioteca de actividades y un apartado para el profesional con la agenda de la semana, planes por objetivos y sesiones programadas.">
 <meta name="description" content="Demostración con datos inventados: estimulación cognitiva hecha con la historia de vida de cada persona, adaptada a su enfermedad y medida frente a ella misma.">
 <meta name="theme-color" content="#3d2466">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -45,6 +45,90 @@ h3{font-size:17px;margin:0 0 6px}
 .btn.s{padding:7px 12px;font-size:14px}
 .btn:disabled{opacity:.45;cursor:default}
 .fila{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/cormorant-500.woff2) format("woff2")}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-style:italic;font-display:swap;src:url(fonts/cormorant-500-italic.woff2) format("woff2")}
+@font-face{font-family:'Josefin Sans';font-weight:300;font-display:swap;src:url(fonts/josefin-300.woff2) format("woff2")}
+@font-face{font-family:'Josefin Sans';font-weight:400;font-display:swap;src:url(fonts/josefin-400.woff2) format("woff2")}
+@font-face{font-family:'Josefin Sans';font-weight:600;font-display:swap;src:url(fonts/josefin-600.woff2) format("woff2")}
+/* Profesional: la estética de la marca (fondo morado oscuro, Cormorant y Josefin, hexágonos y el punto de luz) */
+body.modo-pro{background:#0f0817 radial-gradient(120% 80% at 82% 0%,#45277c 0%,#26144a 32%,#150b26 62%,#0f0817 100%) no-repeat;background-size:100% 1400px;color:#E6DEF4}
+body.modo-pro .top{background:rgba(15,8,23,.72);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,189,227,.14)}
+body.modo-pro .aviso{background:transparent;color:#C9BDE3;border-bottom:1px solid rgba(201,189,227,.1);font-family:'Josefin Sans',sans-serif;font-weight:300;letter-spacing:.02em}
+body.modo-pro footer{color:#9a8fb3;border-top-color:rgba(201,189,227,.14)}
+.pro{font-family:'Josefin Sans',system-ui,sans-serif;font-weight:300;color:#E6DEF4;font-size:16px;line-height:1.55}
+.pro .eti{font-family:'Josefin Sans',sans-serif;font-size:12px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:#C9BDE3}
+.pro h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(42px,6vw,72px);line-height:1;color:#fff;margin:14px 0 12px;letter-spacing:-.005em}
+.pro h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(26px,3vw,34px);line-height:1.08;color:#fff;margin:8px 0 0}
+.pro em{font-style:italic;color:#C9BDE3}
+.pro .mut{color:#a99fc2}.pro small{font-size:.5em;color:#C9BDE3;letter-spacing:.02em}
+.pro a{color:#fff}
+.pro-cab{padding:34px 0 30px}.pro-cab .sub2{max-width:640px;margin:0;color:#cfc5e6;font-size:17px}
+.pro .migas{font-size:14px;color:#a99fc2;margin-bottom:22px}.pro .migas a{color:#C9BDE3}
+.pro .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(201,189,227,.18);border-bottom:1px solid rgba(201,189,227,.18);margin-bottom:34px}
+.pro .kpis>div{padding:20px 18px;display:flex;flex-direction:column;gap:6px}.pro .kpis>div+div{border-left:1px solid rgba(201,189,227,.12)}
+.pro .k{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,4.4vw,54px);line-height:1;color:#fff}
+.pro .sec{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));border:1px solid rgba(201,189,227,.15);border-radius:20px;padding:26px;margin-bottom:22px}
+.pro .sec-cab{margin-bottom:18px}.pro .sec-cab .mut{margin:6px 0 0;font-size:14px}
+.pro .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
+.pro .cols.prog{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.pro .semana{display:grid;grid-template-columns:repeat(7,minmax(130px,1fr));gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.pro .dia{scroll-snap-align:start;border-left:1px solid rgba(201,189,227,.14);padding:2px 0 8px 12px;min-height:150px}
+.pro .dia .dn{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}.pro .dia .dnum{font-family:'Cormorant Garamond',serif;font-size:34px;line-height:1;color:#fff}
+.pro .dia.hoy .eti{color:#fff}.pro .dia.hoy{border-left-color:#fff}
+.pro .cita{display:block;text-decoration:none;border:1px solid rgba(201,189,227,.22);background:rgba(255,255,255,.05);border-radius:12px;padding:9px 11px;margin-bottom:8px;transition:border-color .15s}
+.pro .cita:hover{border-color:#fff}.pro .cita.sug{background:transparent;border-style:dashed;border-color:rgba(201,189,227,.35)}.pro .cita.prog{border-color:rgba(255,255,255,.6)}
+.pro .cita .h{display:block;font-size:12px;letter-spacing:.18em;color:#C9BDE3}.pro .cita .n{display:block;font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.15;color:#fff}.pro .cita .e{display:block;font-size:12px;color:#a99fc2}
+.pro .casa{font-size:13px;color:#a99fc2;margin-top:6px}
+.pro .pgr{padding:4px 0 10px}.pro .pgr+.pgr{border-top:1px solid rgba(201,189,227,.12);padding-top:16px}
+.pro .pgr-cab{display:flex;align-items:center;gap:12px;margin-bottom:6px}.pro .pgr-cab .nom{font-family:'Cormorant Garamond',serif;font-size:26px;color:#fff}
+.pro .prop-it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:10px 0 10px 50px}
+.pro .prop-it .tit{font-size:17px;color:#fff;font-weight:400;margin:2px 0}.pro .prop-it .motivo{font-size:14px;color:#b6acce}
+.pro .hexav{display:block;flex:none}.pro .hexav text{font-family:'Cormorant Garamond',serif;fill:#fff}
+.pro .lista-p{display:flex;flex-direction:column}
+.pro .fila-p{display:grid;grid-template-columns:46px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.1fr) 92px minmax(0,.7fr) 18px;gap:14px;align-items:center;text-decoration:none;padding:16px 4px;border-top:1px solid rgba(201,189,227,.12);color:#E6DEF4}
+.pro .fila-p:hover{background:rgba(255,255,255,.03)}.pro .fila-p .nom{font-family:'Cormorant Garamond',serif;font-size:24px;color:#fff;line-height:1.1}.pro .fila-p .dx{font-size:13px;color:#a99fc2}
+.pro .fila-p .c{font-size:14px}.pro .fila-p .eti{letter-spacing:.18em;white-space:nowrap}.pro .fila-p .big{font-family:'Cormorant Garamond',serif;font-size:32px;line-height:1;color:#fff}
+.pro .t{display:block;font-size:12px;color:#a99fc2}.pro .t.up{color:#bfe8d8}.pro .t.down{color:#f2c6bd}
+.pro .marca-av{display:inline-block;border:1px solid rgba(201,189,227,.35);border-radius:99px;padding:2px 9px;font-size:12px;color:#C9BDE3;margin:2px 4px 2px 0}
+.pro .ir{color:#C9BDE3;font-size:18px}
+.pro .pbar{height:3px;background:rgba(201,189,227,.18);border-radius:2px;margin-top:6px;overflow:hidden}.pro .pbar i{display:block;height:100%;background:linear-gradient(90deg,#C9BDE3,#fff)}
+.pro .b{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Josefin Sans',sans-serif;font-weight:400;font-size:15px;letter-spacing:.06em;border-radius:999px;padding:11px 20px;border:1px solid rgba(201,189,227,.5);background:transparent;color:#fff;cursor:pointer;text-decoration:none;min-height:44px}
+.pro .b:hover{border-color:#fff}.pro .b.pri{background:#fff;color:#1a0f2e;border-color:#fff}.pro .b.pri:hover{background:#efe8fa}
+.pro .b.s{padding:7px 15px;font-size:14px;min-height:36px}.pro .b.link{border:0;padding:8px 0;color:#C9BDE3;text-decoration:underline;text-underline-offset:4px}
+.pro .acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pro .propone{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.05);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.pro .propone .ptxt{color:#fff;font-size:15px;margin-top:4px}
+.pro .dias7{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.pro .dhex{background:none;border:0;padding:0;cursor:pointer;opacity:.75}.pro .dhex.on{opacity:1}.pro .dhex:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:8px}
+.pro .fila2{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:16px;margin-bottom:16px}
+.pro .campo2{display:flex;flex-direction:column;gap:8px}
+.pro input[type=time],.pro select{font-family:'Josefin Sans',sans-serif;font-size:16px;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(201,189,227,.35);border-radius:12px;padding:10px 12px;min-height:44px;color-scheme:dark}
+.pro select option,.pro select optgroup{color:#1d1a24;background:#fff}
+.pro .seg{display:flex;flex-wrap:wrap;gap:6px}.pro .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pro .pill{font-family:'Josefin Sans',sans-serif;font-size:14px;letter-spacing:.03em;border:1px solid rgba(201,189,227,.35);background:transparent;color:#E6DEF4;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:38px}
+.pro .pill:hover{border-color:#fff}.pro .pill.on{background:#fff;color:#1a0f2e;border-color:#fff}
+.pro .toggle{display:flex;align-items:center;gap:12px;background:none;border:0;color:#E6DEF4;font-family:'Josefin Sans',sans-serif;font-size:15px;cursor:pointer;padding:6px 0;text-align:left}
+.pro .toggle .sw{width:42px;height:24px;border-radius:99px;border:1px solid rgba(201,189,227,.5);position:relative;flex:none;transition:background .15s}
+.pro .toggle .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#C9BDE3;transition:transform .15s}
+.pro .toggle.on .sw{background:rgba(255,255,255,.18);border-color:#fff}.pro .toggle.on .sw::after{transform:translateX(18px);background:#fff;box-shadow:0 0 10px #fff}
+.pro .plan-on .semhex{display:block;margin:4px 0 12px;max-width:100%}
+.pro .cmp{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}.pro .cmp>div{display:flex;flex-direction:column;gap:4px}
+.pro .fechas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.pro .estado{border-left:2px solid #C9BDE3;padding:4px 0 4px 12px;margin-bottom:8px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:#cfc5e6}
+.pro .estado.guardada{border-left-color:#fff}.pro .estado.guardada .eti{color:#fff}.pro .estado.editada{border-left-color:#f2c6bd}
+.pro .act-lista{list-style:none;padding:0;margin:0}
+.pro .act-lista li{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(201,189,227,.12)}
+.pro .act-lista .tit{font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.15;color:#fff}.pro .act-lista .motivo{font-size:13px;color:#a99fc2}.pro .act-lista .ar{color:#C9BDE3}
+.pro .nivel-c{display:flex;align-items:center;gap:6px}.pro .nivel-c span{display:flex;flex-direction:column;align-items:center;min-width:64px;font-size:14px;color:#fff;line-height:1.2}.pro .nivel-c span small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#a99fc2}
+.pro .mov{display:flex;gap:4px}
+.pro .ib{width:36px;height:36px;border-radius:50%;border:1px solid rgba(201,189,227,.35);background:transparent;color:#E6DEF4;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.pro .ib:hover:not([disabled]){border-color:#fff;color:#fff}.pro .ib[disabled]{opacity:.25;cursor:default}
+.pro .anadir{display:flex;gap:10px;margin:16px 0 8px}.pro .anadir select{flex:1}
+@media(max-width:980px){.pro .cols,.pro .cols.prog{grid-template-columns:1fr}.pro .fila-p{grid-template-columns:46px minmax(0,1fr) auto;row-gap:8px}.pro .fila-p .c{grid-column:2/4}.pro .fila-p .c.pc{grid-column:auto}.pro .fila-p .ir{display:none}}
+@media(max-width:620px){.pro .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pro .kpis>div:nth-child(3){border-left:0}.pro .kpis>div:nth-child(n+3){border-top:1px solid rgba(201,189,227,.12)}
+  .pro .sec{padding:20px 16px;border-radius:16px}.pro .prop-it{padding-left:0;grid-template-columns:1fr}.pro .prop-it .acc{justify-self:start}
+  .pro .act-lista li{grid-template-columns:34px minmax(0,1fr)}.pro .act-lista .nivel-c,.pro .act-lista .mov{grid-column:2}.pro .fila2{grid-template-columns:1fr}.pro .semana{grid-template-columns:repeat(7,minmax(150px,72%))}}
+@media(prefers-reduced-motion:reduce){.pro *{transition:none!important}}
 .chip{display:inline-block;background:var(--vio2);color:var(--vio);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:500;margin:2px 4px 2px 0}
 .muted{color:var(--soft);font-size:14px}
 .lista{margin:6px 0 0;padding-left:20px}
@@ -285,6 +369,7 @@ details.creditos{margin-top:10px;font-size:13px;color:var(--soft)}details.credit
     <a class="logo" href="#/personas"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="3" width="20" height="25" rx="3" fill="#fff"/><path d="M9 10h10M9 15h10M9 20h6" stroke="#3d2466" stroke-width="2.2" stroke-linecap="round"/><path d="M20 26l7-12 2.5 1.4-7 12-3 1z" fill="#f2c230"/></svg><span class="wordmark">Actividades Neurocognitivas</span><span class="linea">Estimulación personalizada</span> <span class="tag">DEMO</span></a>
     <nav class="nav" id="nav">
       <a href="#/personas" data-r="personas">Personas</a>
+      <a href="#/pro" data-r="pro">Profesional</a>
       <a href="#/biblioteca" data-r="biblioteca">Actividades</a>
       <a href="#/enfermedades" data-r="enfermedades">Enfermedades</a>
       <a href="#/como" data-r="como">Cómo funciona</a>
@@ -776,6 +861,7 @@ function adaptaciones(p) {
   if (p.vista === 'izq') L.push('No atiende al lado izquierdo: una franja roja a la izquierda de cada pantalla marca por dónde empezar a mirar (técnica de anclaje).');
   const out = L.slice().concat(vozAdaptaciones(p));
   out.push('Cuando acierta, pasa sola a la siguiente en unos segundos; si se le enseña la respuesta, espera un poco más para que la vea. No tiene que buscar ningún botón para avanzar.');
+  const PLx = planActivo(p); if (PLx) out.push('Plan del profesional: ' + PLx.semanas + ' semanas con más ' + PLx.obj.toLowerCase() + ' (semana ' + PLx.semana + '): cada sesión lleva una actividad más de esa área.');
   out.push('Sin tiempo fijo: hace las actividades de hoy y después elige si sigue con más o termina. Las pausas las pide la propia persona: corta, de un minuto, o media, de cinco; también puede terminar antes.');
   out.push('Cada sesión toca las ocho funciones, con dos actividades de su vida diaria: ' + (p.camino ? 'su camino al centro, un mensaje de su familia, su pastillero, el tique de su mercado o su ciudad.' : 'un mensaje en el móvil, su pastillero, el tique del mercado o su ciudad.'));
   out.push(NIVEL_TXT[nivel(p)]);
@@ -2198,6 +2284,8 @@ function generar(p0, animo) {
   const medio = [];
   if (!memAntes) medio.push(...mem);
   [ids.aten, ids.viso, ids.leng, ids.ejec, ids.ciudad, ids.extra, ids.tique, ids.pasti].forEach(id => medio.push(...mk(id)));
+  // Plan por objetivos del profesional: una actividad más de su área
+  const PLAN = planActivo(p0); if (PLAN) { const id = toma(idsArea(PLAN.obj).filter(x => !['lista', 'prosp', 'historia', 'compra'].includes(x))); if (id) medio.push(...mk(id)); }
   const vida = mk(ids.vida);
   const fin = [];
   if (LA('Memoria') >= 1) fin.push({tipo: 'preguntas', clave: 'recuerdo', area: 'Memoria', funcion: 'Memoria episódica diferida', titulo: '¿Te acuerdas?', intro: 'Al principio leíste lo que hizo ' + p.nombre + ' la semana pasada. Sin volver a leerlo:',
@@ -2207,7 +2295,7 @@ function generar(p0, animo) {
   // Un mal día, menos trabajo y más sitio para las pausas que pida
   const objetivo = animo === 'mal' ? 32 : 40, total = () => minutosPlan(inicio.concat(medio, [calc], vida, fin), p, L);
   // Actividades de más, por si quiere seguir: primero lo que más pesa en su enfermedad (dos veces), después el resto
-  const AR0 = ['Atención', 'Lenguaje', 'Funciones ejecutivas', 'Visoespacial', 'Memoria', 'Orientación', 'Vida diaria'], FOCO = PE.foco.filter(x => AR0.includes(x));
+  const AR0 = ['Atención', 'Lenguaje', 'Funciones ejecutivas', 'Visoespacial', 'Memoria', 'Orientación', 'Vida diaria'], FOCO = (PLAN && AR0.includes(PLAN.obj) ? [PLAN.obj] : []).concat(PE.foco.filter(x => AR0.includes(x) && !(PLAN && x === PLAN.obj)));
   const AR = FOCO.length ? FOCO.concat(FOCO, AR0.filter(x => !FOCO.includes(x))) : AR0;
   const mas = [];
   for (let k = 0, g = 0; mas.length < 6 && g < 20; g++) { const ar = AR[(FOCO.length ? k++ : turno + k++) % AR.length]; const id = toma((ar === 'Vida diaria' ? ['receta', 'organizar', 'pastillero'] : POOL[ar]).filter(x => x !== 'lista' && x !== 'prosp'), 2 + g);
@@ -2452,7 +2540,7 @@ function vistaPersonas() {
     return `<div class="card persona-card"><div class="fila" style="flex-wrap:nowrap"><div class="avatar">${esc(p.nombre[0] || '?')}</div><div><h3>${esc(p.nombre)}, ${esc(p.edad)}</h3>
       <div class="muted">${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}</div></div></div>
       <p class="muted" style="margin:10px 0">${esc(infoCorta(p))}<br>${u ? 'Última sesión: ' + fechaCorta(u.fecha) + '.' : 'Sin sesiones todavía.'}</p>
-      <div class="fila"><button class="btn s" data-empezar="${p.id}">Empezar sesión</button>${esReto(p) ? `<a class="btn y s" href="#/reto/${p.id}">Reto del día</a>` : ''}<a class="btn o s" href="#/persona/${p.id}">Historia de vida</a><a class="btn o s" href="#/informe/${p.id}">Informe</a></div></div>`; }).join('')}
+      <div class="fila"><button class="btn s" data-empezar="${p.id}">Empezar sesión</button>${esReto(p) ? `<a class="btn y s" href="#/reto/${p.id}">Reto del día</a>` : ''}<a class="btn o s" href="#/persona/${p.id}">Historia de vida</a><a class="btn o s" href="#/informe/${p.id}">Informe</a><a class="btn o s" href="#/programar/${p.id}">Programar</a></div></div>`; }).join('')}
     <div class="card" style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;border-style:dashed"><h3>Añadir una persona</h3><p class="muted" style="margin:0">En la demo, con datos inventados.</p><button class="btn y s" id="nueva">Añadir</button></div></div>
   <p class="muted" style="margin-top:22px"><button class="btn o s" id="reiniciar">Volver a los datos de ejemplo</button></p>`;
 }
@@ -2466,19 +2554,19 @@ function vistaPersona(id) {
   const p = persona(id); if (!p) return vistaPersonas();
   const fam = (p.familia || []).map(x => x.nombre + ': ' + x.relacion).join('\n');
   const rut = (p.rutina || []).map(x => x.dia + ': ' + x.que).join('\n');
-  const pasos = ((p.receta && p.receta.pasos) || []).join('\n'), CC = p.camino ? Object.assign({}, CAMINO_DEMO, p.camino) : {modo: 'a pie'}, hoyActs = generar(p, 'bien');
+  const pasos = ((p.receta && p.receta.pasos) || []).join('\n'), CC = p.camino ? Object.assign({}, CAMINO_DEMO, p.camino) : {modo: 'a pie'}, hoyActs = sesionDeHoy(p, 'bien');
   return `<p class="muted"><a href="#/personas">Personas</a> / ${esc(p.nombre)}</p>
   <div class="grid g2">
     <div>
       <div class="card"><div class="fila" style="flex-wrap:nowrap"><div class="avatar">${esc(p.nombre[0] || '?')}</div><div><h1 style="margin:0">${esc(p.nombre)}, ${esc(p.edad)}</h1><div class="muted">${esc(DIAG[p.diag])}, ${esc((FASE[p.fase] || '').toLowerCase())}</div></div></div>
-        <p class="plan-hoy">Sesión de hoy: ${hoyActs.filter(x => !x.sonda && x.tipo !== 'aviso' && x.tipo !== 'seguir').length} actividades, unos ${hoyActs.minutos} minutos, sin tiempo fijo: puede parar antes o seguir con más. Las pausas las pide la persona.</p>
+        <p class="plan-hoy">Sesión de hoy: ${hoyActs.filter(x => !x.sonda && x.tipo !== 'aviso' && x.tipo !== 'seguir').length} actividades, unos ${hoyActs.minutos} minutos, sin tiempo fijo: puede parar antes o seguir con más.${hoyActs.programada ? ' Programada por el profesional.' : ''} Las pausas las pide la persona.</p>
         <h2 style="margin-top:16px">Cómo se adaptan sus sesiones</h2><ul class="lista">${adaptaciones(p).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
         ${bloqueEnf(p)}
         <h2 style="margin-top:16px">Nivel por área</h2><div class="niveles">${AREAS.map(ar => { const X = analisis(p), pr = X && X.A[ar].prop; return `<span>${ar}${pr ? ' <span class="chip">propuesta: ' + (pr > 0 ? 'subir' : 'bajar') + '</span>' : ''}</span><span>${nivelArea(p, ar) + 1} de 6</span>`; }).join('')}</div>
         <p class="muted" style="margin:6px 0 0">${p.autoajuste ? 'Con el ajuste automático, cada función sube o baja sola después de cada sesión y cada reto.' : 'Las propuestas salen de sus tres últimas sesiones. Las aplica el profesional desde el informe.'}</p>
         <label class="muted" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="autoaj" ${p.autoajuste ? 'checked' : ''}> Ajuste automático del nivel: si acierta casi todo, sube; si falla mucho, baja.</label>
         ${bloqueReto(p)}${bloqueFaltan(p)}
-        <div class="fila" style="margin-top:16px"><button class="btn" data-empezar="${p.id}">Empezar la sesión de hoy</button><a class="btn y" href="#/informe/${p.id}">Informe</a><a class="btn o" href="#/registro/${p.id}">Registro</a><a class="btn o" href="#/papel/${p.id}">Sesión en papel</a></div></div>
+        <div class="fila" style="margin-top:16px"><button class="btn" data-empezar="${p.id}">Empezar la sesión de hoy</button><a class="btn y" href="#/informe/${p.id}">Informe</a><a class="btn o" href="#/programar/${p.id}">Programar</a><a class="btn o" href="#/registro/${p.id}">Registro</a><a class="btn o" href="#/papel/${p.id}">Sesión en papel</a></div></div>
       <p class="muted" style="margin-top:12px">Los cambios se guardan solos y se ven en la siguiente sesión. Prueba a cambiar la enfermedad o la fase y mira cómo cambian las adaptaciones.</p>
     </div>
     <div class="card"><h2>Historia de vida</h2><p class="muted">La rellena la familia o el centro. Cuanto más se parezca a su vida, más le dirá cada sesión.</p>
@@ -2532,7 +2620,7 @@ function grafica(h) {
 
 function vistaPapel(id) {
   const p = persona(id); if (!p) return vistaPersonas();
-  const acts = generar(p, 'bien'); const hoy = new Date(); let n = 0;
+  const acts = sesionDeHoy(p, 'bien'); const hoy = new Date(); let n = 0;
   const caja = o => `<div><span class="casilla"></span>${esc(o)}</div>`;
   const hojas = acts.filter(A => A.tipo !== 'descanso' && A.tipo !== 'seguir').map(A => { n++;
     let h = `<div class="area">${esc(A.area)}${A.funcion ? ': ' + esc(A.funcion) : ''}</div><h2>${n}. ${esc(A.titulo)}</h2>`;
@@ -2593,6 +2681,7 @@ function vistaComo() {
     <div class="card"><h2>Sin rutina</h2><p>Cada actividad se rellena cada día con datos distintos: otros precios, otra historia, otra lista. La plataforma recuerda lo que ha salido y evita repetir el mismo ejercicio con el mismo contenido durante cuatro semanas.</p></div>
     <div class="card"><h2>Con la voz</h2><p>Para quien no lee bien, se le lee la pregunta en voz alta, despacio, con la voz más natural del aparato. Para quien no puede escribir ni tocar bien, contesta hablando ("la primera", "repite", "pausa"). Y si tampoco puede hablar, barrido: las opciones se iluminan y se leen una a una, y un toque o una tecla grande elige. Cada enfermedad ajusta la velocidad, la espera y cuánto se le exige a la palabra. Y cuando acierta, pasa sola a la siguiente: no hay que buscar ningún botón.</p></div>
     <div class="card"><h2>Un reto cada día</h2><p>Para quien no tiene deterioro o lo tiene muy leve: niveles 5 y 6 de reto, un reto del día de unos 10 minutos distinto cada mañana, también desde casa, y ajuste automático: si acierta casi todo, sube; si falla mucho, baja.</p></div>
+    <div class="card"><h2>Para el profesional</h2><p>Un panel con todas sus personas: la semana, lo pendiente y lo que propone la plataforma con sus datos (subir o bajar un nivel, un plan, el calendario). Programa la sesión de cada día, el calendario y un plan por objetivos; lo que no programa, lo arma la plataforma.</p></div>
   </div>
   <div class="grid g2" style="margin-top:16px">
     <div class="card"><h2>Adaptado a cada enfermedad</h2><ul class="lista">
@@ -2945,6 +3034,231 @@ window.addEventListener('click', ev => {
   ULT_TOQUE = ya;
 }, true);
 
+// ---------------------------------------------------------------- Profesional: panel, calendario, plan por objetivos y sesión programada
+// La plataforma propone con los datos de cada persona; el profesional decide (decisión de Catalina, 8/12).
+// Estética de la marca (la de Instagram, 8/12): fondo morado oscuro, Cormorant Garamond en los titulares, Josefin Sans en el texto, hexágonos y el punto de luz.
+const DIAS_SEM = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+const diaDe = iso => new Date(iso + 'T12:00:00');
+const sumaDias = (iso, n) => { const d = diaDe(iso); d.setDate(d.getDate() + n); return isoDe(d); };
+const AREAS_PLAN = AREAS.slice();
+const idsArea = ar => CATALOGO.filter(c => c.area === ar).map(c => c.id);
+const may = s => s.charAt(0).toUpperCase() + s.slice(1);
+function planActivo(p) {
+  const P = p.plan; if (!P || !P.obj || !P.inicio) return null;
+  const d = diasDesde(P.inicio); if (d < 0 || d >= P.semanas * 7) return null;
+  return Object.assign({}, P, {semana: Math.floor(d / 7) + 1});
+}
+// Calendario propuesto: sus días de centro (de su semana), sin los días en que suele terminar antes, a la hora en que mejor le va
+function propuestaAgenda(p) {
+  const X = analisis(p), por = [];
+  let dias = (p.rutina || []).filter(x => /centro/i.test(x.que) && DIAS_SEM.includes(x.dia)).map(x => x.dia);
+  if (dias.length) por.push('son sus días de centro');
+  const malos = X && X.pausas && X.pausas.fins >= 2 ? [...new Set(X.pausas.finDias)] : [];
+  dias = dias.filter(d => !malos.includes(d));
+  if (dias.length < 2) { const otros = ['lunes', 'miércoles', 'jueves', 'martes', 'viernes'].filter(d => !dias.includes(d) && !malos.includes(d)); while (dias.length < 2 && otros.length) dias.push(otros.shift()); if (!por.length) por.push('dos días por semana, con descanso entre una sesión y otra'); }
+  if (malos.length) por.push('sin el ' + listaY(malos) + ', que es cuando ha terminado antes');
+  dias.sort((a_, b_) => DIAS_SEM.indexOf(a_) - DIAS_SEM.indexOf(b_));
+  let hora = '10:30';
+  if (X && X.man != null && X.tar != null) { if (X.tar > X.man + 5) { hora = '16:30'; por.push('por la tarde le va mejor (' + X.tar + ' % frente a ' + X.man + ' %)'); } else if (X.man > X.tar + 5) por.push('por la mañana le va mejor (' + X.man + ' % frente a ' + X.tar + ' %)'); }
+  return {agenda: {dias, hora, lugar: 'centro', casa: esReto(p)}, por: may(por.join('; ')) + '.'};
+}
+const agendaDe = p => p.agenda || Object.assign(propuestaAgenda(p).agenda, {propuesta: true});
+function proximasSesiones(p, n) {
+  const A = agendaDe(p), out = [], hoy = hoyISO();
+  for (let i = 0; i < 28 && out.length < n; i++) { const iso = sumaDias(hoy, i); if (A.dias.includes(DIAS[diaDe(iso).getDay()])) out.push(iso); }
+  return out;
+}
+// Plan propuesto: el área que más ha bajado o en la que menos acierta; sin datos, lo que más cuesta en su enfermedad
+function propuestaPlan(p) {
+  const X = analisis(p), PE = perfilEnf(p);
+  if (X) {
+    const con = AREAS_PLAN.filter(ar => X.A[ar] && X.A[ar].ahora != null && X.A[ar].n >= 3);
+    const caida = con.filter(ar => X.A[ar].base != null && X.A[ar].base - X.A[ar].ahora >= 8).sort((a_, b_) => (X.A[b_].base - X.A[b_].ahora) - (X.A[a_].base - X.A[a_].ahora));
+    if (caida.length) { const ar = caida[0]; return {obj: ar, por: 'Ha bajado del ' + X.A[ar].base + ' % al ' + X.A[ar].ahora + ' % sin ayuda desde las primeras semanas.'}; }
+    const bajo = con.slice().sort((a_, b_) => X.A[a_].ahora - X.A[b_].ahora)[0];
+    if (bajo && X.A[bajo].ahora < 75) return {obj: bajo, por: 'Es donde menos acierta: ' + X.A[bajo].ahora + ' % sin ayuda en las últimas semanas.'};
+  }
+  const f = (PE.foco || []).find(ar => AREAS_PLAN.includes(ar)) || 'Memoria';
+  return {obj: f, por: X ? 'Va bien en todo; ' + f.toLowerCase() + ' es lo que más cuesta en su enfermedad.' : 'Con menos de tres sesiones aún no hay datos suficientes; ' + f.toLowerCase() + ' es lo que más cuesta en su enfermedad.'};
+}
+function progresoPlan(p) {
+  const P = planActivo(p); if (!P) return null;
+  const h = (p.historial || []).filter(x => x.areas), antes = h.filter(x => x.fecha < P.inicio).slice(-3), desde = h.filter(x => x.fecha >= P.inicio);
+  return {P, antes: pcOf(sumar(antes, x => x.areas[P.obj])), desde: pcOf(sumar(desde, x => x.areas[P.obj])), n: desde.length};
+}
+const FIJAS = ['sonda1', 'sonda2', 'recuerdo'];
+function propuestaSesion(p) {
+  return generar(p, 'bien').filter(x => x.clave && CAT[x.clave] && !FIJAS.includes(x.clave) && x.tipo !== 'seguir').map(x => ({id: x.clave, n: null}));
+}
+function porQue(p, id) {
+  const c = CAT[id], PL = planActivo(p), PE = perfilEnf(p);
+  if (PL && c.area === PL.obj) return 'su plan';
+  if (VIDA_REAL.includes(id)) return 'su día a día';
+  if ((PE.foco || []).includes(c.area)) return 'lo que más le cuesta';
+  return 'una de las ocho funciones';
+}
+function sesionDeHoy(p, animo) { const pr = p.prog && p.prog[hoyISO()]; return pr && pr.length ? sesionProgramada(p, animo, pr) : generar(p, animo); }
+// La sesión que ha programado el profesional: sus actividades, en su orden y a su nivel. La plataforma pone la tarea de medida del principio y del final,
+// el recuerdo de la historia y lo que va después (la lista de la compra), baja un nivel un mal día y guarda las de más por si quiere seguir.
+function sesionProgramada(p0, animo, prog) {
+  const auto = generar(p0, animo), p = conSalvavidas(p0), PE = perfilEnf(p);
+  const L = nivel(p, animo), turno = (p.historial || []).length, ctx = {hoy: new Date(), conInt: turno % 2 === 0, turno};
+  const LA = ar => Math.max(0, Math.min(LMAX, L + ((p.ajustes || {})[ar] || 0)));
+  const vistos = vistosRecientes(p), semilla = p.id + '|' + hoyISO() + '|' + animo + '|prog', baja = animo === 'mal' ? 1 : 0;
+  const mk = (id, n) => { const Lx = Math.max(0, Math.min(LMAX, (n == null ? LA(CAT[id].area) : n - baja))); let xs, f;
+    for (let t = 0; t < 6; t++) { xs = crear(id, p, Lx, rng(semilla + '|' + id + '|' + t), ctx); f = firmaDe(xs); if (!vistos.has(f)) break; }
+    xs[0].firma = f; return xs; };
+  const cuerpo = [], cola = [];
+  prog.filter(x => CAT[x.id] && !(x.id in PE.evita)).forEach(x => { const xs = mk(x.id, x.n); cuerpo.push(xs[0]); cola.push(...xs.slice(1)); });
+  cuerpo.forEach(A => { if (A.clave === 'compra') (A.items || []).forEach(it => { if (it.interrumpe) { it.cambio = true; if (!ctx.conInt) delete it.interrumpe; } }); });
+  const h = cuerpo.find(x => x.clave === 'historia'), r = rng(semilla + '|fin');
+  if (h && h.items && LA('Memoria') >= 1) cola.unshift({tipo: 'preguntas', clave: 'recuerdo', area: 'Memoria', funcion: 'Memoria episódica diferida', titulo: '¿Te acuerdas?', intro: 'Al principio leíste lo que hizo ' + p.nombre + ' la semana pasada. Sin volver a leerlo:',
+    items: baraja(h.items, r).slice(0, 2).map(it => ({area: it.area, q: it.q, c: it.c, pista: it.pista, ops: baraja(it.ops, r)})), por: 'Recuerdo diferido de la historia, al final de la sesión.'});
+  const s1 = auto.find(x => x.clave === 'sonda1'), s2 = auto.find(x => x.clave === 'sonda2'), ya = new Set(prog.map(x => x.id));
+  const mas = (auto.mas || []).filter(g => g[0] && !ya.has(g[0].clave));
+  const out = [s1, ...cuerpo, ...(mas.length ? [{tipo: 'seguir', clave: 'seguir', titulo: 'Las actividades de hoy, hechas'}] : []), ...cola, s2].filter(Boolean);
+  if (PE.pausa === 'mitad') { const mid = Math.floor(out.length / 2); if (out[mid] && !out[mid].sonda) out[mid].sugierePausa = true; }
+  const ia = out.findIndex(x => x.tipo === 'aviso');
+  if (ia >= 0) { const gap = LA('Memoria') === 0 ? 1 : 3; let j = ia + gap; while (j < out.length && (out[j].sonda || out[j].tipo === 'seguir')) j++;
+    if (j >= out.length || out[j].sonda) { j = ia + 1; while (j < out.length && out[j].sonda) j++; }
+    if (j < out.length && !out[j].sonda) out[ia].en = j; else out.splice(ia, 1); }
+  out.minutos = minutosPlan(out.filter(x => x.tipo !== 'seguir'), p, L); out.mas = mas; out.programada = true;
+  return out;
+}
+// Lo que la plataforma propone al profesional, persona por persona, con el dato que lo justifica
+function propuestasPro(p) {
+  const out = [], X = analisis(p), u = (p.historial || []).slice(-1)[0];
+  if (!p.agenda) { const A = propuestaAgenda(p); out.push({et: 'Calendario', tit: may(listaY(A.agenda.dias)) + ', a las ' + A.agenda.hora, por: A.por, acc: `<button class="b pri s" data-pro="agenda|${p.id}">Aceptar</button>`}); }
+  if (!planActivo(p) && !esReto(p)) { const P = propuestaPlan(p); out.push({et: 'Plan de 4 semanas', tit: 'Más ' + P.obj.toLowerCase(), por: P.por, acc: `<button class="b pri s" data-pro="plan|${p.id}">Aceptar</button>`}); }
+  if (X && !p.autoajuste) [1, -1].forEach(d => { const ars = AREAS.filter(ar => X.A[ar] && X.A[ar].prop === d); if (!ars.length) return; const pcs = ars.map(ar => X.A[ar].p3);
+    out.push({et: 'Nivel', tit: (d > 0 ? 'Subir' : 'Bajar') + ' en ' + listaY(ars.map(x => x.toLowerCase())), por: (ars.length === 1 ? pcs[0] + ' %' : 'Del ' + Math.min(...pcs) + ' al ' + Math.max(...pcs) + ' %') + ' sin ayuda en sus tres últimas sesiones.', acc: `<button class="b pri s" data-pro="nivel|${p.id}|${ars.join(',')}|${d}">Aplicar</button>`}); });
+  if (X && X.nSonda >= 3 && X.s1 && X.s2 && X.s2 > X.s1 * 1.15) out.push({et: 'Cansancio', tit: 'Lo que más le cuesta, al principio', por: 'La misma tarea pasa de ' + sg(X.s1) + ' a ' + sg(X.s2) + ' segundos por toque al final de la sesión.', acc: `<a class="b s" href="#/programar/${p.id}">Programar</a>`});
+  const f = faltan(p).length; if (f >= 3) out.push({et: 'Historia de vida', tit: 'Faltan ' + f + ' de ' + FALTAN.length + ' datos', por: 'Mientras tanto, sus sesiones usan actividades salvavidas.', acc: `<a class="b s" href="#/persona/${p.id}">Completar</a>`});
+  if (u && diasDesde(u.fecha) > 6) out.push({et: 'Sin sesión', tit: diasDesde(u.fecha) + ' días', por: 'Su última sesión fue el ' + fechaCorta(u.fecha) + '.', acc: `<button class="b s" data-empezar="${p.id}">Empezar</button>`});
+  return out;
+}
+// Dibujos de la marca: el hexágono y el punto de luz
+const hexPts = (cx, cy, r) => [0, 1, 2, 3, 4, 5].map(k => { const a = Math.PI / 180 * (60 * k - 90); return (cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1); }).join(' ');
+const luz = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r * 3.2}" fill="url(#luzG)"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff"/>`;
+const DEFS_LUZ = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="luzG"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".4" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs></svg>';
+const hexAv = (txt, on, w) => { w = w || 46; const c = w / 2, r = w / 2 - 3, vx = (c + r * Math.cos(-Math.PI / 6)).toFixed(1), vy = (c + r * Math.sin(-Math.PI / 6)).toFixed(1);
+  return `<svg class="hexav" viewBox="0 0 ${w} ${w}" width="${w}" height="${w}" aria-hidden="true"><polygon points="${hexPts(c, c, r)}" fill="${on ? 'rgba(255,255,255,.08)' : 'none'}" stroke="${on ? '#fff' : '#C9BDE3'}" stroke-opacity="${on ? 1 : .6}" stroke-width="1.5" stroke-linejoin="round"/><text x="${c}" y="${c + w * .14}" text-anchor="middle" font-size="${Math.round(w * .42)}">${esc(txt)}</text>${on ? luz(vx, vy, w / 18) : ''}</svg>`; };
+const semanasHex = (n, k) => `<svg class="semhex" viewBox="0 0 ${n * 44} 40" width="${n * 44}" height="40" aria-hidden="true"><path d="M20 20H${n * 44 - 24}" stroke="#C9BDE3" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="2 6" stroke-linecap="round"/>${Array.from({length: n}, (_, i) => { const cx = 20 + i * 44, r = 13, on = i + 1 === k, done = i + 1 < k;
+  return `<polygon points="${hexPts(cx, 20, r)}" fill="${on ? 'rgba(255,255,255,.1)' : done ? 'rgba(201,189,227,.25)' : '#140a24'}" stroke="${on ? '#fff' : '#C9BDE3'}" stroke-opacity="${on ? 1 : done ? .7 : .35}" stroke-width="${on ? 2 : 1.3}" stroke-linejoin="round"/>${on ? luz((cx + r * Math.cos(-Math.PI / 6)).toFixed(1), (20 + r * Math.sin(-Math.PI / 6)).toFixed(1), 3) : ''}`; }).join('')}</svg>`;
+const cabPro = (et, h, sub, migas) => `<div class="pro-cab">${migas ? `<div class="migas">${migas}</div>` : ''}<div class="eti">${et}</div><h1>${h}</h1>${sub ? `<p class="sub2">${sub}</p>` : ''}</div>`;
+function vistaPro() {
+  const hoy = hoyISO(), dias = Array.from({length: 7}, (_, i) => sumaDias(hoy, i));
+  let nSes = 0, nProg = 0;
+  const agenda = dias.map(iso => { const dn = DIAS[diaDe(iso).getDay()];
+    const ses = ESTADO.personas.filter(p => agendaDe(p).dias.includes(dn)).sort((a_, b_) => agendaDe(a_).hora.localeCompare(agendaDe(b_).hora)).map(p => { const A = agendaDe(p), prog = p.prog && p.prog[iso]; nSes++; if (prog) nProg++;
+      return `<a class="cita${A.propuesta ? ' sug' : ''}${prog ? ' prog' : ''}" href="#/programar/${p.id}/${iso}"><span class="h">${esc(A.hora)}${A.lugar === 'casa' ? ' · casa' : ''}</span><span class="n">${esc(p.nombre)}</span><span class="e">${prog ? 'Programada' : A.propuesta ? 'Propuesta' : 'La arma la plataforma'}</span></a>`; }).join('');
+    const casa = ESTADO.personas.filter(p => { const A = agendaDe(p); return A.casa && !A.dias.includes(dn); }).map(p => esc(p.nombre)).join(', ');
+    return `<div class="dia${iso === hoy ? ' hoy' : ''}"><div class="dn"><span class="eti">${iso === hoy ? 'Hoy' : dn.slice(0, 3)}</span><span class="dnum">${diaDe(iso).getDate()}</span>${iso === hoy ? '<svg width="16" height="16" aria-hidden="true">' + luz(8, 8, 2.6) + '</svg>' : ''}</div>${ses}${casa ? `<div class="casa">Reto en casa: ${casa}</div>` : ''}</div>`; }).join('');
+  const grupos = ESTADO.personas.map(p => ({p, xs: propuestasPro(p)})).filter(g => g.xs.length), nProp = grupos.reduce((s_, g) => s_ + g.xs.length, 0);
+  const medias = ESTADO.personas.map(p => pcOf(sumar((p.historial || []).slice(-3), totalSesion))).filter(x => x != null), media = medias.length ? Math.round(medias.reduce((s_, x) => s_ + x, 0) / medias.length) : null;
+  const props = grupos.map(g => `<div class="pgr"><div class="pgr-cab">${hexAv(g.p.nombre[0] || '?', false, 38)}<span class="nom">${esc(g.p.nombre)}</span></div>${g.xs.map(x => `<div class="prop-it"><div><div class="eti">${esc(x.et)}</div><div class="tit">${esc(x.tit)}</div><div class="motivo">${esc(x.por)}</div></div><div class="acc">${x.acc}</div></div>`).join('')}</div>`).join('');
+  const filas = ESTADO.personas.map(p => { const u = (p.historial || []).slice(-1)[0], pr = proximasSesiones(p, 1)[0], PL = planActivo(p), X = analisis(p), pc = pcOf(sumar((p.historial || []).slice(-3), totalSesion));
+    const av = [X && AREAS.some(ar => X.A[ar] && X.A[ar].prop) ? 'nivel' : '', faltan(p).length >= 3 ? 'faltan datos' : '', X && X.nSonda >= 3 && X.s1 && X.s2 && X.s2 > X.s1 * 1.15 ? 'cansancio' : ''].filter(Boolean);
+    const tend = X && X.base != null && pc != null ? (pc - X.base >= 3 ? `<span class="t up">sube desde ${X.base} %</span>` : X.base - pc >= 3 ? `<span class="t down">baja desde ${X.base} %</span>` : `<span class="t">estable</span>`) : '';
+    return `<a class="fila-p" href="#/programar/${p.id}">${hexAv(p.nombre[0] || '?', !!(p.prog && p.prog[hoyISO()]), 46)}
+      <div class="q"><div class="nom">${esc(p.nombre)}</div><div class="dx">${esc(DIAG[p.diag])} · ${esc((FASE[p.fase] || '').toLowerCase())}</div></div>
+      <div class="c"><div class="eti">Próxima</div><div>${pr ? (pr === hoyISO() ? 'Hoy' : esc(may(DIAS[diaDe(pr).getDay()]).slice(0, 3)) + ' ' + diaDe(pr).getDate()) + ' · ' + esc(agendaDe(p).hora) : '-'}</div></div>
+      <div class="c"><div class="eti">Plan</div><div>${PL ? esc(PL.obj) + ` <span class="mut">· semana ${PL.semana} de ${PL.semanas}</span><div class="pbar"><i style="width:${Math.round(100 * PL.semana / PL.semanas)}%"></i></div>` : '<span class="mut">Sin plan</span>'}</div></div>
+      <div class="c pc"><div class="eti">Sin ayuda</div><div class="big">${pc == null ? '-' : pc + '<small> %</small>'}</div>${tend}</div>
+      <div class="c av">${av.map(x => `<span class="marca-av">${x}</span>`).join('')}</div><span class="ir" aria-hidden="true">&rarr;</span></a>`; }).join('');
+  return `<div class="pro">${DEFS_LUZ}${cabPro('Panel del profesional', 'Tu semana, <em>de un vistazo</em>', 'La plataforma propone con los datos de cada persona; tú decides. Lo que no programes, lo arma ella con su enfermedad, su nivel y su plan.')}
+  <div class="kpis"><div><span class="k">${ESTADO.personas.length}</span><span class="eti">Personas</span></div><div><span class="k">${nSes}</span><span class="eti">Sesiones esta semana</span></div><div><span class="k">${nProp}</span><span class="eti">Propuestas por decidir</span></div><div><span class="k">${media == null ? '-' : media + '<small> %</small>'}</span><span class="eti">Sin ayuda, de media</span></div></div>
+  <section class="sec"><div class="sec-cab"><div class="eti">Esta semana</div><p class="mut">Con borde de puntos, lo que propone la plataforma y aún no has aceptado. Toca una sesión para programarla.</p></div><div class="semana">${agenda}</div></section>
+  <div class="cols">
+    <section class="sec"><div class="sec-cab"><div class="eti">La plataforma propone</div><h2>${nProp ? nProp + ' decisiones <em>pendientes</em>' : 'Todo <em>decidido</em>'}</h2></div>${props || '<p class="mut">Nada pendiente.</p>'}</section>
+    <section class="sec"><div class="sec-cab"><div class="eti">Tus personas</div><h2>Cada una, <em>frente a sí misma</em></h2></div><div class="lista-p">${filas}</div><p class="mut" style="margin-top:12px">Sin ayuda: sus tres últimas sesiones, comparado con sus primeras semanas.</p></section>
+  </div></div>`;
+}
+let PROG_B = null, PLAN_B = null;
+function borrador(p, fecha) {
+  const k = p.id + '|' + fecha;
+  if (!PROG_B || PROG_B.k !== k) { const g = p.prog && p.prog[fecha]; PROG_B = {k, lista: g ? g.map(x => Object.assign({}, x)) : propuestaSesion(p), origen: g ? 'guardada' : 'propuesta'}; }
+  return PROG_B;
+}
+function vistaProgramar(id, fx) {
+  const p = persona(id); if (!p) return vistaPro();
+  const hoy = hoyISO(), prox = proximasSesiones(p, 4), fechas = [...new Set([hoy, ...prox])], fecha = fx && fx >= hoy ? fx : (prox[0] || hoy);
+  if (!fechas.includes(fecha)) fechas.push(fecha);
+  fechas.sort();
+  const A = agendaDe(p), PA = propuestaAgenda(p), PL = planActivo(p), PP = propuestaPlan(p), PR = progresoPlan(p), B = borrador(p, fecha), L = nivel(p, 'bien');
+  if (!PLAN_B || PLAN_B.pid !== p.id) PLAN_B = {pid: p.id, obj: PL ? PL.obj : PP.obj, sem: PL ? PL.semanas : 4};
+  const propone = (txt, acc) => `<div class="propone"><svg width="22" height="22" aria-hidden="true">${luz(11, 11, 3.2)}</svg><div><div class="eti">La plataforma propone</div><div class="ptxt">${txt}</div></div>${acc || ''}</div>`;
+  const nivAuto = x => Math.max(0, Math.min(LMAX, L + ((p.ajustes || {})[CAT[x.id].area] || 0)));
+  const filas = B.lista.map((x, i) => { const nv = x.n == null ? nivAuto(x) : x.n;
+    return `<li><span class="nro">${hexAv(String(i + 1), false, 34)}</span><div class="q"><div class="tit">${esc(CAT[x.id].nombre)}</div><div class="motivo"><span class="ar">${esc(CAT[x.id].area)}</span> · ${esc(porQue(p, x.id))}</div></div>
+      <div class="nivel-c"><button class="ib" data-pro="niv|${p.id}|${i}|-1" ${nv <= 0 ? 'disabled' : ''} aria-label="Bajar el nivel">&minus;</button><span>Nivel ${nv + 1}${x.n == null ? '<small>el suyo</small>' : nv > 3 ? '<small>reto</small>' : '<small>a mano</small>'}</span><button class="ib" data-pro="niv|${p.id}|${i}|1" ${nv >= LMAX ? 'disabled' : ''} aria-label="Subir el nivel">+</button></div>
+      <div class="mov"><button class="ib" data-pro="sube|${p.id}|${i}" ${i ? '' : 'disabled'} aria-label="Antes">&uarr;</button><button class="ib" data-pro="baja|${p.id}|${i}" ${i < B.lista.length - 1 ? '' : 'disabled'} aria-label="Después">&darr;</button><button class="ib" data-pro="quita|${p.id}|${i}" aria-label="Quitar">&times;</button></div></li>`; }).join('');
+  const usados = new Set(B.lista.map(x => x.id)), evita = perfilEnf(p).evita;
+  const anadir = AREAS.map(ar => { const xs = CATALOGO.filter(c => c.area === ar && !usados.has(c.id) && !(c.id in evita)); return xs.length ? `<optgroup label="${esc(ar)}">${xs.map(c => `<option value="${c.id}">${esc(c.nombre)}</option>`).join('')}</optgroup>` : ''; }).join('');
+  const min = minutosPlan(B.lista.map(x => ({clave: x.id})), p, L) + 2, falta = AREAS.filter(ar => !B.lista.some(x => CAT[x.id].area === ar));
+  const pill = (on, attr, txt) => `<button class="pill${on ? ' on' : ''}" ${attr}>${txt}</button>`;
+  const estado = B.origen === 'guardada' ? 'Programada por ti' : B.origen === 'propuesta' ? 'Propuesta de la plataforma' : 'Con cambios sin guardar';
+  return `<div class="pro">${DEFS_LUZ}${cabPro('Programar', esc(p.nombre) + ', <em>' + esc(p.edad) + '</em>', esc(DIAG[p.diag]) + ' · ' + esc((FASE[p.fase] || '').toLowerCase()), '<a href="#/pro">Panel</a> / ' + esc(p.nombre))}
+  <div class="cols prog">
+    <div>
+      <section class="sec"><div class="sec-cab"><div class="eti">Calendario</div><h2>Cuándo <em>y dónde</em></h2></div>
+        ${A.propuesta ? propone(esc(may(listaY(PA.agenda.dias))) + ', a las ' + esc(PA.agenda.hora) + '. ' + esc(PA.por), `<button class="b pri s" data-pro="agenda|${p.id}">Aceptar</button>`) : ''}
+        <div class="dias7">${DIAS_SEM.map(d => `<button class="dhex${A.dias.includes(d) ? ' on' : ''}" data-pro="dia|${p.id}|${d}" aria-pressed="${A.dias.includes(d)}" aria-label="${d}">${hexAv(d === 'miércoles' ? 'X' : d[0].toUpperCase(), A.dias.includes(d), 44)}</button>`).join('')}</div>
+        <div class="fila2"><label class="campo2"><span class="eti">Hora</span><input type="time" id="agHora" value="${esc(A.hora)}"></label>
+          <div class="campo2"><span class="eti">Dónde</span><div class="seg">${pill(A.lugar !== 'casa', `data-pro="lugar|${p.id}|centro"`, 'En el centro')}${pill(A.lugar === 'casa', `data-pro="lugar|${p.id}|casa"`, 'En casa')}</div></div></div>
+        <button class="toggle${A.casa ? ' on' : ''}" data-pro="casa|${p.id}" aria-pressed="${!!A.casa}"><span class="sw"></span>Los otros días, reto en casa (unos 10 minutos)</button>
+      </section>
+      <section class="sec"><div class="sec-cab"><div class="eti">Plan por objetivos</div><h2>${PL ? 'Más <em>' + esc(PL.obj.toLowerCase()) + '</em>' : 'Sin plan <em>todavía</em>'}</h2></div>
+        ${PL ? `<div class="plan-on">${semanasHex(PL.semanas, PL.semana)}<p>Semana ${PL.semana} de ${PL.semanas}, desde el ${fechaCorta(PL.inicio)}. Cada sesión lleva una actividad más de ${esc(PL.obj.toLowerCase())} y, si pide más, sale primero.</p>
+          ${PR && PR.antes != null ? `<div class="cmp"><div><span class="eti">Antes del plan</span><span class="k">${PR.antes}<small> %</small></span></div><svg width="60" height="16" aria-hidden="true"><path d="M2 8H50" stroke="#C9BDE3" stroke-opacity=".55" stroke-width="1.4"/>${luz(54, 8, 3)}</svg><div><span class="eti">Desde que empezó</span><span class="k">${PR.n && PR.desde != null ? PR.desde + '<small> %</small>' : '<small>sin sesiones aún</small>'}</span></div></div>` : ''}</div>`
+          : propone('4 semanas con más ' + esc(PP.obj.toLowerCase()) + '. ' + esc(PP.por), `<button class="b pri s" data-pro="plan|${p.id}">Aceptar</button>`)}
+        <div class="eti" style="margin-top:18px">Objetivo</div><div class="chips">${AREAS_PLAN.map(ar => pill(PLAN_B.obj === ar, `data-pro="plobj|${p.id}|${ar}"`, esc(ar))).join('')}</div>
+        <div class="eti" style="margin-top:14px">Semanas</div><div class="seg">${[2, 4, 6, 8].map(n => pill(PLAN_B.sem === n, `data-pro="plsem|${p.id}|${n}"`, n)).join('')}</div>
+        <div class="acciones"><button class="b" data-pro="guardaPlan|${p.id}">${PL ? 'Cambiar el plan' : 'Empezar este plan'}</button>${PL ? `<button class="b link" data-pro="quitaPlan|${p.id}">Quitar el plan</button>` : ''}</div>
+      </section>
+    </div>
+    <section class="sec ses-prog"><div class="sec-cab"><div class="eti">Sesión</div><h2>${fecha === hoy ? 'La de <em>hoy</em>' : 'La del <em>' + esc(fechaLarga(diaDe(fecha))) + '</em>'}</h2></div>
+      <div class="fechas">${fechas.map(f => pill(f === fecha, `data-pro="fecha|${p.id}|${f}"`, (f === hoy ? 'Hoy' : may(DIAS[diaDe(f).getDay()]).slice(0, 3) + ' ' + diaDe(f).getDate()) + (p.prog && p.prog[f] ? ' ·' : ''))).join('')}</div>
+      <div class="estado ${B.origen}"><span class="eti">${estado}</span>${B.origen === 'propuesta' ? '<span>Las ocho funciones, su día a día' + (PL ? ', su plan' : '') + ' y lo que más le cuesta. Cámbiala o guárdala tal cual.</span>' : ''}</div>
+      <ol class="act-lista">${filas}</ol>
+      <div class="anadir"><select id="proAdd" aria-label="Añadir una actividad">${anadir}</select><button class="b s" data-pro="anade|${p.id}">Añadir</button></div>
+      <p class="mut">${B.lista.length} actividades · unos ${min} minutos, sin tiempo fijo · ${falta.length ? 'no toca ' + esc(listaY(falta.map(x => x.toLowerCase()))) : 'toca las ocho funciones'}. Siempre van, además, la misma tarea al principio y al final (mide el cansancio) y el recuerdo de la historia si la hay; un mal día baja un nivel sola.</p>
+      <div class="acciones"><button class="b pri" data-pro="guarda|${p.id}|${fecha}">Guardar para ${esc(fecha === hoy ? 'hoy' : 'el ' + DIAS[diaDe(fecha).getDay()])}</button><button class="b" data-pro="repropone|${p.id}|${fecha}">Volver a la propuesta</button>${fecha === hoy ? `<button class="b" data-empezar="${p.id}">Empezar la sesión</button>` : ''}</div>
+      ${p.prog && p.prog[fecha] ? `<button class="b link" data-pro="borraProg|${p.id}|${fecha}">Quitar lo programado y que la arme la plataforma</button>` : ''}
+    </section>
+  </div></div>`;
+}
+function accionPro(s) {
+  const [tipo, pid, a1, a2] = s.split('|'), p = persona(pid); if (!p) return;
+  const B = PROG_B, mueve = (i, d) => { const j = i + d; if (j < 0 || j >= B.lista.length) return; const x = B.lista[i]; B.lista[i] = B.lista[j]; B.lista[j] = x; B.origen = 'editada'; };
+  const ag = () => { const A = Object.assign({}, agendaDe(p)); delete A.propuesta; return A; };
+  if (tipo === 'agenda') { p.agenda = Object.assign({}, p.agenda && !p.agenda.propuesta ? p.agenda : propuestaAgenda(p).agenda); delete p.agenda.propuesta; }
+  else if (tipo === 'dia') { const A = ag(); A.dias = DIAS_SEM.filter(d => d === a1 ? !A.dias.includes(d) : A.dias.includes(d)); p.agenda = A; }
+  else if (tipo === 'lugar') { const A = ag(); A.lugar = a1 === 'casa' ? 'casa' : 'centro'; p.agenda = A; }
+  else if (tipo === 'casa') { const A = ag(); A.casa = !A.casa; p.agenda = A; }
+  else if (tipo === 'plan') { const P = propuestaPlan(p); p.plan = {obj: P.obj, semanas: 4, inicio: hoyISO(), por: P.por}; PROG_B = null; PLAN_B = null; }
+  else if (tipo === 'plobj' && PLAN_B) { PLAN_B.obj = a1; render(); return; }
+  else if (tipo === 'plsem' && PLAN_B) { PLAN_B.sem = +a1 || 4; render(); return; }
+  else if (tipo === 'guardaPlan' && PLAN_B) { const PL = planActivo(p); p.plan = {obj: PLAN_B.obj, semanas: PLAN_B.sem, inicio: PL && PL.obj === PLAN_B.obj ? PL.inicio : hoyISO()}; PROG_B = null; }
+  else if (tipo === 'quitaPlan') { p.plan = null; PROG_B = null; PLAN_B = null; }
+  else if (tipo === 'nivel') { const d = +a2; p.ajustes = p.ajustes || {}; a1.split(',').filter(ar => AREAS.includes(ar)).forEach(ar => { p.ajustes[ar] = Math.max(0, Math.min(LMAX, nivelArea(p, ar) + d)) - nivel(p); }); PROG_B = null; }
+  else if (tipo === 'fecha') { ir('#/programar/' + p.id + '/' + a1); return; }
+  else if (tipo === 'niv' && B) { const x = B.lista[+a1]; if (x) { const L = nivel(p, 'bien'), cur = x.n == null ? Math.max(0, Math.min(LMAX, L + ((p.ajustes || {})[CAT[x.id].area] || 0))) : x.n; x.n = Math.max(0, Math.min(LMAX, cur + (+a2))); B.origen = 'editada'; } render(); return; }
+  else if (tipo === 'sube' && B) mueve(+a1, -1);
+  else if (tipo === 'baja' && B) mueve(+a1, 1);
+  else if (tipo === 'quita' && B) { B.lista.splice(+a1, 1); B.origen = 'editada'; }
+  else if (tipo === 'anade' && B) { const v = ($('#proAdd') || {}).value; if (v && CAT[v]) { B.lista.push({id: v, n: null}); B.origen = 'editada'; } }
+  else if (tipo === 'guarda' && B) { p.prog = p.prog || {}; p.prog[a1] = B.lista.map(x => ({id: x.id, n: x.n})); Object.keys(p.prog).forEach(k => { if (k < hoyISO()) delete p.prog[k]; }); B.origen = 'guardada'; }
+  else if (tipo === 'repropone') { PROG_B = {k: p.id + '|' + a1, lista: propuestaSesion(p), origen: 'propuesta'}; }
+  else if (tipo === 'borraProg') { if (p.prog) delete p.prog[a1]; PROG_B = null; }
+  guardar(); render();
+}
+function cambioPro(t) {
+  const {v, id} = ruta(), p = persona(id); if (v !== 'programar' || !p) return false;
+  if (t.id === 'agHora') { const A = Object.assign({}, agendaDe(p)); delete A.propuesta; A.hora = t.value || A.hora; p.agenda = A; guardar(); render(); return true; }
+  return false;
+}
+
 // ---------------------------------------------------------------- Rutas y eventos
 const ARRIBA = (() => { try { return window.top === window; } catch (e) { return false; } })();
 let RUTA = (ARRIBA && location.hash) || '#/personas';
@@ -2953,9 +3267,9 @@ function ruta() { const h = RUTA.replace(/^#\/?/, '').split('/'); return {v: h[0
 function render() {
   const {v, id, x} = ruta(); let html;
   if (v === 'persona') html = vistaPersona(id); else if (v === 'biblioteca') html = vistaBiblioteca(); else if (v === 'probar') html = vistaProbar(id, x); else if (v === 'sesion') html = vistaSesion(id); else if (v === 'registro') html = vistaRegistro(id);
-  else if (v === 'papel') html = vistaPapel(id); else if (v === 'reto') html = vistaReto(id); else if (v === 'informe') html = vistaInforme(id); else if (v === 'como') html = vistaComo(); else if (v === 'enfermedades') html = vistaEnfermedades(); else html = vistaPersonas();
-  $('#app').innerHTML = html;
-  document.querySelectorAll('#nav a[data-r]').forEach(x => x.classList.toggle('on', x.dataset.r === (v === 'como' || v === 'enfermedades' ? v : v === 'biblioteca' || v === 'probar' ? 'biblioteca' : 'personas')));
+  else if (v === 'papel') html = vistaPapel(id); else if (v === 'reto') html = vistaReto(id); else if (v === 'informe') html = vistaInforme(id); else if (v === 'como') html = vistaComo(); else if (v === 'enfermedades') html = vistaEnfermedades(); else if (v === 'pro') html = vistaPro(); else if (v === 'programar') html = vistaProgramar(id, x); else html = vistaPersonas();
+  $('#app').innerHTML = html; document.body.classList.toggle('modo-pro', v === 'pro' || v === 'programar');
+  document.querySelectorAll('#nav a[data-r]').forEach(x => x.classList.toggle('on', x.dataset.r === (v === 'como' || v === 'enfermedades' ? v : v === 'pro' || v === 'programar' ? 'pro' : v === 'biblioteca' || v === 'probar' ? 'biblioteca' : 'personas')));
   if ((v === 'sesion' || v === 'probar') && S && S.acts && S.acts[S.i] && pensarSeg()) { const A = S.acts[S.i]; const it = A.items && A.items[A.k]; if (it && it.estado && it.estado.sel && !it.estado.fin) retrasoComprobar(); }
   vozTrasRender(v); autoAvance(v);
 }
@@ -2963,6 +3277,7 @@ function render() {
 document.addEventListener('click', ev => {
   const t = ev.target.closest('button, a, [data-x]'); if (!t) return;
   if (t.tagName === 'A' && (t.getAttribute('href') || '').startsWith('#/')) { ev.preventDefault(); ir(t.getAttribute('href')); return; }
+  if (t.dataset.pro) { accionPro(t.dataset.pro); return; }
   if (t.dataset.imprimir !== undefined) { try { window.print(); } catch (e) {} return; }
   if (t.dataset.empezar) { iniciarSesion(t.dataset.empezar); S.forzar = true; render(); return; }
   if (t.id === 'reiniciar') {
@@ -2985,7 +3300,7 @@ document.addEventListener('click', ev => {
   if (t.dataset.x !== undefined) { const A = S.acts && S.acts[S.i]; if (A && A.rondas && MANEJA[A.tipo]) MANEJA[A.tipo](A, A.rondas[A.k], t.dataset.x, t.dataset.v); return; }
   if (t.dataset.calib) { S.calib = t.dataset.calib; render(); window.scrollTo(0, 0); return; }
   if (t.dataset.int !== undefined) { const A = S.acts[S.i]; A.items[A.k].intHecha = true; render(); return; }
-  if (t.dataset.animo) { S.animo = t.dataset.animo; S.acts = generar(persona(S.id), S.animo); S.i = 0; render(); return; }
+  if (t.dataset.animo) { S.animo = t.dataset.animo; S.acts = sesionDeHoy(persona(S.id), S.animo); S.i = 0; render(); return; }
   if (t.dataset.mas) { const M = S.acts.mas || [];
     if (t.dataset.mas === 'si' && M.length) { const g = M.shift(); S.acts.splice(S.i, 0, ...g); if (!M.length) S.acts.splice(S.i + g.length, 1); S.masPedidas = (S.masPedidas || 0) + 1; render(); window.scrollTo(0, 0); }
     else siguiente(); return; }
@@ -3018,6 +3333,7 @@ document.addEventListener('click', ev => {
 });
 document.addEventListener('change', ev => {
   const t = ev.target;
+  if (cambioPro(t)) return;
   if (t.id === 'prof' && S) { S.prof = t.checked; render(); return; }
   if (t.id === 'bibP') { BIB_P = t.value; render(); return; }
   if (t.id === 'autoaj') { const p = persona(ruta().id); if (p) { p.autoajuste = t.checked; guardar(); render(); } return; }
