@@ -1,30 +1,30 @@
 {
  "version": 1,
- "generado": "2026-12-08T16:11:40Z",
+ "generado": "2026-12-10T20:23:24Z",
  "usar_previa": true,
  "validacion": {
   "meses_estudiados": 27,
-  "ic_puntuacion_media": 0.138,
-  "t_ic_puntuacion": 6.02,
-  "ventaja_elegidas_pct_mes": 15.41,
-  "t_ventaja_elegidas": 6.16
+  "ic_puntuacion_media": 0.14,
+  "t_ic_puntuacion": 6.07,
+  "ventaja_elegidas_pct_mes": 14.43,
+  "t_ventaja_elegidas": 5.27
  },
  "carteras": [
   {
-   "direccion": "0xb65dd7c56afbf3b272ab5fc49be44b47dca18003",
-   "t": 4.738,
-   "quincenas": 19,
-   "tipo": "vault"
-  },
-  {
    "direccion": "0xc3b1bf1f1e6fb8161ef4dc2f34e2c56f70b94b11",
-   "t": 3.589,
+   "t": 3.707,
    "quincenas": 16,
    "tipo": "vault"
   },
   {
+   "direccion": "0xb65dd7c56afbf3b272ab5fc49be44b47dca18003",
+   "t": 3.568,
+   "quincenas": 19,
+   "tipo": "vault"
+  },
+  {
    "direccion": "0xe31501c472d557bfa145ce105d325fb2dd4cb867",
-   "t": 2.929,
+   "t": 3.22,
    "quincenas": 14,
    "tipo": "cuenta"
   },
@@ -35,80 +35,98 @@
    "tipo": "cuenta"
   },
   {
+   "direccion": "0x9321d8117e73b0c79035f0e87debcfd8dbb1d75a",
+   "t": 2.3,
+   "quincenas": 21,
+   "tipo": "cuenta"
+  },
+  {
+   "direccion": "0x8fc7c0442e582bca195978c5a4fdec2e7c5bb0f7",
+   "t": 2.186,
+   "quincenas": 26,
+   "tipo": "vault"
+  },
+  {
+   "direccion": "0x4f12b217aa59e6d3e1f91ca2dc96f9543576618b",
+   "t": 2.178,
+   "quincenas": 15,
+   "tipo": "cuenta"
+  },
+  {
+   "direccion": "0xd260b2216b735277da6771564a01c04856e78321",
+   "t": 2.161,
+   "quincenas": 20,
+   "tipo": "cuenta"
+  },
+  {
    "direccion": "0xd1dd6d99c5fb5d31ff52eacce5046c7158859e85",
-   "t": 2.382,
+   "t": 2.058,
    "quincenas": 16,
    "tipo": "cuenta"
   },
   {
-   "direccion": "0xfdb03a2574e9e7d1c77d9ed752d99cdf25c3db25",
-   "t": 2.178,
-   "quincenas": 24,
-   "tipo": "vault"
-  },
-  {
-   "direccion": "0x8fc7c0442e582bca195978c5a4fdec2e7c5bb0f7",
-   "t": 2.158,
+   "direccion": "0x5661a070eb13c7c55ac3210b2447d4bea426cbf5",
+   "t": 1.87,
    "quincenas": 26,
    "tipo": "vault"
   },
   {
-   "direccion": "0x418aa6bf98a2b2bc93779f810330d88cde488888",
-   "t": 2.064,
+   "direccion": "0xab5e6f394951c28ab1873007e373202689cdbec3",
+   "t": 1.811,
    "quincenas": 26,
-   "tipo": "cuenta"
-  },
-  {
-   "direccion": "0x5c9b84105d63f0c8ed35fd62f66d9b8c6800ce01",
-   "t": 1.927,
-   "quincenas": 8,
    "tipo": "cuenta"
   },
   {
    "direccion": "0x14ecb3f4932522b8d508fa6e237e2746a4999feb",
-   "t": 1.898,
+   "t": 1.809,
    "quincenas": 15,
    "tipo": "vault"
   },
   {
+   "direccion": "0x3440f23a87f1950e7a88cd248fd270e92d1132c5",
+   "t": 1.808,
+   "quincenas": 26,
+   "tipo": "cuenta"
+  },
+  {
+   "direccion": "0xfdb03a2574e9e7d1c77d9ed752d99cdf25c3db25",
+   "t": 1.806,
+   "quincenas": 24,
+   "tipo": "vault"
+  },
+  {
+   "direccion": "0x5c9b84105d63f0c8ed35fd62f66d9b8c6800ce01",
+   "t": 1.805,
+   "quincenas": 8,
+   "tipo": "cuenta"
+  },
+  {
    "direccion": "0x936cf4fb95c30ce83f658b5bbb247e4bb381bb0f",
-   "t": 1.823,
+   "t": 1.703,
    "quincenas": 25,
    "tipo": "cuenta"
   },
   {
-   "direccion": "0x3440f23a87f1950e7a88cd248fd270e92d1132c5",
-   "t": 1.822,
-   "quincenas": 26,
-   "tipo": "cuenta"
-  },
-  {
-   "direccion": "0xab5e6f394951c28ab1873007e373202689cdbec3",
-   "t": 1.819,
-   "quincenas": 26,
-   "tipo": "cuenta"
-  },
-  {
-   "direccion": "0x5661a070eb13c7c55ac3210b2447d4bea426cbf5",
-   "t": 1.786,
-   "quincenas": 26,
-   "tipo": "vault"
-  },
-  {
-   "direccion": "0x8e096995c3e4a3f0bc5b3ea1cba94de2aa4d70c9",
-   "t": 1.764,
-   "quincenas": 26,
-   "tipo": "cuenta"
-  },
-  {
-   "direccion": "0x77eeda199553e33b246e4b4666849b9ad0972902",
-   "t": 1.712,
-   "quincenas": 26,
+   "direccion": "0x9dead8fffcbf130e7658f672d2c081d91178d617",
+   "t": 1.63,
+   "quincenas": 15,
    "tipo": "cuenta"
   },
   {
    "direccion": "0x6859da14835424957a1e6b397d8026b1d9ff7e1e",
-   "t": 1.671,
+   "t": 1.615,
+   "quincenas": 26,
+   "tipo": "cuenta"
+  },
+  {
+   "direccion": "0x90dbb196cacf24bd212b377a0dd62eaad5e8151b",
+   "t": 1.568,
+   "quincenas": 19,
+   "tipo": "cuenta"
+  },
+  {
+   "direccion": "0x8e096995c3e4a3f0bc5b3ea1cba94de2aa4d70c9",
+   "t": 1.556,
    "quincenas": 26,
    "tipo": "cuenta"
   },
@@ -119,9 +137,9 @@
    "tipo": "vault"
   },
   {
-   "direccion": "0x9dead8fffcbf130e7658f672d2c081d91178d617",
-   "t": 1.525,
-   "quincenas": 15,
+   "direccion": "0x15a4f009bb324a3fb9e36137136b201e3fe0dfdb",
+   "t": 1.548,
+   "quincenas": 12,
    "tipo": "cuenta"
   },
   {
@@ -131,32 +149,8 @@
    "tipo": "vault"
   },
   {
-   "direccion": "0x90dbb196cacf24bd212b377a0dd62eaad5e8151b",
-   "t": 1.495,
-   "quincenas": 19,
-   "tipo": "cuenta"
-  },
-  {
    "direccion": "0xd6e56265890b76413d1d527eb9b75e334c0c5b42",
-   "t": 1.489,
-   "quincenas": 26,
-   "tipo": "vault"
-  },
-  {
-   "direccion": "0xd9012a0c82242b04ee09e45e98b24903f982d975",
-   "t": 1.476,
-   "quincenas": 23,
-   "tipo": "cuenta"
-  },
-  {
-   "direccion": "0xfc27136e42af1732ddc9ce2605ea9bff1b959d9d",
-   "t": 1.46,
-   "quincenas": 15,
-   "tipo": "cuenta"
-  },
-  {
-   "direccion": "0x9a88dd4eacc3aa561c4f50ec66bcede831bec813",
-   "t": 1.447,
+   "t": 1.497,
    "quincenas": 26,
    "tipo": "vault"
   },
@@ -167,28 +161,34 @@
    "tipo": "vault"
   },
   {
-   "direccion": "0xa1b6d8efbcb2fb750a84dbc05649fa4968034f04",
-   "t": 1.438,
+   "direccion": "0xfc27136e42af1732ddc9ce2605ea9bff1b959d9d",
+   "t": 1.43,
+   "quincenas": 15,
+   "tipo": "cuenta"
+  },
+  {
+   "direccion": "0xfc98b6ec7f59ea13354bae6171a9120692fb8777",
+   "t": 1.423,
+   "quincenas": 26,
+   "tipo": "cuenta"
+  },
+  {
+   "direccion": "0x9a88dd4eacc3aa561c4f50ec66bcede831bec813",
+   "t": 1.404,
    "quincenas": 26,
    "tipo": "vault"
   },
   {
    "direccion": "0x2431edfcb662e6ff6deab113cc91878a0b53fb0f",
-   "t": 1.4,
+   "t": 1.392,
    "quincenas": 26,
    "tipo": "vault"
   },
   {
-   "direccion": "0x15a4f009bb324a3fb9e36137136b201e3fe0dfdb",
-   "t": 1.354,
-   "quincenas": 12,
+   "direccion": "0xd9012a0c82242b04ee09e45e98b24903f982d975",
+   "t": 1.364,
+   "quincenas": 23,
    "tipo": "cuenta"
-  },
-  {
-   "direccion": "0x7491180d3e43719bd8a53cdfbef27a1527a1d90f",
-   "t": 1.317,
-   "quincenas": 13,
-   "tipo": "vault"
   }
  ]
 }
