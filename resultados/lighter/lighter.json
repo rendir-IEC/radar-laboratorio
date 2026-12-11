@@ -1,71 +1,51 @@
 {
- "generado": "2026-12-08T18:34:59Z",
- "mercados": 217,
- "activas_vistas": 2138,
+ "generado": "2026-12-11T23:44:41Z",
+ "mercados": 218,
+ "activas_vistas": 2171,
  "activas": 1200,
  "azar": 600,
- "maximo": 776532,
- "historiales": 1143,
+ "maximo": 777851,
+ "historiales": 1187,
  "min_valor": 1000.0,
  "estudio": {
   "meses": [
    {
-    "mes_eleccion": "2026-08",
-    "cuentas": 44,
-    "correlacion_rangos": 0.058,
-    "mejores_10pct_mes_siguiente_pct": -40.32,
-    "resto_mes_siguiente_pct": -9.18,
-    "mejores_10pct_ganan_siguiente_pct": 20.0,
-    "resto_ganan_siguiente_pct": 23.1,
-    "todos_ganan_este_mes_pct": 36.4
-   },
-   {
-    "mes_eleccion": "2026-09",
-    "cuentas": 46,
-    "correlacion_rangos": 0.528,
-    "mejores_10pct_mes_siguiente_pct": 37.41,
-    "resto_mes_siguiente_pct": -23.01,
-    "mejores_10pct_ganan_siguiente_pct": 80.0,
-    "resto_ganan_siguiente_pct": 41.5,
-    "todos_ganan_este_mes_pct": 30.4
-   },
-   {
     "mes_eleccion": "2026-10",
-    "cuentas": 63,
-    "correlacion_rangos": -0.283,
-    "mejores_10pct_mes_siguiente_pct": 1.95,
-    "resto_mes_siguiente_pct": 19.4,
-    "mejores_10pct_ganan_siguiente_pct": 42.9,
-    "resto_ganan_siguiente_pct": 66.1,
-    "todos_ganan_este_mes_pct": 46.0
+    "cuentas": 50,
+    "correlacion_rangos": -0.265,
+    "mejores_10pct_mes_siguiente_pct": -30.26,
+    "resto_mes_siguiente_pct": 12.73,
+    "mejores_10pct_ganan_siguiente_pct": 40.0,
+    "resto_ganan_siguiente_pct": 57.8,
+    "todos_ganan_este_mes_pct": 52.0
    },
    {
     "mes_eleccion": "2026-11",
-    "cuentas": 84,
-    "correlacion_rangos": 0.527,
-    "mejores_10pct_mes_siguiente_pct": 98.95,
-    "resto_mes_siguiente_pct": 9.37,
-    "mejores_10pct_ganan_siguiente_pct": 77.8,
+    "cuentas": 67,
+    "correlacion_rangos": 0.352,
+    "mejores_10pct_mes_siguiente_pct": 20.42,
+    "resto_mes_siguiente_pct": 1.37,
+    "mejores_10pct_ganan_siguiente_pct": 57.1,
     "resto_ganan_siguiente_pct": 60.0,
-    "todos_ganan_este_mes_pct": 65.5
+    "todos_ganan_este_mes_pct": 59.7
    }
   ],
   "resumen": {
-   "meses_estudiados": 4,
-   "correlacion_media": 0.208,
-   "t_correlacion": 1.05,
-   "ventaja_mejores_vs_resto_pct_mes": 25.35,
-   "t_ventaja": 0.86,
+   "meses_estudiados": 2,
+   "correlacion_media": 0.043,
+   "t_correlacion": 0.14,
+   "ventaja_mejores_vs_resto_pct_mes": -11.97,
+   "t_ventaja": -0.39,
    "meses_con_ventaja_pct": 50.0
   }
  },
  "diagnostico": {
-  "filas_mediana": 65.0,
+  "filas_mediana": 72.0,
   "filas_max": 421,
-  "primer_dia_mediana": "2026-10-06",
-  "valor_hoy_p50": 17.559085,
-  "valor_hoy_p90": 8025.871610799953,
-  "con_mas_de_min_valor_hoy": 258
+  "primer_dia_mediana": "2026-10-02",
+  "valor_hoy_p50": 45.687203,
+  "valor_hoy_p90": 5446.883432000027,
+  "con_mas_de_min_valor_hoy": 225
  },
- "segundos": 1598.9
+ "segundos": 1597.7
 }
