@@ -19,13 +19,13 @@ const { H1, PUERTA_CUBIERTO: PC } = W;
 
 check(/^2\.(1[5-9]|[2-9]\d)\.\d+/.test(W.VERSION) || /^[3-9]\./.test(W.VERSION), 'versión ' + W.VERSION);
 const L = W.pcListon();
-check(L === 12.31 && PC.PRIMA === 8 && PC.T === 3 && PC.DIAS === 180 && PC.CAIDA_MAX === 2 && PC.HORAS_MIN === 8000 && PC.PAPEL_SOLO_CONTADO === false, 'listón = sin riesgo ' + PC.SIN_RIESGO_PCT + ' % + ' + PC.PRIMA + ' puntos = ' + L + ' % (redondeado); t 3, 180 días, caída 2 %, 8.000 h');
+check(L === 12.55 && PC.PRIMA === 8 && PC.T === 3 && PC.DIAS === 180 && PC.CAIDA_MAX === 2 && PC.HORAS_MIN === 8000 && PC.PAPEL_SOLO_CONTADO === false, 'listón = sin riesgo ' + PC.SIN_RIESGO_PCT + ' % + ' + PC.PRIMA + ' puntos = ' + L + ' % (redondeado); t 3, 180 días, caída 2 %, 8.000 h');
 
-const hoy = Date.parse(PC.SIN_RIESGO_FECHA + 'T00:00:00Z') + 13 * 864e5; // el 29-11, dentro del plazo
+const hoy = Date.parse(PC.SIN_RIESGO_FECHA + 'T00:00:00Z') + 13 * 864e5; // 13 días después de la subasta (hoy, el 20-12-2026), dentro del plazo
 check(!W.pcCaducado(hoy) && W.pcCaducado(hoy + 40 * 864e5) && !W.pcCaducado(Date.parse(PC.SIN_RIESGO_FECHA + 'T00:00:00Z') + PC.SIN_RIESGO_DIAS * 864e5), 'el listón caduca a los ' + PC.SIN_RIESGO_DIAS + ' días sin revisar');
 
 const con = (rent, t, mitades, extra = {}) => ({ rentAnualPct: 14.6, t: 39, contado: { rentAnualPct: rent, t, horas: 8760, caidaMaxPct: 0.1, monedas: ['BTC', 'ETH'], nMonedas: 6, mitades }, ...extra });
-let e = W.pcExamen(con(15, 5, [7, 6.2]), hoy);
+let e = W.pcExamen(con(15, 5, [7, 6.3]), hoy);
 check(e.ex === true && /Aprueba/.test(e.txt) && /al menos la mitad en cada medio año/.test(e.txt) && /solo con las 6 monedas/.test(e.txt), 'gana 15 % con t 5 y los dos medios años por encima de la mitad: aprueba');
 e = W.pcExamen(con(12, 5, [6, 6]), hoy);
 check(e.ex === false, 'un 12 % ya no basta (antes, con 5 puntos, sí)');
@@ -34,7 +34,7 @@ check(e.ex === false && /menos que el listón/.test(e.txt), 'justo por debajo de
 e = W.pcExamen(con(L, 30, [L / 2, L / 2]), hoy);
 check(e.ex === true, 'justo en el listón y en la mitad en cada medio año: aprueba');
 e = W.pcExamen(con(15, 30, [14, 1]), hoy);
-check(e.ex === false && /medio año/.test(e.txt) && /hace falta \+6,2 % en cada uno/.test(e.txt) && !/menos que el listón/.test(e.txt), 'un medio año flojo basta para suspender aunque el año gane, y dice cuánto hace falta');
+check(e.ex === false && /medio año/.test(e.txt) && /hace falta \+6,3 % en cada uno/.test(e.txt) && !/menos que el listón/.test(e.txt), 'un medio año flojo basta para suspender aunque el año gane, y dice cuánto hace falta');
 e = W.pcExamen(con(15, 2.5, [8, 7]), hoy);
 check(e.ex === false && /t por debajo de 3/.test(e.txt), 'con t 2,5 (por debajo de 3), suspende');
 e = W.pcExamen({ ...con(15, 9, [8, 8]), contado: { ...con(15, 9, [8, 8]).contado, horas: 300 } }, hoy);
@@ -46,7 +46,7 @@ check(roto2 && !(roto2 instanceof Error), 'con t nula en la prueba de siempre, t
 e = W.pcExamen(con(15, 30, null), hoy);
 check(e.ex === 'incompleto' && /medio año/.test(e.txt), 'sin el resultado de cada medio año: incompleto');
 e = W.pcExamen(con(15, 30, [8, 8]), hoy + 40 * 864e5);
-check(e.ex === 'incompleto' && /sin revisar \(desde el 16-11-2026\)/.test(e.txt), 'con el listón sin revisar: incompleto, aunque ganara (fecha en castellano)');
+check(e.ex === 'incompleto' && /sin revisar \(desde el 0?7-12-2026\)/.test(e.txt), 'con el listón sin revisar: incompleto, aunque ganara (fecha en castellano)');
 e = W.pcExamen({ rentAnualPct: 14.6, t: 39 }, hoy);
 check(e.ex === 'incompleto' && /falta comprobarlo/.test(e.txt), 'sin prueba con contado y ganando con todas: incompleto, como antes');
 e = W.pcExamen({ rentAnualPct: -2, t: -1 }, hoy);
@@ -94,7 +94,7 @@ Date.now = ahoraReal;
 const fila = (c) => vp.rows.find((x) => x.candidato === 'Cazador: ' + c.nombre);
 const f0 = fila(cub[0]), f1 = fila(cub[1]), f2 = fila(cub[2]), fs0 = fila(sin[0]);
 if (tiene) check(f0.examen === false && /Suspende/.test(f0.examenTexto) && /listón/.test(f0.examenTexto), 'con los datos de hoy, el cubierto de las 5 que más pagan suspende: ' + f0.examenTexto);
-check(f0.ganando === false && /a un ritmo de \+3,7 % al año \(hace falta \+12,3 %\)/.test(f0.falta) && /le faltan 80 días/.test(f0.falta) && f0.listonAnualPct === 12.31 && f0.ritmoAnualPct > 3.6 && f0.ritmoAnualPct < 3.8, 'en papel gana con t alta pero a un ritmo de 3,7 % al año: no basta, y le faltan días hasta 180 (' + f0.falta + ')');
+check(f0.ganando === false && /a un ritmo de \+3,7 % al año \(hace falta \+12,6 %\)/.test(f0.falta) && /le faltan 80 días/.test(f0.falta) && f0.listonAnualPct === 12.55 && f0.ritmoAnualPct > 3.6 && f0.ritmoAnualPct < 3.8, 'en papel gana con t alta pero a un ritmo de 3,7 % al año: no basta, y le faltan días hasta 180 (' + f0.falta + ')');
 check(f1.examen === true && f1.ganando === false && f1.falta.startsWith('en papel también usa monedas sin contado: falta su cuenta en papel solo con monedas que tienen contado') && f1.ritmoAnualPct > 15 && f1.ritmoAnualPct < 15.3 && f1.papelSoloContado === false, 'aprueba, 200 días y ~15 % al año, pero su papel incluye monedas sin contado: no cuenta (' + f1.falta + ')');
 check(/ha caído un 3,0 % en papel \(como mucho 2 %\)/.test(f2.falta), 'una caída del 3 % en papel no se permite: ' + f2.falta);
 check(fs0 && fs0.ganando === true && fs0.listonAnualPct === undefined, 'el listón es solo para los cubiertos: el sin cubrir gana con t ≥ 2 como antes');
@@ -103,8 +103,8 @@ if (tiene) {
   check(susp.length >= 3 && susp.every((x) => x.examen === false), 'con los datos de hoy suspenden todos los cubiertos (' + susp.length + ')');
 }
 check(vp.listonCubiertos && Math.abs(vp.listonCubiertos.anualPct - L) < 1e-9 && vp.listonCubiertos.caducado === false && /Letras/.test(vp.listonCubiertos.fuente), 'la vista dice el listón, de dónde sale y si está al día');
-check(vp.condiciones.length === 5 && /\+12,3 % al año/.test(vp.condiciones.join(' ')) && /8000 horas/.test(vp.condiciones.join(' ')) && /180 días/.test(vp.condiciones.join(' ')), 'y lo explica en sus condiciones');
-check(/\+12,3 %/.test(W.comiteReglas().join(' ')), 'las reglas del comité de riesgos también');
+check(vp.condiciones.length === 5 && /\+12,6 % al año/.test(vp.condiciones.join(' ')) && /8000 horas/.test(vp.condiciones.join(' ')) && /180 días/.test(vp.condiciones.join(' ')), 'y lo explica en sus condiciones');
+check(/\+12,6 %/.test(W.comiteReglas().join(' ')), 'las reglas del comité de riesgos también');
 check(!JSON.stringify(vp).includes('NaN') && !JSON.stringify(vp).includes('Infinity'), 'sin NaN ni Infinity en la vista');
 // con 1 hora en papel, el ritmo al año no se publica (sería enorme), y la puerta sigue cerrada por los días
 const C2 = W.czNuevo(T0); C2.historia = hist; papel(C2.cz[cub[1].id], 0.002, 1);

@@ -16,7 +16,7 @@
 // y un disparador Cron cada minuto (* * * * *). Primero repasa unas 5000 horas de historia, 16 por minuto;
 // después aprende cada hora en vivo. Todo en papel: no mueve dinero.
 
-const VERSION = '2.16.1';
+const VERSION = '2.16.2';
 const HL = 'https://api.hyperliquid.xyz/info';
 const BINANCE = 'https://data-api.binance.vision/api/v3';
 const KRAKEN = 'https://api.kraken.com/0/public';
@@ -382,7 +382,7 @@ const CZ_HIST_MAX_BYTES = 65536;
 const COMITE = { HORAS_MIN: 24, PIERDE: 0.10, CAIDA: 0.20, LIMITE: 0.50 };
 // Puerta del dinero real (v2.13.0): lo mínimo para que la dirección se plantee usar dinero de verdad con una estrategia.
 // No es una orden ni una recomendación: es la regla interna. AUDITADA: última versión del servidor con auditoría independiente.
-const PUERTA = { DIAS: 90, T: 2, ALFA: 0.05, AUDITADA: '2.16.1' }; // auditoría completa de la v2.15.0 (30-11-2026) con sus arreglos, y revisión de la v2.16.0 con los suyos (v2.16.1)
+const PUERTA = { DIAS: 90, T: 2, ALFA: 0.05, AUDITADA: '2.16.2' }; // auditoría completa de la v2.15.0 (30-11-2026) con sus arreglos, revisión de la v2.16.0 con los suyos (v2.16.1) y de la v2.16.2 (dinero sin riesgo del 7-12-2026)
 // Auditoría v2.15: con muchos candidatos a la vez, una t de 2 sale por suerte casi seguro. Para alumnos y cazadores, la t
 // mínima se corrige por el nº de candidatos (Bonferroni, de una cola): t ≥ Φ⁻¹(1 − ALFA / N), y nunca menos de PUERTA.T.
 const puertaT = (N) => Math.max(PUERTA.T, Math.round(apPhiInv(1 - PUERTA.ALFA / Math.max(1, N)) * 100) / 100);
@@ -392,9 +392,9 @@ const puertaT = (N) => Math.max(PUERTA.T, Math.round(apPhiInv(1 - PUERTA.ALFA / 
 // incompleto). Listón: sin riesgo + PRIMA puntos al año. En la prueba solo con monedas que tienen contado: al menos
 // HORAS_MIN horas, t ≥ T y la mitad del listón en cada medio año. En papel: DIAS días, t ≥ T, a ese ritmo, sin caer más
 // del CAIDA_MAX % y contando solo monedas con contado (esa cuenta en papel aún no existe: hasta entonces, no cumple).
-const PUERTA_CUBIERTO = { SIN_RIESGO_PCT: 4.31, SIN_RIESGO_FECHA: '2026-11-16', SIN_RIESGO_DIAS: 31, PRIMA: 8, T: 3, DIAS: 180, CAIDA_MAX: 2, HORAS_MIN: 8000, RITMO_DESDE_DIAS: 30,
+const PUERTA_CUBIERTO = { SIN_RIESGO_PCT: 4.55, SIN_RIESGO_FECHA: '2026-12-07', SIN_RIESGO_DIAS: 31, PRIMA: 8, T: 3, DIAS: 180, CAIDA_MAX: 2, HORAS_MIN: 8000, RITMO_DESDE_DIAS: 30,
   PAPEL_SOLO_CONTADO: false,
-  SIN_RIESGO_FUENTE: 'Letras del Tesoro de EE. UU. a 6 meses, 4,31 % (subasta del 16-11-2026); las de España a 12 meses dieron 3,07 % (3-11-2026): se toma la más alta' };
+  SIN_RIESGO_FUENTE: 'Letras del Tesoro de EE. UU. a 6 meses, 4,55 % de rendimiento (subasta del 7-12-2026; tipo de descuento 4,39 %); las de España a 12 meses dieron 3,096 % (1-12-2026): se toma la más alta. Desde el 14-12-2026 se usa el rendimiento, comparable con el de España (hasta la v2.16.1 se tomó el tipo de descuento: 4,31 % el 16-11-2026, 4,47 % de rendimiento)' };
 const pcListon = () => Math.round((PUERTA_CUBIERTO.SIN_RIESGO_PCT + PUERTA_CUBIERTO.PRIMA) * 100) / 100;
 const pcCaducado = (ahora) => !(ahora - Date.parse(PUERTA_CUBIERTO.SIN_RIESGO_FECHA + 'T00:00:00Z') <= PUERTA_CUBIERTO.SIN_RIESGO_DIAS * 864e5);
 const pcFecha = (f) => String(f).slice(8, 10) + '-' + String(f).slice(5, 7) + '-' + String(f).slice(0, 4);
@@ -2589,7 +2589,7 @@ function comiteReglas() {
     'Alumnos de prácticas: cada ' + PR.RONDA_H + ' h se retira la cuarta parte peor de los que llevan ' + PR.JUZGAR_H + ' h (salvo los que van con t ≥ ' + PR.SALVA_T + '); quien pierde la mitad de su dinero de prácticas, quiebra.',
     'Ideas nuevas de prácticas: solo nacen si aprueban el examen de entrada (2 años de historia con costes, sin perder dinero ni bajar de la mitad), mientras el laboratorio tenga publicada la tabla; sin tabla, nacen sin examen.',
     'Dinero real: nada pasa la puerta sin examen aprobado (y sin quiebra en toda la historia cuando se sabe), ' + PUERTA.DIAS + ' días en papel ganando con t ≥ ' + PUERTA.T + ' (alumnos y cazadores, con la t corregida por el nº de candidatos: ver vista puerta) y la auditoría independiente del servidor (vista puerta). Los cazadores cubiertos, más duro: el dinero sin riesgo más ' + PUERTA_CUBIERTO.PRIMA + ' puntos al año (' + conSigno(pcListon(), 1) + ' %) en la historia solo con monedas que tienen contado y en papel, con t ≥ ' + PUERTA_CUBIERTO.T + ', ' + PUERTA_CUBIERTO.DIAS + ' días en papel (contando solo monedas con contado) y sin caer más del ' + PUERTA_CUBIERTO.CAIDA_MAX + ' %.',
-    'Instalaciones del servidor: desde la v2.13.0, pruebas automáticas y revisión de cada cambio por un auditor que no ha escrito el código, antes de instalar. Auditoría completa de la v2.3 a la v2.15.0 hecha el 30-11-2026 (informe en el proyecto: claude/auditoria-servidor-v2.15.md) y revisión de la v2.16.0; sus arreglos van en la v2.16.1.',
+    'Instalaciones del servidor: desde la v2.13.0, pruebas automáticas y revisión de cada cambio por un auditor que no ha escrito el código, antes de instalar. Auditoría completa de la v2.3 a la v2.15.0 hecha el 30-11-2026 (informe en el proyecto: claude/auditoria-servidor-v2.15.md) y revisión de la v2.16.0 (sus arreglos van en la v2.16.1) y de la v2.16.2 (dinero sin riesgo del 7-12-2026).',
     'Cada retiro de un cazador avisa al móvil con su motivo, y el cazador no vuelve. Los retiros de alumnos quedan en la lista de retirados (una idea retirada puede volver a nacer si aprueba el examen).',
   ];
 }
