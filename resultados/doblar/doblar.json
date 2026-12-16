@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-16T15:51:24Z",
+ "generado": "2026-12-16T23:32:02Z",
  "version": 1,
  "pregunta": "¿Hay alguna regla que acierte lo bastante la dirección de los próximos 3 días para que doblar o perder con ×10, ×20 o ×40 salga a cuenta?",
  "aviso": "Investigación en papel con datos pasados; precios de cierre horario (las mechas no se ven: la liquidación real llega antes). No es una recomendación.",
@@ -44,7 +44,7 @@
  "kelly": {
   "parte_por_apuesta_pct": 5.1,
   "crecimiento_por_apuesta_pct": 0.022,
-  "dias_para_duplicar": 9637.0
+  "dias_para_duplicar": 9642.0
  },
  "examen_todas": {
   "reglas": 138,
@@ -149,7 +149,7 @@
     "dobla_pct": 25.6,
     "quiebra_pct": 31.7,
     "nada_pct": 42.7,
-    "media_por_apuesta_pct": -6.37,
+    "media_por_apuesta_pct": -6.36,
     "t": -1.9
    }
   },
@@ -1701,7 +1701,7 @@
     "dobla_pct": 25.6,
     "quiebra_pct": 31.7,
     "nada_pct": 42.7,
-    "media_por_apuesta_pct": -6.37,
+    "media_por_apuesta_pct": -6.36,
     "t": -1.9
    }
   },
@@ -1776,7 +1776,7 @@
     "dobla_pct": 1.6,
     "quiebra_pct": 5.6,
     "nada_pct": 92.7,
-    "media_por_apuesta_pct": -4.62,
+    "media_por_apuesta_pct": -4.61,
     "t": -1.49
    }
   },
@@ -2598,10 +2598,10 @@
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 19.3,
+    "dobla_pct": 19.4,
     "quiebra_pct": 22.7,
-    "nada_pct": 58.0,
-    "media_por_apuesta_pct": 1.16,
+    "nada_pct": 57.9,
+    "media_por_apuesta_pct": 1.39,
     "t": -0.39
    }
   },
@@ -2623,10 +2623,10 @@
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 36.9,
-    "quiebra_pct": 46.9,
+    "dobla_pct": 37.1,
+    "quiebra_pct": 46.8,
     "nada_pct": 16.1,
-    "media_por_apuesta_pct": -7.69,
+    "media_por_apuesta_pct": -7.42,
     "t": -1.48
    }
   },
@@ -2824,9 +2824,9 @@
     "apuestas": 731,
     "independientes": 244,
     "dobla_pct": 17.0,
-    "quiebra_pct": 25.2,
-    "nada_pct": 57.9,
-    "media_por_apuesta_pct": -10.3,
+    "quiebra_pct": 25.3,
+    "nada_pct": 57.7,
+    "media_por_apuesta_pct": -10.53,
     "t": -2.2
    }
   },
@@ -2848,10 +2848,10 @@
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 32.4,
-    "quiebra_pct": 52.0,
+    "dobla_pct": 32.3,
+    "quiebra_pct": 52.1,
     "nada_pct": 15.6,
-    "media_por_apuesta_pct": -18.63,
+    "media_por_apuesta_pct": -18.91,
     "t": -2.67
    }
   },
@@ -2873,10 +2873,10 @@
    "examen_2_anos": {
     "apuestas": 731,
     "independientes": 244,
-    "dobla_pct": 33.2,
-    "quiebra_pct": 65.4,
+    "dobla_pct": 33.1,
+    "quiebra_pct": 65.5,
     "nada_pct": 1.4,
-    "media_por_apuesta_pct": -31.81,
+    "media_por_apuesta_pct": -32.08,
     "t": -4.98
    }
   },
@@ -3076,7 +3076,7 @@
     "dobla_pct": 36.7,
     "quiebra_pct": 46.4,
     "nada_pct": 17.0,
-    "media_por_apuesta_pct": -7.4,
+    "media_por_apuesta_pct": -7.39,
     "t": -1.5
    }
   },
