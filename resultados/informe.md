@@ -23,18 +23,18 @@ Cada 91 días se eligen las 5 mejores con la historia de ese momento y se mantie
 
 | Estrategia | Aprobada | Sharpe | Deflactado | Rent. anual | Caída máx. | 1ª mitad | 2ª mitad | Último año | Amplio |
 |---|---|---|---|---|---|---|---|---|---|
-| Tendencia 1 día / 2 semanas (relativa entre monedas, graduada) | no | 1.37 | 0.43 | 1.8 % | 1.6 % | 0.66 | 2.01 | 2.14 | -0.41 |
-| Tendencia 1 día / 1 semana (solo compras, si BTC sube, graduada, reajuste diario) | no | 1.32 | 0.38 | 4.9 % | 4.2 % | 1.68 | 1.01 | 0.72 | 1.11 |
-| Tendencia 12 h / 2 semanas (si BTC sube) | no | 1.27 | 0.34 | 26.7 % | 19.9 % | 1.31 | 1.23 | 0.81 | 1.16 |
-| Impulso de 3 días (solo compras, si BTC sube, graduada, reajuste diario) | no | 1.18 | 0.24 | 5.5 % | 7.6 % | 0.97 | 1.35 | 1.10 | 1.02 |
-| Tendencia 1 día / 2 semanas (si BTC sube, graduada, reajuste diario) | no | 1.12 | 0.21 | 5.0 % | 4.0 % | 1.51 | 0.75 | 0.29 | 0.94 |
-| Impulso de 1 mes (solo compras, graduada, reajuste diario) | no | 1.11 | 0.21 | 16.9 % | 21.4 % | 1.21 | 1.00 | 0.75 | 0.90 |
-| Tendencia 12 h / 2 semanas | no | 1.10 | 0.20 | 33.9 % | 29.5 % | 1.31 | 0.89 | 1.00 | 0.96 |
-| Tendencia 1 día / 1 mes (si BTC sube) | no | 1.09 | 0.20 | 21.4 % | 22.4 % | 1.19 | 0.99 | 0.40 | 0.99 |
-| Tendencia 1 día / 1 mes (relativa entre monedas, graduada, reajuste diario) | no | 1.09 | 0.19 | 6.3 % | 8.2 % | 0.39 | 1.68 | 1.43 | 0.15 |
-| Contra el funding (1 semana) (si BTC baja) | no | 1.07 | 0.18 | 19.5 % | 21.8 % | 1.45 | 0.64 | 1.76 | 1.04 |
-| Tendencia 1 día / 3 días (solo compras, si BTC sube) | no | 1.04 | 0.16 | 18.7 % | 21.2 % | 1.07 | 1.02 | 0.67 | 0.91 |
-| Tendencia 2 semanas / 1 mes | no | 1.03 | 0.16 | 30.9 % | 33.4 % | 1.02 | 1.03 | 1.10 | 0.78 |
+| Tendencia 1 día / 2 semanas (relativa entre monedas, graduada) | no | 1.37 | 0.43 | 1.8 % | 1.6 % | 0.66 | 2.01 | 2.14 | -0.42 |
+| Tendencia 1 día / 1 semana (solo compras, si BTC sube, graduada, reajuste diario) | no | 1.32 | 0.38 | 4.9 % | 4.2 % | 1.68 | 1.01 | 0.72 | 1.15 |
+| Tendencia 12 h / 2 semanas (si BTC sube) | no | 1.27 | 0.34 | 26.7 % | 19.9 % | 1.31 | 1.23 | 0.81 | 1.24 |
+| Impulso de 3 días (solo compras, si BTC sube, graduada, reajuste diario) | no | 1.18 | 0.24 | 5.5 % | 7.6 % | 0.97 | 1.35 | 1.10 | 1.06 |
+| Tendencia 1 día / 2 semanas (si BTC sube, graduada, reajuste diario) | no | 1.12 | 0.21 | 5.0 % | 4.0 % | 1.51 | 0.75 | 0.29 | 1.02 |
+| Impulso de 1 mes (solo compras, graduada, reajuste diario) | no | 1.11 | 0.21 | 16.9 % | 21.4 % | 1.21 | 1.00 | 0.75 | 0.98 |
+| Tendencia 12 h / 2 semanas | no | 1.10 | 0.20 | 33.8 % | 29.5 % | 1.31 | 0.89 | 1.00 | 1.04 |
+| Tendencia 1 día / 1 mes (si BTC sube) | no | 1.09 | 0.20 | 21.4 % | 22.4 % | 1.19 | 0.99 | 0.40 | 1.06 |
+| Tendencia 1 día / 1 mes (relativa entre monedas, graduada, reajuste diario) | no | 1.09 | 0.19 | 6.3 % | 8.2 % | 0.39 | 1.68 | 1.43 | 0.14 |
+| Contra el funding (1 semana) (si BTC baja) | no | 1.07 | 0.18 | 19.5 % | 21.8 % | 1.45 | 0.65 | 1.76 | 0.99 |
+| Tendencia 1 día / 3 días (solo compras, si BTC sube) | no | 1.04 | 0.16 | 18.7 % | 21.2 % | 1.07 | 1.02 | 0.67 | 0.96 |
+| Tendencia 2 semanas / 1 mes | no | 1.03 | 0.16 | 30.9 % | 33.4 % | 1.02 | 1.03 | 1.10 | 0.85 |
 
 Para el servidor: lab_cruce_24_336_c2_sec_amb_nf_h1, lab_cruce_24_168_c2_ser_lar_ba_h24, lab_cruce_12_336_s_ser_amb_ba_h1 (candidatas en prueba (ninguna pasa la prueba contra la suerte)).
 
@@ -65,5 +65,5 @@ BTC en fechas conocidas: 2021-11-10 67010.0, 2022-06-18 20457.3, 2022-11-21 1627
 
 **El sistema del servidor desde 2021-01-31 (ETA 10 y con las candidatas del laboratorio, elegidas con estos mismos datos: dentro de muestra, no prueba que mejoren el sistema)**: 3.1 % al año, Sharpe 0.25, caída máxima 36.5 %, semanas en positivo 35 %. Por año: 2021 +0.9 %, 2022 -8.2 %, 2023 +15.1 %, 2024 +28.6 %, 2025 -17.3 %, 2026 +5.7 %.
 
-Monedas con algún movimiento horario de más del 40 % (revisar empalmes): DOGE (+52 % el 2021-01-29 04:00 UTC), ZEC (+46 % el 2021-05-19 13:00 UTC), UNI (+44 % el 2024-02-23 15:00 UTC), MEME (+51 % el 2026-12-02 11:00 UTC), TRUMP (+42 % el 2025-01-19 22:00 UTC), CRV (+42 % el 2021-05-19 13:00 UTC), APE (+43 % el 2025-10-10 22:00 UTC), DOT (+41 % el 2021-05-19 13:00 UTC).
+Monedas con algún movimiento horario de más del 40 % (revisar empalmes): DOGE (+52 % el 2021-01-29 04:00 UTC), ZEC (+46 % el 2021-05-19 13:00 UTC), UNI (+44 % el 2024-02-23 15:00 UTC), TRUMP (+42 % el 2025-01-19 22:00 UTC), APE (+43 % el 2025-10-10 22:00 UTC), CRV (+42 % el 2021-05-19 13:00 UTC), MEME (+51 % el 2026-12-02 11:00 UTC), DOT (+41 % el 2021-05-19 13:00 UTC).
 
