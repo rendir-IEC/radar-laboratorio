@@ -1,51 +1,51 @@
 {
- "generado": "2026-12-11T23:44:41Z",
+ "generado": "2026-12-16T02:39:47Z",
  "mercados": 218,
- "activas_vistas": 2171,
+ "activas_vistas": 1867,
  "activas": 1200,
  "azar": 600,
- "maximo": 777851,
- "historiales": 1187,
+ "maximo": 779372,
+ "historiales": 1117,
  "min_valor": 1000.0,
  "estudio": {
   "meses": [
    {
     "mes_eleccion": "2026-10",
-    "cuentas": 50,
-    "correlacion_rangos": -0.265,
-    "mejores_10pct_mes_siguiente_pct": -30.26,
-    "resto_mes_siguiente_pct": 12.73,
-    "mejores_10pct_ganan_siguiente_pct": 40.0,
+    "cuentas": 51,
+    "correlacion_rangos": -0.411,
+    "mejores_10pct_mes_siguiente_pct": -62.43,
+    "resto_mes_siguiente_pct": 3.97,
+    "mejores_10pct_ganan_siguiente_pct": 16.7,
     "resto_ganan_siguiente_pct": 57.8,
-    "todos_ganan_este_mes_pct": 52.0
+    "todos_ganan_este_mes_pct": 47.1
    },
    {
     "mes_eleccion": "2026-11",
     "cuentas": 67,
-    "correlacion_rangos": 0.352,
-    "mejores_10pct_mes_siguiente_pct": 20.42,
-    "resto_mes_siguiente_pct": 1.37,
-    "mejores_10pct_ganan_siguiente_pct": 57.1,
+    "correlacion_rangos": 0.448,
+    "mejores_10pct_mes_siguiente_pct": 50.48,
+    "resto_mes_siguiente_pct": 9.03,
+    "mejores_10pct_ganan_siguiente_pct": 71.4,
     "resto_ganan_siguiente_pct": 60.0,
-    "todos_ganan_este_mes_pct": 59.7
+    "todos_ganan_este_mes_pct": 56.7
    }
   ],
   "resumen": {
    "meses_estudiados": 2,
-   "correlacion_media": 0.043,
-   "t_correlacion": 0.14,
-   "ventaja_mejores_vs_resto_pct_mes": -11.97,
-   "t_ventaja": -0.39,
+   "correlacion_media": 0.019,
+   "t_correlacion": 0.04,
+   "ventaja_mejores_vs_resto_pct_mes": -12.48,
+   "t_ventaja": -0.23,
    "meses_con_ventaja_pct": 50.0
   }
  },
  "diagnostico": {
-  "filas_mediana": 72.0,
+  "filas_mediana": 77.0,
   "filas_max": 421,
   "primer_dia_mediana": "2026-10-02",
-  "valor_hoy_p50": 45.687203,
-  "valor_hoy_p90": 5446.883432000027,
-  "con_mas_de_min_valor_hoy": 225
+  "valor_hoy_p50": 71.402008,
+  "valor_hoy_p90": 8898.3023792,
+  "con_mas_de_min_valor_hoy": 262
  },
- "segundos": 1597.7
+ "segundos": 1603.5
 }
