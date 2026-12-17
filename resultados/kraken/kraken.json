@@ -307,35 +307,35 @@
   },
   "ticker": {
    "symbol": "PF_XBTUSD",
-   "last": 42904,
-   "lastTime": "2026-12-16T17:17:23.867632865Z",
+   "last": 43914,
+   "lastTime": "2026-12-17T00:08:22.822043827Z",
    "tag": "perpetual",
    "pair": "XBT:USD",
-   "markPrice": 42917.75715189244,
-   "bid": 42900,
-   "bidSize": 0.01,
-   "ask": 42901,
-   "askSize": 0.4933,
-   "vol24h": 13406.4594,
-   "volumeQuote": 590169909.2234,
-   "openInterest": 3218.2803,
-   "open24h": 44841,
-   "high24h": 45820,
-   "low24h": 42493,
-   "vwap24h": 44021.31029639339,
-   "lastSize": 0.0001,
-   "fundingRate": 1.125062162158125,
-   "fundingRatePrediction": 0.53733527478,
-   "relativeFundingRate": 2.62798125e-05,
-   "relativeFundingRatePrediction": 1.2521375e-05,
+   "markPrice": 43910.88669036231,
+   "bid": 43913,
+   "bidSize": 0.1507,
+   "ask": 43914,
+   "askSize": 0.0001,
+   "vol24h": 14126.322,
+   "volumeQuote": 616680511.2001,
+   "openInterest": 3275.9703,
+   "open24h": 44174,
+   "high24h": 45177,
+   "low24h": 42459,
+   "vwap24h": 43654.71148116969,
+   "lastSize": 0.0332,
+   "fundingRate": -0.30745368084725,
+   "fundingRatePrediction": -0.3837487925925,
+   "relativeFundingRate": -6.990925e-06,
+   "relativeFundingRatePrediction": -8.736125e-06,
    "suspended": false,
-   "indexPrice": 42913.29,
+   "indexPrice": 43912.2,
    "postOnly": false,
-   "change24h": -4.32
+   "change24h": -0.59
   }
  },
- "generado": "2026-12-16T17:28:43Z",
- "eur_usd": 1.06706,
+ "generado": "2026-12-17T00:19:40Z",
+ "eur_usd": 1.06705,
  "comisiones": {
   "hyperliquid": {
    "taker": 0.00045,
@@ -356,25 +356,25 @@
    "en_kraken": true,
    "hyperliquid": {
     "coste_ida_pct": {
-     "50": 0.0532,
-     "200": 0.0532,
-     "1000": 0.0532
+     "50": 0.0461,
+     "200": 0.0461,
+     "1000": 0.0463
     },
     "orden_min_usd": 10.0,
     "apalancamiento_max": 40
    },
    "kraken": {
     "simbolo": "PF_XBTUSD",
-    "volumen_24h_musd": 590.17,
-    "interes_abierto_musd": 138.12,
+    "volumen_24h_musd": 616.68,
+    "interes_abierto_musd": 143.85,
     "diferencial_pb": 0.23,
-    "orden_min_usd": 4.29,
+    "orden_min_usd": 4.39,
     "apalancamiento_max": 100.0,
     "apalancamiento_max_minorista": 100.0,
     "coste_ida_pct": {
-     "50": 0.0512,
-     "200": 0.0512,
-     "1000": 0.0512
+     "50": 0.0511,
+     "200": 0.0511,
+     "1000": 0.0511
     }
    },
    "precios": {
@@ -385,20 +385,20 @@
    },
    "funding_intervalo_kraken_h": 1.0,
    "funding_ticker": {
-    "absoluta": 1.125062162158125,
-    "precio": 42917.75715189244,
-    "ultima_relativa": 2.62798125e-05,
-    "ultima_relativa_t": 1797440400000,
-    "rel_sobre_abs_por_precio": 5.442628925950431e-10,
-    "rel_sobre_abs_entre_precio": 1.0024962609254897,
-    "prediccion": 0.53733527478
+    "absoluta": -0.30745368084725,
+    "precio": 43910.88669036231,
+    "ultima_relativa": -6.990925e-06,
+    "ultima_relativa_t": 1797465600000,
+    "rel_sobre_abs_por_precio": 5.178246726200229e-10,
+    "rel_sobre_abs_entre_precio": 0.9984519121380586,
+    "prediccion": -0.3837487925925
    },
    "funding": {
-    "kraken_anual_pct": 5.56,
-    "hyperliquid_anual_pct": 7.96,
-    "diferencia_anual_pct": -2.39,
-    "correlacion_diaria": 0.4,
-    "dias": 201
+    "kraken_anual_pct": 5.57,
+    "hyperliquid_anual_pct": 7.97,
+    "diferencia_anual_pct": -2.4,
+    "correlacion_diaria": 0.391,
+    "dias": 200
    }
   },
   {
@@ -406,25 +406,25 @@
    "en_kraken": true,
    "hyperliquid": {
     "coste_ida_pct": {
-     "50": 0.0488,
-     "200": 0.0488,
-     "1000": 0.0488
+     "50": 0.0487,
+     "200": 0.0487,
+     "1000": 0.0487
     },
     "orden_min_usd": 10.0,
     "apalancamiento_max": 25
    },
    "kraken": {
     "simbolo": "PF_ETHUSD",
-    "volumen_24h_musd": 162.62,
-    "interes_abierto_musd": 34.33,
-    "diferencial_pb": 0.76,
-    "orden_min_usd": 1.31,
+    "volumen_24h_musd": 129.76,
+    "interes_abierto_musd": 36.3,
+    "diferencial_pb": 0.74,
+    "orden_min_usd": 1.36,
     "apalancamiento_max": 100.0,
     "apalancamiento_max_minorista": 100.0,
     "coste_ida_pct": {
-     "50": 0.0538,
-     "200": 0.0538,
-     "1000": 0.0538
+     "50": 0.0537,
+     "200": 0.0537,
+     "1000": 0.0537
     }
    },
    "precios": {
@@ -435,20 +435,20 @@
    },
    "funding_intervalo_kraken_h": 1.0,
    "funding_ticker": {
-    "absoluta": -0.00253193075625,
-    "precio": 1314.86595637648,
-    "ultima_relativa": -1.9315625e-06,
-    "ultima_relativa_t": 1797440400000,
-    "rel_sobre_abs_por_precio": 5.801969746079633e-07,
-    "rel_sobre_abs_entre_precio": 1.003086584257549,
-    "prediccion": 0.00500678635
+    "absoluta": -0.002422692216666214,
+    "precio": 1356.46754010401,
+    "ultima_relativa": -1.782833333333e-06,
+    "ultima_relativa_t": 1797465600000,
+    "rel_sobre_abs_por_precio": 5.425041886291715e-07,
+    "rel_sobre_abs_entre_precio": 0.9982099787357492,
+    "prediccion": -0.00874281175
    },
    "funding": {
-    "kraken_anual_pct": 5.01,
+    "kraken_anual_pct": 5.0,
     "hyperliquid_anual_pct": 7.2,
-    "diferencia_anual_pct": -2.19,
-    "correlacion_diaria": 0.423,
-    "dias": 201
+    "diferencia_anual_pct": -2.2,
+    "correlacion_diaria": 0.422,
+    "dias": 200
    }
   },
   {
@@ -465,16 +465,16 @@
    },
    "kraken": {
     "simbolo": "PF_SOLUSD",
-    "volumen_24h_musd": 53.39,
-    "interes_abierto_musd": 16.07,
-    "diferencial_pb": 1.86,
+    "volumen_24h_musd": 46.94,
+    "interes_abierto_musd": 16.96,
+    "diferencial_pb": 1.85,
     "orden_min_usd": 0.54,
     "apalancamiento_max": 100.0,
     "apalancamiento_max_minorista": 100.0,
     "coste_ida_pct": {
-     "50": 0.0593,
-     "200": 0.0593,
-     "1000": 0.0618
+     "50": 0.0592,
+     "200": 0.0592,
+     "1000": 0.0592
     }
    },
    "precios": {
@@ -485,20 +485,20 @@
    },
    "funding_intervalo_kraken_h": 1.0,
    "funding_ticker": {
-    "absoluta": -0.000793472774625018,
-    "precio": 53.62981185092,
-    "ultima_relativa": -1.4767779166667e-05,
-    "ultima_relativa_t": 1797440400000,
-    "rel_sobre_abs_por_precio": 0.0003470378835610599,
-    "rel_sobre_abs_entre_precio": 0.9981353406089706,
-    "prediccion": -0.00062442079375
+    "absoluta": -0.000666118804666685,
+    "precio": 54.04625159734,
+    "ultima_relativa": -1.2299091666667e-05,
+    "ultima_relativa_t": 1797465600000,
+    "rel_sobre_abs_por_precio": 0.00034162981492475596,
+    "rel_sobre_abs_entre_precio": 0.9978997709996302,
+    "prediccion": 0.000625001175
    },
    "funding": {
-    "kraken_anual_pct": 1.57,
+    "kraken_anual_pct": 1.53,
     "hyperliquid_anual_pct": 4.73,
-    "diferencia_anual_pct": -3.16,
-    "correlacion_diaria": 0.535,
-    "dias": 201
+    "diferencia_anual_pct": -3.2,
+    "correlacion_diaria": 0.534,
+    "dias": 200
    }
   },
   {
@@ -506,49 +506,49 @@
    "en_kraken": true,
    "hyperliquid": {
     "coste_ida_pct": {
-     "50": 0.0526,
-     "200": 0.0526,
-     "1000": 0.0535
+     "50": 0.0457,
+     "200": 0.0457,
+     "1000": 0.0461
     },
     "orden_min_usd": 10.0,
     "apalancamiento_max": 20
    },
    "kraken": {
     "simbolo": "PF_XRPUSD",
-    "volumen_24h_musd": 8.19,
-    "interes_abierto_musd": 7.36,
-    "diferencial_pb": 1.39,
-    "orden_min_usd": 0.72,
+    "volumen_24h_musd": 8.58,
+    "interes_abierto_musd": 7.7,
+    "diferencial_pb": 1.37,
+    "orden_min_usd": 0.73,
     "apalancamiento_max": 50.0,
     "apalancamiento_max_minorista": 50.0,
     "coste_ida_pct": {
-     "50": 0.0569,
-     "200": 0.0569,
-     "1000": 0.0602
+     "50": 0.0592,
+     "200": 0.0625,
+     "1000": 0.0676
     }
    },
    "precios": {
     "horas_comunes": 4800,
     "correlacion": 0.9983,
-    "seguimiento_pb_hora": 4.12,
-    "diferencia_precio_pb": -2.67
+    "seguimiento_pb_hora": 4.13,
+    "diferencia_precio_pb": -2.66
    },
    "funding_intervalo_kraken_h": 1.0,
    "funding_ticker": {
-    "absoluta": 2.4183621641666e-05,
-    "precio": 0.71968033067,
-    "ultima_relativa": 3.3495320833333e-05,
-    "ultima_relativa_t": 1797440400000,
-    "rel_sobre_abs_por_precio": 1.924523280992175,
-    "rel_sobre_abs_entre_precio": 0.9967871615928154,
-    "prediccion": 1.500001152375e-05
+    "absoluta": 1.20093635905e-05,
+    "precio": 0.73126944692,
+    "ultima_relativa": 1.6387429166667e-05,
+    "ultima_relativa_t": 1797465600000,
+    "rel_sobre_abs_por_precio": 1.866007587628627,
+    "rel_sobre_abs_entre_precio": 0.9978568949839187,
+    "prediccion": -9.9996982275e-06
    },
    "funding": {
-    "kraken_anual_pct": 2.97,
-    "hyperliquid_anual_pct": 5.19,
+    "kraken_anual_pct": 2.98,
+    "hyperliquid_anual_pct": 5.2,
     "diferencia_anual_pct": -2.22,
-    "correlacion_diaria": 0.692,
-    "dias": 201
+    "correlacion_diaria": 0.691,
+    "dias": 200
    }
   },
   {
@@ -556,49 +556,49 @@
    "en_kraken": true,
    "hyperliquid": {
     "coste_ida_pct": {
-     "50": 0.0497,
-     "200": 0.0497,
-     "1000": 0.0513
+     "50": 0.0473,
+     "200": 0.0481,
+     "1000": 0.0497
     },
     "orden_min_usd": 10.0,
     "apalancamiento_max": 10
    },
    "kraken": {
     "simbolo": "PF_DOGEUSD",
-    "volumen_24h_musd": 4.67,
-    "interes_abierto_musd": 2.9,
-    "diferencial_pb": 4.67,
+    "volumen_24h_musd": 4.55,
+    "interes_abierto_musd": 3.0,
+    "diferencial_pb": 2.27,
     "orden_min_usd": 0.04,
     "apalancamiento_max": 50.0,
     "apalancamiento_max_minorista": 50.0,
     "coste_ida_pct": {
-     "50": 0.0733,
-     "200": 0.0733,
-     "1000": 0.0733
+     "50": 0.0614,
+     "200": 0.0614,
+     "1000": 0.0639
     }
    },
    "precios": {
     "horas_comunes": 4800,
     "correlacion": 0.9974,
     "seguimiento_pb_hora": 5.29,
-    "diferencia_precio_pb": -3.94
+    "diferencia_precio_pb": -3.93
    },
    "funding_intervalo_kraken_h": 1.0,
    "funding_ticker": {
-    "absoluta": 2.62548891883e-07,
-    "precio": 0.0428590578,
-    "ultima_relativa": 6.122304166667e-06,
-    "ultima_relativa_t": 1797440400000,
-    "rel_sobre_abs_por_precio": 544.0791623903251,
-    "rel_sobre_abs_entre_precio": 0.9994183798166392,
-    "prediccion": -1.250046405e-07
+    "absoluta": 6.2121852355e-07,
+    "precio": 0.04401102315,
+    "ultima_relativa": 1.411315e-05,
+    "ultima_relativa_t": 1797465600000,
+    "rel_sobre_abs_por_precio": 516.2001130819608,
+    "rel_sobre_abs_entre_precio": 0.999864214962401,
+    "prediccion": 7.50001378e-07
    },
    "funding": {
-    "kraken_anual_pct": 2.85,
-    "hyperliquid_anual_pct": 6.55,
-    "diferencia_anual_pct": -3.7,
-    "correlacion_diaria": 0.535,
-    "dias": 201
+    "kraken_anual_pct": 2.84,
+    "hyperliquid_anual_pct": 6.53,
+    "diferencia_anual_pct": -3.69,
+    "correlacion_diaria": 0.536,
+    "dias": 200
    }
   },
   {
@@ -606,49 +606,49 @@
    "en_kraken": true,
    "hyperliquid": {
     "coste_ida_pct": {
-     "50": 0.0462,
-     "200": 0.0462,
-     "1000": 0.0492
+     "50": 0.0508,
+     "200": 0.0508,
+     "1000": 0.0518
     },
     "orden_min_usd": 10.0,
     "apalancamiento_max": 10
    },
    "kraken": {
     "simbolo": "PF_BNBUSD",
-    "volumen_24h_musd": 0.75,
-    "interes_abierto_musd": 1.48,
-    "diferencial_pb": 5.97,
-    "orden_min_usd": 4.19,
+    "volumen_24h_musd": 0.49,
+    "interes_abierto_musd": 1.51,
+    "diferencial_pb": 3.73,
+    "orden_min_usd": 4.29,
     "apalancamiento_max": 50.0,
     "apalancamiento_max_minorista": 50.0,
     "coste_ida_pct": {
-     "50": 0.0807,
-     "200": 0.0809,
-     "1000": 0.0815
+     "50": 0.0774,
+     "200": 0.0778,
+     "1000": 0.0785
     }
    },
    "precios": {
     "horas_comunes": 4800,
     "correlacion": 0.9806,
-    "seguimiento_pb_hora": 10.27,
+    "seguimiento_pb_hora": 10.28,
     "diferencia_precio_pb": -4.24
    },
    "funding_intervalo_kraken_h": 1.0,
    "funding_ticker": {
-    "absoluta": 0.000948942326120694,
-    "precio": 418.98947969324,
-    "ultima_relativa": 2.270245833333e-06,
-    "ultima_relativa_t": 1797440400000,
-    "rel_sobre_abs_por_precio": 5.709919042067772e-06,
-    "rel_sobre_abs_entre_precio": 1.002388758832702,
-    "prediccion": -0.00062466767975
+    "absoluta": 0.012073063431000144,
+    "precio": 429.45260201467,
+    "ultima_relativa": 2.8086166666667e-05,
+    "ultima_relativa_t": 1797465600000,
+    "rel_sobre_abs_por_precio": 5.417011378730419e-06,
+    "rel_sobre_abs_entre_precio": 0.9990569025461199,
+    "prediccion": 0.0025004471065
    },
    "funding": {
-    "kraken_anual_pct": 2.28,
+    "kraken_anual_pct": 2.3,
     "hyperliquid_anual_pct": 6.94,
-    "diferencia_anual_pct": -4.67,
-    "correlacion_diaria": 0.378,
-    "dias": 201
+    "diferencia_anual_pct": -4.64,
+    "correlacion_diaria": 0.379,
+    "dias": 200
    }
   },
   {
@@ -656,49 +656,49 @@
    "en_kraken": true,
    "hyperliquid": {
     "coste_ida_pct": {
-     "50": 0.0468,
-     "200": 0.0485,
-     "1000": 0.0494
+     "50": 0.0466,
+     "200": 0.0466,
+     "1000": 0.0466
     },
     "orden_min_usd": 10.0,
     "apalancamiento_max": 10
    },
    "kraken": {
     "simbolo": "PF_HYPEUSD",
-    "volumen_24h_musd": 24.93,
-    "interes_abierto_musd": 9.2,
-    "diferencial_pb": 4.19,
-    "orden_min_usd": 6.21,
+    "volumen_24h_musd": 26.43,
+    "interes_abierto_musd": 10.38,
+    "diferencial_pb": 6.75,
+    "orden_min_usd": 6.37,
     "apalancamiento_max": 50.0,
     "apalancamiento_max_minorista": 50.0,
     "coste_ida_pct": {
-     "50": 0.0773,
-     "200": 0.0773,
-     "1000": 0.0775
+     "50": 0.0822,
+     "200": 0.0822,
+     "1000": 0.0829
     }
    },
    "precios": {
     "horas_comunes": 4800,
     "correlacion": 0.9968,
-    "seguimiento_pb_hora": 7.32,
-    "diferencia_precio_pb": 3.36
+    "seguimiento_pb_hora": 7.31,
+    "diferencia_precio_pb": 3.37
    },
    "funding_intervalo_kraken_h": 1.0,
    "funding_ticker": {
-    "absoluta": 0.002109576355153354,
-    "precio": 62.12070647023,
-    "ultima_relativa": 3.4104966666667e-05,
-    "ultima_relativa_t": 1797440400000,
-    "rel_sobre_abs_por_precio": 0.0002602471571885122,
-    "rel_sobre_abs_entre_precio": 1.004289139997963,
-    "prediccion": 0.001234523378025
+    "absoluta": 0.003374651150634979,
+    "precio": 63.73365132875,
+    "ultima_relativa": 5.3097620833333e-05,
+    "ultima_relativa_t": 1797465600000,
+    "rel_sobre_abs_por_precio": 0.00024687514999148865,
+    "rel_sobre_abs_entre_precio": 1.002801504961797,
+    "prediccion": -0.000350415219
    },
    "funding": {
-    "kraken_anual_pct": 10.46,
+    "kraken_anual_pct": 10.49,
     "hyperliquid_anual_pct": 10.7,
-    "diferencia_anual_pct": -0.23,
-    "correlacion_diaria": 0.316,
-    "dias": 201
+    "diferencia_anual_pct": -0.21,
+    "correlacion_diaria": 0.312,
+    "dias": 200
    }
   },
   {
@@ -706,49 +706,49 @@
    "en_kraken": true,
    "hyperliquid": {
     "coste_ida_pct": {
-     "50": 0.0561,
-     "200": 0.0561,
-     "1000": 0.0586
+     "50": 0.0457,
+     "200": 0.0457,
+     "1000": 0.0468
     },
     "orden_min_usd": 10.0,
     "apalancamiento_max": 10
    },
    "kraken": {
     "simbolo": "PF_LINKUSD",
-    "volumen_24h_musd": 2.04,
-    "interes_abierto_musd": 2.27,
-    "diferencial_pb": 4.46,
-    "orden_min_usd": 0.67,
+    "volumen_24h_musd": 1.66,
+    "interes_abierto_musd": 2.45,
+    "diferencial_pb": 4.32,
+    "orden_min_usd": 0.7,
     "apalancamiento_max": 50.0,
     "apalancamiento_max_minorista": 50.0,
     "coste_ida_pct": {
-     "50": 0.0723,
-     "200": 0.0723,
-     "1000": 0.073
+     "50": 0.0644,
+     "200": 0.0644,
+     "1000": 0.0697
     }
    },
    "precios": {
     "horas_comunes": 4800,
     "correlacion": 0.9938,
-    "seguimiento_pb_hora": 8.43,
+    "seguimiento_pb_hora": 8.45,
     "diferencia_precio_pb": -3.5
    },
    "funding_intervalo_kraken_h": 1.0,
    "funding_ticker": {
-    "absoluta": 1.8667722216664e-05,
-    "precio": 6.72869725707,
-    "ultima_relativa": 2.777108333333e-06,
-    "ultima_relativa_t": 1797440400000,
-    "rel_sobre_abs_por_precio": 0.02210907145237619,
-    "rel_sobre_abs_entre_precio": 1.0009963191118945,
-    "prediccion": -0.00012499958625
+    "absoluta": 8.9950579875e-05,
+    "precio": 6.95221744727,
+    "ultima_relativa": 1.2933225e-05,
+    "ultima_relativa_t": 1797465600000,
+    "rel_sobre_abs_por_precio": 0.02068138019030566,
+    "rel_sobre_abs_entre_precio": 0.9995999205276778,
+    "prediccion": -6.249994875e-05
    },
    "funding": {
     "kraken_anual_pct": 1.88,
     "hyperliquid_anual_pct": 9.21,
     "diferencia_anual_pct": -7.33,
-    "correlacion_diaria": 0.478,
-    "dias": 201
+    "correlacion_diaria": 0.479,
+    "dias": 200
    }
   },
   {
@@ -756,49 +756,49 @@
    "en_kraken": true,
    "hyperliquid": {
     "coste_ida_pct": {
-     "50": 0.0487,
-     "200": 0.0491,
-     "1000": 0.0524
+     "50": 0.0459,
+     "200": 0.0459,
+     "1000": 0.0486
     },
     "orden_min_usd": 10.0,
     "apalancamiento_max": 10
    },
    "kraken": {
     "simbolo": "PF_AVAXUSD",
-    "volumen_24h_musd": 1.07,
-    "interes_abierto_musd": 2.04,
-    "diferencial_pb": 5.48,
-    "orden_min_usd": 0.05,
+    "volumen_24h_musd": 1.05,
+    "interes_abierto_musd": 2.09,
+    "diferencial_pb": 5.27,
+    "orden_min_usd": 0.06,
     "apalancamiento_max": 50.0,
     "apalancamiento_max_minorista": 50.0,
     "coste_ida_pct": {
-     "50": 0.0865,
-     "200": 0.0865,
-     "1000": 0.0886
+     "50": 0.0676,
+     "200": 0.0676,
+     "1000": 0.0714
     }
    },
    "precios": {
     "horas_comunes": 4800,
     "correlacion": 0.9936,
-    "seguimiento_pb_hora": 9.43,
+    "seguimiento_pb_hora": 9.42,
     "diferencia_precio_pb": -0.6
    },
    "funding_intervalo_kraken_h": 1.0,
    "funding_ticker": {
-    "absoluta": 0.000165882783595835,
-    "precio": 5.47372733288,
-    "ultima_relativa": 3.0212691666667e-05,
-    "ultima_relativa_t": 1797440400000,
-    "rel_sobre_abs_por_precio": 0.03327399479670373,
-    "rel_sobre_abs_entre_precio": 0.996945147596759,
-    "prediccion": 8.7500278775e-05
+    "absoluta": 0.000121188345045,
+    "precio": 5.69202016938,
+    "ultima_relativa": 2.1335225e-05,
+    "ultima_relativa_t": 1797465600000,
+    "rel_sobre_abs_por_precio": 0.0309292893982816,
+    "rel_sobre_abs_entre_precio": 1.0020809424632935,
+    "prediccion": 8.75722965e-05
    },
    "funding": {
-    "kraken_anual_pct": -3.64,
-    "hyperliquid_anual_pct": 1.89,
-    "diferencia_anual_pct": -5.53,
-    "correlacion_diaria": 0.523,
-    "dias": 201
+    "kraken_anual_pct": -3.63,
+    "hyperliquid_anual_pct": 1.88,
+    "diferencia_anual_pct": -5.51,
+    "correlacion_diaria": 0.52,
+    "dias": 200
    }
   },
   {
@@ -806,49 +806,49 @@
    "en_kraken": true,
    "hyperliquid": {
     "coste_ida_pct": {
-     "50": 0.0469,
-     "200": 0.0469,
-     "1000": 0.0517
+     "50": 0.0497,
+     "200": 0.0497,
+     "1000": 0.0503
     },
     "orden_min_usd": 10.0,
     "apalancamiento_max": 10
    },
    "kraken": {
     "simbolo": "PF_SUIUSD",
-    "volumen_24h_musd": 4.84,
-    "interes_abierto_musd": 2.47,
-    "diferencial_pb": 3.88,
-    "orden_min_usd": 0.52,
+    "volumen_24h_musd": 4.59,
+    "interes_abierto_musd": 2.58,
+    "diferencial_pb": 1.9,
+    "orden_min_usd": 0.53,
     "apalancamiento_max": 50.0,
     "apalancamiento_max_minorista": 50.0,
     "coste_ida_pct": {
-     "50": 0.0694,
-     "200": 0.0694,
-     "1000": 0.076
+     "50": 0.069,
+     "200": 0.074,
+     "1000": 0.0814
     }
    },
    "precios": {
     "horas_comunes": 4800,
     "correlacion": 0.9978,
-    "seguimiento_pb_hora": 6.06,
-    "diferencia_precio_pb": -3.33
+    "seguimiento_pb_hora": 6.08,
+    "diferencia_precio_pb": -3.32
    },
    "funding_intervalo_kraken_h": 1.0,
    "funding_ticker": {
-    "absoluta": -1.3947596372e-05,
-    "precio": 0.51574660784,
-    "ultima_relativa": -2.6975020833333e-05,
-    "ultima_relativa_t": 1797440400000,
-    "rel_sobre_abs_por_precio": 3.7499548402783756,
-    "rel_sobre_abs_entre_precio": 0.9974676008788093,
-    "prediccion": -8.99367650225e-06
+    "absoluta": -1.47678377041e-05,
+    "precio": 0.52629056805,
+    "ultima_relativa": -2.8020016666667e-05,
+    "ultima_relativa_t": 1797465600000,
+    "rel_sobre_abs_por_precio": 3.605171187529894,
+    "rel_sobre_abs_entre_precio": 0.9985666678999674,
+    "prediccion": -1.586283586475e-05
    },
    "funding": {
-    "kraken_anual_pct": 0.08,
-    "hyperliquid_anual_pct": 7.07,
-    "diferencia_anual_pct": -6.99,
-    "correlacion_diaria": 0.671,
-    "dias": 201
+    "kraken_anual_pct": 0.04,
+    "hyperliquid_anual_pct": 7.0,
+    "diferencia_anual_pct": -6.96,
+    "correlacion_diaria": 0.673,
+    "dias": 200
    }
   },
   {
@@ -858,47 +858,47 @@
     "coste_ida_pct": {
      "50": 0.0458,
      "200": 0.0458,
-     "1000": 0.0458
+     "1000": 0.0463
     },
     "orden_min_usd": 10.0,
     "apalancamiento_max": 10
    },
    "kraken": {
     "simbolo": "PF_ZECUSD",
-    "volumen_24h_musd": 27.0,
-    "interes_abierto_musd": 8.06,
-    "diferencial_pb": 4.97,
-    "orden_min_usd": 6.05,
+    "volumen_24h_musd": 23.87,
+    "interes_abierto_musd": 8.94,
+    "diferencial_pb": 3.81,
+    "orden_min_usd": 6.56,
     "apalancamiento_max": 50.0,
     "apalancamiento_max_minorista": 50.0,
     "coste_ida_pct": {
-     "50": 0.0773,
-     "200": 0.0773,
-     "1000": 0.0781
+     "50": 0.0767,
+     "200": 0.0767,
+     "1000": 0.0769
     }
    },
    "precios": {
     "horas_comunes": 4800,
     "correlacion": 0.9981,
-    "seguimiento_pb_hora": 8.23,
-    "diferencia_precio_pb": -5.34
+    "seguimiento_pb_hora": 8.24,
+    "diferencia_precio_pb": -5.33
    },
    "funding_intervalo_kraken_h": 1.0,
    "funding_ticker": {
-    "absoluta": 0.02795301588146645,
-    "precio": 605.0110143077,
-    "ultima_relativa": 4.6258054166667e-05,
-    "ultima_relativa_t": 1797440400000,
-    "rel_sobre_abs_por_precio": 2.7352398049227027e-06,
-    "rel_sobre_abs_entre_precio": 1.0012026033237997,
-    "prediccion": 0.0516138107396625
+    "absoluta": 0.01396824864731855,
+    "precio": 655.70673097513,
+    "ultima_relativa": 2.1439316666667e-05,
+    "ultima_relativa_t": 1797465600000,
+    "rel_sobre_abs_por_precio": 2.3407732186116884e-06,
+    "rel_sobre_abs_entre_precio": 1.006418528248314,
+    "prediccion": 0.02488566420615
    },
    "funding": {
-    "kraken_anual_pct": 0.73,
+    "kraken_anual_pct": 0.76,
     "hyperliquid_anual_pct": 9.01,
-    "diferencia_anual_pct": -8.28,
+    "diferencia_anual_pct": -8.25,
     "correlacion_diaria": 0.57,
-    "dias": 201
+    "dias": 200
    }
   },
   {
@@ -906,49 +906,49 @@
    "en_kraken": true,
    "hyperliquid": {
     "coste_ida_pct": {
-     "50": 0.052,
-     "200": 0.053,
-     "1000": 0.0543
+     "50": 0.0472,
+     "200": 0.0472,
+     "1000": 0.0488
     },
     "orden_min_usd": 10.0,
     "apalancamiento_max": 10
    },
    "kraken": {
     "simbolo": "PF_NEARUSD",
-    "volumen_24h_musd": 8.34,
-    "interes_abierto_musd": 2.42,
-    "diferencial_pb": 8.86,
-    "orden_min_usd": 2.15,
+    "volumen_24h_musd": 8.36,
+    "interes_abierto_musd": 2.63,
+    "diferencial_pb": 7.09,
+    "orden_min_usd": 2.26,
     "apalancamiento_max": 50.0,
     "apalancamiento_max_minorista": 50.0,
     "coste_ida_pct": {
-     "50": 0.0943,
-     "200": 0.0959,
-     "1000": 0.0977
+     "50": 0.0744,
+     "200": 0.0744,
+     "1000": 0.0854
     }
    },
    "precios": {
     "horas_comunes": 4800,
     "correlacion": 0.996,
     "seguimiento_pb_hora": 11.25,
-    "diferencia_precio_pb": -4.57
+    "diferencia_precio_pb": -4.54
    },
    "funding_intervalo_kraken_h": 1.0,
    "funding_ticker": {
-    "absoluta": 9.8269762016667e-05,
-    "precio": 2.14802742015,
-    "ultima_relativa": 4.5607166666667e-05,
-    "ultima_relativa_t": 1797440400000,
-    "rel_sobre_abs_por_precio": 0.21605950033312418,
-    "rel_sobre_abs_entre_precio": 0.9969032441407195,
-    "prediccion": 0.0001125890716125
+    "absoluta": -7.5218628916667e-05,
+    "precio": 2.25654360514,
+    "ultima_relativa": -3.3282579166667e-05,
+    "ultima_relativa_t": 1797465600000,
+    "rel_sobre_abs_por_precio": 0.1960865613668232,
+    "rel_sobre_abs_entre_precio": 0.9984706217433683,
+    "prediccion": -0.00016866780175
    },
    "funding": {
-    "kraken_anual_pct": 1.26,
+    "kraken_anual_pct": 1.25,
     "hyperliquid_anual_pct": 11.67,
-    "diferencia_anual_pct": -10.41,
-    "correlacion_diaria": 0.362,
-    "dias": 201
+    "diferencia_anual_pct": -10.43,
+    "correlacion_diaria": 0.363,
+    "dias": 200
    }
   },
   {
@@ -956,49 +956,49 @@
    "en_kraken": true,
    "hyperliquid": {
     "coste_ida_pct": {
-     "50": 0.0531,
-     "200": 0.0557,
-     "1000": 0.059
+     "50": 0.0515,
+     "200": 0.0515,
+     "1000": 0.0539
     },
     "orden_min_usd": 10.0,
     "apalancamiento_max": 10
    },
    "kraken": {
     "simbolo": "PF_UNIUSD",
-    "volumen_24h_musd": 1.94,
-    "interes_abierto_musd": 2.23,
-    "diferencial_pb": 5.41,
-    "orden_min_usd": 0.37,
+    "volumen_24h_musd": 1.23,
+    "interes_abierto_musd": 2.34,
+    "diferencial_pb": 2.59,
+    "orden_min_usd": 0.39,
     "apalancamiento_max": 50.0,
     "apalancamiento_max_minorista": 50.0,
     "coste_ida_pct": {
-     "50": 0.077,
-     "200": 0.077,
-     "1000": 0.0786
+     "50": 0.076,
+     "200": 0.076,
+     "1000": 0.076
     }
    },
    "precios": {
     "horas_comunes": 4800,
     "correlacion": 0.9961,
-    "seguimiento_pb_hora": 9.74,
-    "diferencia_precio_pb": -2.77
+    "seguimiento_pb_hora": 9.76,
+    "diferencia_precio_pb": -2.76
    },
    "funding_intervalo_kraken_h": 1.0,
    "funding_ticker": {
-    "absoluta": 8.49739287885e-05,
-    "precio": 3.69731259158,
-    "ultima_relativa": 2.29512875e-05,
-    "ultima_relativa_t": 1797440400000,
-    "rel_sobre_abs_por_precio": 0.0730525171624485,
-    "rel_sobre_abs_entre_precio": 0.9986367051232187,
-    "prediccion": 6.750580630625e-05
+    "absoluta": -9.997019362501e-06,
+    "precio": 3.85625092478,
+    "ultima_relativa": -2.596979166667e-06,
+    "ultima_relativa_t": 1797465600000,
+    "rel_sobre_abs_por_precio": 0.06736474138942714,
+    "rel_sobre_abs_entre_precio": 1.001758919329392,
+    "prediccion": -7.625279196e-05
    },
    "funding": {
-    "kraken_anual_pct": 0.89,
+    "kraken_anual_pct": 0.88,
     "hyperliquid_anual_pct": 10.37,
-    "diferencia_anual_pct": -9.48,
+    "diferencia_anual_pct": -9.49,
     "correlacion_diaria": 0.61,
-    "dias": 201
+    "dias": 200
    }
   },
   {
@@ -1006,49 +1006,49 @@
    "en_kraken": true,
    "hyperliquid": {
     "coste_ida_pct": {
-     "50": 0.0481,
-     "200": 0.0481,
-     "1000": 0.0508
+     "50": 0.0499,
+     "200": 0.0499,
+     "1000": 0.0573
     },
     "orden_min_usd": 10.0,
     "apalancamiento_max": 10
    },
    "kraken": {
     "simbolo": "PF_ENAUSD",
-    "volumen_24h_musd": 2.95,
-    "interes_abierto_musd": 1.89,
-    "diferencial_pb": 8.24,
+    "volumen_24h_musd": 2.73,
+    "interes_abierto_musd": 1.97,
+    "diferencial_pb": 6.84,
     "orden_min_usd": 0.1,
     "apalancamiento_max": 50.0,
     "apalancamiento_max_minorista": 50.0,
     "coste_ida_pct": {
-     "50": 0.081,
-     "200": 0.081,
-     "1000": 0.0815
+     "50": 0.0647,
+     "200": 0.0647,
+     "1000": 0.0647
     }
    },
    "precios": {
     "horas_comunes": 4800,
     "correlacion": 0.9887,
-    "seguimiento_pb_hora": 20.12,
-    "diferencia_precio_pb": -1.89
+    "seguimiento_pb_hora": 20.11,
+    "diferencia_precio_pb": -1.87
    },
    "funding_intervalo_kraken_h": 1.0,
    "funding_ticker": {
-    "absoluta": 2.3290432324e-06,
-    "precio": 0.09715771001,
-    "ultima_relativa": 2.39801e-05,
-    "ultima_relativa_t": 1797440400000,
-    "rel_sobre_abs_por_precio": 105.97322954472732,
-    "rel_sobre_abs_entre_precio": 1.0003470821836002,
-    "prediccion": -1.250478492e-06
+    "absoluta": -1.857405801004e-06,
+    "precio": 0.10238978566,
+    "ultima_relativa": -1.8185079166667e-05,
+    "ultima_relativa_t": 1797465600000,
+    "rel_sobre_abs_por_precio": 95.62066607808859,
+    "rel_sobre_abs_entre_precio": 1.002455336942902,
+    "prediccion": -2.8772419145e-06
    },
    "funding": {
-    "kraken_anual_pct": -1.7,
+    "kraken_anual_pct": -1.69,
     "hyperliquid_anual_pct": 10.28,
-    "diferencia_anual_pct": -11.98,
-    "correlacion_diaria": 0.603,
-    "dias": 201
+    "diferencia_anual_pct": -11.96,
+    "correlacion_diaria": 0.604,
+    "dias": 200
    }
   },
   {
@@ -1056,49 +1056,49 @@
    "en_kraken": true,
    "hyperliquid": {
     "coste_ida_pct": {
-     "50": 0.0468,
-     "200": 0.0477,
-     "1000": 0.0485
+     "50": 0.0565,
+     "200": 0.0565,
+     "1000": 0.0677
     },
     "orden_min_usd": 10.0,
     "apalancamiento_max": 10
    },
    "kraken": {
     "simbolo": "PF_AAVEUSD",
-    "volumen_24h_musd": 1.1,
-    "interes_abierto_musd": 1.75,
-    "diferencial_pb": 4.75,
-    "orden_min_usd": 0.84,
+    "volumen_24h_musd": 1.04,
+    "interes_abierto_musd": 1.78,
+    "diferencial_pb": 5.78,
+    "orden_min_usd": 0.87,
     "apalancamiento_max": 50.0,
     "apalancamiento_max_minorista": 50.0,
     "coste_ida_pct": {
-     "50": 0.0855,
-     "200": 0.0855,
+     "50": 0.0904,
+     "200": 0.0904,
      "1000": 0.0927
     }
    },
    "precios": {
     "horas_comunes": 4800,
-    "correlacion": 0.9919,
-    "seguimiento_pb_hora": 11.83,
-    "diferencia_precio_pb": -1.64
+    "correlacion": 0.992,
+    "seguimiento_pb_hora": 11.8,
+    "diferencia_precio_pb": -1.62
    },
    "funding_intervalo_kraken_h": 1.0,
    "funding_ticker": {
-    "absoluta": 0.00264310401996875,
-    "precio": 84.29781257003,
-    "ultima_relativa": 3.13444375e-05,
-    "ultima_relativa_t": 1797440400000,
-    "rel_sobre_abs_por_precio": 0.0001406792097123218,
-    "rel_sobre_abs_entre_precio": 0.9996835151116223,
-    "prediccion": 0.005384013439354863
+    "absoluta": -0.001696991669721638,
+    "precio": 86.52064256453,
+    "ultima_relativa": -1.9667558333333e-05,
+    "ultima_relativa_t": 1797465600000,
+    "rel_sobre_abs_por_precio": 0.00013395255457662947,
+    "rel_sobre_abs_entre_precio": 1.002744925055804,
+    "prediccion": -0.014507966132025
    },
    "funding": {
     "kraken_anual_pct": -2.52,
     "hyperliquid_anual_pct": 7.3,
-    "diferencia_anual_pct": -9.82,
+    "diferencia_anual_pct": -9.83,
     "correlacion_diaria": 0.386,
-    "dias": 201
+    "dias": 200
    }
   },
   {
@@ -1106,25 +1106,25 @@
    "en_kraken": true,
    "hyperliquid": {
     "coste_ida_pct": {
-     "50": 0.0493,
-     "200": 0.0493,
-     "1000": 0.0573
+     "50": 0.0533,
+     "200": 0.0533,
+     "1000": 0.0574
     },
     "orden_min_usd": 10.0,
     "apalancamiento_max": 10
    },
    "kraken": {
     "simbolo": "PF_ADAUSD",
-    "volumen_24h_musd": 4.42,
-    "interes_abierto_musd": 3.58,
-    "diferencial_pb": 5.11,
+    "volumen_24h_musd": 4.61,
+    "interes_abierto_musd": 3.74,
+    "diferencial_pb": 4.98,
     "orden_min_usd": 0.12,
     "apalancamiento_max": 50.0,
     "apalancamiento_max_minorista": 50.0,
     "coste_ida_pct": {
-     "50": 0.067,
-     "200": 0.0678,
-     "1000": 0.0813
+     "50": 0.079,
+     "200": 0.079,
+     "1000": 0.079
     }
    },
    "precios": {
@@ -1135,20 +1135,20 @@
    },
    "funding_intervalo_kraken_h": 1.0,
    "funding_ticker": {
-    "absoluta": 2.999168992921e-06,
-    "precio": 0.11739476835,
-    "ultima_relativa": 2.5502920833333e-05,
-    "ultima_relativa_t": 1797440400000,
-    "rel_sobre_abs_por_precio": 72.4336286262095,
-    "rel_sobre_abs_entre_precio": 0.9982463444187715,
-    "prediccion": 5.751316291625e-06
+    "absoluta": 3.004903472633e-06,
+    "precio": 0.120552442,
+    "ultima_relativa": 2.4935716666667e-05,
+    "ultima_relativa_t": 1797465600000,
+    "rel_sobre_abs_por_precio": 68.83595100687529,
+    "rel_sobre_abs_entre_precio": 1.000385391598883,
+    "prediccion": 4.24992337275e-06
    },
    "funding": {
-    "kraken_anual_pct": -3.19,
-    "hyperliquid_anual_pct": -3.49,
-    "diferencia_anual_pct": 0.3,
-    "correlacion_diaria": 0.605,
-    "dias": 201
+    "kraken_anual_pct": -3.17,
+    "hyperliquid_anual_pct": -3.46,
+    "diferencia_anual_pct": 0.29,
+    "correlacion_diaria": 0.614,
+    "dias": 200
    }
   },
   {
@@ -1156,49 +1156,49 @@
    "en_kraken": true,
    "hyperliquid": {
     "coste_ida_pct": {
-     "50": 0.0614,
-     "200": 0.0655,
-     "1000": 0.0745
+     "50": 0.0549,
+     "200": 0.0591,
+     "1000": 0.0646
     },
     "orden_min_usd": 10.0,
     "apalancamiento_max": 10
    },
    "kraken": {
     "simbolo": "PF_ARBUSD",
-    "volumen_24h_musd": 1.06,
-    "interes_abierto_musd": 0.94,
-    "diferencial_pb": 11.32,
+    "volumen_24h_musd": 1.15,
+    "interes_abierto_musd": 0.97,
+    "diferencial_pb": 10.92,
     "orden_min_usd": 0.1,
     "apalancamiento_max": 50.0,
     "apalancamiento_max_minorista": 50.0,
     "coste_ida_pct": {
-     "50": 0.117,
-     "200": 0.117,
-     "1000": 0.1198
+     "50": 0.0897,
+     "200": 0.0897,
+     "1000": 0.0921
     }
    },
    "precios": {
     "horas_comunes": 4800,
     "correlacion": 0.987,
-    "seguimiento_pb_hora": 19.21,
-    "diferencia_precio_pb": 1.21
+    "seguimiento_pb_hora": 19.22,
+    "diferencia_precio_pb": 1.22
    },
    "funding_intervalo_kraken_h": 1.0,
    "funding_ticker": {
-    "absoluta": 1.361143262917e-06,
-    "precio": 0.09727760267,
-    "ultima_relativa": 1.3933291666667e-05,
-    "ultima_relativa_t": 1797440400000,
-    "rel_sobre_abs_por_precio": 105.22938474707213,
-    "rel_sobre_abs_entre_precio": 0.9957785102874246,
-    "prediccion": 1.875390535e-06
+    "absoluta": -1.67924662075e-06,
+    "precio": 0.1007564754,
+    "ultima_relativa": -1.66229125e-05,
+    "ultima_relativa_t": 1797465600000,
+    "rel_sobre_abs_por_precio": 98.24708392955839,
+    "rel_sobre_abs_entre_precio": 0.9973913621065137,
+    "prediccion": 0
    },
    "funding": {
     "kraken_anual_pct": -1.9,
-    "hyperliquid_anual_pct": 3.99,
-    "diferencia_anual_pct": -5.89,
+    "hyperliquid_anual_pct": 3.94,
+    "diferencia_anual_pct": -5.84,
     "correlacion_diaria": 0.264,
-    "dias": 201
+    "dias": 200
    }
   },
   {
@@ -1206,49 +1206,49 @@
    "en_kraken": true,
    "hyperliquid": {
     "coste_ida_pct": {
-     "50": 0.0578,
-     "200": 0.0578,
-     "1000": 0.0706
+     "50": 0.0502,
+     "200": 0.0502,
+     "1000": 0.0604
     },
     "orden_min_usd": 10.0,
     "apalancamiento_max": 10
    },
    "kraken": {
     "simbolo": "PF_WLDUSD",
-    "volumen_24h_musd": 1.0,
+    "volumen_24h_musd": 0.97,
     "interes_abierto_musd": 0.51,
-    "diferencial_pb": 10.17,
-    "orden_min_usd": 0.2,
+    "diferencial_pb": 10.38,
+    "orden_min_usd": 0.19,
     "apalancamiento_max": 50.0,
     "apalancamiento_max_minorista": 50.0,
     "coste_ida_pct": {
-     "50": 0.1013,
-     "200": 0.1013,
-     "1000": 0.1214
+     "50": 0.1018,
+     "200": 0.1018,
+     "1000": 0.1018
     }
    },
    "precios": {
     "horas_comunes": 4800,
     "correlacion": 0.9936,
-    "seguimiento_pb_hora": 15.62,
-    "diferencia_precio_pb": -2.52
+    "seguimiento_pb_hora": 15.6,
+    "diferencia_precio_pb": -2.51
    },
    "funding_intervalo_kraken_h": 1.0,
    "funding_ticker": {
-    "absoluta": 6.59550142e-07,
-    "precio": 0.1969739443,
-    "ultima_relativa": 3.4241e-06,
-    "ultima_relativa_t": 1797440400000,
-    "rel_sobre_abs_por_precio": 26.356627576143826,
-    "rel_sobre_abs_entre_precio": 1.0226038017858998,
-    "prediccion": -1.75062313525e-05
+    "absoluta": -5.47771647375e-06,
+    "precio": 0.19269883869,
+    "ultima_relativa": -2.8574420833333e-05,
+    "ultima_relativa_t": 1797465600000,
+    "rel_sobre_abs_por_precio": 27.07065660170048,
+    "rel_sobre_abs_entre_precio": 1.0052104261345736,
+    "prediccion": -7.50000670625e-06
    },
    "funding": {
-    "kraken_anual_pct": -3.08,
-    "hyperliquid_anual_pct": 1.87,
-    "diferencia_anual_pct": -4.96,
+    "kraken_anual_pct": -3.14,
+    "hyperliquid_anual_pct": 1.83,
+    "diferencia_anual_pct": -4.97,
     "correlacion_diaria": 0.761,
-    "dias": 201
+    "dias": 200
    }
   },
   {
@@ -1256,49 +1256,49 @@
    "en_kraken": true,
    "hyperliquid": {
     "coste_ida_pct": {
-     "50": 0.0465,
-     "200": 0.0488,
-     "1000": 0.0925
+     "50": 0.0509,
+     "200": 0.0532,
+     "1000": 0.0674
     },
     "orden_min_usd": 10.0,
     "apalancamiento_max": 5
    },
    "kraken": {
     "simbolo": "PF_XMRUSD",
-    "volumen_24h_musd": 3.2,
-    "interes_abierto_musd": 2.71,
-    "diferencial_pb": 25.85,
-    "orden_min_usd": 3.49,
+    "volumen_24h_musd": 3.82,
+    "interes_abierto_musd": 2.73,
+    "diferencial_pb": 15.17,
+    "orden_min_usd": 3.43,
     "apalancamiento_max": 50.0,
     "apalancamiento_max_minorista": 50.0,
     "coste_ida_pct": {
-     "50": 0.1134,
-     "200": 0.1134,
-     "1000": 0.1156
+     "50": 0.1155,
+     "200": 0.1155,
+     "1000": 0.1162
     }
    },
    "precios": {
     "horas_comunes": 4800,
-    "correlacion": 0.9835,
+    "correlacion": 0.9834,
     "seguimiento_pb_hora": 18.02,
-    "diferencia_precio_pb": -14.58
+    "diferencia_precio_pb": -14.55
    },
    "funding_intervalo_kraken_h": 1.0,
    "funding_ticker": {
-    "absoluta": 0.0259995743048392,
-    "precio": 348.51555353336,
-    "ultima_relativa": 7.4039741666667e-05,
-    "ultima_relativa_t": 1797440400000,
-    "rel_sobre_abs_por_precio": 8.171024129280935e-06,
-    "rel_sobre_abs_entre_precio": 0.9924778478247096,
-    "prediccion": 0.01726548995346
+    "absoluta": 0.05538269991478988,
+    "precio": 343.09035581369,
+    "ultima_relativa": 0.000161119458333333,
+    "ultima_relativa_t": 1797465600000,
+    "rel_sobre_abs_por_precio": 8.479404611929037e-06,
+    "rel_sobre_abs_entre_precio": 0.998119130579442,
+    "prediccion": 0.0619407761909475
    },
    "funding": {
-    "kraken_anual_pct": 18.53,
-    "hyperliquid_anual_pct": 29.93,
-    "diferencia_anual_pct": -11.4,
-    "correlacion_diaria": 0.382,
-    "dias": 201
+    "kraken_anual_pct": 18.61,
+    "hyperliquid_anual_pct": 29.85,
+    "diferencia_anual_pct": -11.24,
+    "correlacion_diaria": 0.38,
+    "dias": 200
    }
   },
   {
@@ -1306,112 +1306,112 @@
    "en_kraken": true,
    "hyperliquid": {
     "coste_ida_pct": {
-     "50": 0.0592,
-     "200": 0.0592,
-     "1000": 0.0592
+     "50": 0.0587,
+     "200": 0.0587,
+     "1000": 0.0597
     },
     "orden_min_usd": 10.0,
     "apalancamiento_max": 10
    },
    "kraken": {
     "simbolo": "PF_PEPEUSD",
-    "volumen_24h_musd": 2.42,
-    "interes_abierto_musd": 1.46,
-    "diferencial_pb": 11.35,
+    "volumen_24h_musd": 2.44,
+    "interes_abierto_musd": 1.47,
+    "diferencial_pb": 9.63,
     "orden_min_usd": 0.0,
     "apalancamiento_max": 50.0,
     "apalancamiento_max_minorista": 50.0,
     "coste_ida_pct": {
-     "50": 0.0912,
-     "200": 0.0912,
-     "1000": 0.0912
+     "50": 0.0899,
+     "200": 0.0899,
+     "1000": 0.0935
     }
    },
    "precios": {
     "horas_comunes": 4800,
     "correlacion": 0.984,
-    "seguimiento_pb_hora": 18.89,
-    "diferencia_precio_pb": -5.78
+    "seguimiento_pb_hora": 18.9,
+    "diferencia_precio_pb": -5.76
    },
    "funding_intervalo_kraken_h": 1.0,
    "funding_ticker": {
-    "absoluta": 1.4262241e-11,
-    "precio": 3.52749e-06,
-    "ultima_relativa": 4.007204166667e-06,
-    "ultima_relativa_t": 1797440400000,
-    "rel_sobre_abs_por_precio": 79650390293.59433,
-    "rel_sobre_abs_entre_precio": 0.9911045975086366,
-    "prediccion": -2.01929654e-10
+    "absoluta": 1.3975598e-11,
+    "precio": 3.63642e-06,
+    "ultima_relativa": 3.851183333333e-06,
+    "ultima_relativa_t": 1797465600000,
+    "rel_sobre_abs_por_precio": 75779154584.44466,
+    "rel_sobre_abs_entre_precio": 1.002069471159573,
+    "prediccion": 2.3637161e-10
    },
    "funding": {
     "kraken_anual_pct": -5.39,
-    "hyperliquid_anual_pct": 5.2,
-    "diferencia_anual_pct": -10.6,
+    "hyperliquid_anual_pct": 5.19,
+    "diferencia_anual_pct": -10.58,
     "correlacion_diaria": 0.64,
-    "dias": 201
+    "dias": 200
    }
   }
  ],
  "perpetuos_kraken": 195,
  "costes_por_giro": {
   "hyperliquid": 0.07,
-  "kraken_futuros": 0.0773,
+  "kraken_futuros": 0.0752,
   "kraken_contado": 0.825
  },
  "estrategias": {
   "siempre_comprado_20_monedas_escala_vol": {
    "giro_anual": 6.1,
-   "sin_costes_pct": 2.86,
+   "sin_costes_pct": 2.77,
    "solo_compras": true,
-   "coste_que_lo_anula_pct": 0.447,
-   "hyperliquid": 2.41,
-   "kraken_futuros": 2.37,
-   "kraken_contado": -2.42
+   "coste_que_lo_anula_pct": 0.433,
+   "hyperliquid": 2.32,
+   "kraken_futuros": 2.29,
+   "kraken_contado": -2.5
   },
   "tendencia_semana_mes": {
    "giro_anual": 23.2,
-   "sin_costes_pct": 29.78,
+   "sin_costes_pct": 29.89,
    "solo_compras": false,
-   "coste_que_lo_anula_pct": 0.984,
-   "hyperliquid": 27.66,
-   "kraken_futuros": 27.44,
-   "kraken_contado": 4.81
+   "coste_que_lo_anula_pct": 0.987,
+   "hyperliquid": 27.77,
+   "kraken_futuros": 27.62,
+   "kraken_contado": 4.91
   },
   "vendido_cuando_funding_positivo": {
    "giro_anual": 14.0,
-   "sin_costes_pct": -8.1,
+   "sin_costes_pct": -8.04,
    "solo_compras": false,
    "coste_que_lo_anula_pct": 0.0,
-   "hyperliquid": -9.01,
-   "kraken_futuros": -9.11,
-   "kraken_contado": -18.84
+   "hyperliquid": -8.95,
+   "kraken_futuros": -9.02,
+   "kraken_contado": -18.78
   },
   "lab_cruce_24_336_c2_sec_amb_nf_h1": {
    "giro_anual": 8.0,
-   "sin_costes_pct": 2.38,
+   "sin_costes_pct": 2.39,
    "solo_compras": false,
-   "coste_que_lo_anula_pct": 0.287,
-   "hyperliquid": 1.8,
-   "kraken_futuros": 1.74,
-   "kraken_contado": -4.47
+   "coste_que_lo_anula_pct": 0.288,
+   "hyperliquid": 1.81,
+   "kraken_futuros": 1.77,
+   "kraken_contado": -4.46
   },
   "lab_cruce_24_168_c2_ser_lar_ba_h24": {
    "giro_anual": 5.4,
    "sin_costes_pct": 5.28,
    "solo_compras": true,
-   "coste_que_lo_anula_pct": 0.913,
-   "hyperliquid": 4.88,
-   "kraken_futuros": 4.83,
-   "kraken_contado": 0.51
+   "coste_que_lo_anula_pct": 0.912,
+   "hyperliquid": 4.87,
+   "kraken_futuros": 4.84,
+   "kraken_contado": 0.5
   },
   "lab_cruce_12_336_s_ser_amb_ba_h1": {
    "giro_anual": 61.6,
-   "sin_costes_pct": 32.4,
+   "sin_costes_pct": 32.38,
    "solo_compras": false,
    "coste_que_lo_anula_pct": 0.4,
-   "hyperliquid": 26.73,
-   "kraken_futuros": 26.13,
-   "kraken_contado": -34.47
+   "hyperliquid": 26.71,
+   "kraken_futuros": 26.29,
+   "kraken_contado": -34.45
   },
   "lab_impulso_72_c2_ser_lar_ba_h24": {
    "giro_anual": 11.7,
@@ -1419,8 +1419,8 @@
    "solo_compras": true,
    "coste_que_lo_anula_pct": 0.506,
    "hyperliquid": 5.48,
-   "kraken_futuros": 5.39,
-   "kraken_contado": -4.01
+   "kraken_futuros": 5.41,
+   "kraken_contado": -4.0
   },
   "lab_cruce_24_336_c2_ser_amb_ba_h24": {
    "giro_anual": 7.4,
@@ -1428,18 +1428,18 @@
    "solo_compras": false,
    "coste_que_lo_anula_pct": 0.708,
    "hyperliquid": 5.02,
-   "kraken_futuros": 4.97,
+   "kraken_futuros": 4.98,
    "kraken_contado": -0.92
   },
   "lab_impulso_720_c0.5_ser_lar_nf_h24": {
    "giro_anual": 18.0,
-   "sin_costes_pct": 18.37,
+   "sin_costes_pct": 18.36,
    "solo_compras": true,
    "coste_que_lo_anula_pct": 0.855,
-   "hyperliquid": 16.87,
-   "kraken_futuros": 16.71,
+   "hyperliquid": 16.86,
+   "kraken_futuros": 16.75,
    "kraken_contado": 0.64
   }
  },
- "estrategias_de": "2026-12-16T15:40:23Z"
+ "estrategias_de": "2026-12-16T23:19:28Z"
 }
