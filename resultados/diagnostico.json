@@ -1,665 +1,665 @@
 {
- "generado": "2026-12-19T10:20:28Z",
+ "generado": "2026-12-19T20:06:13Z",
  "monedas": {
   "BTC": {
    "desde": "2021-01-01",
-   "hasta": "2026-12-19 10:00",
-   "horas": 52282,
+   "hasta": "2026-12-19 19:00",
+   "horas": 52291,
    "huecos_internos": 0,
    "max_mov_horario_pct": 11.93,
    "max_mov_hora": "2021-01-29 09:00",
    "vol_anual_pct": 58.2,
    "funding_anual_medio_pct": 10.59,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "ETH": {
    "desde": "2021-01-01",
-   "hasta": "2026-12-19 10:00",
-   "horas": 52282,
+   "hasta": "2026-12-19 19:00",
+   "horas": 52291,
    "huecos_internos": 0,
    "max_mov_horario_pct": 15.45,
    "max_mov_hora": "2021-05-19 13:00",
    "vol_anual_pct": 76.1,
    "funding_anual_medio_pct": 11.2,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "SOL": {
    "desde": "2021-01-01",
-   "hasta": "2026-12-19 10:00",
-   "horas": 52162,
+   "hasta": "2026-12-19 19:00",
+   "horas": 52171,
    "huecos_internos": 120,
    "max_mov_horario_pct": 33.34,
    "max_mov_hora": "2021-05-19 13:00",
    "vol_anual_pct": 113.9,
    "funding_anual_medio_pct": 1.01,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "XRP": {
    "desde": "2021-01-01",
-   "hasta": "2026-12-19 10:00",
-   "horas": 52162,
+   "hasta": "2026-12-19 19:00",
+   "horas": 52171,
    "huecos_internos": 120,
    "max_mov_horario_pct": 23.29,
    "max_mov_hora": "2021-02-23 09:00",
    "vol_anual_pct": 96.6,
    "funding_anual_medio_pct": 12.47,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "DOGE": {
    "desde": "2021-01-01",
-   "hasta": "2026-12-19 10:00",
-   "horas": 52282,
+   "hasta": "2026-12-19 19:00",
+   "horas": 52291,
    "huecos_internos": 0,
    "max_mov_horario_pct": 51.85,
    "max_mov_hora": "2021-01-29 04:00",
    "vol_anual_pct": 125.4,
    "funding_anual_medio_pct": 12.21,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "BNB": {
    "desde": "2021-01-01",
-   "hasta": "2026-12-19 10:00",
-   "horas": 52282,
+   "hasta": "2026-12-19 19:00",
+   "horas": 52291,
    "huecos_internos": 0,
    "max_mov_horario_pct": 17.97,
    "max_mov_hora": "2021-02-23 09:00",
-   "vol_anual_pct": 75.6,
+   "vol_anual_pct": 75.5,
    "funding_anual_medio_pct": -0.3,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "HYPE": {
    "desde": "2025-05-30",
-   "hasta": "2026-12-19 10:00",
-   "horas": 13632,
+   "hasta": "2026-12-19 19:00",
+   "horas": 13641,
    "huecos_internos": 0,
    "max_mov_horario_pct": 12.13,
    "max_mov_hora": "2026-08-19 20:00",
    "vol_anual_pct": 95.2,
    "funding_anual_medio_pct": 8.35,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "LINK": {
    "desde": "2021-01-01",
-   "hasta": "2026-12-19 10:00",
-   "horas": 52282,
+   "hasta": "2026-12-19 19:00",
+   "horas": 52291,
    "huecos_internos": 0,
    "max_mov_horario_pct": 28.61,
    "max_mov_hora": "2021-05-19 13:00",
    "vol_anual_pct": 99.8,
    "funding_anual_medio_pct": 13.79,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "AVAX": {
    "desde": "2021-01-01",
-   "hasta": "2026-12-19 10:00",
-   "horas": 52282,
+   "hasta": "2026-12-19 19:00",
+   "horas": 52291,
    "huecos_internos": 0,
    "max_mov_horario_pct": 30.23,
    "max_mov_hora": "2021-05-19 13:00",
    "vol_anual_pct": 117.0,
    "funding_anual_medio_pct": 7.46,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "SUI": {
    "desde": "2023-05-03",
-   "hasta": "2026-12-19 10:00",
-   "horas": 31818,
+   "hasta": "2026-12-19 19:00",
+   "horas": 31827,
    "huecos_internos": 0,
    "max_mov_horario_pct": 19.83,
    "max_mov_hora": "2025-10-10 22:00",
    "vol_anual_pct": 105.5,
    "funding_anual_medio_pct": 5.18,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "ZEC": {
    "desde": "2021-01-01",
-   "hasta": "2026-12-19 10:00",
-   "horas": 52162,
+   "hasta": "2026-12-19 19:00",
+   "horas": 52171,
    "huecos_internos": 120,
    "max_mov_horario_pct": 45.63,
    "max_mov_hora": "2021-05-19 13:00",
    "vol_anual_pct": 121.0,
    "funding_anual_medio_pct": 8.33,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "NEAR": {
    "desde": "2021-01-01",
-   "hasta": "2026-12-19 10:00",
-   "horas": 52162,
+   "hasta": "2026-12-19 19:00",
+   "horas": 52171,
    "huecos_internos": 120,
    "max_mov_horario_pct": 30.02,
    "max_mov_hora": "2021-05-19 13:00",
    "vol_anual_pct": 124.1,
    "funding_anual_medio_pct": 10.17,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "UNI": {
    "desde": "2021-01-01",
-   "hasta": "2026-12-19 10:00",
-   "horas": 52282,
+   "hasta": "2026-12-19 19:00",
+   "horas": 52291,
    "huecos_internos": 0,
    "max_mov_horario_pct": 43.59,
    "max_mov_hora": "2024-02-23 15:00",
-   "vol_anual_pct": 110.7,
+   "vol_anual_pct": 110.6,
    "funding_anual_medio_pct": 13.79,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "ENA": {
    "desde": "2024-04-02",
-   "hasta": "2026-12-19 10:00",
-   "horas": 23782,
+   "hasta": "2026-12-19 19:00",
+   "horas": 23791,
    "huecos_internos": 0,
    "max_mov_horario_pct": 14.05,
    "max_mov_hora": "2024-04-08 13:00",
    "vol_anual_pct": 132.6,
-   "funding_anual_medio_pct": -11.49,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "funding_anual_medio_pct": -11.48,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "AAVE": {
    "desde": "2021-01-01",
-   "hasta": "2026-12-19 10:00",
-   "horas": 52282,
+   "hasta": "2026-12-19 19:00",
+   "horas": 52291,
    "huecos_internos": 0,
    "max_mov_horario_pct": 25.72,
    "max_mov_hora": "2021-05-19 13:00",
    "vol_anual_pct": 111.1,
    "funding_anual_medio_pct": 13.48,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "ADA": {
    "desde": "2021-01-01",
-   "hasta": "2026-12-19 10:00",
-   "horas": 52282,
+   "hasta": "2026-12-19 19:00",
+   "horas": 52291,
    "huecos_internos": 0,
    "max_mov_horario_pct": 28.97,
    "max_mov_hora": "2025-03-02 16:00",
    "vol_anual_pct": 99.2,
    "funding_anual_medio_pct": 10.84,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "ARB": {
    "desde": "2023-03-23",
-   "hasta": "2026-12-19 10:00",
-   "horas": 32803,
+   "hasta": "2026-12-19 19:00",
+   "horas": 32812,
    "huecos_internos": 0,
    "max_mov_horario_pct": 25.25,
    "max_mov_hora": "2025-10-10 22:00",
-   "vol_anual_pct": 99.3,
+   "vol_anual_pct": 99.2,
    "funding_anual_medio_pct": 8.2,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "WLD": {
    "desde": "2023-07-24",
-   "hasta": "2026-12-19 10:00",
-   "horas": 29854,
+   "hasta": "2026-12-19 19:00",
+   "horas": 29863,
    "huecos_internos": 0,
    "max_mov_horario_pct": 28.64,
    "max_mov_hora": "2025-10-10 22:00",
    "vol_anual_pct": 129.3,
-   "funding_anual_medio_pct": 2.9,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "funding_anual_medio_pct": 2.91,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "XMR": {
    "desde": "2021-01-01",
-   "hasta": "2026-12-19 10:00",
-   "horas": 52282,
+   "hasta": "2026-12-19 19:00",
+   "horas": 52291,
    "huecos_internos": 0,
    "max_mov_horario_pct": 36.69,
    "max_mov_hora": "2021-05-19 13:00",
    "vol_anual_pct": 90.0,
    "funding_anual_medio_pct": 13.63,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "kPEPE": {
    "desde": "2023-05-05",
-   "hasta": "2026-12-19 10:00",
-   "horas": 31770,
+   "hasta": "2026-12-19 19:00",
+   "horas": 31779,
    "huecos_internos": 0,
    "max_mov_horario_pct": 28.37,
    "max_mov_hora": "2024-11-13 14:00",
    "vol_anual_pct": 130.4,
-   "funding_anual_medio_pct": 7.8,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "funding_anual_medio_pct": 7.81,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
-  "PUMP": {
-   "desde": "2025-04-12",
-   "hasta": "2026-12-19 10:00",
-   "horas": 14773,
-   "huecos_internos": 7,
-   "max_mov_horario_pct": 32.13,
-   "max_mov_hora": "2025-04-23 05:00",
-   "vol_anual_pct": 147.0,
-   "funding_anual_medio_pct": 9.24,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+  "INIT": {
+   "desde": "2025-04-16",
+   "hasta": "2026-12-19 19:00",
+   "horas": 14701,
+   "huecos_internos": 0,
+   "max_mov_horario_pct": 38.92,
+   "max_mov_hora": "2025-10-10 22:00",
+   "vol_anual_pct": 162.0,
+   "funding_anual_medio_pct": -33.32,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "TAO": {
    "desde": "2024-04-11",
-   "hasta": "2026-12-19 10:00",
-   "horas": 23564,
+   "hasta": "2026-12-19 19:00",
+   "horas": 23573,
    "huecos_internos": 0,
    "max_mov_horario_pct": 16.63,
    "max_mov_hora": "2025-02-03 02:00",
    "vol_anual_pct": 110.6,
    "funding_anual_medio_pct": 3.51,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
+  },
+  "PUMP": {
+   "desde": "2025-04-12",
+   "hasta": "2026-12-19 19:00",
+   "horas": 14782,
+   "huecos_internos": 7,
+   "max_mov_horario_pct": 32.13,
+   "max_mov_hora": "2025-04-23 05:00",
+   "vol_anual_pct": 147.0,
+   "funding_anual_medio_pct": 9.25,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "LIT": {
    "desde": "2021-02-18",
-   "hasta": "2026-12-19 10:00",
-   "horas": 50986,
+   "hasta": "2026-12-19 19:00",
+   "horas": 50995,
    "huecos_internos": 137,
    "max_mov_horario_pct": 38.97,
    "max_mov_hora": "2021-05-19 13:00",
    "vol_anual_pct": 128.3,
    "funding_anual_medio_pct": 12.4,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
-  },
-  "VVV": {
-   "desde": "2025-01-29",
-   "hasta": "2026-12-19 10:00",
-   "horas": 16538,
-   "huecos_internos": 0,
-   "max_mov_horario_pct": 22.56,
-   "max_mov_hora": "2025-02-03 19:00",
-   "vol_anual_pct": 152.2,
-   "funding_anual_medio_pct": -23.31,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "STRK": {
    "desde": "2024-02-20",
-   "hasta": "2026-12-19 10:00",
-   "horas": 24785,
+   "hasta": "2026-12-19 19:00",
+   "horas": 24794,
    "huecos_internos": 0,
    "max_mov_horario_pct": 30.98,
    "max_mov_hora": "2025-10-10 22:00",
    "vol_anual_pct": 126.9,
    "funding_anual_medio_pct": 3.12,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
-  "INIT": {
-   "desde": "2025-04-16",
-   "hasta": "2026-12-19 10:00",
-   "horas": 14692,
+  "VVV": {
+   "desde": "2025-01-29",
+   "hasta": "2026-12-19 19:00",
+   "horas": 16547,
    "huecos_internos": 0,
-   "max_mov_horario_pct": 38.92,
-   "max_mov_hora": "2025-10-10 22:00",
-   "vol_anual_pct": 161.0,
-   "funding_anual_medio_pct": -32.68,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
-  },
-  "MON": {
-   "desde": "2025-10-10",
-   "hasta": "2026-12-19 10:00",
-   "horas": 10443,
-   "huecos_internos": 0,
-   "max_mov_horario_pct": 24.38,
-   "max_mov_hora": "2025-11-10 15:00",
-   "vol_anual_pct": 147.9,
-   "funding_anual_medio_pct": -1.65,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
-  },
-  "XTEN": {
-   "desde": "2026-10-27",
-   "hasta": "2026-12-19 10:00",
-   "horas": 1276,
-   "huecos_internos": 0,
-   "max_mov_horario_pct": 16.44,
-   "max_mov_hora": "2026-11-15 20:00",
-   "vol_anual_pct": 222.6,
-   "funding_anual_medio_pct": 30.98,
-   "fuente": "hyperliquid (1276 h) + funding hyperliquid"
+   "max_mov_horario_pct": 22.56,
+   "max_mov_hora": "2025-02-03 19:00",
+   "vol_anual_pct": 152.2,
+   "funding_anual_medio_pct": -23.29,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "LTC": {
    "desde": "2021-01-01",
-   "hasta": "2026-12-19 10:00",
-   "horas": 52162,
+   "hasta": "2026-12-19 19:00",
+   "horas": 52171,
    "huecos_internos": 120,
    "max_mov_horario_pct": 29.89,
    "max_mov_hora": "2021-05-19 13:00",
    "vol_anual_pct": 89.2,
    "funding_anual_medio_pct": 12.62,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
-  "FARTCOIN": {
-   "desde": "2024-12-20",
-   "hasta": "2026-12-19 10:00",
-   "horas": 17488,
+  "MON": {
+   "desde": "2025-10-10",
+   "hasta": "2026-12-19 19:00",
+   "horas": 10452,
    "huecos_internos": 0,
-   "max_mov_horario_pct": 24.2,
-   "max_mov_hora": "2025-01-19 23:00",
-   "vol_anual_pct": 181.6,
-   "funding_anual_medio_pct": 13.88,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "max_mov_horario_pct": 24.38,
+   "max_mov_hora": "2025-11-10 15:00",
+   "vol_anual_pct": 147.9,
+   "funding_anual_medio_pct": -1.66,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "ZRO": {
    "desde": "2024-06-20",
-   "hasta": "2026-12-19 10:00",
-   "horas": 21884,
+   "hasta": "2026-12-19 19:00",
+   "horas": 21893,
    "huecos_internos": 0,
    "max_mov_horario_pct": 22.27,
    "max_mov_hora": "2025-10-10 22:00",
    "vol_anual_pct": 122.0,
-   "funding_anual_medio_pct": -6.28,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
-  },
-  "GALA": {
-   "desde": "2021-09-18",
-   "hasta": "2026-12-19 10:00",
-   "horas": 46039,
-   "huecos_internos": 0,
-   "max_mov_horario_pct": 36.61,
-   "max_mov_hora": "2025-10-10 22:00",
-   "vol_anual_pct": 122.3,
-   "funding_anual_medio_pct": 7.24,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "funding_anual_medio_pct": -6.27,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "PONS": {
    "desde": "2026-09-06",
-   "hasta": "2026-12-19 10:00",
-   "horas": 2500,
+   "hasta": "2026-12-19 19:00",
+   "horas": 2509,
    "huecos_internos": 0,
    "max_mov_horario_pct": 13.38,
    "max_mov_hora": "2026-12-04 23:00",
-   "vol_anual_pct": 190.9,
-   "funding_anual_medio_pct": 21.54,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
-  },
-  "TRUMP": {
-   "desde": "2025-01-18",
-   "hasta": "2026-12-19 10:00",
-   "horas": 16797,
-   "huecos_internos": 0,
-   "max_mov_horario_pct": 41.62,
-   "max_mov_hora": "2025-01-19 22:00",
-   "vol_anual_pct": 125.6,
-   "funding_anual_medio_pct": -15.69,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "vol_anual_pct": 190.7,
+   "funding_anual_medio_pct": 21.69,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "FET": {
    "desde": "2023-01-17",
-   "hasta": "2026-12-19 10:00",
-   "horas": 34376,
+   "hasta": "2026-12-19 19:00",
+   "horas": 34385,
    "huecos_internos": 0,
    "max_mov_horario_pct": 21.58,
    "max_mov_hora": "2025-10-10 22:00",
    "vol_anual_pct": 118.2,
-   "funding_anual_medio_pct": 2.77,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
-  },
-  "ONDO": {
-   "desde": "2024-01-20",
-   "hasta": "2026-12-19 10:00",
-   "horas": 25533,
-   "huecos_internos": 0,
-   "max_mov_horario_pct": 21.07,
-   "max_mov_hora": "2025-10-10 22:00",
-   "vol_anual_pct": 118.2,
-   "funding_anual_medio_pct": 5.52,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "funding_anual_medio_pct": 2.78,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "USELESS": {
    "desde": "2025-08-15",
-   "hasta": "2026-12-19 10:00",
-   "horas": 11782,
+   "hasta": "2026-12-19 19:00",
+   "horas": 11791,
    "huecos_internos": 0,
    "max_mov_horario_pct": 16.8,
    "max_mov_hora": "2026-09-03 15:00",
-   "vol_anual_pct": 192.3,
+   "vol_anual_pct": 192.4,
    "funding_anual_medio_pct": 17.4,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
+  },
+  "FARTCOIN": {
+   "desde": "2024-12-20",
+   "hasta": "2026-12-19 19:00",
+   "horas": 17497,
+   "huecos_internos": 0,
+   "max_mov_horario_pct": 24.2,
+   "max_mov_hora": "2025-01-19 23:00",
+   "vol_anual_pct": 181.5,
+   "funding_anual_medio_pct": 13.88,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
+  },
+  "TRUMP": {
+   "desde": "2025-01-18",
+   "hasta": "2026-12-19 19:00",
+   "horas": 16806,
+   "huecos_internos": 0,
+   "max_mov_horario_pct": 41.62,
+   "max_mov_hora": "2025-01-19 22:00",
+   "vol_anual_pct": 125.6,
+   "funding_anual_medio_pct": -15.68,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
+  },
+  "PURR": {
+   "desde": "2026-05-25",
+   "hasta": "2026-12-19 19:00",
+   "horas": 4999,
+   "huecos_internos": 0,
+   "max_mov_horario_pct": 27.79,
+   "max_mov_hora": "2026-06-04 08:00",
+   "vol_anual_pct": 169.4,
+   "funding_anual_medio_pct": 25.28,
+   "fuente": "hyperliquid (4999 h) + funding hyperliquid"
+  },
+  "XTEN": {
+   "desde": "2026-10-27",
+   "hasta": "2026-12-19 19:00",
+   "horas": 1285,
+   "huecos_internos": 0,
+   "max_mov_horario_pct": 16.44,
+   "max_mov_hora": "2026-11-15 20:00",
+   "vol_anual_pct": 222.7,
+   "funding_anual_medio_pct": 30.88,
+   "fuente": "hyperliquid (1285 h) + funding hyperliquid"
+  },
+  "WLFI": {
+   "desde": "2025-08-23",
+   "hasta": "2026-12-19 19:00",
+   "horas": 11603,
+   "huecos_internos": 0,
+   "max_mov_horario_pct": 31.25,
+   "max_mov_hora": "2026-11-28 06:00",
+   "vol_anual_pct": 117.1,
+   "funding_anual_medio_pct": -11.17,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "VIRTUAL": {
    "desde": "2024-12-10",
-   "hasta": "2026-12-19 10:00",
-   "horas": 17734,
+   "hasta": "2026-12-19 19:00",
+   "horas": 17743,
    "huecos_internos": 0,
    "max_mov_horario_pct": 29.02,
    "max_mov_hora": "2025-10-10 22:00",
    "vol_anual_pct": 132.8,
-   "funding_anual_medio_pct": -3.13,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "funding_anual_medio_pct": -3.12,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
+  },
+  "GALA": {
+   "desde": "2021-09-18",
+   "hasta": "2026-12-19 19:00",
+   "horas": 46048,
+   "huecos_internos": 0,
+   "max_mov_horario_pct": 36.61,
+   "max_mov_hora": "2025-10-10 22:00",
+   "vol_anual_pct": 122.3,
+   "funding_anual_medio_pct": 7.19,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
+  },
+  "ONDO": {
+   "desde": "2024-01-20",
+   "hasta": "2026-12-19 19:00",
+   "horas": 25542,
+   "huecos_internos": 0,
+   "max_mov_horario_pct": 21.07,
+   "max_mov_hora": "2025-10-10 22:00",
+   "vol_anual_pct": 118.2,
+   "funding_anual_medio_pct": 5.53,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
+  },
+  "XPL": {
+   "desde": "2025-08-22",
+   "hasta": "2026-12-19 19:00",
+   "horas": 11626,
+   "huecos_internos": 0,
+   "max_mov_horario_pct": 35.5,
+   "max_mov_hora": "2026-12-04 23:00",
+   "vol_anual_pct": 155.2,
+   "funding_anual_medio_pct": 7.0,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "ALGO": {
    "desde": "2021-01-01",
-   "hasta": "2026-12-19 10:00",
-   "horas": 52282,
+   "hasta": "2026-12-19 19:00",
+   "horas": 52291,
    "huecos_internos": 0,
    "max_mov_horario_pct": 21.68,
    "max_mov_hora": "2021-05-19 13:00",
    "vol_anual_pct": 109.7,
    "funding_anual_medio_pct": 11.52,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
-  },
-  "XPL": {
-   "desde": "2025-08-22",
-   "hasta": "2026-12-19 10:00",
-   "horas": 11617,
-   "huecos_internos": 0,
-   "max_mov_horario_pct": 35.5,
-   "max_mov_hora": "2026-12-04 23:00",
-   "vol_anual_pct": 155.3,
-   "funding_anual_medio_pct": 7.01,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
-  },
-  "WLFI": {
-   "desde": "2025-08-23",
-   "hasta": "2026-12-19 10:00",
-   "horas": 11594,
-   "huecos_internos": 0,
-   "max_mov_horario_pct": 31.25,
-   "max_mov_hora": "2026-11-28 06:00",
-   "vol_anual_pct": 117.1,
-   "funding_anual_medio_pct": -11.19,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
-  },
-  "ICP": {
-   "desde": "2021-05-11",
-   "hasta": "2026-12-19 10:00",
-   "horas": 48533,
-   "huecos_internos": 626,
-   "max_mov_horario_pct": 37.67,
-   "max_mov_hora": "2021-05-19 13:00",
-   "vol_anual_pct": 114.5,
-   "funding_anual_medio_pct": 3.85,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
-  },
-  "CRV": {
-   "desde": "2021-01-01",
-   "hasta": "2026-12-19 10:00",
-   "horas": 52282,
-   "huecos_internos": 0,
-   "max_mov_horario_pct": 42.27,
-   "max_mov_hora": "2021-05-19 13:00",
-   "vol_anual_pct": 130.1,
-   "funding_anual_medio_pct": 6.05,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
-  },
-  "PURR": {
-   "desde": "2026-05-25",
-   "hasta": "2026-12-19 10:00",
-   "horas": 4999,
-   "huecos_internos": 0,
-   "max_mov_horario_pct": 27.79,
-   "max_mov_hora": "2026-06-04 08:00",
-   "vol_anual_pct": 169.1,
-   "funding_anual_medio_pct": 24.76,
-   "fuente": "hyperliquid (4999 h) + funding hyperliquid"
-  },
-  "FIL": {
-   "desde": "2021-01-01",
-   "hasta": "2026-12-19 10:00",
-   "horas": 52162,
-   "huecos_internos": 120,
-   "max_mov_horario_pct": 32.59,
-   "max_mov_hora": "2021-05-19 13:00",
-   "vol_anual_pct": 108.3,
-   "funding_anual_medio_pct": 11.9,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
-  },
-  "TRX": {
-   "desde": "2021-01-01",
-   "hasta": "2026-12-19 10:00",
-   "horas": 52162,
-   "huecos_internos": 120,
-   "max_mov_horario_pct": 27.65,
-   "max_mov_hora": "2021-01-29 14:00",
-   "vol_anual_pct": 70.7,
-   "funding_anual_medio_pct": 0.34,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
-  },
-  "INJ": {
-   "desde": "2022-08-17",
-   "hasta": "2026-12-19 10:00",
-   "horas": 38048,
-   "huecos_internos": 0,
-   "max_mov_horario_pct": 29.71,
-   "max_mov_hora": "2025-10-10 22:00",
-   "vol_anual_pct": 113.8,
-   "funding_anual_medio_pct": -2.07,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
-  },
-  "JUP": {
-   "desde": "2024-01-31",
-   "hasta": "2026-12-19 10:00",
-   "horas": 25264,
-   "huecos_internos": 0,
-   "max_mov_horario_pct": 27.2,
-   "max_mov_hora": "2025-01-26 13:00",
-   "vol_anual_pct": 114.3,
-   "funding_anual_medio_pct": -0.72,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
-  },
-  "PAXG": {
-   "desde": "2025-03-27",
-   "hasta": "2026-12-19 10:00",
-   "horas": 15168,
-   "huecos_internos": 0,
-   "max_mov_horario_pct": 5.13,
-   "max_mov_hora": "2026-01-29 16:00",
-   "vol_anual_pct": 25.1,
-   "funding_anual_medio_pct": 5.09,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
-  },
-  "MNT": {
-   "desde": "2026-05-25",
-   "hasta": "2026-12-19 10:00",
-   "horas": 4999,
-   "huecos_internos": 0,
-   "max_mov_horario_pct": 27.52,
-   "max_mov_hora": "2026-12-04 23:00",
-   "vol_anual_pct": 81.4,
-   "funding_anual_medio_pct": 5.86,
-   "fuente": "hyperliquid (4999 h) + funding hyperliquid"
-  },
-  "ASTER": {
-   "desde": "2025-09-19",
-   "hasta": "2026-12-19 10:00",
-   "horas": 10942,
-   "huecos_internos": 0,
-   "max_mov_horario_pct": 25.56,
-   "max_mov_hora": "2025-11-02 15:00",
-   "vol_anual_pct": 115.1,
-   "funding_anual_medio_pct": 9.88,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
-  },
-  "BCH": {
-   "desde": "2021-01-01",
-   "hasta": "2026-12-19 10:00",
-   "horas": 52282,
-   "huecos_internos": 0,
-   "max_mov_horario_pct": 35.97,
-   "max_mov_hora": "2021-05-19 15:00",
-   "vol_anual_pct": 92.6,
-   "funding_anual_medio_pct": 2.06,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
-  },
-  "MORPHO": {
-   "desde": "2024-11-27",
-   "hasta": "2026-12-19 10:00",
-   "horas": 18044,
-   "huecos_internos": 0,
-   "max_mov_horario_pct": 15.52,
-   "max_mov_hora": "2024-12-06 18:00",
-   "vol_anual_pct": 116.2,
-   "funding_anual_medio_pct": 1.35,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "EIGEN": {
    "desde": "2024-10-01",
-   "hasta": "2026-12-19 10:00",
-   "horas": 19420,
+   "hasta": "2026-12-19 19:00",
+   "horas": 19429,
    "huecos_internos": 0,
    "max_mov_horario_pct": 27.06,
    "max_mov_hora": "2025-10-10 22:00",
    "vol_anual_pct": 129.7,
    "funding_anual_medio_pct": 1.4,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
-  "APT": {
-   "desde": "2022-10-19",
-   "hasta": "2026-12-19 10:00",
-   "horas": 36536,
+  "CRV": {
+   "desde": "2021-01-01",
+   "hasta": "2026-12-19 19:00",
+   "horas": 52291,
    "huecos_internos": 0,
-   "max_mov_horario_pct": 18.15,
+   "max_mov_horario_pct": 42.27,
+   "max_mov_hora": "2021-05-19 13:00",
+   "vol_anual_pct": 130.1,
+   "funding_anual_medio_pct": 6.05,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
+  },
+  "MORPHO": {
+   "desde": "2024-11-27",
+   "hasta": "2026-12-19 19:00",
+   "horas": 18053,
+   "huecos_internos": 0,
+   "max_mov_horario_pct": 15.52,
+   "max_mov_hora": "2024-12-06 18:00",
+   "vol_anual_pct": 116.2,
+   "funding_anual_medio_pct": 1.36,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
+  },
+  "ICP": {
+   "desde": "2021-05-11",
+   "hasta": "2026-12-19 19:00",
+   "horas": 48542,
+   "huecos_internos": 626,
+   "max_mov_horario_pct": 37.67,
+   "max_mov_hora": "2021-05-19 13:00",
+   "vol_anual_pct": 114.5,
+   "funding_anual_medio_pct": 3.85,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
+  },
+  "AERO": {
+   "desde": "2024-12-04",
+   "hasta": "2026-12-19 19:00",
+   "horas": 17885,
+   "huecos_internos": 0,
+   "max_mov_horario_pct": 19.93,
    "max_mov_hora": "2025-10-10 22:00",
-   "vol_anual_pct": 102.2,
-   "funding_anual_medio_pct": -1.26,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "vol_anual_pct": 115.6,
+   "funding_anual_medio_pct": -13.13,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
+  },
+  "FIL": {
+   "desde": "2021-01-01",
+   "hasta": "2026-12-19 19:00",
+   "horas": 52171,
+   "huecos_internos": 120,
+   "max_mov_horario_pct": 32.59,
+   "max_mov_hora": "2021-05-19 13:00",
+   "vol_anual_pct": 108.3,
+   "funding_anual_medio_pct": 11.9,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
+  },
+  "JUP": {
+   "desde": "2024-01-31",
+   "hasta": "2026-12-19 19:00",
+   "horas": 25273,
+   "huecos_internos": 0,
+   "max_mov_horario_pct": 27.2,
+   "max_mov_hora": "2025-01-26 13:00",
+   "vol_anual_pct": 114.3,
+   "funding_anual_medio_pct": -0.72,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
+  },
+  "ASTER": {
+   "desde": "2025-09-19",
+   "hasta": "2026-12-19 19:00",
+   "horas": 10951,
+   "huecos_internos": 0,
+   "max_mov_horario_pct": 25.56,
+   "max_mov_hora": "2025-11-02 15:00",
+   "vol_anual_pct": 115.0,
+   "funding_anual_medio_pct": 9.88,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
+  },
+  "TRX": {
+   "desde": "2021-01-01",
+   "hasta": "2026-12-19 19:00",
+   "horas": 52171,
+   "huecos_internos": 120,
+   "max_mov_horario_pct": 27.65,
+   "max_mov_hora": "2021-01-29 14:00",
+   "vol_anual_pct": 70.7,
+   "funding_anual_medio_pct": 0.34,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
+  },
+  "INJ": {
+   "desde": "2022-08-17",
+   "hasta": "2026-12-19 19:00",
+   "horas": 38057,
+   "huecos_internos": 0,
+   "max_mov_horario_pct": 29.71,
+   "max_mov_hora": "2025-10-10 22:00",
+   "vol_anual_pct": 113.8,
+   "funding_anual_medio_pct": -2.05,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
+  },
+  "MNT": {
+   "desde": "2026-05-25",
+   "hasta": "2026-12-19 19:00",
+   "horas": 4998,
+   "huecos_internos": 0,
+   "max_mov_horario_pct": 27.52,
+   "max_mov_hora": "2026-12-04 23:00",
+   "vol_anual_pct": 81.5,
+   "funding_anual_medio_pct": 5.83,
+   "fuente": "hyperliquid (4998 h) + funding hyperliquid"
+  },
+  "BCH": {
+   "desde": "2021-01-01",
+   "hasta": "2026-12-19 19:00",
+   "horas": 52291,
+   "huecos_internos": 0,
+   "max_mov_horario_pct": 35.97,
+   "max_mov_hora": "2021-05-19 15:00",
+   "vol_anual_pct": 92.6,
+   "funding_anual_medio_pct": 2.06,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
+  },
+  "CASHCAT": {
+   "desde": "2026-07-11",
+   "hasta": "2026-12-19 19:00",
+   "horas": 3879,
+   "huecos_internos": 0,
+   "max_mov_horario_pct": 37.49,
+   "max_mov_hora": "2026-07-17 23:00",
+   "vol_anual_pct": 312.5,
+   "funding_anual_medio_pct": 53.86,
+   "fuente": "hyperliquid (3879 h) + funding hyperliquid"
+  },
+  "PYTH": {
+   "desde": "2023-11-22",
+   "hasta": "2026-12-19 19:00",
+   "horas": 26957,
+   "huecos_internos": 0,
+   "max_mov_horario_pct": 30.77,
+   "max_mov_hora": "2025-08-28 14:00",
+   "vol_anual_pct": 117.5,
+   "funding_anual_medio_pct": 5.7,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "XLM": {
    "desde": "2021-01-01",
-   "hasta": "2026-12-19 10:00",
-   "horas": 52162,
+   "hasta": "2026-12-19 19:00",
+   "horas": 52171,
    "huecos_internos": 120,
    "max_mov_horario_pct": 66.99,
    "max_mov_hora": "2021-05-19 13:00",
    "vol_anual_pct": 102.5,
-   "funding_anual_medio_pct": 11.11,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "funding_anual_medio_pct": 11.1,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
   "WIF": {
    "desde": "2024-01-18",
-   "hasta": "2026-12-19 10:00",
-   "horas": 25580,
+   "hasta": "2026-12-19 19:00",
+   "horas": 25589,
    "huecos_internos": 0,
    "max_mov_horario_pct": 35.95,
    "max_mov_hora": "2025-10-10 22:00",
    "vol_anual_pct": 148.5,
    "funding_anual_medio_pct": 10.32,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
-  "ETHFI": {
-   "desde": "2024-03-18",
-   "hasta": "2026-12-19 10:00",
-   "horas": 24139,
+  "APT": {
+   "desde": "2022-10-19",
+   "hasta": "2026-12-19 19:00",
+   "horas": 36545,
    "huecos_internos": 0,
-   "max_mov_horario_pct": 22.9,
+   "max_mov_horario_pct": 18.15,
    "max_mov_hora": "2025-10-10 22:00",
-   "vol_anual_pct": 126.1,
-   "funding_anual_medio_pct": 2.28,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+   "vol_anual_pct": 102.2,
+   "funding_anual_medio_pct": -1.26,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   },
-  "CASHCAT": {
-   "desde": "2026-07-11",
-   "hasta": "2026-12-19 10:00",
-   "horas": 3870,
-   "huecos_internos": 0,
-   "max_mov_horario_pct": 37.49,
-   "max_mov_hora": "2026-07-17 23:00",
-   "vol_anual_pct": 312.8,
-   "funding_anual_medio_pct": 53.54,
-   "fuente": "hyperliquid (3870 h) + funding hyperliquid"
-  },
-  "GRASS": {
-   "desde": "2024-11-08",
-   "hasta": "2026-12-19 10:00",
-   "horas": 18499,
-   "huecos_internos": 0,
-   "max_mov_horario_pct": 33.92,
-   "max_mov_hora": "2025-10-10 22:00",
-   "vol_anual_pct": 149.6,
-   "funding_anual_medio_pct": 0.67,
-   "fuente": "binance + funding binance + hyperliquid (10 h) + funding hyperliquid"
+  "HBAR": {
+   "desde": "2021-03-17",
+   "hasta": "2026-12-19 19:00",
+   "horas": 50364,
+   "huecos_internos": 120,
+   "max_mov_horario_pct": 22.41,
+   "max_mov_hora": "2021-05-19 13:00",
+   "vol_anual_pct": 106.4,
+   "funding_anual_medio_pct": 7.64,
+   "fuente": "binance + funding binance + hyperliquid (19 h) + funding hyperliquid"
   }
  },
  "btc_en_fechas": {
@@ -721,8 +721,8 @@
   "vendido_cuando_funding_positivo": {
    "con_costes": {
     "dias": 2148,
-    "rent_anual_pct": -9.343,
-    "vol_anual_pct": 34.036,
+    "rent_anual_pct": -9.347,
+    "vol_anual_pct": 34.038,
     "sharpe_anual": -0.119,
     "caida_max_pct": 64.906,
     "dias_positivos_pct": 46.555,
@@ -733,8 +733,8 @@
    "exposicion_media": 0.5,
    "sin_costes": {
     "dias": 2148,
-    "rent_anual_pct": -8.437,
-    "vol_anual_pct": 34.036,
+    "rent_anual_pct": -8.441,
+    "vol_anual_pct": 34.039,
     "sharpe_anual": -0.09,
     "caida_max_pct": 64.307,
     "dias_positivos_pct": 46.555,
@@ -892,7 +892,7 @@
    "resumen": {
     "dias": 2148,
     "rent_anual_pct": 1.948,
-    "vol_anual_pct": 24.721,
+    "vol_anual_pct": 24.722,
     "sharpe_anual": 0.201,
     "caida_max_pct": 39.68,
     "dias_positivos_pct": 44.646,
@@ -978,7 +978,7 @@
     "fund_contra": {
      "peso_medio_pct": 4.4,
      "sharpe_anual": -0.11,
-     "rent_anual_pct": -1.73,
+     "rent_anual_pct": -1.74,
      "caida_max_pct": 26.3
     },
     "carry": {
@@ -990,7 +990,7 @@
     "carry_alt": {
      "peso_medio_pct": 4.5,
      "sharpe_anual": 6.46,
-     "rent_anual_pct": 6.33,
+     "rent_anual_pct": 6.32,
      "caida_max_pct": 0.6
     },
     "btc_hold": {
@@ -1010,8 +1010,8 @@
   "servidor_eta_1": {
    "resumen": {
     "dias": 2148,
-    "rent_anual_pct": -0.503,
-    "vol_anual_pct": 12.603,
+    "rent_anual_pct": -0.504,
+    "vol_anual_pct": 12.604,
     "sharpe_anual": 0.023,
     "caida_max_pct": 27.664,
     "dias_positivos_pct": 43.296,
@@ -1097,7 +1097,7 @@
     "fund_contra": {
      "peso_medio_pct": 6.1,
      "sharpe_anual": -0.11,
-     "rent_anual_pct": -1.73,
+     "rent_anual_pct": -1.74,
      "caida_max_pct": 26.3
     },
     "carry": {
@@ -1109,7 +1109,7 @@
     "carry_alt": {
      "peso_medio_pct": 6.7,
      "sharpe_anual": 6.46,
-     "rent_anual_pct": 6.33,
+     "rent_anual_pct": 6.32,
      "caida_max_pct": 0.6
     },
     "btc_hold": {
@@ -1129,7 +1129,7 @@
   "servidor_pesos_iguales": {
    "resumen": {
     "dias": 2148,
-    "rent_anual_pct": -6.044,
+    "rent_anual_pct": -6.045,
     "vol_anual_pct": 11.029,
     "sharpe_anual": -0.51,
     "caida_max_pct": 45.469,
@@ -1216,7 +1216,7 @@
     "fund_contra": {
      "peso_medio_pct": 6.2,
      "sharpe_anual": -0.11,
-     "rent_anual_pct": -1.73,
+     "rent_anual_pct": -1.74,
      "caida_max_pct": 26.3
     },
     "carry": {
@@ -1228,7 +1228,7 @@
     "carry_alt": {
      "peso_medio_pct": 6.5,
      "sharpe_anual": 6.46,
-     "rent_anual_pct": 6.33,
+     "rent_anual_pct": 6.32,
      "caida_max_pct": 0.6
     },
     "btc_hold": {
@@ -1248,7 +1248,7 @@
   "servidor_riesgo_igualado": {
    "resumen": {
     "dias": 2148,
-    "rent_anual_pct": 6.043,
+    "rent_anual_pct": 6.042,
     "vol_anual_pct": 11.224,
     "sharpe_anual": 0.579,
     "caida_max_pct": 16.713,
@@ -1335,7 +1335,7 @@
     "fund_contra": {
      "peso_medio_pct": 4.4,
      "sharpe_anual": -0.08,
-     "rent_anual_pct": -1.04,
+     "rent_anual_pct": -1.05,
      "caida_max_pct": 20.8
     },
     "carry": {
@@ -1347,7 +1347,7 @@
     "carry_alt": {
      "peso_medio_pct": 5.3,
      "sharpe_anual": 6.46,
-     "rent_anual_pct": 6.33,
+     "rent_anual_pct": 6.32,
      "caida_max_pct": 0.6
     },
     "btc_hold": {
@@ -1367,7 +1367,7 @@
   "servidor_con_laboratorio": {
    "resumen": {
     "dias": 2148,
-    "rent_anual_pct": 2.548,
+    "rent_anual_pct": 2.547,
     "vol_anual_pct": 23.417,
     "sharpe_anual": 0.224,
     "caida_max_pct": 36.536,
@@ -1472,7 +1472,7 @@
     "fund_contra": {
      "peso_medio_pct": 3.5,
      "sharpe_anual": -0.11,
-     "rent_anual_pct": -1.73,
+     "rent_anual_pct": -1.74,
      "caida_max_pct": 26.3
     },
     "carry": {
@@ -1484,7 +1484,7 @@
     "carry_alt": {
      "peso_medio_pct": 3.7,
      "sharpe_anual": 6.46,
-     "rent_anual_pct": 6.33,
+     "rent_anual_pct": 6.32,
      "caida_max_pct": 0.6
     },
     "btc_hold": {

@@ -23,16 +23,16 @@ Cada 91 días se eligen las 5 mejores con la historia de ese momento y se mantie
 
 | Estrategia | Aprobada | Sharpe | Deflactado | Rent. anual | Caída máx. | 1ª mitad | 2ª mitad | Último año | Amplio |
 |---|---|---|---|---|---|---|---|---|---|
-| Tendencia 1 día / 2 semanas (relativa entre monedas, graduada) | no | 1.38 | 0.44 | 1.8 % | 1.6 % | 0.69 | 2.01 | 2.17 | -0.38 |
-| Tendencia 1 día / 1 semana (solo compras, si BTC sube, graduada, reajuste diario) | no | 1.32 | 0.38 | 4.9 % | 4.2 % | 1.68 | 1.00 | 0.72 | 1.22 |
-| Tendencia 12 h / 2 semanas (si BTC sube) | no | 1.27 | 0.34 | 26.7 % | 19.9 % | 1.26 | 1.27 | 0.81 | 1.23 |
-| Impulso de 3 días (solo compras, si BTC sube, graduada, reajuste diario) | no | 1.18 | 0.24 | 5.5 % | 7.6 % | 0.96 | 1.36 | 1.10 | 1.06 |
-| Tendencia 1 día / 2 semanas (si BTC sube, graduada, reajuste diario) | no | 1.11 | 0.21 | 5.0 % | 4.0 % | 1.50 | 0.76 | 0.29 | 1.04 |
-| Impulso de 1 mes (solo compras, graduada, reajuste diario) | no | 1.11 | 0.21 | 16.9 % | 21.4 % | 1.21 | 1.00 | 0.75 | 0.92 |
-| Tendencia 1 día / 1 mes (si BTC sube) | no | 1.09 | 0.20 | 21.4 % | 22.4 % | 1.19 | 0.99 | 0.40 | 0.98 |
-| Tendencia 1 día / 1 mes (relativa entre monedas, graduada, reajuste diario) | no | 1.09 | 0.20 | 6.4 % | 8.2 % | 0.42 | 1.67 | 1.36 | 0.17 |
-| Tendencia 12 h / 2 semanas | no | 1.08 | 0.19 | 33.1 % | 29.5 % | 1.28 | 0.88 | 0.80 | 1.03 |
-| Contra el funding (1 semana) (si BTC baja) | no | 1.07 | 0.17 | 19.4 % | 21.8 % | 1.45 | 0.64 | 1.69 | 1.20 |
+| Tendencia 1 día / 2 semanas (relativa entre monedas, graduada) | no | 1.38 | 0.44 | 1.8 % | 1.6 % | 0.69 | 2.01 | 2.17 | -0.39 |
+| Tendencia 1 día / 1 semana (solo compras, si BTC sube, graduada, reajuste diario) | no | 1.32 | 0.38 | 4.9 % | 4.2 % | 1.68 | 1.00 | 0.72 | 1.23 |
+| Tendencia 12 h / 2 semanas (si BTC sube) | no | 1.27 | 0.34 | 26.7 % | 19.9 % | 1.26 | 1.27 | 0.81 | 1.27 |
+| Impulso de 3 días (solo compras, si BTC sube, graduada, reajuste diario) | no | 1.18 | 0.24 | 5.5 % | 7.6 % | 0.96 | 1.36 | 1.10 | 1.07 |
+| Tendencia 1 día / 2 semanas (si BTC sube, graduada, reajuste diario) | no | 1.11 | 0.21 | 5.0 % | 4.0 % | 1.50 | 0.76 | 0.29 | 1.06 |
+| Impulso de 1 mes (solo compras, graduada, reajuste diario) | no | 1.11 | 0.21 | 16.9 % | 21.4 % | 1.21 | 1.00 | 0.75 | 0.95 |
+| Tendencia 1 día / 1 mes (si BTC sube) | no | 1.09 | 0.20 | 21.4 % | 22.4 % | 1.19 | 0.99 | 0.40 | 1.02 |
+| Tendencia 1 día / 1 mes (relativa entre monedas, graduada, reajuste diario) | no | 1.09 | 0.20 | 6.4 % | 8.2 % | 0.42 | 1.67 | 1.36 | 0.14 |
+| Tendencia 12 h / 2 semanas | no | 1.08 | 0.19 | 33.1 % | 29.5 % | 1.28 | 0.88 | 0.80 | 1.06 |
+| Contra el funding (1 semana) (si BTC baja) | no | 1.07 | 0.17 | 19.4 % | 21.8 % | 1.45 | 0.63 | 1.69 | 1.17 |
 | Tendencia 1 día / 3 días (solo compras, si BTC sube) | no | 1.04 | 0.16 | 18.7 % | 21.2 % | 1.07 | 1.02 | 0.67 | 0.99 |
 | Tendencia 12 h / 1 semana (solo compras, graduada) | no | 1.03 | 0.14 | 4.7 % | 6.2 % | 0.91 | 1.13 | 0.65 | 0.92 |
 
