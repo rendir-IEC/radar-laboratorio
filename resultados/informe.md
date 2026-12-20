@@ -6,7 +6,7 @@
 - Estrategias probadas: **2304** en 4 máquinas. Coste por cada 100 % de giro: 0.070 %.
 - Sharpe anual que daría la pura suerte con tantas pruebas: **1.44**.
 - Pasan la prueba contra la suerte (Sharpe deflactado ≥ 0,95, positivas en las dos mitades y en el universo amplio): **0**.
-- Probabilidad de sobreajuste (CSCV): **14 %** (cuanto más baja, mejor; 50 % equivale a elegir al azar). Mide si la mejor dentro de muestra queda por encima de la mediana fuera de muestra; no dice si gana dinero: eso lo dice la tabla siguiente.
+- Probabilidad de sobreajuste (CSCV): **13 %** (cuanto más baja, mejor; 50 % equivale a elegir al azar). Mide si la mejor dentro de muestra queda por encima de la mediana fuera de muestra; no dice si gana dinero: eso lo dice la tabla siguiente.
 
 ## ¿Funciona elegir a las mejores? (fuera de muestra)
 
@@ -24,17 +24,17 @@ Cada 91 días se eligen las 5 mejores con la historia de ese momento y se mantie
 | Estrategia | Aprobada | Sharpe | Deflactado | Rent. anual | Caída máx. | 1ª mitad | 2ª mitad | Último año | Amplio |
 |---|---|---|---|---|---|---|---|---|---|
 | Tendencia 1 día / 2 semanas (relativa entre monedas, graduada) | no | 1.38 | 0.45 | 1.8 % | 1.6 % | 0.69 | 2.01 | 2.18 | -0.40 |
-| Tendencia 1 día / 1 semana (solo compras, si BTC sube, graduada, reajuste diario) | no | 1.32 | 0.38 | 4.9 % | 4.2 % | 1.68 | 1.00 | 0.72 | 1.22 |
+| Tendencia 1 día / 1 semana (solo compras, si BTC sube, graduada, reajuste diario) | no | 1.32 | 0.38 | 4.9 % | 4.2 % | 1.68 | 1.00 | 0.72 | 1.20 |
 | Tendencia 12 h / 2 semanas (si BTC sube) | no | 1.27 | 0.34 | 26.7 % | 19.9 % | 1.26 | 1.27 | 0.81 | 1.24 |
-| Impulso de 3 días (solo compras, si BTC sube, graduada, reajuste diario) | no | 1.18 | 0.24 | 5.5 % | 7.6 % | 0.96 | 1.36 | 1.10 | 1.05 |
-| Impulso de 1 mes (solo compras, graduada, reajuste diario) | no | 1.11 | 0.22 | 16.9 % | 21.4 % | 1.21 | 1.01 | 0.77 | 0.94 |
-| Tendencia 1 día / 2 semanas (si BTC sube, graduada, reajuste diario) | no | 1.11 | 0.21 | 5.0 % | 4.0 % | 1.50 | 0.76 | 0.29 | 1.04 |
-| Tendencia 1 día / 1 mes (relativa entre monedas, graduada, reajuste diario) | no | 1.10 | 0.20 | 6.4 % | 8.2 % | 0.42 | 1.67 | 1.37 | 0.14 |
-| Tendencia 1 día / 1 mes (si BTC sube) | no | 1.09 | 0.20 | 21.4 % | 22.4 % | 1.19 | 0.99 | 0.40 | 1.01 |
-| Tendencia 12 h / 2 semanas | no | 1.09 | 0.19 | 33.3 % | 29.5 % | 1.28 | 0.89 | 0.92 | 1.00 |
-| Contra el funding (1 semana) (si BTC baja) | no | 1.06 | 0.17 | 19.2 % | 21.8 % | 1.45 | 0.62 | 1.75 | 1.02 |
-| Tendencia 1 día / 3 días (solo compras, si BTC sube) | no | 1.04 | 0.16 | 18.7 % | 21.2 % | 1.07 | 1.02 | 0.67 | 0.95 |
-| Tendencia 12 h / 1 semana (solo compras, graduada) | no | 1.04 | 0.15 | 4.8 % | 6.2 % | 0.91 | 1.15 | 0.70 | 0.90 |
+| Impulso de 3 días (solo compras, si BTC sube, graduada, reajuste diario) | no | 1.18 | 0.24 | 5.5 % | 7.6 % | 0.96 | 1.36 | 1.10 | 1.04 |
+| Impulso de 1 mes (solo compras, graduada, reajuste diario) | no | 1.11 | 0.22 | 16.9 % | 21.4 % | 1.21 | 1.01 | 0.77 | 0.93 |
+| Tendencia 1 día / 2 semanas (si BTC sube, graduada, reajuste diario) | no | 1.11 | 0.21 | 5.0 % | 4.0 % | 1.50 | 0.76 | 0.29 | 1.03 |
+| Tendencia 1 día / 1 mes (relativa entre monedas, graduada, reajuste diario) | no | 1.10 | 0.20 | 6.4 % | 8.2 % | 0.42 | 1.67 | 1.37 | 0.13 |
+| Tendencia 1 día / 1 mes (si BTC sube) | no | 1.09 | 0.20 | 21.4 % | 22.4 % | 1.19 | 0.99 | 0.40 | 0.99 |
+| Tendencia 12 h / 2 semanas | no | 1.09 | 0.19 | 33.2 % | 29.5 % | 1.28 | 0.89 | 0.92 | 1.00 |
+| Contra el funding (1 semana) (si BTC baja) | no | 1.06 | 0.17 | 19.3 % | 21.8 % | 1.45 | 0.62 | 1.76 | 1.09 |
+| Tendencia 1 día / 3 días (solo compras, si BTC sube) | no | 1.04 | 0.16 | 18.7 % | 21.2 % | 1.07 | 1.02 | 0.67 | 0.97 |
+| Tendencia 12 h / 1 semana (solo compras, graduada) | no | 1.04 | 0.15 | 4.8 % | 6.2 % | 0.91 | 1.15 | 0.70 | 0.91 |
 
 Para el servidor: lab_cruce_24_336_c2_sec_amb_nf_h1, lab_cruce_24_168_c2_ser_lar_ba_h24, lab_cruce_12_336_s_ser_amb_ba_h1 (candidatas en prueba (ninguna pasa la prueba contra la suerte)).
 
@@ -47,7 +47,7 @@ BTC en fechas conocidas: 2021-11-10 67010.0, 2022-06-18 20457.3, 2022-11-21 1627
 |---|---|---|---|---|---|
 | siempre_comprado_20_monedas_escala_vol | 3.6 % | 4.0 % | 0.29 | 0.30 | 6 |
 | tendencia_semana_mes | 26.3 % | 28.4 % | 0.92 | 0.97 | 23 |
-| vendido_cuando_funding_positivo | -9.6 % | -8.6 % | -0.13 | -0.10 | 14 |
+| vendido_cuando_funding_positivo | -9.5 % | -8.6 % | -0.13 | -0.10 | 14 |
 | lab_cruce_24_336_c2_sec_amb_nf_h1 | 1.8 % | 2.4 % | 1.38 | 1.82 | 8 |
 | lab_cruce_24_168_c2_ser_lar_ba_h24 | 4.9 % | 5.3 % | 1.32 | 1.42 | 5 |
 | lab_cruce_12_336_s_ser_amb_ba_h1 | 26.7 % | 32.3 % | 1.27 | 1.48 | 62 |
