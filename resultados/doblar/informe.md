@@ -17,7 +17,7 @@ Elección: 2021-02-01 → 2024-12-19. Examen (no visto): 2024-12-19 → 2026-12-
 
 **Aprueba: no.**
 
-Kelly en el examen: apostar el 4.7 % del dinero cada vez; crece 0.018 % por apuesta; días para duplicar: 11428.0.
+Kelly en el examen: apostar el 4.7 % del dinero cada vez; crece 0.018 % por apuesta; días para duplicar: 11432.0.
 
 Todas las reglas en el examen: 138; ganan de media 12; superan la t exigida 0.
 

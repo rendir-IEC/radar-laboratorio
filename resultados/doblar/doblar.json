@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-22T12:01:45Z",
+ "generado": "2026-12-22T21:54:32Z",
  "version": 1,
  "pregunta": "¿Hay alguna regla que acierte lo bastante la dirección de los próximos 3 días para que doblar o perder con ×10, ×20 o ×40 salga a cuenta?",
  "aviso": "Investigación en papel con datos pasados; precios de cierre horario (las mechas no se ven: la liquidación real llega antes). No es una recomendación.",
@@ -44,7 +44,7 @@
  "kelly": {
   "parte_por_apuesta_pct": 4.7,
   "crecimiento_por_apuesta_pct": 0.018,
-  "dias_para_duplicar": 11428.0
+  "dias_para_duplicar": 11432.0
  },
  "examen_todas": {
   "reglas": 138,
@@ -351,7 +351,7 @@
     "dobla_pct": 27.2,
     "quiebra_pct": 29.1,
     "nada_pct": 43.6,
-    "media_por_apuesta_pct": -0.64,
+    "media_por_apuesta_pct": -0.65,
     "t": 1.65
    }
   },
@@ -1202,7 +1202,7 @@
     "quiebra_pct": 36.4,
     "nada_pct": 35.6,
     "media_por_apuesta_pct": -7.29,
-    "t": -1.77
+    "t": -1.78
    }
   },
   {
@@ -3227,7 +3227,7 @@
     "quiebra_pct": 36.7,
     "nada_pct": 35.2,
     "media_por_apuesta_pct": -5.22,
-    "t": -0.89
+    "t": -0.9
    }
   },
   {
@@ -3376,7 +3376,7 @@
     "dobla_pct": 10.7,
     "quiebra_pct": 26.5,
     "nada_pct": 62.8,
-    "media_por_apuesta_pct": -12.75,
+    "media_por_apuesta_pct": -12.74,
     "t": -2.71
    }
   },
@@ -3501,7 +3501,7 @@
     "dobla_pct": 3.8,
     "quiebra_pct": 2.6,
     "nada_pct": 93.6,
-    "media_por_apuesta_pct": 0.99,
+    "media_por_apuesta_pct": 0.98,
     "t": 0.02
    }
   },
