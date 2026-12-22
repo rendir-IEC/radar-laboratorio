@@ -2,7 +2,7 @@
 
 > Investigación en papel con cierres diarios públicos; no es una recomendación.
 
-- Generado: 2026-12-22T03:30:58Z. Mercados con datos: 25 de 25.
+- Generado: 2026-12-22T20:01:06Z. Mercados con datos: 25 de 25.
 - Regla (fijada antes de mirar): tendencia de 12 semanas dividida por la volatilidad; se mantiene una semana. Coste 0,10 % por operación.
 
 ## ¿Funciona?
@@ -35,30 +35,30 @@ Todos los mercados juntos (cada mercado-semana una vez): siguiendo la señal al 
 
 | Puesto | Mercado | Señal | Puntuación | 12 semanas | Acierto histórico | Siguiendo la señal, por semana | Cuando estaba así, la semana siguiente | Desde |
 |---|---|---|---|---|---|---|---|---|
-| 1 ★ | Bonos de EE. UU. a 20 años | al alza | 0.86 | +4.5 % | 48.5 % | 0.022 % | 0.108 % | 2003-01-31 |
-| 2 ★ | Dólar / yen | al alza | 0.70 | +2.4 % | 50.6 % | 0.02 % | 0.074 % | 1997-05-02 |
-| 3 ★ | DAX alemán | al alza | 0.25 | +2.2 % | 51.6 % | -0.004 % | 0.167 % | 1988-07-01 |
-| 4 | Gas natural | a la baja | -0.15 | -2.9 % | 49.2 % | -0.094 % | -0.263 % | 2007-10-19 |
-| 5 | Euro Stoxx 50 | a la baja | -0.17 | -1.2 % | 48.5 % | -0.234 % | 0.335 % | 2007-09-28 |
-| 6 | Petróleo Brent | a la baja | -0.28 | -5.9 % | 50.1 % | 0.023 % | 0.161 % | 2010-12-03 |
-| 7 | Petróleo WTI | a la baja | -0.30 | -6.4 % | 51.2 % | 0.148 % | -0.162 % | 2006-10-13 |
-| 8 | S&P 500 | a la baja | -0.51 | -4.7 % | 54.2 % | 0.031 % | 0.31 % | 1993-07-30 |
-| 9 | Nikkei 225 | a la baja | -0.74 | -10.0 % | 52.4 % | 0.087 % | 0.029 % | 1970-07-10 |
-| 10 | Nasdaq 100 | a la baja | -0.76 | -9.4 % | 55.1 % | 0.12 % | 0.147 % | 1999-09-10 |
-| 11 | Oro | a la baja | -1.13 | -12.8 % | 50.7 % | 0.04 % | 0.197 % | 2005-05-20 |
-| 12 | Libra / dólar | a la baja | -1.23 | -3.4 % | 49.6 % | -0.022 % | -0.03 % | 2004-06-04 |
-| 13 | Litecoin | a la baja | -1.34 | -39.9 % | 48.8 % | 1.007 % | 0.352 % | 2015-03-20 |
-| 14 | Cardano | a la baja | -1.74 | -48.2 % | 52.8 % | 1.42 % | -0.605 % | 2018-05-11 |
-| 15 | Chainlink | a la baja | -1.74 | -44.0 % | 51.0 % | 0.333 % | 1.402 % | 2018-05-11 |
-| 16 | Plata | a la baja | -1.79 | -30.8 % | 48.5 % | -0.099 % | 0.315 % | 2006-10-27 |
-| 17 | XRP | a la baja | -1.82 | -49.1 % | 44.3 % | -1.125 % | 1.865 % | 2018-05-11 |
-| 18 | Avalanche | a la baja | -1.84 | -46.7 % | 51.5 % | 0.386 % | 0.122 % | 2021-03-26 |
-| 19 | Ethereum | a la baja | -1.87 | -43.5 % | 48.8 % | 0.445 % | 0.347 % | 2018-05-11 |
-| 20 | Cobre | a la baja | -2.06 | -17.4 % | 45.7 % | -0.119 % | 0.189 % | 2012-05-18 |
-| 21 | Euro / dólar | a la baja | -2.11 | -5.0 % | 51.4 % | -0.006 % | -0.013 % | 2004-06-04 |
-| 22 | Dogecoin | a la baja | -2.14 | -48.4 % | 48.3 % | 2.052 % | 0.66 % | 2018-05-11 |
-| 23 | Bitcoin | a la baja | -2.15 | -46.0 % | 53.5 % | 1.176 % | 0.072 % | 2015-03-20 |
-| 24 | BNB | a la baja | -2.20 | -41.9 % | 49.0 % | 0.792 % | 0.771 % | 2018-05-11 |
+| 1 ★ | Bonos de EE. UU. a 20 años | al alza | 0.85 | +4.4 % | 48.5 % | 0.022 % | 0.108 % | 2003-01-31 |
+| 2 ★ | Dólar / yen | al alza | 0.69 | +2.4 % | 50.6 % | 0.02 % | 0.074 % | 1997-05-02 |
+| 3 ★ | DAX alemán | al alza | 0.32 | +2.8 % | 51.6 % | -0.004 % | 0.167 % | 1988-07-01 |
+| 4 | Gas natural | a la baja | -0.06 | -1.2 % | 49.2 % | -0.094 % | -0.263 % | 2007-10-19 |
+| 5 | Petróleo Brent | a la baja | -0.14 | -3.0 % | 50.1 % | 0.023 % | 0.161 % | 2010-12-03 |
+| 6 | Euro Stoxx 50 | a la baja | -0.14 | -1.1 % | 48.5 % | -0.234 % | 0.335 % | 2007-09-28 |
+| 7 | Petróleo WTI | a la baja | -0.15 | -3.3 % | 51.2 % | 0.148 % | -0.162 % | 2006-10-13 |
+| 8 | S&P 500 | a la baja | -0.58 | -5.2 % | 54.2 % | 0.031 % | 0.31 % | 1993-07-30 |
+| 9 | Nikkei 225 | a la baja | -0.75 | -10.1 % | 52.4 % | 0.087 % | 0.029 % | 1970-07-10 |
+| 10 | Nasdaq 100 | a la baja | -0.88 | -10.8 % | 55.1 % | 0.12 % | 0.147 % | 1999-09-10 |
+| 11 | Libra / dólar | a la baja | -1.12 | -3.1 % | 49.6 % | -0.022 % | -0.03 % | 2004-06-04 |
+| 12 | Oro | a la baja | -1.18 | -13.4 % | 50.7 % | 0.04 % | 0.197 % | 2005-05-20 |
+| 13 | Litecoin | a la baja | -1.34 | -39.7 % | 48.8 % | 1.007 % | 0.352 % | 2015-03-20 |
+| 14 | Chainlink | a la baja | -1.79 | -44.9 % | 51.0 % | 0.333 % | 1.402 % | 2018-05-11 |
+| 15 | Cardano | a la baja | -1.80 | -49.3 % | 52.8 % | 1.42 % | -0.605 % | 2018-05-11 |
+| 16 | XRP | a la baja | -1.85 | -49.7 % | 44.3 % | -1.125 % | 1.865 % | 2018-05-11 |
+| 17 | Plata | a la baja | -1.87 | -31.9 % | 48.5 % | -0.099 % | 0.315 % | 2006-10-27 |
+| 18 | Avalanche | a la baja | -1.91 | -48.2 % | 51.5 % | 0.386 % | 0.122 % | 2021-03-26 |
+| 19 | Ethereum | a la baja | -1.93 | -44.5 % | 48.8 % | 0.445 % | 0.347 % | 2018-05-11 |
+| 20 | Euro / dólar | a la baja | -2.05 | -4.8 % | 51.4 % | -0.006 % | -0.013 % | 2004-06-04 |
+| 21 | Cobre | a la baja | -2.10 | -17.7 % | 45.7 % | -0.119 % | 0.189 % | 2012-05-18 |
+| 22 | Dogecoin | a la baja | -2.11 | -47.9 % | 48.3 % | 2.052 % | 0.66 % | 2018-05-11 |
+| 23 | Bitcoin | a la baja | -2.17 | -46.2 % | 53.5 % | 1.176 % | 0.072 % | 2015-03-20 |
+| 24 | BNB | a la baja | -2.22 | -42.1 % | 49.0 % | 0.792 % | 0.771 % | 2018-05-11 |
 | 25 | Solana | a la baja | -2.30 | -51.1 % | 50.8 % | 1.18 % | 0.946 % | 2020-10-09 |
 
 Fuentes: BTC: yahoo, ETH: yahoo, SOL: yahoo, XRP: yahoo, BNB: yahoo, DOGE: yahoo, ADA: yahoo, LINK: yahoo, AVAX: yahoo, LTC: yahoo, ORO: yahoo, PLATA: yahoo, WTI: yahoo, BRENT: yahoo, GAS: yahoo, COBRE: yahoo, SP500: yahoo, NASDAQ100: yahoo, DAX: yahoo, EUROSTOXX50: yahoo, NIKKEI: yahoo, BONOS: yahoo, EURUSD: yahoo, USDJPY: yahoo, GBPUSD: yahoo
