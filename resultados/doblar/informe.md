@@ -4,7 +4,7 @@ _Investigación en papel con datos pasados; precios de cierre horario (las mecha
 
 ¿Hay alguna regla que acierte lo bastante la dirección de los próximos 3 días para que doblar o perder con ×10, ×20 o ×40 salga a cuenta?
 
-Elección: 2021-02-01 → 2024-12-18. Examen (no visto): 2024-12-18 → 2026-12-18. Reglas probadas: 138. t exigida: 3.38.
+Elección: 2021-02-01 → 2024-12-19. Examen (no visto): 2024-12-19 → 2026-12-19. Reglas probadas: 138. t exigida: 3.38.
 
 ## La regla elegida con 2021–2024
 
@@ -12,12 +12,12 @@ Elección: 2021-02-01 → 2024-12-18. Examen (no visto): 2024-12-18 → 2026-12-
 
 | | Dobla | Quiebra | Ni una ni otra | Media por apuesta | t |
 |---|---:|---:|---:|---:|---:|
-| 2021–2024 | 7.6 % | 7.4 % | 85.0 % | 1.54 % | 0.96 |
-| Examen | 3.7 % | 2.6 % | 93.7 % | 0.8 % | 0.83 |
+| 2021–2024 | 7.6 % | 7.5 % | 84.9 % | 1.47 % | 0.87 |
+| Examen | 3.7 % | 2.5 % | 93.8 % | 0.96 % | 0.3 |
 
 **Aprueba: no.**
 
-Kelly en el examen: apostar el 14.9 % del dinero cada vez; crece 0.144 % por apuesta; días para duplicar: 1442.0.
+Kelly en el examen: apostar el 4.7 % del dinero cada vez; crece 0.018 % por apuesta; días para duplicar: 11428.0.
 
 Todas las reglas en el examen: 138; ganan de media 12; superan la t exigida 0.
 
@@ -25,8 +25,8 @@ Todas las reglas en el examen: 138; ganan de media 12; superan la t exigida 0.
 
 | Regla | Media 2021–24 | Media examen | Dobla examen | Quiebra examen | t examen |
 |---|---:|---:|---:|---:|---:|
-| Sigue el de 30 días, en Bitcoin, ×10 | 1.54 % | 0.8 % | 3.7 % | 2.6 % | 0.83 |
-| Sigue el de 30 días, en Ethereum, ×10 | 1.42 % | 3.67 % | 10.3 % | 8.3 % | 1.77 |
-| Sigue el de 7 días, en la moneda más extrema, ×10 | 0.09 % | -6.35 % | 26.7 % | 31.5 % | -1.7 |
-| Sigue el de 30 días, en la moneda más extrema, ×10 | 0.08 % | -6.15 % | 25.6 % | 31.6 % | -0.56 |
-| Siempre compra en Bitcoin, ×10 | -0.1 % | -4.88 % | 1.4 % | 5.7 % | -2.81 |
+| Sigue el de 30 días, en Bitcoin, ×10 | 1.47 % | 0.96 % | 3.7 % | 2.5 % | 0.3 |
+| Sigue el de 30 días, en Ethereum, ×10 | 1.35 % | 3.83 % | 10.3 % | 8.2 % | 0.11 |
+| Sigue el de 7 días, en la moneda más extrema, ×10 | 0.02 % | -6.08 % | 26.8 % | 31.3 % | -0.77 |
+| Sigue el de 30 días, en la moneda más extrema, ×10 | 0.01 % | -5.88 % | 25.7 % | 31.5 % | -1.92 |
+| Siempre compra en Bitcoin, ×10 | -0.17 % | -4.77 % | 1.4 % | 5.6 % | -1.19 |
