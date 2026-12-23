@@ -1,26 +1,26 @@
 {
- "generado": "2026-12-23T11:45:11Z",
+ "generado": "2026-12-23T21:34:48Z",
  "coste_por_giro_pct": 0.07,
  "resultados": [
   {
    "universo": "servidor",
    "monedas": 20,
    "indicadores": 101,
-   "dias_fuera_de_muestra": 1392,
-   "ic_medio": 0.053,
-   "t_ic": 6.97,
-   "ic_positivo_pct": 57.7,
-   "ic_un_dia_tarde": 0.0476,
-   "t_ic_un_dia_tarde": 6.29,
+   "dias_fuera_de_muestra": 1393,
+   "ic_medio": 0.0528,
+   "t_ic": 6.94,
+   "ic_positivo_pct": 57.5,
+   "ic_un_dia_tarde": 0.0474,
+   "t_ic_un_dia_tarde": 6.28,
    "monedas_por_dia": 18.7,
    "carteras": {
     "largo_corto_k3": {
-     "dias": 1392,
-     "rent_anual_pct": -42.065,
-     "vol_anual_pct": 33.703,
-     "sharpe_anual": -1.448,
-     "caida_max_pct": 89.675,
-     "dias_positivos_pct": 50.539,
+     "dias": 1393,
+     "rent_anual_pct": -42.716,
+     "vol_anual_pct": 33.738,
+     "sharpe_anual": -1.479,
+     "caida_max_pct": 90.095,
+     "dias_positivos_pct": 50.431,
      "semanas_positivas_pct": 48.241,
      "dias_con_posicion_pct": 99.928,
      "giro_diario": 1.075,
@@ -28,319 +28,319 @@
       "2023": -18.7,
       "2024": -59.4,
       "2025": -27.6,
-      "2026": -47.8
+      "2026": -50.1
      },
-     "sharpe_sin_costes": -0.633
+     "sharpe_sin_costes": -0.665
     },
     "solo_compras_k3": {
-     "dias": 1392,
-     "rent_anual_pct": -7.757,
-     "vol_anual_pct": 66.207,
-     "sharpe_anual": 0.209,
-     "caida_max_pct": 77.613,
-     "dias_positivos_pct": 50.036,
-     "semanas_positivas_pct": 53.266,
+     "dias": 1393,
+     "rent_anual_pct": -10.058,
+     "vol_anual_pct": 66.068,
+     "sharpe_anual": 0.17,
+     "caida_max_pct": 77.545,
+     "dias_positivos_pct": 50.0,
+     "semanas_positivas_pct": 52.764,
      "dias_con_posicion_pct": 99.928,
-     "giro_diario": 1.063,
+     "giro_diario": 1.065,
      "por_ano_pct": {
       "2023": 7.4,
       "2024": 55.6,
       "2025": -14.6,
-      "2026": -48.5
+      "2026": -53.2
      },
-     "sharpe_sin_costes": 0.62
+     "sharpe_sin_costes": 0.582
     },
     "largo_corto_k5": {
-     "dias": 1392,
-     "rent_anual_pct": -34.583,
-     "vol_anual_pct": 24.337,
-     "sharpe_anual": -1.62,
-     "caida_max_pct": 81.833,
-     "dias_positivos_pct": 49.676,
+     "dias": 1393,
+     "rent_anual_pct": -35.085,
+     "vol_anual_pct": 24.352,
+     "sharpe_anual": -1.651,
+     "caida_max_pct": 82.295,
+     "dias_positivos_pct": 49.569,
      "semanas_positivas_pct": 42.211,
      "dias_con_posicion_pct": 99.928,
-     "giro_diario": 0.882,
+     "giro_diario": 0.883,
      "por_ano_pct": {
       "2023": -16.8,
       "2024": -47.0,
       "2025": -25.0,
-      "2026": -40.0
+      "2026": -41.8
      },
-     "sharpe_sin_costes": -0.693
+     "sharpe_sin_costes": -0.724
     },
     "solo_compras_k5": {
-     "dias": 1392,
-     "rent_anual_pct": -9.084,
-     "vol_anual_pct": 63.603,
-     "sharpe_anual": 0.17,
-     "caida_max_pct": 77.649,
-     "dias_positivos_pct": 51.833,
+     "dias": 1393,
+     "rent_anual_pct": -10.267,
+     "vol_anual_pct": 63.533,
+     "sharpe_anual": 0.149,
+     "caida_max_pct": 77.601,
+     "dias_positivos_pct": 51.796,
      "semanas_positivas_pct": 54.271,
      "dias_con_posicion_pct": 99.928,
-     "giro_diario": 0.873,
+     "giro_diario": 0.874,
      "por_ano_pct": {
       "2023": 32.2,
       "2024": 50.5,
       "2025": -32.4,
-      "2026": -48.3
+      "2026": -50.9
      },
-     "sharpe_sin_costes": 0.521
+     "sharpe_sin_costes": 0.501
     },
     "lenta_largo_corto_k5": {
-     "dias": 1392,
-     "rent_anual_pct": -21.224,
-     "vol_anual_pct": 23.084,
-     "sharpe_anual": -0.917,
+     "dias": 1393,
+     "rent_anual_pct": -21.56,
+     "vol_anual_pct": 23.067,
+     "sharpe_anual": -0.936,
      "caida_max_pct": 62.015,
-     "dias_positivos_pct": 53.199,
-     "semanas_positivas_pct": 46.231,
+     "dias_positivos_pct": 53.089,
+     "semanas_positivas_pct": 45.226,
      "dias_con_posicion_pct": 99.928,
-     "giro_diario": 0.108,
+     "giro_diario": 0.107,
      "por_ano_pct": {
       "2023": -28.2,
       "2024": -14.5,
       "2025": 6.6,
-      "2026": -38.5
+      "2026": -39.6
      },
-     "sharpe_sin_costes": -0.797
+     "sharpe_sin_costes": -0.817
     },
     "lenta_solo_compras_k5": {
-     "dias": 1392,
-     "rent_anual_pct": -1.991,
-     "vol_anual_pct": 60.983,
-     "sharpe_anual": 0.273,
+     "dias": 1393,
+     "rent_anual_pct": -2.736,
+     "vol_anual_pct": 60.915,
+     "sharpe_anual": 0.26,
      "caida_max_pct": 72.727,
-     "dias_positivos_pct": 51.33,
+     "dias_positivos_pct": 51.365,
      "semanas_positivas_pct": 54.774,
      "dias_con_posicion_pct": 99.928,
-     "giro_diario": 0.102,
+     "giro_diario": 0.1,
      "por_ano_pct": {
       "2023": 18.9,
       "2024": 119.9,
       "2025": -33.5,
-      "2026": -46.7
+      "2026": -48.3
      },
-     "sharpe_sin_costes": 0.316
+     "sharpe_sin_costes": 0.302
     },
     "lenta_largo_corto_k5_un_dia_tarde": {
-     "dias": 1392,
-     "rent_anual_pct": -22.881,
-     "vol_anual_pct": 22.983,
-     "sharpe_anual": -1.014,
+     "dias": 1393,
+     "rent_anual_pct": -23.115,
+     "vol_anual_pct": 22.993,
+     "sharpe_anual": -1.027,
      "caida_max_pct": 64.539,
-     "dias_positivos_pct": 52.158,
+     "dias_positivos_pct": 52.049,
      "semanas_positivas_pct": 47.739,
      "dias_con_posicion_pct": 99.856,
-     "giro_diario": 0.108,
+     "giro_diario": 0.107,
      "por_ano_pct": {
       "2023": -29.9,
       "2024": -16.8,
       "2025": 5.0,
-      "2026": -39.4
+      "2026": -40.2
      },
-     "sharpe_sin_costes": -0.894
+     "sharpe_sin_costes": -0.908
     },
     "lenta_solo_compras_k5_un_dia_tarde": {
-     "dias": 1392,
-     "rent_anual_pct": -0.323,
-     "vol_anual_pct": 61.017,
-     "sharpe_anual": 0.301,
+     "dias": 1393,
+     "rent_anual_pct": -0.853,
+     "vol_anual_pct": 60.932,
+     "sharpe_anual": 0.292,
      "caida_max_pct": 74.569,
-     "dias_positivos_pct": 51.511,
-     "semanas_positivas_pct": 54.774,
+     "dias_positivos_pct": 51.546,
+     "semanas_positivas_pct": 54.271,
      "dias_con_posicion_pct": 99.856,
-     "giro_diario": 0.102,
+     "giro_diario": 0.1,
      "por_ano_pct": {
       "2023": 23.5,
       "2024": 143.7,
       "2025": -37.3,
-      "2026": -47.7
+      "2026": -48.7
      },
-     "sharpe_sin_costes": 0.343
+     "sharpe_sin_costes": 0.334
     }
    },
    "referencia_todas_a_partes_iguales": {
-    "dias": 1392,
-    "rent_anual_pct": 12.794,
-    "vol_anual_pct": 67.962,
-    "sharpe_anual": 0.518,
-    "caida_max_pct": 65.372,
-    "dias_positivos_pct": 51.761,
+    "dias": 1393,
+    "rent_anual_pct": 12.45,
+    "vol_anual_pct": 67.94,
+    "sharpe_anual": 0.513,
+    "caida_max_pct": 65.366,
+    "dias_positivos_pct": 51.724,
     "semanas_positivas_pct": 56.784,
     "dias_con_posicion_pct": 99.928
    },
    "desde": "2023-03-02",
-   "segundos": 60.6
+   "segundos": 68.1
   },
   {
    "universo": "amplio",
    "monedas": 60,
    "indicadores": 101,
-   "dias_fuera_de_muestra": 1392,
-   "ic_medio": 0.0655,
-   "t_ic": 11.36,
-   "ic_positivo_pct": 61.1,
-   "ic_un_dia_tarde": 0.0442,
-   "t_ic_un_dia_tarde": 7.56,
-   "monedas_por_dia": 43.3,
+   "dias_fuera_de_muestra": 1393,
+   "ic_medio": 0.068,
+   "t_ic": 12.03,
+   "ic_positivo_pct": 62.1,
+   "ic_un_dia_tarde": 0.0441,
+   "t_ic_un_dia_tarde": 7.63,
+   "monedas_por_dia": 43.4,
    "carteras": {
     "largo_corto_k3": {
-     "dias": 1392,
-     "rent_anual_pct": -3.336,
-     "vol_anual_pct": 42.591,
-     "sharpe_anual": 0.135,
-     "caida_max_pct": 62.587,
-     "dias_positivos_pct": 51.186,
-     "semanas_positivas_pct": 56.784,
+     "dias": 1393,
+     "rent_anual_pct": -13.395,
+     "vol_anual_pct": 42.187,
+     "sharpe_anual": -0.128,
+     "caida_max_pct": 66.667,
+     "dias_positivos_pct": 52.011,
+     "semanas_positivas_pct": 52.261,
      "dias_con_posicion_pct": 99.928,
-     "giro_diario": 1.227,
+     "giro_diario": 1.238,
      "por_ano_pct": {
-      "2023": -1.9,
-      "2024": -27.0,
-      "2025": -14.2,
-      "2026": 43.0
+      "2023": 4.8,
+      "2024": -30.4,
+      "2025": -28.8,
+      "2026": 11.2
      },
-     "sharpe_sin_costes": 0.87
+     "sharpe_sin_costes": 0.622
     },
     "solo_compras_k3": {
-     "dias": 1392,
-     "rent_anual_pct": 31.018,
-     "vol_anual_pct": 66.148,
-     "sharpe_anual": 0.735,
-     "caida_max_pct": 58.927,
-     "dias_positivos_pct": 50.683,
-     "semanas_positivas_pct": 55.276,
+     "dias": 1393,
+     "rent_anual_pct": 30.355,
+     "vol_anual_pct": 67.174,
+     "sharpe_anual": 0.726,
+     "caida_max_pct": 54.072,
+     "dias_positivos_pct": 50.0,
+     "semanas_positivas_pct": 60.302,
      "dias_con_posicion_pct": 99.928,
-     "giro_diario": 1.199,
+     "giro_diario": 1.222,
      "por_ano_pct": {
-      "2023": 17.9,
-      "2024": 101.3,
-      "2025": -2.3,
-      "2026": 20.8
+      "2023": 17.4,
+      "2024": 82.2,
+      "2025": 10.5,
+      "2026": 16.4
      },
-     "sharpe_sin_costes": 1.198
+     "sharpe_sin_costes": 1.19
     },
     "largo_corto_k5": {
-     "dias": 1392,
-     "rent_anual_pct": 3.78,
-     "vol_anual_pct": 32.4,
-     "sharpe_anual": 0.277,
-     "caida_max_pct": 45.725,
-     "dias_positivos_pct": 51.474,
+     "dias": 1393,
+     "rent_anual_pct": -15.461,
+     "vol_anual_pct": 31.879,
+     "sharpe_anual": -0.366,
+     "caida_max_pct": 59.01,
+     "dias_positivos_pct": 51.509,
      "semanas_positivas_pct": 55.276,
      "dias_con_posicion_pct": 99.928,
-     "giro_diario": 1.095,
+     "giro_diario": 1.108,
      "por_ano_pct": {
-      "2023": -3.4,
-      "2024": -10.0,
-      "2025": -7.2,
-      "2026": 42.7
+      "2023": 8.1,
+      "2024": -20.4,
+      "2025": -23.0,
+      "2026": -20.5
      },
-     "sharpe_sin_costes": 1.14
+     "sharpe_sin_costes": 0.522
     },
     "solo_compras_k5": {
-     "dias": 1392,
-     "rent_anual_pct": 32.621,
-     "vol_anual_pct": 63.737,
-     "sharpe_anual": 0.76,
-     "caida_max_pct": 53.152,
-     "dias_positivos_pct": 50.036,
-     "semanas_positivas_pct": 54.271,
+     "dias": 1393,
+     "rent_anual_pct": 6.877,
+     "vol_anual_pct": 63.31,
+     "sharpe_anual": 0.42,
+     "caida_max_pct": 56.05,
+     "dias_positivos_pct": 50.144,
+     "semanas_positivas_pct": 56.281,
      "dias_con_posicion_pct": 99.928,
-     "giro_diario": 1.071,
+     "giro_diario": 1.087,
      "por_ano_pct": {
-      "2023": 9.4,
-      "2024": 152.7,
-      "2025": -3.6,
-      "2026": 10.1
+      "2023": 40.5,
+      "2024": 61.8,
+      "2025": -33.4,
+      "2026": -15.0
      },
-     "sharpe_sin_costes": 1.189
+     "sharpe_sin_costes": 0.859
     },
     "lenta_largo_corto_k5": {
-     "dias": 1392,
-     "rent_anual_pct": -12.604,
-     "vol_anual_pct": 32.727,
-     "sharpe_anual": -0.247,
-     "caida_max_pct": 55.993,
-     "dias_positivos_pct": 51.402,
-     "semanas_positivas_pct": 54.271,
+     "dias": 1393,
+     "rent_anual_pct": -5.355,
+     "vol_anual_pct": 32.268,
+     "sharpe_anual": -0.008,
+     "caida_max_pct": 40.72,
+     "dias_positivos_pct": 53.376,
+     "semanas_positivas_pct": 56.784,
      "dias_con_posicion_pct": 99.928,
-     "giro_diario": 0.42,
+     "giro_diario": 0.425,
      "por_ano_pct": {
-      "2023": -17.2,
-      "2024": -19.9,
-      "2025": -2.9,
-      "2026": -7.1
+      "2023": -10.4,
+      "2024": 0.3,
+      "2025": 8.9,
+      "2026": -17.2
      },
-     "sharpe_sin_costes": 0.081
+     "sharpe_sin_costes": 0.329
     },
     "lenta_solo_compras_k5": {
-     "dias": 1392,
-     "rent_anual_pct": 24.05,
-     "vol_anual_pct": 60.851,
-     "sharpe_anual": 0.657,
-     "caida_max_pct": 49.465,
-     "dias_positivos_pct": 51.905,
-     "semanas_positivas_pct": 59.799,
+     "dias": 1393,
+     "rent_anual_pct": 26.519,
+     "vol_anual_pct": 62.188,
+     "sharpe_anual": 0.687,
+     "caida_max_pct": 51.358,
+     "dias_positivos_pct": 51.868,
+     "semanas_positivas_pct": 57.789,
      "dias_con_posicion_pct": 99.928,
-     "giro_diario": 0.411,
+     "giro_diario": 0.413,
      "por_ano_pct": {
-      "2023": 23.7,
-      "2024": 105.0,
-      "2025": -2.7,
-      "2026": -7.8
+      "2023": 35.4,
+      "2024": 108.7,
+      "2025": 15.8,
+      "2026": -25.0
      },
-     "sharpe_sin_costes": 0.829
+     "sharpe_sin_costes": 0.857
     },
     "lenta_largo_corto_k5_un_dia_tarde": {
-     "dias": 1392,
-     "rent_anual_pct": -28.809,
-     "vol_anual_pct": 31.394,
-     "sharpe_anual": -0.924,
-     "caida_max_pct": 75.312,
-     "dias_positivos_pct": 49.928,
-     "semanas_positivas_pct": 46.734,
+     "dias": 1393,
+     "rent_anual_pct": -29.095,
+     "vol_anual_pct": 31.959,
+     "sharpe_anual": -0.914,
+     "caida_max_pct": 75.232,
+     "dias_positivos_pct": 50.827,
+     "semanas_positivas_pct": 48.241,
      "dias_con_posicion_pct": 99.856,
-     "giro_diario": 0.42,
+     "giro_diario": 0.425,
      "por_ano_pct": {
-      "2023": -17.4,
-      "2024": -30.9,
-      "2025": -21.4,
-      "2026": -39.0
+      "2023": -26.1,
+      "2024": -18.6,
+      "2025": -15.7,
+      "2026": -46.9
      },
-     "sharpe_sin_costes": -0.582
+     "sharpe_sin_costes": -0.574
     },
     "lenta_solo_compras_k5_un_dia_tarde": {
-     "dias": 1392,
-     "rent_anual_pct": -4.225,
-     "vol_anual_pct": 61.202,
-     "sharpe_anual": 0.234,
-     "caida_max_pct": 65.342,
-     "dias_positivos_pct": 51.799,
-     "semanas_positivas_pct": 51.759,
+     "dias": 1393,
+     "rent_anual_pct": -1.789,
+     "vol_anual_pct": 61.606,
+     "sharpe_anual": 0.278,
+     "caida_max_pct": 70.065,
+     "dias_positivos_pct": 51.761,
+     "semanas_positivas_pct": 52.261,
      "dias_con_posicion_pct": 99.856,
-     "giro_diario": 0.411,
+     "giro_diario": 0.413,
      "por_ano_pct": {
-      "2023": 18.9,
-      "2024": 48.9,
-      "2025": -16.8,
-      "2026": -42.5
+      "2023": 17.5,
+      "2024": 92.0,
+      "2025": -24.4,
+      "2026": -45.3
      },
-     "sharpe_sin_costes": 0.406
+     "sharpe_sin_costes": 0.449
     }
    },
    "referencia_todas_a_partes_iguales": {
-    "dias": 1392,
-    "rent_anual_pct": -2.723,
-    "vol_anual_pct": 70.19,
-    "sharpe_anual": 0.315,
-    "caida_max_pct": 75.081,
-    "dias_positivos_pct": 51.977,
-    "semanas_positivas_pct": 53.769,
+    "dias": 1393,
+    "rent_anual_pct": -1.948,
+    "vol_anual_pct": 69.79,
+    "sharpe_anual": 0.324,
+    "caida_max_pct": 74.561,
+    "dias_positivos_pct": 52.443,
+    "semanas_positivas_pct": 54.774,
     "dias_con_posicion_pct": 99.928
    },
    "desde": "2023-03-02",
-   "segundos": 104.1
+   "segundos": 118.6
   }
  ]
 }

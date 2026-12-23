@@ -2,39 +2,39 @@
 
 > Un modelo LightGBM aprende a ordenar las monedas por lo que subirán mañana, con 101 indicadores inspirados en Alpha158 de Qlib (Microsoft Research Asia, MIT) más funding, compras agresivas y relación con BTC. Se reentrena cada 30 días solo con el pasado. Coste por cada 100 % de giro: 0.070 %. Investigación en papel.
 
-## Universo: servidor (20 monedas), desde 2023-03-02 (1392 días fuera de muestra)
+## Universo: servidor (20 monedas), desde 2023-03-02 (1393 días fuera de muestra)
 
-- Acierto en el orden (IC medio, correlación de rangos entre lo previsto y lo que pasó): **0.053** (t = 7.0); positivo el 58 % de los días. 0 = no sabe nada.
-- Entrando un día más tarde: IC 0.048 (t = 6.3). Si se mantiene, la ventaja no depende del precio exacto de cierre.
-- Referencia (todas comprado a partes iguales): 12.8 % al año, Sharpe 0.52, caída máxima 65.4 %.
+- Acierto en el orden (IC medio, correlación de rangos entre lo previsto y lo que pasó): **0.053** (t = 6.9); positivo el 58 % de los días. 0 = no sabe nada.
+- Entrando un día más tarde: IC 0.047 (t = 6.3). Si se mantiene, la ventaja no depende del precio exacto de cierre.
+- Referencia (todas comprado a partes iguales): 12.4 % al año, Sharpe 0.51, caída máxima 65.4 %.
 
 | Cartera | Rent. anual | Sharpe | Sharpe sin costes | Caída máx. | Giro diario | 2023 | 2024 | 2025 | 2026 |
 |---|---|---|---|---|---|---|---|---|---|
-| largo corto k3 | -42.1 % | -1.45 | -0.63 | 89.7 % | 1.07 | -19 % | -59 % | -28 % | -48 % |
-| solo compras k3 | -7.8 % | 0.21 | 0.62 | 77.6 % | 1.06 | +7 % | +56 % | -15 % | -48 % |
-| largo corto k5 | -34.6 % | -1.62 | -0.69 | 81.8 % | 0.88 | -17 % | -47 % | -25 % | -40 % |
-| solo compras k5 | -9.1 % | 0.17 | 0.52 | 77.6 % | 0.87 | +32 % | +50 % | -32 % | -48 % |
-| lenta largo corto k5 | -21.2 % | -0.92 | -0.80 | 62.0 % | 0.11 | -28 % | -14 % | +7 % | -38 % |
-| lenta solo compras k5 | -2.0 % | 0.27 | 0.32 | 72.7 % | 0.10 | +19 % | +120 % | -34 % | -47 % |
-| lenta largo corto k5 un dia tarde | -22.9 % | -1.01 | -0.89 | 64.5 % | 0.11 | -30 % | -17 % | +5 % | -39 % |
-| lenta solo compras k5 un dia tarde | -0.3 % | 0.30 | 0.34 | 74.6 % | 0.10 | +24 % | +144 % | -37 % | -48 % |
+| largo corto k3 | -42.7 % | -1.48 | -0.67 | 90.1 % | 1.07 | -19 % | -59 % | -28 % | -50 % |
+| solo compras k3 | -10.1 % | 0.17 | 0.58 | 77.5 % | 1.06 | +7 % | +56 % | -15 % | -53 % |
+| largo corto k5 | -35.1 % | -1.65 | -0.72 | 82.3 % | 0.88 | -17 % | -47 % | -25 % | -42 % |
+| solo compras k5 | -10.3 % | 0.15 | 0.50 | 77.6 % | 0.87 | +32 % | +50 % | -32 % | -51 % |
+| lenta largo corto k5 | -21.6 % | -0.94 | -0.82 | 62.0 % | 0.11 | -28 % | -14 % | +7 % | -40 % |
+| lenta solo compras k5 | -2.7 % | 0.26 | 0.30 | 72.7 % | 0.10 | +19 % | +120 % | -34 % | -48 % |
+| lenta largo corto k5 un dia tarde | -23.1 % | -1.03 | -0.91 | 64.5 % | 0.11 | -30 % | -17 % | +5 % | -40 % |
+| lenta solo compras k5 un dia tarde | -0.9 % | 0.29 | 0.33 | 74.6 % | 0.10 | +24 % | +144 % | -37 % | -49 % |
 
-## Universo: amplio (60 monedas), desde 2023-03-02 (1392 días fuera de muestra)
+## Universo: amplio (60 monedas), desde 2023-03-02 (1393 días fuera de muestra)
 
-- Acierto en el orden (IC medio, correlación de rangos entre lo previsto y lo que pasó): **0.066** (t = 11.4); positivo el 61 % de los días. 0 = no sabe nada.
+- Acierto en el orden (IC medio, correlación de rangos entre lo previsto y lo que pasó): **0.068** (t = 12.0); positivo el 62 % de los días. 0 = no sabe nada.
 - Entrando un día más tarde: IC 0.044 (t = 7.6). Si se mantiene, la ventaja no depende del precio exacto de cierre.
-- Referencia (todas comprado a partes iguales): -2.7 % al año, Sharpe 0.32, caída máxima 75.1 %.
+- Referencia (todas comprado a partes iguales): -1.9 % al año, Sharpe 0.32, caída máxima 74.6 %.
 
 | Cartera | Rent. anual | Sharpe | Sharpe sin costes | Caída máx. | Giro diario | 2023 | 2024 | 2025 | 2026 |
 |---|---|---|---|---|---|---|---|---|---|
-| largo corto k3 | -3.3 % | 0.14 | 0.87 | 62.6 % | 1.23 | -2 % | -27 % | -14 % | +43 % |
-| solo compras k3 | 31.0 % | 0.73 | 1.20 | 58.9 % | 1.20 | +18 % | +101 % | -2 % | +21 % |
-| largo corto k5 | 3.8 % | 0.28 | 1.14 | 45.7 % | 1.09 | -3 % | -10 % | -7 % | +43 % |
-| solo compras k5 | 32.6 % | 0.76 | 1.19 | 53.2 % | 1.07 | +9 % | +153 % | -4 % | +10 % |
-| lenta largo corto k5 | -12.6 % | -0.25 | 0.08 | 56.0 % | 0.42 | -17 % | -20 % | -3 % | -7 % |
-| lenta solo compras k5 | 24.1 % | 0.66 | 0.83 | 49.5 % | 0.41 | +24 % | +105 % | -3 % | -8 % |
-| lenta largo corto k5 un dia tarde | -28.8 % | -0.92 | -0.58 | 75.3 % | 0.42 | -17 % | -31 % | -21 % | -39 % |
-| lenta solo compras k5 un dia tarde | -4.2 % | 0.23 | 0.41 | 65.3 % | 0.41 | +19 % | +49 % | -17 % | -42 % |
+| largo corto k3 | -13.4 % | -0.13 | 0.62 | 66.7 % | 1.24 | +5 % | -30 % | -29 % | +11 % |
+| solo compras k3 | 30.4 % | 0.73 | 1.19 | 54.1 % | 1.22 | +17 % | +82 % | +10 % | +16 % |
+| largo corto k5 | -15.5 % | -0.37 | 0.52 | 59.0 % | 1.11 | +8 % | -20 % | -23 % | -20 % |
+| solo compras k5 | 6.9 % | 0.42 | 0.86 | 56.0 % | 1.09 | +40 % | +62 % | -33 % | -15 % |
+| lenta largo corto k5 | -5.4 % | -0.01 | 0.33 | 40.7 % | 0.42 | -10 % | +0 % | +9 % | -17 % |
+| lenta solo compras k5 | 26.5 % | 0.69 | 0.86 | 51.4 % | 0.41 | +35 % | +109 % | +16 % | -25 % |
+| lenta largo corto k5 un dia tarde | -29.1 % | -0.91 | -0.57 | 75.2 % | 0.42 | -26 % | -19 % | -16 % | -47 % |
+| lenta solo compras k5 un dia tarde | -1.8 % | 0.28 | 0.45 | 70.1 % | 0.41 | +18 % | +92 % | -24 % | -45 % |
 
 «Lenta»: una moneda se mantiene mientras siga entre las 15 mejores (o peores), así se opera mucho menos. «Un día tarde»: la misma cartera lenta, pero entrando al cierre del día siguiente.
 
