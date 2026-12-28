@@ -33,6 +33,10 @@ registro en el documento claude/comite-investigacion.md del proyecto Finanzas):
   hora y con todas en su máximo; si en el peor de los dos casos se queda con la mitad o menos, quiebra en esa hora. Se
   mide en los ×5 y los ×10 repartidos y en los concentrados. Si alguna idea ×5 o ×10 (repartida o concentrada) pasa de
   aprobar a suspender, el examen lo aplica a esos (bloque «extremos_hora»).
+- ¿Elige algo la ronda? (propuesta 2 del 6-12-2026, aprobada el 28-12): con las series diarias de 2 años de las ideas que
+  aprueban con ×1 y con ×10, en 100 fechas al azar, correlación de rangos (Spearman) entre lo ganado en los 3, 6 y 9 días
+  anteriores y en los 90 siguientes. Si la media a 3 días es menor de 0,05, la ronda es ruido (bloque «ronda»). No cambia
+  la tabla: lo que se haga si es ruido es un cambio del servidor.
 Las dos reglas las decide la primera tabla que las mide; las siguientes heredan la decisión de la tabla anterior publicada
 («desde entonces»), salvo que se fijen a mano en REGLA_HORAS y REGLA_EXTREMOS.
 
@@ -69,6 +73,13 @@ COBERTURA_MONEDA_MIN = 0.90      # ni si a alguna moneda del examen (con al meno
 # de la tabla anterior publicada (--anterior). Aquí se puede fijar a mano: None = como se acaba de decir; True o False = fija.
 REGLA_HORAS = None
 REGLA_EXTREMOS = None
+REGLA_RONDA = None               # lo mismo para la prueba de la ronda (True = es ruido)
+RONDA_RIESGOS = (1, 10)          # propuesta 2 del 6-12-2026: ¿lo ganado en pocos días dice algo de los 90 siguientes?
+RONDA_DIAS = (3, 6, 9)
+RONDA_ADELANTE = 90
+RONDA_FECHAS = 100
+RONDA_UMBRAL = 0.05              # si la media a 3 días es menor, la ronda es ruido
+RONDA_SEMILLA = 20261206         # fechas al azar, siempre las mismas (el día del registro)
 
 
 def bajo_umbral(ok, total, umbral=UMBRAL_HORAS):
@@ -77,9 +88,9 @@ def bajo_umbral(ok, total, umbral=UMBRAL_HORAS):
 
 
 def leer_decisiones(ruta):
-    """Las reglas que ya decidió una tabla anterior publicada: {'hora': (aplicada, desde) o None, 'extremos': ...}. Una tabla
-    que no se puede leer o que no las decidió no cuenta (entonces decide esta)."""
-    out = {'hora': None, 'extremos': None}
+    """Lo que ya decidió una tabla anterior publicada: {'hora': (aplicada, desde) o None, 'extremos': ..., 'ronda': (ruido,
+    desde) o None}. Una tabla que no se puede leer o que no lo decidió no cuenta (entonces decide esta)."""
+    out = {'hora': None, 'extremos': None, 'ronda': None}
     if not ruta or not os.path.exists(ruta):
         return out
     try:
@@ -89,11 +100,11 @@ def leer_decisiones(ruta):
         return out
     if not isinstance(j, dict):
         return out
-    for clave, bloque in (('hora', 'reajuste_hora'), ('extremos', 'extremos_hora')):
+    for clave, bloque, campo in (('hora', 'reajuste_hora', 'aplicada'), ('extremos', 'extremos_hora', 'aplicada'), ('ronda', 'ronda', 'ruido')):
         b = j.get(bloque)
         d = b.get('decision') if isinstance(b, dict) else None
-        if isinstance(d, dict) and d.get('origen') in ('medicion', 'anterior', 'fija') and isinstance(b.get('aplicada'), bool):
-            out[clave] = (b['aplicada'], str(d.get('desde') or '')[:40])
+        if isinstance(d, dict) and d.get('origen') in ('medicion', 'anterior', 'fija') and isinstance(b.get(campo), bool):
+            out[clave] = (b[campo], str(d.get('desde') or '')[:40])
     return out
 
 
@@ -288,6 +299,47 @@ def quiebra_dentro(r, rlo, rhi, riesgos=RIESGOS):
     return mascara
 
 
+def crecimiento_diario(r, R):
+    """Crecimiento logarítmico de cada día (24 h, desde el final) de r (horarios con ×1) con riesgo R, en float32."""
+    lg = np.log(np.maximum(1 + R * np.asarray(r, dtype=np.float64), 1e-12))
+    n = len(lg) // 24 * 24
+    return lg[len(lg) - n:].reshape(-1, 24).sum(axis=1).astype(np.float32) if n else np.zeros(0, np.float32)
+
+
+def spearman(a, b):
+    """Correlación de rangos (con empates, el rango medio). None si alguno de los dos no varía."""
+    from scipy.stats import rankdata
+    ra, rb = rankdata(a), rankdata(b)
+    if len(ra) < 3 or ra.std() == 0 or rb.std() == 0:
+        return None
+    return float(np.corrcoef(ra, rb)[0, 1])
+
+
+def fechas_ronda(n_dias, n=RONDA_FECHAS, semilla=RONDA_SEMILLA, atras=max(RONDA_DIAS), adelante=RONDA_ADELANTE):
+    """n días al azar (siempre los mismos con la misma semilla) con `atras` días antes y `adelante` días después."""
+    validas = np.arange(atras, n_dias - adelante + 1)
+    if not len(validas):
+        return []
+    return sorted(int(x) for x in np.random.default_rng(semilla).choice(validas, size=min(n, len(validas)), replace=False))
+
+
+def ronda_elige(X, fechas, dias=RONDA_DIAS, adelante=RONDA_ADELANTE):
+    """Propuesta 2 del comité (6-12-2026). X: (ideas, días), crecimiento log diario con su riesgo. En cada fecha d, la
+    correlación de rangos entre lo ganado en los k días anteriores (d−k a d−1) y en los `adelante` siguientes (d a
+    d+adelante−1). Devuelve {k: [correlaciones]} (sin las fechas en que no se puede calcular)."""
+    X = np.asarray(X, dtype=np.float64)
+    out = {k: [] for k in dias}
+    if X.ndim != 2 or X.shape[0] < 3:
+        return out
+    for d in fechas:
+        fwd = X[:, d:d + adelante].sum(axis=1)
+        for k in dias:
+            rho = spearman(X[:, d - k:d].sum(axis=1), fwd)
+            if rho is not None:
+                out[k].append(rho)
+    return out
+
+
 def objetivo_concentrado(e, Mu, i_btc, conc, nombres=None):
     """prConcentra del servidor, normalizado a riesgo 1: de las monedas en las que la idea tiene posición, las `conc`
     de señal bruta más fuerte (en «sección», respecto a la media de esas), cada una con 1/conc del dinero y el signo de
@@ -462,11 +514,14 @@ def examinar(panel, dias=730, limite=0, con_concentrados=True, propuestas=None, 
     elig = {rg: [] for rg in RIESGOS}    # si aprueba con ese riesgo (la PBO se mide entre las que se pueden elegir)
     es_cf = []                           # si es de la línea contra el funding
     series = []                          # (ident, rendimientos diarios con ×1) para las familias de serie
+    dlog = {R: {} for R in RONDA_RIESGOS}  # crecimiento diario de cada idea repartida con ×1 y ×10, para la prueba de la ronda
     for e in specs:
         k, cada = ident(e), int(e['cada'])
         r, info_h = pasar(objetivo(e, Mu, i_btc), cada, RIESGOS_EXTREMOS)
         info[k] = {'cada': cada, 'conc': False, 'h': info_h}
         series.append((k, diaria(r[ini:fin])))
+        for R in RONDA_RIESGOS:
+            dlog[R][k] = crecimiento_diario(r[ini:fin], R)
         for rg in RIESGOS:
             blq[rg].append(bloques(r[ini:fin], rg))
         es_cf.append(e['senal'] == 'funding_contra')
@@ -570,6 +625,24 @@ def examinar(panel, dias=730, limite=0, con_concentrados=True, propuestas=None, 
         if v['cada'] == 24 and v['h'][0][0]:
             hs = [min(HORAS_REAJUSTE, key=lambda x: (v['h'][x][1][i], x)) for i in range(len(RIESGOS))]
             peor[k] = hs + [v['h'][h][1][i] for i, h in enumerate(hs)]
+    # ¿elige algo la ronda? (propuesta 2 del 6-12-2026): entre las repartidas que aprueban (con las reglas de esta tabla)
+    n_dias = min((len(v) for d_ in dlog.values() for v in d_.values()), default=0)
+    fechas = fechas_ronda(n_dias)
+    med_r, todas3 = {}, []
+    for R in RONDA_RIESGOS:
+        i = RIESGOS.index(R)
+        ids = [k for k, v in info.items() if not v['conc'] and (tabla[k][0] >> i) & 1]
+        cor = ronda_elige(np.array([dlog[R][k][-n_dias:] for k in ids]) if ids else np.zeros((0, n_dias)), fechas)
+        todas3 += cor[RONDA_DIAS[0]]
+        med_r['x%d' % R] = {'ideas': len(ids), **{'dias_%d' % kd: {'media': round(float(np.mean(c)), 4) if c else None, 'desviacion': round(float(np.std(c)), 4) if c else None,
+                                                                     'positivas_pct': round(100 * float(np.mean(np.array(c) > 0)), 1) if c else None, 'fechas': len(c)}
+                                                    for kd, c in cor.items()}}
+    media3 = float(np.mean(todas3)) if todas3 else None
+    ruido, decision_r, decide_r = decidir(REGLA_RONDA, ant['ronda'], completa and media3 is not None, media3 is not None and media3 < RONDA_UMBRAL,
+                                          incompleta if not completa else 'no decide: no hay fechas o ideas con que medir')
+    if decision_r['origen'] == 'sin_decidir':
+        ruido = None   # sin decidir no es «no es ruido»: el servidor tiene que mirar decision.origen
+    del dlog
     # familia de serie de cada idea (riesgo aparte: con ×2 la serie es la de ×1 multiplicada), al final de su fila
     fams = familias_de_serie(series)
     for k in tabla:
@@ -657,6 +730,13 @@ def examinar(panel, dias=730, limite=0, con_concentrados=True, propuestas=None, 
             'medicion': med_e, 'medicion_concentradas': med_ec if con_concentrados else None,
             'pasan_a_suspender_x5_x10': caen_5_10, 'aplicada': aplicar_e, 'decision': decision_e, 'decidida': decide_e,
             'explicacion': 'Cada hora, la cartera de esa hora se valora dos veces más: con todas las monedas en su mínimo de la hora y con todas en su máximo (velas de 1 h; con el coste del reajuste y sin el funding, que se paga al final). Si en el peor de los dos casos se queda con la mitad o menos, quiebra en esa hora. medicion: de las que aprueban con el cierre de la hora, cuántas pasan a suspender (repartidas con ×5 y ×10; concentradas con todos los riesgos). Si alguna idea ×5 o ×10 (repartida o concentrada: pasan_a_suspender_x5_x10) pasa de aprobar a suspender, el examen lo aplica desde entonces a los ×5, los ×10 y los concentrados. La decisión la toma la primera tabla que lo mide con datos suficientes y las siguientes la heredan (decision.desde). cobertura: parte de las horas de la ventana con precio que tienen máximo y mínimo, en total y por moneda (donde faltan, se usa el cierre); por debajo de los mínimos, no decide.'},
+        'ronda': {
+            'registro': 'Comité de investigación, propuesta 2 del 6-12-2026, aprobada por la dirección el 28-12-2026 (un intento, sin variantes).',
+            'riesgos': list(RONDA_RIESGOS), 'dias_atras': list(RONDA_DIAS), 'dias_adelante': RONDA_ADELANTE, 'fechas': len(fechas), 'semilla': RONDA_SEMILLA,
+            'umbral': RONDA_UMBRAL, 'medicion': med_r, 'media_3_dias': round(media3, 4) if media3 is not None else None,
+            'ruido': ruido, 'decision': decision_r, 'decidida': decide_r,
+            'si_es_ruido': 'Cambio del servidor (pasa por el auditor): (a) las ideas con origen «investigación» solo salen por quiebra o por su propia regla registrada, no por la ronda; (b) para la puerta y la graduación, los intentos se cuentan por apuestas distintas que han existido (familias de serie), no por nacimientos. La ronda sigue rotando plazas para explorar, pero se presenta como rotación, no como selección. Si no es ruido, todo sigue como está.',
+            'explicacion': 'Con las series diarias de los 2 años del examen de las ideas repartidas que aprueban con ×1 y con ×10 (con las reglas de esta tabla), en fechas al azar con al menos 9 días antes y 90 después: en cada fecha, la correlación de rangos (Spearman) entre lo ganado en los 3, 6 y 9 días anteriores y lo ganado en los 90 siguientes. media_3_dias: la media de las correlaciones a 3 días de ×1 y ×10 juntas; si es menor que el umbral, la ronda (que retira a los peores tras 72 h) no elige nada: es ruido. Lo decide la primera tabla completa que lo mide; las siguientes lo heredan (decision.desde). Sin decidir, ruido es null. No cambia las máscaras de la tabla. Ojo: como «aprobar» se mira con toda la ventana, que incluye los 90 días siguientes de cada fecha, la cifra sale un poco más baja de lo que sería (en ideas sin ventaja, unos 0,015 menos; más prudente, como la PBO).'},
         'pbo_explicacion': 'Probabilidad de sobreajuste (CSCV con %d bloques), entre las ideas que aprueban con cada riesgo: de cada 100 veces que se elige la mejor mirando la mitad de la ventana, cuántas queda por debajo de la mediana de esas en la otra mitad. Con 0,5 o más, elegir «la mejor» es casi azar y no se sugiere. Ojo: como «aprobar» se mira con toda la ventana, la cifra sale algo más alta de lo que sería (más prudente). pierde_fuera: cuántas veces la elegida pierde dinero en la otra mitad.' % BLOQUES,
         'linea_contra_funding': {'toda_la_historia_desde': f(int(t[ini_todo])), 'filas': linea,
                                  'explicacion': 'Contra el funding: vende donde los compradores pagan mucho y compra donde pagan los vendedores (media de 1 día o de 1 semana). Concentrada: todo en las 1 o 3 monedas con el funding más extremo, sin ajustar por volatilidad, como los alumnos arriesgados.'},

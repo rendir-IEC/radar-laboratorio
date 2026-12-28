@@ -279,7 +279,8 @@ with tempfile.TemporaryDirectory() as d_:
     ruta_ = os.path.join(d_, 'examen.json')
     with open(ruta_, 'w') as f:
         json.dump(prev, f)
-    check(ex.leer_decisiones(ruta_) == {'hora': (True, '2026-12-28T12:00:00Z'), 'extremos': None}, 'lee la decisión de la tabla anterior (y no la que no decidió)')
+    ld_ = ex.leer_decisiones(ruta_)
+    check(ld_['hora'] == (True, '2026-12-28T12:00:00Z') and ld_['extremos'] is None, 'lee la decisión de la tabla anterior (y no la que no decidió)')
     her = ex.examinar(panel4, dias=200, limite=24, con_concentrados=False, anterior=ruta_)
     check(her['reajuste_hora']['aplicada'] is True and her['reajuste_hora']['decision'] == {'origen': 'anterior', 'desde': '2026-12-28T12:00:00Z'}
           and her['extremos_hora']['decision']['origen'] == 'medicion',
@@ -292,7 +293,8 @@ with tempfile.TemporaryDirectory() as d_:
           'y la de después sigue con la fecha de la primera decisión de cada regla')
     with open(ruta_, 'w') as f:
         f.write('{roto')
-    check(ex.leer_decisiones(ruta_) == {'hora': None, 'extremos': None} and ex.leer_decisiones(None) == {'hora': None, 'extremos': None}, 'una tabla anterior rota o que no existe no hereda nada')
+    nada_ = {'hora': None, 'extremos': None, 'ronda': None}
+    check(ex.leer_decisiones(ruta_) == nada_ and ex.leer_decisiones(None) == nada_, 'una tabla anterior rota o que no existe no hereda nada')
 bloq = dict(panel4, registro={'binance_bloqueado': 403})
 nb = ex.examinar(bloq, dias=200, limite=24, con_concentrados=False)
 corta = ex.examinar(panel4, dias=500, limite=24, con_concentrados=False)   # el panel tiene 400 días
@@ -309,6 +311,47 @@ check([x['id'] for x in ph] == ['a', 'c'] and all(set(x['resultado_pct']) == {'0
 sh = [x for x in res3['sugeridas'] if x['spec']['cada'] == 24]
 check(all(set(x.get('por_hora', {})) == {'0', '6', '12', '18'} for x in sh) and all('por_hora' not in x for x in res3['sugeridas'] if x['spec']['cada'] == 1),
       'y el de las sugeridas con reajuste diario (%d)' % len(sh))
+
+# --- ¿elige algo la ronda? (propuesta 2 del 6-12-2026, aprobada el 28-12-2026) ---
+rng = np.random.default_rng(21)
+F_ = ex.fechas_ronda(730)
+check(len(F_) == 100 and F_ == ex.fechas_ronda(730) and min(F_) >= 9 and max(F_) <= 640 and len(set(F_)) == 100,
+      'ronda: 100 fechas al azar, siempre las mismas, con 9 días antes y 90 después (de %d a %d)' % (min(F_), max(F_)))
+check(ex.fechas_ronda(98) == [] and len(ex.fechas_ronda(150)) == 52, 'sin sitio para 9 + 90 días no hay fechas; con poco sitio, las que quepan')
+ruido_ = rng.normal(0, 0.02, (400, 730))
+c0 = ex.ronda_elige(ruido_, F_)
+check(set(c0) == {3, 6, 9} and all(len(v) == 100 for v in c0.values()) and abs(np.mean(c0[3])) < 0.03, 'ideas sin ventaja: la correlación a 3 días sale cerca de 0 (%.3f)' % np.mean(c0[3]))
+deriva = rng.normal(0, 0.004, (400, 1))
+c1 = ex.ronda_elige(ruido_ + deriva, F_)
+check(np.mean(c1[9]) > np.mean(c1[3]) > 0.1, 'ideas con ventajas distintas que duran: la correlación sale positiva y crece con los días mirados (3 días %.2f, 9 días %.2f)' % (np.mean(c1[3]), np.mean(c1[9])))
+x_ = np.zeros((5, 200))
+x_[:, 100] = [1, 2, 3, 4, 5]
+d_ = ex.ronda_elige(x_, [103])
+check(d_[3] == [] and ex.ronda_elige(x_, [100])[3] == [] and ex.ronda_elige(np.zeros((2, 200)), [50]) == {3: [], 6: [], 9: []},
+      'si lo ganado no varía entre ideas (o hay menos de 3), esa fecha no cuenta')
+y_ = rng.normal(0, 0.01, (30, 200))
+y_[:, 100:103] += np.arange(30)[:, None] * 0.01
+y_[:, 103:193] += np.arange(30)[:, None] * 0.01
+check(ex.ronda_elige(y_, [103])[3][0] > 0.9 and abs(ex.ronda_elige(y_, [103])[3][0] - ex.spearman(y_[:, 100:103].sum(1), y_[:, 103:193].sum(1))) < 1e-12,
+      'la fecha d compara los días d−3 a d−1 con los días d a d+89')
+check(abs(float(ex.crecimiento_diario(np.full(48, 0.001), 10)[0]) - 24 * np.log(1.01)) < 1e-5 and len(ex.crecimiento_diario(np.ones(50) * 0.0, 1)) == 2,
+      'crecimiento diario con su riesgo: suma de 24 h de log(1 + R·r), desde el final')
+rd = on['ronda']
+check(set(rd['medicion']) == {'x1', 'x10'} and rd['fechas'] == 100 and all(set(v) == {'ideas', 'dias_3', 'dias_6', 'dias_9'} for v in rd['medicion'].values()),
+      'la tabla publica la prueba de la ronda: ×1 y ×10, a 3, 6 y 9 días, en 100 fechas')
+check(rd['medicion']['x1']['ideas'] == sum(1 for k, v in on['ideas'].items() if not re.search(r'_c[13]$', k) and v[0] & 1)
+      and rd['medicion']['x10']['ideas'] == sum(1 for k, v in on['ideas'].items() if not re.search(r'_c[13]$', k) and (v[0] >> 4) & 1),
+      'entre las repartidas que aprueban con las reglas de la tabla (×1: %d, ×10: %d)' % (rd['medicion']['x1']['ideas'], rd['medicion']['x10']['ideas']))
+check(auto['ronda']['decision']['origen'] == 'medicion' and auto['ronda']['ruido'] == (auto['ronda']['media_3_dias'] < 0.05) and 'NaN' not in json.dumps(auto['ronda']),
+      'decide esta tabla: ruido si la media a 3 días (×1 y ×10 juntas) es menor de 0,05 (media %s, ruido %s)' % (auto['ronda']['media_3_dias'], auto['ronda']['ruido']))
+with tempfile.TemporaryDirectory() as d_:
+    prev = dict(auto, ronda=dict(auto['ronda'], ruido=not auto['ronda']['ruido'], decision={'origen': 'medicion', 'desde': '2026-12-28T15:00:00Z'}))
+    with open(os.path.join(d_, 'e.json'), 'w') as f:
+        json.dump(prev, f)
+    hr = ex.examinar(panel4, dias=200, limite=24, con_concentrados=False, anterior=os.path.join(d_, 'e.json'))
+    check(hr['ronda']['ruido'] == prev['ronda']['ruido'] and hr['ronda']['decision'] == {'origen': 'anterior', 'desde': '2026-12-28T15:00:00Z'},
+          'la tabla siguiente hereda la decisión de la ronda (aunque su medición diga otra cosa)')
+check(all(x['ronda']['decision']['origen'] == 'sin_decidir' and x['ronda']['ruido'] is None for x in (nb, corta)), 'y con la tabla incompleta no la decide (ruido: null)')
 
 print(('%d FALLOS' % fallos) if fallos else 'todo OK')
 sys.exit(1 if fallos else 0)
