@@ -7,6 +7,9 @@ Cada archivo mensual se guarda en caché: en ejecuciones siguientes solo se desc
 Convención de tiempos: el índice t es el final de la hora. P[t] es el cierre de la vela que acaba en t.
 F_pago[t] es el funding que se paga en t, por la posición que se tenía en la hora que acaba en t.
 F_info[t] es la tasa horaria equivalente conocida en t (sin mirar al futuro).
+Hi[t] y Lo[t] (desde el 28-12-2026, propuesta 1 del comité de investigación del 6-12): el máximo y el mínimo de la vela
+que acaba en t. Solo se garantizan en las monedas del servidor y en la ventana del examen (EXTREMOS_DIAS); en el resto
+pueden faltar (NaN): las velas guardadas antes en caché no los tenían.
 """
 import concurrent.futures as cf
 import csv
@@ -26,6 +29,8 @@ from .comun import H, MONEDAS_SERVIDOR
 HL = 'https://api.hyperliquid.xyz/info'
 VISION = 'https://data.binance.vision/data/futures/um'
 INICIO = dt.datetime(2021, 1, 1, tzinfo=dt.timezone.utc)
+EXTREMOS_DIAS = 800   # el examen mira 730 días: en ese tramo, las velas de las monedas del servidor tienen que traer máximo y mínimo
+COLS_VELA = 6         # apertura, cierre, volumen en dólares, compras en dólares, máximo, mínimo (antes del 28-12-2026, 4)
 
 
 def carpeta_datos():
@@ -116,7 +121,25 @@ def _ms(v):
 
 def _velas(filas):
     # open_time, open, high, low, close, volume, close_time, quote_volume, count, taker_buy_volume, taker_buy_quote_volume, ignore
-    return np.array([[_ms(f[0]), float(f[4]), float(f[7]), float(f[10])] for f in filas if len(f) >= 11], dtype=np.float64)
+    # → [apertura, cierre, volumen en dólares, compras en dólares, máximo, mínimo]
+    return np.array([[_ms(f[0]), float(f[4]), float(f[7]), float(f[10]), float(f[2]), float(f[3])] for f in filas if len(f) >= 11],
+                    dtype=np.float64).reshape(-1, COLS_VELA)
+
+
+def _seis(k):
+    """Velas guardadas antes del 28-12-2026 (4 columnas, sin máximo ni mínimo): se completan con NaN."""
+    if k.ndim == 2 and k.shape[1] < COLS_VELA:
+        return np.hstack([k, np.full((k.shape[0], COLS_VELA - k.shape[1]), np.nan)])
+    return k
+
+
+def _sin_extremos(ruta):
+    """¿Un archivo de velas en caché es de antes del 28-12-2026 (sin máximo ni mínimo)?"""
+    try:
+        a = np.load(ruta, mmap_mode='r')
+        return a.ndim != 2 or a.shape[1] < COLS_VELA
+    except (OSError, ValueError):
+        return True
 
 
 def _tarea_binance(ruta, url, tipo):
@@ -135,12 +158,16 @@ def _tarea_binance(ruta, url, tipo):
     return estado
 
 
-def descargar_binance(monedas, hilos=8, registro=None):
-    """Velas de 1 h y funding de Binance USDT-M para todas las monedas, en paralelo y con caché."""
+def descargar_binance(monedas, hilos=8, registro=None, extremos=(), extremos_dias=EXTREMOS_DIAS):
+    """Velas de 1 h y funding de Binance USDT-M para todas las monedas, en paralelo y con caché.
+    extremos: monedas que necesitan el máximo y el mínimo de cada vela en los últimos extremos_dias; sus velas en caché de
+    antes del 28-12-2026 (sin esas columnas) se vuelven a descargar en ese tramo."""
     registro = registro if registro is not None else {}
     ahora = dt.datetime.now(dt.timezone.utc)
     ultimo_mes = ahora.replace(day=1) - dt.timedelta(days=1)
-    tareas = []
+    desde_ext = (ahora - dt.timedelta(days=extremos_dias)).strftime('%Y-%m')
+    extremos = set(extremos or ())
+    tareas, redescargas = [], 0
     for coin in monedas:
         sym = simbolo_binance(coin)
         carpeta = os.path.join(carpeta_datos(), 'binance', sym)
@@ -148,8 +175,12 @@ def descargar_binance(monedas, hilos=8, registro=None):
         for mes in _meses(INICIO, ultimo_mes):
             for tipo in ('klines', 'funding'):
                 ruta = os.path.join(carpeta, '%s_%s.npy' % (tipo, mes))
-                if os.path.exists(ruta) or os.path.exists(ruta + '.vacio'):
+                if os.path.exists(ruta + '.vacio'):
                     continue
+                if os.path.exists(ruta):
+                    if not (tipo == 'klines' and coin in extremos and mes >= desde_ext and _sin_extremos(ruta)):
+                        continue
+                    redescargas += 1
                 if tipo == 'klines':
                     url = '%s/monthly/klines/%s/1h/%s-1h-%s.zip' % (VISION, sym, sym, mes)
                 else:
@@ -161,9 +192,13 @@ def descargar_binance(monedas, hilos=8, registro=None):
         dia = (ultimo_mes.replace(day=1) if sin_mensual else ahora.replace(day=1)).date()
         while dia < ahora.date():
             ruta = os.path.join(carpeta, 'klinesd_%s.npy' % dia.isoformat())
-            if not os.path.exists(ruta) and not os.path.exists(ruta + '.vacio'):
+            viejo = os.path.exists(ruta) and coin in extremos and _sin_extremos(ruta)
+            if viejo or (not os.path.exists(ruta) and not os.path.exists(ruta + '.vacio')):
                 tareas.append((ruta, '%s/daily/klines/%s/1h/%s-1h-%s.zip' % (VISION, sym, sym, dia.isoformat()), 'klines'))
+                redescargas += int(viejo)
             dia += dt.timedelta(days=1)
+    if redescargas:
+        registro['binance_redescargas_extremos'] = redescargas
     # comprobación previa: si Binance bloquea desde esta máquina, no insistir
     if tareas:
         estado = _tarea_binance(*tareas[0])
@@ -195,12 +230,12 @@ def descargar_binance(monedas, hilos=8, registro=None):
 def _cargar_binance(coin):
     carpeta = os.path.join(carpeta_datos(), 'binance', simbolo_binance(coin))
     if not os.path.isdir(carpeta):
-        return np.zeros((0, 4)), np.zeros((0, 2))
+        return np.zeros((0, COLS_VELA)), np.zeros((0, 2))
     kl = [np.load(os.path.join(carpeta, f)) for f in sorted(os.listdir(carpeta)) if f.startswith('klines') and f.endswith('.npy')]
     fu = [np.load(os.path.join(carpeta, f)) for f in sorted(os.listdir(carpeta)) if f.startswith('funding') and f.endswith('.npy')]
-    kl = [k for k in kl if k.ndim == 2 and k.shape[0]]
+    kl = [_seis(k) for k in kl if k.ndim == 2 and k.shape[0]]
     fu = [x for x in fu if x.ndim == 2 and x.shape[0]]
-    return (np.concatenate(kl) if kl else np.zeros((0, 4))), (np.concatenate(fu) if fu else np.zeros((0, 2)))
+    return (np.concatenate(kl) if kl else np.zeros((0, COLS_VELA))), (np.concatenate(fu) if fu else np.zeros((0, 2)))
 
 
 def descargar_hl(coin, horas=5000, horas_funding=None):
@@ -208,8 +243,10 @@ def descargar_hl(coin, horas=5000, horas_funding=None):
     fin = int(time.time() * 1000) // H * H
     ini = fin - horas * H
     v = hl({'type': 'candleSnapshot', 'req': {'coin': coin, 'interval': '1h', 'startTime': ini - H, 'endTime': fin}}, peso=20 + horas // 60) or []
-    # t es el inicio de la vela: su cierre corresponde al final de la hora
-    velas = np.array([[int(k['t']) + H, float(k['c']), float(k['v']) * float(k['c'])] for k in v], dtype=np.float64) if v else np.zeros((0, 3))
+    # t es el inicio de la vela: su cierre corresponde al final de la hora. Columnas: final de la hora, cierre, volumen en
+    # dólares, máximo y mínimo (si la respuesta no los trae, el cierre)
+    velas = np.array([[int(k['t']) + H, float(k['c']), float(k['v']) * float(k['c']), float(k.get('h', k['c'])), float(k.get('l', k['c']))]
+                      for k in v], dtype=np.float64) if v else np.zeros((0, 5))
     velas = velas[velas[:, 0] <= fin] if velas.size else velas  # la vela en curso no está cerrada
     tasas = []
     desde = fin - (horas_funding or horas) * H
@@ -225,14 +262,17 @@ def descargar_hl(coin, horas=5000, horas_funding=None):
     return velas, (np.array(tasas, dtype=np.float64) if tasas else np.zeros((0, 2)))
 
 
-def construir_panel(monedas, con_binance=True, horas_hl=5000, registro=None):
+def construir_panel(monedas, con_binance=True, horas_hl=5000, registro=None, extremos=None):
     """Matrices hora a hora [T, N].
     Precio: Binance donde lo hay (historia larga y sin empalmes); Hyperliquid rellena lo que falta,
     reescalado para que no haya salto en el empalme. Funding: Hyperliquid donde lo hay (es donde se opera),
-    Binance antes."""
+    Binance antes. Máximo y mínimo de cada vela (Hi, Lo): de la misma fuente que el precio de esa hora.
+    extremos: monedas que necesitan máximo y mínimo en la ventana del examen (por defecto, las del servidor)."""
     registro = registro if registro is not None else {}
+    if extremos is None:
+        extremos = [m for m in monedas if m in MONEDAS_SERVIDOR]
     if con_binance:
-        descargar_binance(monedas, registro=registro)
+        descargar_binance(monedas, registro=registro, extremos=extremos)
     fin = int(time.time() * 1000) // H * H
     ini = int(INICIO.timestamp() * 1000) if con_binance and not registro.get('binance_bloqueado') else fin - horas_hl * H
     t = np.arange(ini, fin + H, H, dtype=np.int64)
@@ -240,6 +280,8 @@ def construir_panel(monedas, con_binance=True, horas_hl=5000, registro=None):
     P = np.full((T, N), np.nan)
     V = np.full((T, N), np.nan)
     TB = np.full((T, N), np.nan)
+    Hi = np.full((T, N), np.nan)
+    Lo = np.full((T, N), np.nan)
     Fpago = np.zeros((T, N))
     Finfo = np.full((T, N), np.nan)
     fuente = {}
@@ -255,6 +297,10 @@ def construir_panel(monedas, con_binance=True, horas_hl=5000, registro=None):
                 i = idx(k[:, 0] + H)
                 ok = (i >= 0) & (i < T)
                 P[i[ok], j] = k[ok, 1]; V[i[ok], j] = k[ok, 2]; TB[i[ok], j] = k[ok, 3]
+                # una vela vieja sin máximo ni mínimo (p. ej. el archivo diario de un mes que ya tiene el mensual nuevo) no
+                # borra los que ya hay de esa hora
+                okh = ok & np.isfinite(k[:, 4]) & np.isfinite(k[:, 5])
+                Hi[i[okh], j] = k[okh, 4]; Lo[i[okh], j] = k[okh, 5]
                 fuentes.append('binance')
             if fu.shape[0]:
                 tpago = (fu[:, 0] // H) * H
@@ -288,6 +334,8 @@ def construir_panel(monedas, con_binance=True, horas_hl=5000, registro=None):
                     escala = P[i[k0], j] / vv[k0, 1]
                 P[i[hueco], j] = vv[hueco, 1] * escala
                 V[i[hueco], j] = vv[hueco, 2]
+                Hi[i[hueco], j] = vv[hueco, 3] * escala
+                Lo[i[hueco], j] = vv[hueco, 4] * escala
                 fuentes.append('hyperliquid (%d h)' % int(hueco.sum()))
         if tasas.shape[0]:
             i = idx(tasas[:, 0])
@@ -307,15 +355,20 @@ def construir_panel(monedas, con_binance=True, horas_hl=5000, registro=None):
             pos = np.where(ok, np.arange(T), 0)
             np.maximum.accumulate(pos, out=pos)
             Finfo[:, j] = np.where(np.arange(T) >= np.argmax(ok), col[pos], np.nan)
-    return {'t': t, 'monedas': list(monedas), 'P': P, 'V': V, 'TB': TB, 'Fpago': Fpago, 'Finfo': Finfo, 'fuente': fuente, 'registro': registro}
+    return {'t': t, 'monedas': list(monedas), 'P': P, 'V': V, 'TB': TB, 'Hi': Hi, 'Lo': Lo, 'Fpago': Fpago, 'Finfo': Finfo,
+            'fuente': fuente, 'registro': registro}
 
 
 def guardar_panel(panel, ruta):
+    nan = np.full_like(panel['P'], np.nan)
     np.savez_compressed(ruta, t=panel['t'], monedas=np.array(panel['monedas']), P=panel['P'], V=panel['V'], TB=panel['TB'],
+                        Hi=panel.get('Hi', nan), Lo=panel.get('Lo', nan),
                         Fpago=panel['Fpago'], Finfo=panel['Finfo'], fuente=json.dumps(panel['fuente']), registro=json.dumps(panel.get('registro', {})))
 
 
 def cargar_panel(ruta):
     z = np.load(ruta, allow_pickle=False)
+    nan = lambda: np.full(z['P'].shape, np.nan)  # paneles de antes del 28-12-2026: sin máximo ni mínimo
     return {'t': z['t'], 'monedas': [str(m) for m in z['monedas']], 'P': z['P'], 'V': z['V'], 'TB': z['TB'],
+            'Hi': z['Hi'] if 'Hi' in z.files else nan(), 'Lo': z['Lo'] if 'Lo' in z.files else nan(),
             'Fpago': z['Fpago'], 'Finfo': z['Finfo'], 'fuente': json.loads(str(z['fuente'])), 'registro': json.loads(str(z['registro']))}

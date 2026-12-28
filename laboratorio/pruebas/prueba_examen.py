@@ -3,6 +3,7 @@ y todo lo que puede nacer está en la tabla), la nota (no perder y no quebrar co
 sobre un panel sintético."""
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -183,6 +184,131 @@ amb = [x for x in res3['sugeridas'] if 'ambiciosas' in x['motivo']]
 check(all(pb['x%d' % x['riesgo']]['pbo'] is None or pb['x%d' % x['riesgo']]['pbo'] < ex.PBO_MAX for x in amb), 'no se sugiere ninguna ambiciosa de un riesgo sobreajustado (%d sugeridas)' % len(amb))
 cfs = [x for x in res3['sugeridas'] if x.get('origen') != 'investigacion' and 'ambiciosas' not in x['motivo']]
 check(not cfs or pb['contra_funding_x5']['pbo'] < ex.PBO_MAX, 'ni de la línea contra el funding si está sobreajustada')
+
+# --- hora del reajuste (13-12-2026) y mínimo y máximo de cada hora (6-12-2026), aprobadas el 28-12-2026 ---
+from lab.simular import extremos, preparar, simular, simular_extremos  # noqa: E402
+rng = np.random.default_rng(11)
+T2, N2 = 3000, 5
+R2 = rng.normal(0, 0.01, (T2, N2))
+Rlo2, Rhi2 = R2 - np.abs(rng.normal(0, 0.01, (T2, N2))), R2 + np.abs(rng.normal(0, 0.01, (T2, N2)))
+F2 = rng.normal(1e-5, 1e-5, (T2, N2))
+obj2 = np.clip(rng.normal(0, 0.15, (T2, N2)), -0.2, 0.2)
+hora2 = (np.arange(T2) % 24).astype(np.int64)
+for cada in (1, 24):
+    a_, ga = simular(obj2, R2, F2, hora2, cada, 0.0007, 0.25)
+    b_, blo, bhi, gb = simular_extremos(obj2, R2, Rlo2, Rhi2, F2, hora2, cada, 0.0007, 0.25)
+    check(np.array_equal(a_, b_) and np.array_equal(ga, gb), 'simular_extremos da el mismo rendimiento que simular, bit a bit (reajuste cada %d h)' % cada)
+_, _, _, g6 = simular_extremos(obj2, R2, Rlo2, Rhi2, F2, ((hora2 - 6) % 24).astype(np.int64), 24, 0.0007, 0.25)
+check(set(np.unique(hora2[g6 > 0])) == {6}, 'con la hora desplazada, el reajuste diario cae a las 06:00 UTC (horas con giro: %s)' % sorted(set(np.unique(hora2[g6 > 0]).tolist())))
+r_ = np.full(100, 0.0002)
+lo_ = r_.copy()
+lo_[50] = -0.08    # dentro de la hora 50, un 8 % en contra; al cierre, nada
+q = ex.quiebra_dentro(r_, lo_, r_)
+check(q == 1 << ex.RIESGOS.index(10), 'un 8 %% en contra dentro de una hora: quiebra con ×10 y no con ×5 ni menos (máscara %s)' % bin(q))
+check(ex.quiebra_dentro(r_, r_, lo_) == q, 'da igual que el peor caso sea el mínimo o el máximo')
+check(ex.quiebra_dentro(r_, lo_, r_, riesgos=(5,)) == 0 and ex.quiebra_dentro([], [], []) == 0, 'solo mira los riesgos que se le piden; sin horas, nada')
+r2_ = np.concatenate([np.full(10, -0.012), np.zeros(5)])   # con ×5 ya ha perdido casi la mitad al cierre (−46 %)
+lo2_ = r2_.copy()
+lo2_[12] = -0.03
+check((ex.quiebra_dentro(r2_, lo2_, r2_) >> ex.RIESGOS.index(5)) & 1 and float(np.cumsum(np.log(1 + 5 * r2_)).min()) > ex.QUIEBRA and not (ex.quiebra_dentro(r2_[10:], lo2_[10:], r2_[10:]) >> ex.RIESGOS.index(5)) & 1,
+      'cuenta lo que ya se había perdido antes de la hora: al cierre nunca baja de la mitad, dentro de la hora sí (sin las pérdidas de antes, no)')
+pp = {'P': np.array([[100.0], [101.0], [99.0], [np.nan], [100.0]]), 'Hi': np.array([[100.5], [103.0], [101.0], [np.nan], [100.0]]),
+      'Lo': np.array([[99.5], [97.0], [98.0], [np.nan], [99.0]])}
+Rp = np.zeros((5, 1))
+Rp[:2, 0] = [0.01, 99 / 101 - 1]
+lo_p, hi_p, hay_p = extremos(pp, Rp)
+check(abs(lo_p[0, 0] - (97 / 100 - 1)) < 1e-12 and abs(hi_p[0, 0] - 0.03) < 1e-12 and hay_p[0, 0] and hay_p[1, 0] and not hay_p[2, 0] and not hay_p[3, 0] and not hay_p[4, 0],
+      'extremos: de un cierre al mínimo y al máximo de la vela siguiente; sin precio o sin vela, el cierre')
+check(bool((lo_p <= Rp + 1e-15).all() and (hi_p >= Rp - 1e-15).all()), 'el mínimo nunca rinde más que el cierre, ni el máximo menos')
+lo_n, hi_n, hay_n = extremos({'P': pp['P']}, Rp)
+check(np.array_equal(lo_n, Rp) and np.array_equal(hi_n, Rp) and not hay_n.any(), 'un panel sin máximo ni mínimo: como hasta ahora (el cierre)')
+
+panel4 = panel_sintetico(MONEDAS_SERVIDOR[:8], horas=24 * 400, mundo='ruido', semilla=3)
+RH0, RE0 = ex.REGLA_HORAS, ex.REGLA_EXTREMOS
+try:
+    ex.REGLA_HORAS, ex.REGLA_EXTREMOS = False, False
+    off = ex.examinar(panel4, dias=200, limite=60)
+    ex.REGLA_HORAS, ex.REGLA_EXTREMOS = True, True
+    on = ex.examinar(panel4, dias=200, limite=60)
+finally:
+    ex.REGLA_HORAS, ex.REGLA_EXTREMOS = RH0, RE0
+auto = ex.examinar(panel4, dias=200, limite=60)
+from lab.senales import memoria as _mem  # noqa: E402
+cols4 = [panel4['monedas'].index(m) for m in MONEDAS_SERVIDOR if m in panel4['monedas']]
+R4, F4, h4 = preparar(panel4)
+M4 = _mem(panel4)
+Mu4 = {'lp': M4['lp'][:, cols4], 'ema': {s: v[:, cols4] for s, v in M4['ema'].items()}, 'sig': M4['sig'][:, cols4], 'fe24': M4['fe24'][:, cols4],
+       'fe168': M4['fe168'][:, cols4], 'lista': M4['lista'][:, cols4]}
+t4 = panel4['t']
+fin4 = len(t4) - 1
+ini4 = int(np.searchsorted(t4, t4[fin4] - 200 * 24 * ex.H))
+iguales = True
+for e in G[:60:7]:
+    r, _, _ = ex.correr(e, Mu4, R4[:, cols4], F4[:, cols4], h4, 0, ex.COMISION + ex.DESLIZAMIENTO)
+    iguales &= off['ideas'][ex.ident(e)][0] == ex.nota(r[ini4:fin4])[0]
+check(iguales, 'sin las dos reglas, la nota es la de siempre (cierre de la hora y reajuste a las 00:00)')
+check(all(len(v) == 7 for v in on['ideas'].values()) and all(on['ideas'][k][1:] == off['ideas'][k][1:] for k in off['ideas']),
+      'con las reglas, las filas tienen el mismo formato y los mismos resultados (cambia solo la máscara)')
+check(all((on['ideas'][k][0] & ~off['ideas'][k][0]) == 0 for k in off['ideas']), 'las reglas solo quitan aprobados, nunca los ponen')
+quita = sum(1 for k in off['ideas'] if on['ideas'][k][0] != off['ideas'][k][0])
+mh = on['reajuste_hora']['medicion']
+check(mh['aprobadas'] == sum(bin(off['ideas'][k][0]).count('1') for k in off['ideas'] if k.endswith('_h24')) and 0 <= mh['aprueban_las_4'] <= mh['aprobadas'],
+      'la medición de la hora cuenta las repartidas con reajuste diario que aprueban, con cada riesgo (%d; a las 4 horas, %d)' % (mh['aprobadas'], mh['aprueban_las_4']))
+ok_h = True
+for k, v in on['reajuste_hora']['peor_hora'].items():
+    ok_h &= re.sub(r'_c[13]$', '', k).endswith('_h24') and len(v) == 10 and all(h in ex.HORAS_REAJUSTE for h in v[:5])
+check(ok_h and len(on['reajuste_hora']['peor_hora']) > 0, 'la tabla enseña la peor hora de las de reajuste diario (%d ideas) y de ninguna otra' % len(on['reajuste_hora']['peor_hora']))
+check(on['resumen']['reglas'] == {'hora_reajuste': True, 'extremos_hora': True} and 'fija' in on['reajuste_hora']['decidida'] and on['extremos_hora']['cobertura'] == 1.0,
+      'con las reglas fijadas, la tabla lo dice; cobertura del máximo y el mínimo: %s' % on['extremos_hora']['cobertura'])
+mt = auto['reajuste_hora']['medicion_total']
+check(mt['aprobadas'] == auto['reajuste_hora']['medicion']['aprobadas'] + auto['reajuste_hora']['medicion_concentradas']['aprobadas'] and auto['reajuste_hora']['decision']['origen'] == 'medicion'
+      and auto['reajuste_hora']['aplicada'] == ex.bajo_umbral(mt['aprueban_las_4'], mt['aprobadas'])
+      and auto['extremos_hora']['aplicada'] == (auto['extremos_hora']['pasan_a_suspender_x5_x10'] >= 1),
+      'sin fijar, las decide esta tabla con su umbral, la hora con repartidas y concentradas juntas (hora: %s con %s; extremos: %s con %d que pasan a suspender)' % (
+          auto['reajuste_hora']['aplicada'], mt['parte'], auto['extremos_hora']['aplicada'], auto['extremos_hora']['pasan_a_suspender_x5_x10']))
+check(quita > 0 and 'NaN' not in json.dumps(on) and 'NaN' not in json.dumps(auto), 'con las reglas, %d de %d filas pierden algún aprobado; sin NaN' % (quita, len(off['ideas'])))
+check(ex.bajo_umbral(4749, 4999) and not ex.bajo_umbral(95, 100) and not ex.bajo_umbral(0, 0), 'el umbral del 95 % se compara con enteros, sin redondear (4.749 de 4.999 queda por debajo)')
+check(off['reajuste_hora']['sugeridas_sin_reglas'] is None and isinstance(on['reajuste_hora']['sugeridas_sin_reglas'], list)
+      and all({'ident', 'riesgo', 'por_hora', 'sigue_sugerida'} <= set(x) for x in on['reajuste_hora']['sugeridas_sin_reglas']),
+      'con reglas, también el resultado a cada hora de las que habría sugerido la tabla sin ellas (%d)' % len(on['reajuste_hora']['sugeridas_sin_reglas']))
+# «desde entonces»: una tabla hereda las reglas que decidió la anterior publicada; si la anterior no decidió, mide
+with tempfile.TemporaryDirectory() as d_:
+    prev = dict(on)
+    prev['reajuste_hora'] = dict(on['reajuste_hora'], aplicada=True, decision={'origen': 'medicion', 'desde': '2026-12-28T12:00:00Z'})
+    prev['extremos_hora'] = dict(on['extremos_hora'], aplicada=False, decision={'origen': 'sin_decidir', 'desde': None})
+    ruta_ = os.path.join(d_, 'examen.json')
+    with open(ruta_, 'w') as f:
+        json.dump(prev, f)
+    check(ex.leer_decisiones(ruta_) == {'hora': (True, '2026-12-28T12:00:00Z'), 'extremos': None}, 'lee la decisión de la tabla anterior (y no la que no decidió)')
+    her = ex.examinar(panel4, dias=200, limite=24, con_concentrados=False, anterior=ruta_)
+    check(her['reajuste_hora']['aplicada'] is True and her['reajuste_hora']['decision'] == {'origen': 'anterior', 'desde': '2026-12-28T12:00:00Z'}
+          and her['extremos_hora']['decision']['origen'] == 'medicion',
+          'la tabla siguiente hereda la regla de la hora tal cual (aunque su medición diga otra cosa) y mide la que no estaba decidida')
+    ruta2_ = os.path.join(d_, 'examen2.json')
+    with open(ruta2_, 'w') as f:
+        json.dump(her, f)
+    her2 = ex.examinar(panel4, dias=200, limite=24, con_concentrados=False, anterior=ruta2_)
+    check(her2['reajuste_hora']['decision'] == {'origen': 'anterior', 'desde': '2026-12-28T12:00:00Z'} and her2['extremos_hora']['decision'] == {'origen': 'anterior', 'desde': her['generado']},
+          'y la de después sigue con la fecha de la primera decisión de cada regla')
+    with open(ruta_, 'w') as f:
+        f.write('{roto')
+    check(ex.leer_decisiones(ruta_) == {'hora': None, 'extremos': None} and ex.leer_decisiones(None) == {'hora': None, 'extremos': None}, 'una tabla anterior rota o que no existe no hereda nada')
+bloq = dict(panel4, registro={'binance_bloqueado': 403})
+nb = ex.examinar(bloq, dias=200, limite=24, con_concentrados=False)
+corta = ex.examinar(panel4, dias=500, limite=24, con_concentrados=False)   # el panel tiene 400 días
+check(all(x[b]['decision']['origen'] == 'sin_decidir' and not x[b]['aplicada'] and 'incompleta' in x[b]['decidida'] for x in (nb, corta) for b in ('reajuste_hora', 'extremos_hora')),
+      'con Binance bloqueado o la ventana sin completar, la tabla no decide ninguna de las dos reglas (no se heredaría una decisión con datos incompletos)')
+sin_hl = dict(panel4)
+sin_hl.pop('Hi')
+sin_hl.pop('Lo')
+nohl = ex.examinar(sin_hl, dias=200, limite=24, con_concentrados=False)
+check(nohl['extremos_hora']['cobertura'] == 0.0 and not nohl['extremos_hora']['aplicada'] and 'no decide' in nohl['extremos_hora']['decidida'] and nohl['extremos_hora']['pasan_a_suspender_x5_x10'] == 0,
+      'sin máximo ni mínimo en el panel, la prueba de los extremos no decide nada (no se abandona por falta de datos)')
+ph = res3['reajuste_hora']['propuestas']
+check([x['id'] for x in ph] == ['a', 'c'] and all(set(x['resultado_pct']) == {'0', '6', '12', '18'} for x in ph), 'el resultado de las propuestas del comité a cada hora de reajuste')
+sh = [x for x in res3['sugeridas'] if x['spec']['cada'] == 24]
+check(all(set(x.get('por_hora', {})) == {'0', '6', '12', '18'} for x in sh) and all('por_hora' not in x for x in res3['sugeridas'] if x['spec']['cada'] == 1),
+      'y el de las sugeridas con reajuste diario (%d)' % len(sh))
 
 print(('%d FALLOS' % fallos) if fallos else 'todo OK')
 sys.exit(1 if fallos else 0)

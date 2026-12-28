@@ -66,6 +66,62 @@ def simular(objetivo, R, Fsig, hora_utc, cada, coste, banda):
     return r, giro
 
 
+@njit(cache=True)
+def simular_extremos(objetivo, R, Rlo, Rhi, Fsig, hora_utc, cada, coste, banda):
+    """Como simular (r sale idéntico), y además, para cada hora, lo que habría rendido la cartera de esa hora con todas
+    las monedas en su mínimo de la hora (rlo) y con todas en su máximo (rhi), contando el coste del reajuste de esa hora
+    y sin el funding, que se paga al final (propuesta 1 del comité de investigación del 6-12-2026).
+    Rlo[t, j], Rhi[t, j]: de t al mínimo y al máximo de la vela que acaba en t+1 (ver extremos)."""
+    T, N = objetivo.shape
+    pos = np.zeros(N)
+    nueva = np.zeros(N)
+    r = np.zeros(T)
+    rlo = np.zeros(T)
+    rhi = np.zeros(T)
+    giro = np.zeros(T)
+    for t in range(T):
+        c = 0.0
+        if cada == 1 or hora_utc[t] % cada == 0:
+            g = _reajustar(pos, objetivo[t], banda, nueva)
+            giro[t] = g
+            c = g * coste
+            r[t] -= c
+        acc = 0.0
+        alo = 0.0
+        ahi = 0.0
+        for j in range(N):
+            if pos[j] != 0.0:
+                acc += pos[j] * (R[t, j] - Fsig[t, j])
+                alo += pos[j] * Rlo[t, j]
+                ahi += pos[j] * Rhi[t, j]
+        r[t] += acc
+        rlo[t] = alo - c
+        rhi[t] = ahi - c
+    return r, rlo, rhi, giro
+
+
+def extremos(panel, R):
+    """Rlo[t, j] y Rhi[t, j]: de P[t] al mínimo y al máximo de la vela que acaba en t+1 (los de la misma convención que R).
+    Donde falta el máximo o el mínimo, el rendimiento al cierre (como hasta ahora). Nunca por encima (Rlo) ni por debajo
+    (Rhi) del rendimiento al cierre. Devuelve (Rlo, Rhi, hay): hay[t, j] dice si había máximo y mínimo de verdad."""
+    P = panel['P']
+    Hi, Lo = panel.get('Hi'), panel.get('Lo')
+    if Hi is None or Lo is None:
+        return R.copy(), R.copy(), np.zeros(R.shape, dtype=bool)
+    T, N = P.shape
+    Rlo = np.full((T, N), np.nan)
+    Rhi = np.full((T, N), np.nan)
+    with np.errstate(invalid='ignore', divide='ignore'):
+        Rlo[:-1] = Lo[1:] / P[:-1] - 1.0
+        Rhi[:-1] = Hi[1:] / P[:-1] - 1.0
+    hay = np.isfinite(Rlo) & np.isfinite(Rhi) & np.isfinite(P) & (P > 0)
+    hay[:-1] &= np.isfinite(P[1:])
+    hay[-1] = False
+    Rlo = np.where(hay, np.minimum(Rlo, R), R)
+    Rhi = np.where(hay, np.maximum(Rhi, R), R)
+    return Rlo, Rhi, hay
+
+
 def preparar(panel):
     """Rendimientos y funding alineados con la convención de simular()."""
     P = panel['P']

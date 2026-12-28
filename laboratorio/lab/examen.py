@@ -23,7 +23,21 @@ Desde el 29-11-2026 (comité de investigación):
   fuente. Se examinan igual y, si aprueban con su riesgo, van las primeras en «sugeridas» (origen «investigacion»; con
   ×1–×3, al grupo normal).
 
+Desde el 28-12-2026 (propuestas del comité de investigación del 13-12 y del 6-12, aprobadas por la dirección el 28-12;
+registro en el documento claude/comite-investigacion.md del proyecto Finanzas):
+- Hora del reajuste: las ideas con reajuste diario (siempre a las 00:00 UTC) se examinan también reajustando a las 06:00,
+  a las 12:00 y a las 18:00 UTC. Si menos del 95 % de las que aprueban a las 00:00 (repartidas y concentradas, contando
+  cada riesgo) aprueba a las 4 horas, una idea con reajuste diario solo aprueba si aprueba a las 4 (bloque «reajuste_hora», con la
+  peor hora de cada una).
+- Mínimo y máximo de cada hora: cada hora se valora la cartera dos veces más, con todas las monedas en su mínimo de la
+  hora y con todas en su máximo; si en el peor de los dos casos se queda con la mitad o menos, quiebra en esa hora. Se
+  mide en los ×5 y los ×10 repartidos y en los concentrados. Si alguna idea ×5 o ×10 (repartida o concentrada) pasa de
+  aprobar a suspender, el examen lo aplica a esos (bloque «extremos_hora»).
+Las dos reglas las decide la primera tabla que las mide; las siguientes heredan la decisión de la tabla anterior publicada
+(«desde entonces»), salvo que se fijen a mano en REGLA_HORAS y REGLA_EXTREMOS.
+
 Uso: python -m lab.examen --panel datos/panel.npz --salida /tmp/res/examen.json [--dias 730] [--propuestas ../investigacion/propuestas.json]
+     [--anterior ../resultados/examen.json]
 """
 import argparse
 import datetime as dt
@@ -38,7 +52,7 @@ import numpy as np
 from .comun import BANDA, COMISION, DESLIZAMIENTO, H, MONEDAS_SERVIDOR, SPANS
 from .datos import cargar_panel
 from .senales import bruto, memoria, objetivo
-from .simular import correr, preparar, simular
+from .simular import correr, extremos, preparar, simular, simular_extremos
 
 RIESGOS = [1, 2, 3, 5, 10]
 QUIEBRA = math.log(0.5)
@@ -46,6 +60,41 @@ BLOQUES = 16          # CSCV: la ventana en 16 bloques; se miran 8 y se comprueb
 PBO_MAX = 0.5         # una selección con PBO de 0,5 o más se considera sobreajustada
 CLON_CORR = 0.95      # comité de investigación (propuesta 2 del 29-11-2026): dos ideas cuya serie de la ventana tiene una
                       # correlación de más de 0,95 son la misma apuesta («familia de serie»)
+HORAS_REAJUSTE = (0, 6, 12, 18)  # propuesta 1 del 13-12-2026: horas UTC a las que se prueba el reajuste diario
+UMBRAL_HORAS = 0.95              # con menos de un 95 % de aprobadas a las 4 horas, solo aprueba la que aprueba a las 4
+RIESGOS_EXTREMOS = (5, 10)       # propuesta 1 del 6-12-2026: mínimo y máximo de la hora en los ×5 y ×10 (y los concentrados)
+COBERTURA_MIN = 0.95             # sin máximo y mínimo en el 95 % de las horas con precio, la prueba de los extremos no decide
+COBERTURA_MONEDA_MIN = 0.90      # ni si a alguna moneda del examen (con al menos 30 días con precio) le faltan en más del 10 %
+# «desde entonces» (registro del comité): la primera tabla que mide cada regla la decide; las siguientes heredan esa decisión
+# de la tabla anterior publicada (--anterior). Aquí se puede fijar a mano: None = como se acaba de decir; True o False = fija.
+REGLA_HORAS = None
+REGLA_EXTREMOS = None
+
+
+def bajo_umbral(ok, total, umbral=UMBRAL_HORAS):
+    """¿Aprueba a las 4 horas menos del umbral de las que aprueban a las 00:00? Con enteros, sin redondear."""
+    return total > 0 and ok < umbral * total
+
+
+def leer_decisiones(ruta):
+    """Las reglas que ya decidió una tabla anterior publicada: {'hora': (aplicada, desde) o None, 'extremos': ...}. Una tabla
+    que no se puede leer o que no las decidió no cuenta (entonces decide esta)."""
+    out = {'hora': None, 'extremos': None}
+    if not ruta or not os.path.exists(ruta):
+        return out
+    try:
+        with open(ruta) as f:
+            j = json.load(f)
+    except (OSError, ValueError):
+        return out
+    if not isinstance(j, dict):
+        return out
+    for clave, bloque in (('hora', 'reajuste_hora'), ('extremos', 'extremos_hora')):
+        b = j.get(bloque)
+        d = b.get('decision') if isinstance(b, dict) else None
+        if isinstance(d, dict) and d.get('origen') in ('medicion', 'anterior', 'fija') and isinstance(b.get('aplicada'), bool):
+            out[clave] = (b['aplicada'], str(d.get('desde') or '')[:40])
+    return out
 
 
 def diaria(r):
@@ -220,6 +269,25 @@ def nota(r):
     return mascara, rents
 
 
+def quiebra_dentro(r, rlo, rhi, riesgos=RIESGOS):
+    """Máscara de los riesgos con los que la idea quiebra dentro de alguna hora (propuesta 1 del comité, 6-12-2026): con lo
+    que tenía al empezar la hora, la cartera valorada con todas las monedas en su mínimo de la hora (rlo) y con todas en
+    su máximo (rhi); si en el peor de los dos casos se queda con la mitad o menos, quiebra. r, rlo, rhi: horarios con ×1."""
+    r, rlo, rhi = (np.asarray(x, dtype=np.float64) for x in (r, rlo, rhi))
+    mascara = 0
+    if not len(r):
+        return mascara
+    for i, R in enumerate(RIESGOS):
+        if R not in riesgos:
+            continue
+        lg = np.cumsum(np.log(np.maximum(1 + R * r, 1e-12)))
+        antes = np.concatenate([[0.0], lg[:-1]])
+        peor = np.minimum(np.log(np.maximum(1 + R * rlo, 1e-12)), np.log(np.maximum(1 + R * rhi, 1e-12)))
+        if float((antes + peor).min()) <= QUIEBRA:
+            mascara |= 1 << i
+    return mascara
+
+
 def objetivo_concentrado(e, Mu, i_btc, conc, nombres=None):
     """prConcentra del servidor, normalizado a riesgo 1: de las monedas en las que la idea tiene posición, las `conc`
     de señal bruta más fuerte (en «sección», respecto a la media de esas), cada una con 1/conc del dinero y el signo de
@@ -348,9 +416,11 @@ def ambiciosas(specs, tabla, Mu, Ru, Fu, hora, i_btc, coste, t, ini, ini_todo, f
     return out
 
 
-def examinar(panel, dias=730, limite=0, con_concentrados=True, propuestas=None):
+def examinar(panel, dias=730, limite=0, con_concentrados=True, propuestas=None, anterior=None):
+    generado = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     M = memoria(panel)
     R, Fsig, hora = preparar(panel)
+    Rlo_t, Rhi_t, hay_t = extremos(panel, R)
     monedas = panel['monedas']
     cols = [monedas.index(m) for m in MONEDAS_SERVIDOR if m in monedas]
     if 'BTC' not in [monedas[c] for c in cols]:
@@ -358,40 +428,148 @@ def examinar(panel, dias=730, limite=0, con_concentrados=True, propuestas=None):
     Mu = {'lp': M['lp'][:, cols], 'ema': {s: v[:, cols] for s, v in M['ema'].items()}, 'sig': M['sig'][:, cols],
           'fe24': M['fe24'][:, cols], 'fe168': M['fe168'][:, cols], 'lista': M['lista'][:, cols]}
     Ru, Fu = R[:, cols], Fsig[:, cols]
+    Rlo, Rhi = Rlo_t[:, cols], Rhi_t[:, cols]
     nombres = [monedas[c] for c in cols]
     i_btc = nombres.index('BTC')
     t = panel['t']
     fin = len(t) - 1  # la última hora no tiene la siguiente
     ini = int(np.searchsorted(t, t[fin] - dias * 24 * H))
     coste = COMISION + DESLIZAMIENTO
+    # cobertura del máximo y el mínimo: parte de las horas de la ventana con precio (al empezar y al acabar) que los tienen
+    Pw = np.asarray(panel['P'], dtype=np.float64)[:, cols]
+    con_precio = np.isfinite(Pw[ini:fin]) & np.isfinite(Pw[ini + 1:fin + 1])
+    hay_w = hay_t[ini:fin][:, cols]
+    cobertura = float(hay_w[con_precio].mean()) if con_precio.any() else 0.0
+    cobertura_moneda = {nm: round(float(hay_w[con_precio[:, jj], jj].mean()), 4) for jj, nm in enumerate(nombres) if con_precio[:, jj].sum() >= 24 * 30}
+    horas_h = {h: ((hora - h) % 24).astype(np.int64) for h in HORAS_REAJUSTE}  # con la hora desplazada, «cada 24» cae a las h UTC
     specs = gramatica()
     if limite:
         specs = specs[:limite]
-    tabla, aprueban, aprueban_c = {}, [0] * len(RIESGOS), [0] * len(RIESGOS)
+
+    def pasar(obj, cada, riesgos_ext):
+        """Nota a cada hora de reajuste (solo las 00:00 si reajusta cada hora): {h: (máscara, resultados, quiebra dentro)}."""
+        out, r0 = {}, None
+        for h in (HORAS_REAJUSTE if cada == 24 else (0,)):
+            r, rlo, rhi, _ = simular_extremos(obj, Ru, Rlo, Rhi, Fu, horas_h[h], cada, coste, BANDA)
+            m, rents = nota(r[ini:fin])
+            out[h] = (m, rents, quiebra_dentro(r[ini:fin], rlo[ini:fin], rhi[ini:fin], riesgos_ext))
+            if h == 0:
+                r0 = r
+        return r0, out
+
+    info = {}                            # ident: {'cada', 'conc', 'h': {hora: (máscara, resultados %, quiebra dentro)}}
     blq = {rg: [] for rg in RIESGOS}     # crecimiento por bloques de cada idea repartida, para la PBO
     elig = {rg: [] for rg in RIESGOS}    # si aprueba con ese riesgo (la PBO se mide entre las que se pueden elegir)
     es_cf = []                           # si es de la línea contra el funding
     series = []                          # (ident, rendimientos diarios con ×1) para las familias de serie
     for e in specs:
-        r, _, _ = correr(e, Mu, Ru, Fu, hora, i_btc, coste)
-        series.append((ident(e), diaria(r[ini:fin])))
+        k, cada = ident(e), int(e['cada'])
+        r, info_h = pasar(objetivo(e, Mu, i_btc), cada, RIESGOS_EXTREMOS)
+        info[k] = {'cada': cada, 'conc': False, 'h': info_h}
+        series.append((k, diaria(r[ini:fin])))
         for rg in RIESGOS:
             blq[rg].append(bloques(r[ini:fin], rg))
         es_cf.append(e['senal'] == 'funding_contra')
-        mask, rents = nota(r[ini:fin])
-        for i, rg in enumerate(RIESGOS):
-            elig[rg].append(bool((mask >> i) & 1))
-        tabla[ident(e)] = [mask] + rents
-        for i in range(len(RIESGOS)):
-            aprueban[i] += (mask >> i) & 1
         if con_concentrados:
             for conc in (1, 3):
-                rc, _ = simular(objetivo_concentrado(e, Mu, i_btc, conc, nombres), Ru, Fu, hora, int(e["cada"]), coste, BANDA)
-                mc, rentc = nota(rc[ini:fin])
-                tabla[ident(e) + '_c%d' % conc] = [mc] + rentc
-                series.append((ident(e) + '_c%d' % conc, diaria(rc[ini:fin])))
-                for i in range(len(RIESGOS)):
-                    aprueban_c[i] += (mc >> i) & 1
+                rc, info_c = pasar(objetivo_concentrado(e, Mu, i_btc, conc, nombres), cada, RIESGOS)
+                info[k + '_c%d' % conc] = {'cada': cada, 'conc': True, 'h': info_c}
+                series.append((k + '_c%d' % conc, diaria(rc[ini:fin])))
+
+    # hora del reajuste (propuesta 1 del 13-12-2026): de las que aprueban a las 00:00, cuántas aprueban a las 4 horas
+    def medir_horas(conc):
+        tot, ok = [0] * len(RIESGOS), [0] * len(RIESGOS)
+        for v in info.values():
+            if v['conc'] != conc or v['cada'] != 24:
+                continue
+            for i in range(len(RIESGOS)):
+                if (v['h'][0][0] >> i) & 1:
+                    tot[i] += 1
+                    ok[i] += int(all((v['h'][h][0] >> i) & 1 for h in HORAS_REAJUSTE))
+        parte = lambda a, b: round(a / b, 4) if b else None
+        return {'aprobadas': sum(tot), 'aprueban_las_4': sum(ok), 'parte': parte(sum(ok), sum(tot)),
+                'por_riesgo': {'x%d' % R: {'aprobadas': tot[i], 'aprueban_las_4': ok[i], 'parte': parte(ok[i], tot[i])} for i, R in enumerate(RIESGOS)}}
+    ant = leer_decisiones(anterior)
+    # solo decide una tabla con la ventana entera y con la historia de Binance (sin ella, el panel es de ~208 días de
+    # Hyperliquid y su decisión se heredaría para siempre)
+    reg = panel.get('registro') or {}
+    completa = (fin - ini) >= dias * 24 * 0.99 and not reg.get('binance_bloqueado')
+    incompleta = 'no decide: tabla incompleta (%d horas de %d en la ventana%s)' % (fin - ini, dias * 24, '; Binance bloqueado' if reg.get('binance_bloqueado') else '')
+
+    def decidir(fija, previa, medible, valor, por_que_no):
+        """«Desde entonces»: fija a mano > la decisión de una tabla anterior > la medición de esta tabla > sin decidir."""
+        if fija is not None:
+            return bool(fija), {'origen': 'fija', 'desde': previa[1] if previa else None}, 'fija a mano en lab/examen.py'
+        if previa is not None:
+            return previa[0], {'origen': 'anterior', 'desde': previa[1]}, 'decidida en la tabla del %s (primera medición); esta la hereda' % previa[1]
+        if medible:
+            return bool(valor), {'origen': 'medicion', 'desde': generado}, 'esta tabla (primera medición)'
+        return False, {'origen': 'sin_decidir', 'desde': None}, por_que_no
+
+    # decide la suma de repartidas y concentradas («todas las ideas con reajuste diario que hoy aprueban, con cada riesgo»)
+    med_h, med_hc = medir_horas(False), medir_horas(True)
+    tot_h, ok_h = med_h['aprobadas'] + med_hc['aprobadas'], med_h['aprueban_las_4'] + med_hc['aprueban_las_4']
+    med_ht = {'aprobadas': tot_h, 'aprueban_las_4': ok_h, 'parte': round(ok_h / tot_h, 4) if tot_h else None}
+    aplicar_h, decision_h, decide_h = decidir(REGLA_HORAS, ant['hora'], completa and tot_h > 0, bajo_umbral(ok_h, tot_h),
+                                              incompleta if not completa else 'no decide: no hay ideas con reajuste diario que aprueben')
+
+    # mínimo y máximo de cada hora (propuesta 1 del 6-12-2026): de las que aprueban, cuántas quiebran dentro de alguna hora
+    def medir_extremos(conc, riesgos):
+        out = {}
+        for i, R in enumerate(RIESGOS):
+            if R not in riesgos:
+                continue
+            apr = caen = 0
+            for v in info.values():
+                if v['conc'] == conc and (v['h'][0][0] >> i) & 1:
+                    apr += 1
+                    caen += (v['h'][0][2] >> i) & 1
+            out['x%d' % R] = {'aprobadas': apr, 'pasan_a_suspender': caen}
+        return out
+    med_e, med_ec = medir_extremos(False, RIESGOS_EXTREMOS), medir_extremos(True, RIESGOS)
+    # «ninguna idea ×5 o ×10»: repartidas y concentradas con ×5 y ×10
+    caen_5_10 = sum(v['pasan_a_suspender'] for v in med_e.values()) + sum(med_ec['x%d' % R]['pasan_a_suspender'] for R in RIESGOS_EXTREMOS)
+    cob_min = min(cobertura_moneda.values()) if cobertura_moneda else 0.0
+    datos_ok = cobertura >= COBERTURA_MIN and cob_min >= COBERTURA_MONEDA_MIN
+    aplicar_e, decision_e, decide_e = decidir(REGLA_EXTREMOS, ant['extremos'], completa and datos_ok, caen_5_10 >= 1,
+                                              incompleta if not completa else 'no decide: hay máximo y mínimo en el %.1f %% de las horas (hace falta el %d %%) y en el %.1f %% de la moneda que menos (hace falta el %d %%)' % (
+                                                  cobertura * 100, COBERTURA_MIN * 100, cob_min * 100, COBERTURA_MONEDA_MIN * 100))
+
+    def final(v):
+        """Máscara con las reglas que se aplican: con la de la hora, tiene que aprobar a las 4; con la de los extremos (×5,
+        ×10 y concentrados), además sin quebrar dentro de ninguna hora, a ninguna de esas horas."""
+        horas = list(v['h']) if aplicar_h else [0]
+        m = 0
+        for i, R in enumerate(RIESGOS):
+            ok = all((v['h'][h][0] >> i) & 1 for h in horas)
+            if ok and aplicar_e and (v['conc'] or R in RIESGOS_EXTREMOS):
+                ok = not any((v['h'][h][2] >> i) & 1 for h in horas)
+            if ok:
+                m |= 1 << i
+        return m
+
+    tabla = {}
+    aprueban, aprueban_c = [0] * len(RIESGOS), [0] * len(RIESGOS)
+    antes, antes_c = [0] * len(RIESGOS), [0] * len(RIESGOS)   # sin las dos reglas (como hasta el 28-12-2026)
+    elig0 = {rg: [] for rg in RIESGOS}                        # lo mismo que elig, sin las reglas
+    for k, v in info.items():
+        mask, m0 = final(v), v['h'][0][0]
+        tabla[k] = [mask] + list(v['h'][0][1])
+        for i, rg in enumerate(RIESGOS):
+            if v['conc']:
+                aprueban_c[i] += (mask >> i) & 1
+                antes_c[i] += (m0 >> i) & 1
+            else:
+                aprueban[i] += (mask >> i) & 1
+                antes[i] += (m0 >> i) & 1
+                elig[rg].append(bool((mask >> i) & 1))
+                elig0[rg].append(bool((m0 >> i) & 1))
+    # peor hora de cada idea con reajuste diario que aprueba a las 00:00 con algún riesgo, con cada riesgo (a igualdad, la primera)
+    peor = {}
+    for k, v in info.items():
+        if v['cada'] == 24 and v['h'][0][0]:
+            hs = [min(HORAS_REAJUSTE, key=lambda x: (v['h'][x][1][i], x)) for i in range(len(RIESGOS))]
+            peor[k] = hs + [v['h'][h][1][i] for i, h in enumerate(hs)]
     # familia de serie de cada idea (riesgo aparte: con ×2 la serie es la de ×1 multiplicada), al final de su fila
     fams = familias_de_serie(series)
     for k in tabla:
@@ -402,22 +580,59 @@ def examinar(panel, dias=730, limite=0, con_concentrados=True, propuestas=None):
     linea = linea_contra_funding(Mu, Ru, Fu, hora, i_btc, coste, t, ini, ini_todo, fin, nombres)
     # PBO entre las ideas que se pueden elegir con cada riesgo (las que aprueban): elegir «la mejor» de esas tiene que
     # superar a la mediana de esas, no a la de todas (con mucho riesgo, la mayoría pierde y la mediana es fácil de batir)
-    pbos = {}
-    for rg in RIESGOS:
-        B, ok = np.array(blq[rg]), np.array(elig[rg], dtype=bool)
-        pbos['x%d' % rg] = pbo(B[ok]) if ok.any() else pbo(B[:0])
-    for rg in (5,):
-        B, ok = np.array(blq[rg]), np.array(elig[rg], dtype=bool) & np.array(es_cf, dtype=bool)
-        pbos['contra_funding_x%d' % rg] = pbo(B[ok]) if ok.any() else pbo(B[:0])
+    def pbos_de(el):
+        out = {}
+        for rg in RIESGOS:
+            B, ok = np.array(blq[rg]), np.array(el[rg], dtype=bool)
+            out['x%d' % rg] = pbo(B[ok]) if ok.any() else pbo(B[:0])
+        for rg in (5,):
+            B, ok = np.array(blq[rg]), np.array(el[rg], dtype=bool) & np.array(es_cf, dtype=bool)
+            out['contra_funding_x%d' % rg] = pbo(B[ok]) if ok.any() else pbo(B[:0])
+        return out
+
+    def elegir(tab, pb):
+        return (investigacion(props, tab, Mu, Ru, Fu, hora, i_btc, coste, t, ini, ini_todo, fin)
+                + ambiciosas(specs, tab, Mu, Ru, Fu, hora, i_btc, coste, t, ini, ini_todo, fin, pbos=pb)
+                + sugeridas(specs, tab, Mu, Ru, Fu, hora, i_btc, coste, t, ini, ini_todo, fin, pbos=pb))
+
+    def por_hora(x):
+        v = info.get(x['ident'])
+        return {str(h): v['h'][h][1][RIESGOS.index(x['riesgo'])] for h in HORAS_REAJUSTE} if v and v['cada'] == 24 else None
+
+    pbos = pbos_de(elig)
     props = leer_propuestas(propuestas)
-    sug = (investigacion(props, tabla, Mu, Ru, Fu, hora, i_btc, coste, t, ini, ini_todo, fin)
-           + ambiciosas(specs, tabla, Mu, Ru, Fu, hora, i_btc, coste, t, ini, ini_todo, fin, pbos=pbos)
-           + sugeridas(specs, tabla, Mu, Ru, Fu, hora, i_btc, coste, t, ini, ini_todo, fin, pbos=pbos))
+    sug = elegir(tabla, pbos)
+    # resultado de 2 años a cada hora de reajuste: de las sugeridas (con su riesgo) y de las propuestas del comité
+    for x in sug:
+        ph = por_hora(x)
+        if ph:
+            x['por_hora'] = ph
+    # y de las que habría sugerido la tabla sin las reglas (las que las reglas quitan no salen en «sugeridas»)
+    sug_sin = None
+    if aplicar_h or aplicar_e:
+        tabla0 = {k: [v['h'][0][0]] + list(v['h'][0][1]) for k, v in info.items()}
+        quedan = {(x['ident'], x['riesgo']) for x in sug}
+        sug_sin = [{'ident': x['ident'], 'riesgo': x['riesgo'], 'origen': x.get('origen', 'laboratorio'), 'dos_anos_pct': (x.get('dos_anos') or {}).get('rent_pct'),
+                    'por_hora': por_hora(x), 'sigue_sugerida': (x['ident'], x['riesgo']) in quedan} for x in elegir(tabla0, pbos_de(elig0))]
+    props_h = []
+    for p in props:
+        k = ident(p['spec'])
+        v = info.get(k)
+        if v:
+            props_h.append({'id': p['id'], 'ident': k,
+                            'resultado_pct': {str(h): {'x%d' % R: v['h'][h][1][RIESGOS.index(R)] for R in p['riesgos']} for h in v['h']},
+                            'aprueba_a_las': {'x%d' % R: [h for h in v['h'] if (v['h'][h][0] >> RIESGOS.index(R)) & 1] for R in p['riesgos']}})
+    regla = 'Aprueba con un riesgo si en la ventana no pierde dinero y nunca baja de la mitad (quiebra).'
+    if aplicar_h:
+        regla += ' Con reajuste diario, tiene que aprobar reajustando a las 00:00, 06:00, 12:00 y 18:00 UTC.'
+    if aplicar_e:
+        regla += ' Con ×5, ×10 o concentrada, tampoco puede quedarse con la mitad dentro de ninguna hora (todas las monedas en su mínimo o en su máximo de la hora).'
+    cuenta = lambda xs: {('x%d' % R): n for R, n in zip(RIESGOS, xs)}
     f = lambda ms: dt.datetime.fromtimestamp(ms / 1000, dt.timezone.utc).strftime('%Y-%m-%d')
     return {
-        'generado': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'version': 1,
+        'generado': generado, 'version': 1,
         'aviso': 'Investigación en papel: resultados pasados con costes estimados; aprobar no garantiza nada.',
-        'regla': 'Aprueba con un riesgo si en la ventana no pierde dinero y nunca baja de la mitad (quiebra).',
+        'regla': regla,
         'ventana': {'desde': f(int(t[ini])), 'hasta': f(int(t[fin])), 'dias': dias, 'horas': int(fin - ini)},
         'universo': [monedas[c] for c in cols], 'coste_por_giro_pct': round(coste * 100, 4), 'riesgos': RIESGOS,
         'formato': 'ident: [máscara de riesgos aprobados (bit i = riesgos[i]), resultado % con ×1, ×2, ×3, ×5, ×10, familia de serie]',
@@ -425,7 +640,23 @@ def examinar(panel, dias=730, limite=0, con_concentrados=True, propuestas=None):
                               'explicacion': 'Dos ideas con una correlación de más de %.2f en sus rendimientos diarios de la ventana son la misma apuesta (propuesta 2 del comité de investigación, 29-11-2026): en la zona de prácticas no nace un alumno de una familia que ya tiene un vivo en su grupo, y los de una misma familia reparten un solo voto en el equipo. Agrupación por líder; las variantes de riesgo de una idea son de su misma familia.' % CLON_CORR},
         'resumen': {'ideas': len(tabla), 'aprueban': {('x%d' % R): n for R, n in zip(RIESGOS, aprueban)},
                     'aprueban_concentradas': {('x%d' % R): n for R, n in zip(RIESGOS, aprueban_c)},
-                    'pbo': pbos, 'pbo_max': PBO_MAX, 'propuestas_investigacion': len(props)},
+                    'pbo': pbos, 'pbo_max': PBO_MAX, 'propuestas_investigacion': len(props),
+                    'reglas': {'hora_reajuste': aplicar_h, 'extremos_hora': aplicar_e}},
+        'reajuste_hora': {
+            'registro': 'Comité de investigación, propuesta 1 del 13-12-2026, aprobada por la dirección el 28-12-2026 (un intento, sin variantes).',
+            'horas_utc': list(HORAS_REAJUSTE), 'umbral': UMBRAL_HORAS,
+            'medicion_total': med_ht, 'medicion': med_h, 'medicion_concentradas': med_hc if con_concentrados else None,
+            'aplicada': aplicar_h, 'decision': decision_h, 'decidida': decide_h, 'sugeridas_sin_reglas': sug_sin,
+            'aprueban_sin_reglas': cuenta(antes), 'aprueban_concentradas_sin_reglas': cuenta(antes_c),
+            'explicacion': 'Las ideas con reajuste diario se reajustan siempre a las 00:00 UTC. Aquí se repite su examen de 2 años reajustando a las 06:00, a las 12:00 y a las 18:00 UTC. medicion_total: de todas las ideas con reajuste diario que aprueban a las 00:00 (repartidas y concentradas, contando cada riesgo), cuántas aprueban a las 4 horas; es la que decide (medicion y medicion_concentradas, por separado). Si es menor que el umbral, desde entonces una idea con reajuste diario solo aprueba si aprueba a las 4. La decisión la toma la primera tabla que lo mide y las siguientes la heredan (decision.desde). Las filas de «ideas» siguen dando el resultado reajustando a las 00:00; la peor hora va en peor_hora. sugeridas_sin_reglas: las que habría sugerido la tabla sin las reglas, con su resultado a cada hora (sigue_sugerida: si sigue en «sugeridas»).',
+            'peor_hora_formato': 'ident: [hora UTC del peor resultado con ×1, ×2, ×3, ×5, ×10 (a igualdad, la primera), resultado % a esa hora con ×1, ×2, ×3, ×5, ×10]; solo las ideas con reajuste diario que aprueban a las 00:00 con algún riesgo',
+            'peor_hora': peor, 'propuestas': props_h},
+        'extremos_hora': {
+            'registro': 'Comité de investigación, propuesta 1 del 6-12-2026, aprobada por la dirección el 28-12-2026 (un intento, sin variantes).',
+            'cobertura': round(cobertura, 4), 'cobertura_min': COBERTURA_MIN, 'cobertura_por_moneda': cobertura_moneda, 'cobertura_moneda_min': COBERTURA_MONEDA_MIN,
+            'medicion': med_e, 'medicion_concentradas': med_ec if con_concentrados else None,
+            'pasan_a_suspender_x5_x10': caen_5_10, 'aplicada': aplicar_e, 'decision': decision_e, 'decidida': decide_e,
+            'explicacion': 'Cada hora, la cartera de esa hora se valora dos veces más: con todas las monedas en su mínimo de la hora y con todas en su máximo (velas de 1 h; con el coste del reajuste y sin el funding, que se paga al final). Si en el peor de los dos casos se queda con la mitad o menos, quiebra en esa hora. medicion: de las que aprueban con el cierre de la hora, cuántas pasan a suspender (repartidas con ×5 y ×10; concentradas con todos los riesgos). Si alguna idea ×5 o ×10 (repartida o concentrada: pasan_a_suspender_x5_x10) pasa de aprobar a suspender, el examen lo aplica desde entonces a los ×5, los ×10 y los concentrados. La decisión la toma la primera tabla que lo mide con datos suficientes y las siguientes la heredan (decision.desde). cobertura: parte de las horas de la ventana con precio que tienen máximo y mínimo, en total y por moneda (donde faltan, se usa el cierre); por debajo de los mínimos, no decide.'},
         'pbo_explicacion': 'Probabilidad de sobreajuste (CSCV con %d bloques), entre las ideas que aprueban con cada riesgo: de cada 100 veces que se elige la mejor mirando la mitad de la ventana, cuántas queda por debajo de la mediana de esas en la otra mitad. Con 0,5 o más, elegir «la mejor» es casi azar y no se sugiere. Ojo: como «aprobar» se mira con toda la ventana, la cifra sale algo más alta de lo que sería (más prudente). pierde_fuera: cuántas veces la elegida pierde dinero en la otra mitad.' % BLOQUES,
         'linea_contra_funding': {'toda_la_historia_desde': f(int(t[ini_todo])), 'filas': linea,
                                  'explicacion': 'Contra el funding: vende donde los compradores pagan mucho y compra donde pagan los vendedores (media de 1 día o de 1 semana). Concentrada: todo en las 1 o 3 monedas con el funding más extremo, sin ajustar por volatilidad, como los alumnos arriesgados.'},
@@ -441,9 +672,10 @@ def main():
     ap.add_argument('--dias', type=int, default=730)
     ap.add_argument('--limite', type=int, default=0)
     ap.add_argument('--propuestas', default=os.path.join('..', 'investigacion', 'propuestas.json'))
+    ap.add_argument('--anterior', default=os.path.join('..', 'resultados', 'examen.json'), help='la última tabla publicada: de ella se heredan las reglas ya decididas')
     a = ap.parse_args()
     t0 = time.time()
-    r = examinar(cargar_panel(a.panel), a.dias, a.limite, propuestas=a.propuestas)
+    r = examinar(cargar_panel(a.panel), a.dias, a.limite, propuestas=a.propuestas, anterior=a.anterior)
     os.makedirs(os.path.dirname(a.salida) or '.', exist_ok=True)
     with open(a.salida, 'w') as f:
         json.dump(r, f, ensure_ascii=False, separators=(',', ':'))

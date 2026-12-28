@@ -59,7 +59,7 @@ def falso_http(url, cuerpo=None, intentos=5, timeout=60):
         t = int(d0.timestamp() * 1000)
         while t < int(d1.timestamp() * 1000) and t + H <= AHORA - 2 * 86400000:
             p = precio(sym, t + H)
-            filas.append([t, p, p, p, p, 1, t + H - 1, 1000, 1, 0.5, 500, 0])
+            filas.append([t, p, p * 1.01, p * 0.99, p, 1, t + H - 1, 1000, 1, 0.5, 500, 0])
             t += H
         if not filas:
             return 404, b''
@@ -95,10 +95,49 @@ def test_panel():
         assert np.isnan(p['Finfo'][i - 1, 0]) or abs(p['Finfo'][i - 1, 0] - 0.0001 / 8) > 0 or i == 0
         assert abs(p['Finfo'][i, 0] - 0.0001 / 8) < 1e-12
         assert abs(p['Fpago'][-1, 0] - 0.00002) < 1e-12, 'al final manda el funding horario de Hyperliquid'
+        # máximo y mínimo de cada vela (28-12-2026): de Binance donde hay precio de Binance; Hyperliquid sin ellos, el cierre
+        assert abs(p['Hi'][k, 0] / P[k, 0] - 1.01) < 1e-9 and abs(p['Lo'][k, 0] / P[k, 0] - 0.99) < 1e-9, (p['Hi'][k, 0], P[k, 0])
+        ok2 = np.isfinite(P[:, 2])
+        assert np.allclose(p['Hi'][ok2, 2], P[ok2, 2]) and np.allclose(p['Lo'][ok2, 2], P[ok2, 2]), 'Hyperliquid sin máximo ni mínimo: el cierre'
+        # guardar y cargar con máximo y mínimo; un panel de antes (sin ellos) se carga con NaN
+        ruta = os.path.join(d, 'panel.npz')
+        datos.guardar_panel(p, ruta)
+        q = datos.cargar_panel(ruta)
+        assert np.array_equal(q['Hi'], p['Hi'], equal_nan=True) and np.array_equal(q['Lo'], p['Lo'], equal_nan=True)
+        np.savez_compressed(ruta, t=p['t'], monedas=np.array(p['monedas']), P=P, V=p['V'], TB=p['TB'], Fpago=p['Fpago'], Finfo=p['Finfo'],
+                            fuente=json.dumps(p['fuente']), registro=json.dumps({}))
+        q = datos.cargar_panel(ruta)
+        assert q['Hi'].shape == P.shape and np.isnan(q['Hi']).all() and np.isnan(q['Lo']).all()
         # segunda vez: todo sale de la caché
         reg2 = {}
         datos.construir_panel(['BTC', 'ETH', 'HYPE'], registro=reg2)
         assert sum(reg2.get('binance_descargas', {}).values()) <= 60, reg2
+        assert 'binance_redescargas_extremos' not in reg2, reg2
+        # velas en caché de antes del 28-12-2026 (4 columnas): las de la ventana del examen se vuelven a descargar, las
+        # antiguas no; las monedas que no son del servidor tampoco
+        carpeta = os.path.join(d, 'binance', 'BTCUSDT')
+        mes_nuevo = (dt.datetime.now(dt.timezone.utc).replace(day=1) - dt.timedelta(days=40)).strftime('%Y-%m')
+        for mes in (mes_nuevo, '2021-03'):
+            f = os.path.join(carpeta, 'klines_%s.npy' % mes)
+            np.save(f, np.load(f)[:, :4])
+        reg3 = {}
+        p3 = datos.construir_panel(['BTC', 'ETH', 'HYPE'], registro=reg3)
+        assert reg3.get('binance_redescargas_extremos') == 1, reg3
+        assert np.load(os.path.join(carpeta, 'klines_%s.npy' % mes_nuevo)).shape[1] == 6
+        assert np.load(os.path.join(carpeta, 'klines_2021-03.npy')).shape[1] == 4
+        viejo = (p3['t'] >= int(dt.datetime(2021, 3, 1, 1, tzinfo=dt.timezone.utc).timestamp() * 1000)) & (p3['t'] < int(dt.datetime(2021, 3, 31, tzinfo=dt.timezone.utc).timestamp() * 1000))
+        assert np.isnan(p3['Hi'][viejo, 0]).all() and np.isfinite(p3['P'][viejo, 0]).all(), 'las velas viejas se cargan, sin máximo ni mínimo'
+        # un archivo diario viejo (4 columnas) del mismo mes que el mensual nuevo no borra el máximo y el mínimo
+        t_d = int((dt.datetime.strptime(mes_nuevo + '-02', '%Y-%m-%d').replace(tzinfo=dt.timezone.utc)).timestamp() * 1000)
+        dia_k = np.load(os.path.join(carpeta, 'klines_%s.npy' % mes_nuevo))
+        dia_k = dia_k[(dia_k[:, 0] >= t_d) & (dia_k[:, 0] < t_d + 86400000)][:, :4]
+        np.save(os.path.join(carpeta, 'klinesd_%s-02.npy' % mes_nuevo), dia_k)
+        p5 = datos.construir_panel(['BTC', 'ETH', 'HYPE'], registro={})
+        en_dia = (p5['t'] > t_d) & (p5['t'] <= t_d + 86400000)
+        assert en_dia.sum() == 24 and np.isfinite(p5['Hi'][en_dia, 0]).all() and np.isfinite(p5['Lo'][en_dia, 0]).all()
+        reg4 = {}
+        datos.descargar_binance(['BTC'], registro=reg4)   # sin pedir extremos: no se vuelve a descargar nada
+        assert 'binance_redescargas_extremos' not in reg4, reg4
 
 
 if __name__ == '__main__':
