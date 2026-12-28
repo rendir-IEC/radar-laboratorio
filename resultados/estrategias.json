@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-28T13:15:48Z",
+ "generado": "2026-12-28T13:47:11Z",
  "version": 1,
  "aviso": "Investigación en papel. Resultados pasados, con costes estimados; no garantizan nada en el futuro.",
  "periodo": {
@@ -43,41 +43,40 @@
    "USELESS": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
    "kBONK": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
    "CRV": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
-   "XPL": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
    "JUP": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
    "PONS": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
-   "BIGTIME": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
+   "XPL": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
    "ICP": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
    "kSHIB": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
-   "MON": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
    "PAXG": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
+   "MON": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
+   "BIGTIME": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
    "TRX": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
-   "AERO": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
-   "FET": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
    "TRUMP": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
+   "AERO": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
    "WLFI": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
-   "ALGO": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
+   "FET": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
    "CASHCAT": "hyperliquid (4089 h) + funding hyperliquid",
-   "INJ": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
-   "GRASS": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
+   "ALGO": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
    "BCH": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
+   "GRASS": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
    "APT": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
-   "DOT": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
    "KAS": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
-   "MORPHO": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
+   "INJ": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
    "RUNE": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
+   "DOT": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
+   "MORPHO": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
    "XTEN": "hyperliquid (1495 h) + funding hyperliquid",
-   "GRAM": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
    "ETHFI": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
-   "ASTER": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
-   "XLM": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid"
+   "XLM": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
+   "GRAM": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid",
+   "WIF": "binance + funding binance + hyperliquid (13 h) + funding hyperliquid"
   },
   "registro": {
-   "binance_redescargas_extremos": 1033,
-   "binance_estado_prueba": 200,
+   "binance_estado_prueba": 404,
    "binance_descargas": {
-    "200": 1100,
-    "404": 12
+    "404": 7,
+    "200": 1
    },
    "binance_mensual_pendiente": [
     "CASHCAT klines_2026-11",
@@ -106,7 +105,7 @@
    "rent_anual_pct": -0.5606464864190142,
    "vol_anual_pct": 6.915255169158756,
    "sharpe_anual": -0.0465735293171591,
-   "caida_max_pct": 21.450297173821653,
+   "caida_max_pct": 21.450297173821664,
    "dias_positivos_pct": 50.71174377224199,
    "semanas_positivas_pct": 40.88397790055249,
    "dias_con_posicion_pct": 62.72321428571429
@@ -123,7 +122,7 @@
   },
   "comprar_y_mantener_btc": {
    "dias": 1792,
-   "rent_anual_pct": 5.464343762493451,
+   "rent_anual_pct": 5.464343762493429,
    "vol_anual_pct": 50.71338655649772,
    "sharpe_anual": 0.35937898866901047,
    "caida_max_pct": 67.0406412603764,
@@ -136,7 +135,7 @@
    "rent_anual_pct": -2.685480045805033,
    "vol_anual_pct": 2.9410308831428167,
    "sharpe_anual": -0.9108781210558538,
-   "caida_max_pct": 14.381155293875914,
+   "caida_max_pct": 14.381155293875903,
    "dias_positivos_pct": 42.020089285714285,
    "semanas_positivas_pct": 33.59375,
    "dias_con_posicion_pct": 100.0
@@ -174,7 +173,7 @@
    "sharpe_primera_mitad": 0.668,
    "sharpe_segunda_mitad": 2.015,
    "sharpe_ultimo_ano": 2.101,
-   "sharpe_universo_amplio": -0.38,
+   "sharpe_universo_amplio": -0.381,
    "giro_anual": 8.1,
    "exposicion_media": 0.053
   },
@@ -202,7 +201,7 @@
    "sharpe_primera_mitad": 1.663,
    "sharpe_segunda_mitad": 1.013,
    "sharpe_ultimo_ano": 0.72,
-   "sharpe_universo_amplio": 1.234,
+   "sharpe_universo_amplio": 1.247,
    "giro_anual": 5.5,
    "exposicion_media": 0.03
   },
@@ -229,7 +228,7 @@
    "sharpe_primera_mitad": 1.18,
    "sharpe_segunda_mitad": 1.342,
    "sharpe_ultimo_ano": 0.812,
-   "sharpe_universo_amplio": 1.26,
+   "sharpe_universo_amplio": 1.282,
    "giro_anual": 62.2,
    "exposicion_media": 0.316
   },
@@ -256,7 +255,7 @@
    "sharpe_primera_mitad": 0.976,
    "sharpe_segunda_mitad": 1.343,
    "sharpe_ultimo_ano": 1.101,
-   "sharpe_universo_amplio": 1.092,
+   "sharpe_universo_amplio": 1.107,
    "giro_anual": 11.8,
    "exposicion_media": 0.032
   },
@@ -284,7 +283,7 @@
    "sharpe_primera_mitad": 1.428,
    "sharpe_segunda_mitad": 0.815,
    "sharpe_ultimo_ano": 0.292,
-   "sharpe_universo_amplio": 1.069,
+   "sharpe_universo_amplio": 1.087,
    "giro_anual": 7.4,
    "exposicion_media": 0.05
   },
@@ -311,7 +310,7 @@
    "sharpe_primera_mitad": 1.221,
    "sharpe_segunda_mitad": 0.978,
    "sharpe_ultimo_ano": 0.727,
-   "sharpe_universo_amplio": 0.962,
+   "sharpe_universo_amplio": 0.971,
    "giro_anual": 18.2,
    "exposicion_media": 0.17
   },
@@ -338,7 +337,7 @@
    "sharpe_primera_mitad": 1.14,
    "sharpe_segunda_mitad": 1.033,
    "sharpe_ultimo_ano": 0.396,
-   "sharpe_universo_amplio": 1.036,
+   "sharpe_universo_amplio": 1.055,
    "giro_anual": 38.3,
    "exposicion_media": 0.316
   },
@@ -366,7 +365,7 @@
    "sharpe_primera_mitad": 0.403,
    "sharpe_segunda_mitad": 1.662,
    "sharpe_ultimo_ano": 1.292,
-   "sharpe_universo_amplio": 0.161,
+   "sharpe_universo_amplio": 0.168,
    "giro_anual": 19.3,
    "exposicion_media": 0.234
   },
@@ -393,7 +392,7 @@
    "sharpe_primera_mitad": 1.01,
    "sharpe_segunda_mitad": 1.112,
    "sharpe_ultimo_ano": 1.034,
-   "sharpe_universo_amplio": 0.96,
+   "sharpe_universo_amplio": 0.973,
    "giro_anual": 66.0,
    "exposicion_media": 0.616
   },
@@ -419,7 +418,7 @@
    "sharpe_primera_mitad": 1.45,
    "sharpe_segunda_mitad": 0.61,
    "sharpe_ultimo_ano": 1.661,
-   "sharpe_universo_amplio": 1.06,
+   "sharpe_universo_amplio": 1.062,
    "giro_anual": 29.6,
    "exposicion_media": 0.3
   },
@@ -446,7 +445,7 @@
    "sharpe_primera_mitad": 0.981,
    "sharpe_segunda_mitad": 1.11,
    "sharpe_ultimo_ano": 0.853,
-   "sharpe_universo_amplio": 0.951,
+   "sharpe_universo_amplio": 0.962,
    "giro_anual": 13.2,
    "exposicion_media": 0.052
   },
@@ -473,7 +472,7 @@
    "sharpe_primera_mitad": 1.078,
    "sharpe_segunda_mitad": 1.007,
    "sharpe_ultimo_ano": 0.668,
-   "sharpe_universo_amplio": 0.979,
+   "sharpe_universo_amplio": 0.992,
    "giro_anual": 47.5,
    "exposicion_media": 0.173
   }
