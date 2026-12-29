@@ -1,51 +1,51 @@
 {
- "generado": "2026-12-25T14:01:08Z",
+ "generado": "2026-12-29T15:20:59Z",
  "mercados": 215,
- "activas_vistas": 2171,
+ "activas_vistas": 2482,
  "activas": 1200,
  "azar": 600,
- "maximo": 787658,
- "historiales": 1231,
+ "maximo": 789327,
+ "historiales": 1180,
  "min_valor": 1000.0,
  "estudio": {
   "meses": [
    {
     "mes_eleccion": "2026-10",
-    "cuentas": 43,
-    "correlacion_rangos": -0.492,
-    "mejores_10pct_mes_siguiente_pct": -39.7,
-    "resto_mes_siguiente_pct": 16.91,
+    "cuentas": 49,
+    "correlacion_rangos": -0.192,
+    "mejores_10pct_mes_siguiente_pct": -48.46,
+    "resto_mes_siguiente_pct": 12.11,
     "mejores_10pct_ganan_siguiente_pct": 20.0,
-    "resto_ganan_siguiente_pct": 63.2,
-    "todos_ganan_este_mes_pct": 48.8
+    "resto_ganan_siguiente_pct": 61.4,
+    "todos_ganan_este_mes_pct": 38.8
    },
    {
     "mes_eleccion": "2026-11",
-    "cuentas": 50,
-    "correlacion_rangos": 0.351,
-    "mejores_10pct_mes_siguiente_pct": 24.26,
-    "resto_mes_siguiente_pct": 9.65,
-    "mejores_10pct_ganan_siguiente_pct": 60.0,
-    "resto_ganan_siguiente_pct": 64.4,
-    "todos_ganan_este_mes_pct": 66.0
+    "cuentas": 67,
+    "correlacion_rangos": 0.455,
+    "mejores_10pct_mes_siguiente_pct": 139.68,
+    "resto_mes_siguiente_pct": 12.42,
+    "mejores_10pct_ganan_siguiente_pct": 100.0,
+    "resto_ganan_siguiente_pct": 61.7,
+    "todos_ganan_este_mes_pct": 61.2
    }
   ],
   "resumen": {
    "meses_estudiados": 2,
-   "correlacion_media": -0.071,
-   "t_correlacion": -0.17,
-   "ventaja_mejores_vs_resto_pct_mes": -21.0,
-   "t_ventaja": -0.59,
+   "correlacion_media": 0.132,
+   "t_correlacion": 0.41,
+   "ventaja_mejores_vs_resto_pct_mes": 33.34,
+   "t_ventaja": 0.36,
    "meses_con_ventaja_pct": 50.0
   }
  },
  "diagnostico": {
-  "filas_mediana": 86.0,
+  "filas_mediana": 83.0,
   "filas_max": 421,
-  "primer_dia_mediana": "2026-10-02",
-  "valor_hoy_p50": 16.125167,
-  "valor_hoy_p90": 4241.737496,
-  "con_mas_de_min_valor_hoy": 198
+  "primer_dia_mediana": "2026-10-09",
+  "valor_hoy_p50": 15.299847999999997,
+  "valor_hoy_p90": 5099.252354800003,
+  "con_mas_de_min_valor_hoy": 233
  },
- "segundos": 1583.9
+ "segundos": 1594.6
 }
