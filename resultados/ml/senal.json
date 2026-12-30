@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-30T14:59:41Z",
+ "generado": "2026-12-30T23:48:22Z",
  "fecha": "2026-12-29",
  "ultimo_dia_btc": "2026-12-29",
  "operables_con_datos": 15,
@@ -31,134 +31,134 @@
   "LINKUSDT"
  ],
  "dias_de_entrenamiento": 2494,
- "filas_de_entrenamiento": 47389,
+ "filas_de_entrenamiento": 47391,
  "ranking": [
   {
    "simbolo": "INITUSDT",
    "moneda": "INIT",
    "operable": false,
-   "puntuacion": 0.09575
+   "puntuacion": 0.09556
   },
   {
    "simbolo": "BTCUSDT",
    "moneda": "BTC",
    "operable": true,
-   "puntuacion": 0.06629
-  },
-  {
-   "simbolo": "ADAUSDT",
-   "moneda": "ADA",
-   "operable": true,
-   "puntuacion": 0.06153
-  },
-  {
-   "simbolo": "LINKUSDT",
-   "moneda": "LINK",
-   "operable": true,
-   "puntuacion": 0.05645
+   "puntuacion": 0.06898
   },
   {
    "simbolo": "SUIUSDT",
    "moneda": "SUI",
    "operable": true,
-   "puntuacion": 0.05631
+   "puntuacion": 0.06332
   },
   {
    "simbolo": "XRPUSDT",
    "moneda": "XRP",
    "operable": true,
-   "puntuacion": 0.05368
-  },
-  {
-   "simbolo": "ETHUSDT",
-   "moneda": "ETH",
-   "operable": true,
-   "puntuacion": 0.05207
-  },
-  {
-   "simbolo": "DOGEUSDT",
-   "moneda": "DOGE",
-   "operable": true,
-   "puntuacion": 0.05012
+   "puntuacion": 0.06184
   },
   {
    "simbolo": "BNBUSDT",
    "moneda": "BNB",
    "operable": true,
-   "puntuacion": 0.04414
+   "puntuacion": 0.05912
   },
   {
-   "simbolo": "HYPEUSDT",
-   "moneda": "HYPE",
+   "simbolo": "DOGEUSDT",
+   "moneda": "DOGE",
    "operable": true,
-   "puntuacion": 0.02992
+   "puntuacion": 0.05879
+  },
+  {
+   "simbolo": "ADAUSDT",
+   "moneda": "ADA",
+   "operable": true,
+   "puntuacion": 0.05748
+  },
+  {
+   "simbolo": "ETHUSDT",
+   "moneda": "ETH",
+   "operable": true,
+   "puntuacion": 0.05361
+  },
+  {
+   "simbolo": "LINKUSDT",
+   "moneda": "LINK",
+   "operable": true,
+   "puntuacion": 0.04253
   },
   {
    "simbolo": "SOLUSDT",
    "moneda": "SOL",
    "operable": true,
-   "puntuacion": 0.02551
+   "puntuacion": 0.0334
   },
   {
    "simbolo": "ENAUSDT",
    "moneda": "ENA",
    "operable": true,
-   "puntuacion": 0.01558
-  },
-  {
-   "simbolo": "1000PEPEUSDT",
-   "moneda": "kPEPE",
-   "operable": true,
-   "puntuacion": 0.01375
+   "puntuacion": 0.03041
   },
   {
    "simbolo": "EVAAUSDT",
    "moneda": "EVAA",
    "operable": false,
-   "puntuacion": -0.01247
+   "puntuacion": 0.01888
   },
   {
-   "simbolo": "MMTUSDT",
-   "moneda": "MMT",
-   "operable": false,
-   "puntuacion": -0.01265
+   "simbolo": "HYPEUSDT",
+   "moneda": "HYPE",
+   "operable": true,
+   "puntuacion": 0.01039
   },
   {
-   "simbolo": "JCTUSDT",
-   "moneda": "JCT",
-   "operable": false,
-   "puntuacion": -0.02169
+   "simbolo": "1000PEPEUSDT",
+   "moneda": "kPEPE",
+   "operable": true,
+   "puntuacion": 0.00674
   },
   {
    "simbolo": "UNIUSDT",
    "moneda": "UNI",
    "operable": true,
-   "puntuacion": -0.04957
+   "puntuacion": -0.00095
+  },
+  {
+   "simbolo": "MMTUSDT",
+   "moneda": "MMT",
+   "operable": false,
+   "puntuacion": -0.01238
+  },
+  {
+   "simbolo": "JCTUSDT",
+   "moneda": "JCT",
+   "operable": false,
+   "puntuacion": -0.0435
   },
   {
    "simbolo": "ZECUSDT",
    "moneda": "ZEC",
    "operable": true,
-   "puntuacion": -0.08053
+   "puntuacion": -0.07025
   },
   {
    "simbolo": "NEARUSDT",
    "moneda": "NEAR",
    "operable": true,
-   "puntuacion": -0.09019
+   "puntuacion": -0.10591
   },
   {
    "simbolo": "AKEUSDT",
    "moneda": "AKE",
    "operable": false,
-   "puntuacion": -0.11582
+   "puntuacion": -0.12888
   }
  ],
  "cartera": {
   "BTC": 0.1,
+  "BNB": 0.1,
   "ADA": 0.1,
   "ETH": 0.1,
-  "BNB": 0.1,
   "ENA": 0.1,
   "NEAR": -0.1,
   "ZEC": -0.1,
@@ -182,7 +182,7 @@
  "aviso": "Investigación en papel. En la prueba de 2022 a 2026: +21 % al año de media con caídas del 37 %, y 2026 en negativo. No es una recomendación.",
  "registro": {
   "simbolos": 930,
-  "listado_s": 7.7,
+  "listado_s": 11.7,
   "descargas_pendientes": 82,
   "descargas": {
    "0": 82
@@ -190,10 +190,9 @@
   "descarga_s": 120.0,
   "ultimo_mes": "2026-11",
   "diarios": {
-   "pedidos": 32,
+   "pedidos": 2,
    "estados": {
-    "200": 30,
-    "404": 2
+    "200": 2
    }
   },
   "funding_hyperliquid": [
@@ -221,5 +220,5 @@
    "kPEPE"
   ]
  },
- "segundos": 993.6
+ "segundos": 801.5
 }
