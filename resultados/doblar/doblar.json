@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-31T12:47:36Z",
+ "generado": "2026-12-31T22:21:20Z",
  "version": 1,
  "pregunta": "¿Hay alguna regla que acierte lo bastante la dirección de los próximos 3 días para que doblar o perder con ×10, ×20 o ×40 salga a cuenta?",
  "aviso": "Investigación en papel con datos pasados; precios de cierre horario (las mechas no se ven: la liquidación real llega antes). No es una recomendación.",
@@ -44,7 +44,7 @@
  "kelly": {
   "parte_por_apuesta_pct": 6.0,
   "crecimiento_por_apuesta_pct": 0.03,
-  "dias_para_duplicar": 6938.0
+  "dias_para_duplicar": 6939.0
  },
  "examen_todas": {
   "reglas": 138,
@@ -1476,7 +1476,7 @@
     "dobla_pct": 24.2,
     "quiebra_pct": 32.3,
     "nada_pct": 43.5,
-    "media_por_apuesta_pct": -3.65,
+    "media_por_apuesta_pct": -3.64,
     "t": -1.09
    }
   },
