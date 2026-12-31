@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-31T15:07:31Z",
+ "generado": "2026-12-31T21:45:10Z",
  "fecha": "2026-12-30",
  "ultimo_dia_btc": "2026-12-30",
  "operables_con_datos": 15,
@@ -190,10 +190,8 @@
   "descarga_s": 120.0,
   "ultimo_mes": "2026-11",
   "diarios": {
-   "pedidos": 30,
-   "estados": {
-    "200": 30
-   }
+   "pedidos": 0,
+   "estados": {}
   },
   "funding_hyperliquid": [
    "AAVE",
@@ -220,5 +218,5 @@
    "kPEPE"
   ]
  },
- "segundos": 806.3
+ "segundos": 806.8
 }
